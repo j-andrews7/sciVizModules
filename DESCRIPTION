@@ -71,13 +71,16 @@ Suggests:
     maftools,
     org.Hs.eg.db,
     PCAtools,
+    phyloseq,
     PKNCA,
     pROC,
     rmarkdown,
     sesame,
     sesameData,
     survminer,
-    testthat (>= 3.0.0)
+    testthat (>= 3.0.0),
+    TreeSummarizedExperiment,
+    vegan
 Remotes:
     j-andrews7/VizModules@devel
 VignetteBuilder: knitr
@@ -88,4 +91,4 @@ Config/roxygen2/version: 8.1.0
 biocViews: Visualization, ShinyApps, GUI, DifferentialExpression,
     GeneExpression, SingleCell, GeneSetEnrichment, Pathways, GO, Survival,
     SomaticMutation, PrincipalComponent, Clustering, DNAMethylation,
-    MethylationArray
+    MethylationArray, Microbiome, Metagenomics

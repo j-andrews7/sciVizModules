@@ -58,6 +58,7 @@ Each guide goes from the output of common analysis tools to the modules that sho
 - [Single-cell RNA-seq](https://j-andrews7.github.io/sciVizModules/articles/single-cell.html): `SingleCellExperiment` and Seurat objects
 - [GWAS, CRISPR screens and methylation arrays](https://j-andrews7.github.io/sciVizModules/articles/genomics.html): summary statistics, MAGeCK and SeSAMe output
 - [Somatic mutations and gene fusions](https://j-andrews7.github.io/sciVizModules/articles/mutations.html): MAF files, substitution counts and fusion calls
+- [Microbiome, metagenomes and resistance genes](https://j-andrews7.github.io/sciVizModules/articles/microbiology.html): phyloseq and TreeSummarizedExperiment objects, Kraken 2 reports, AMRFinderPlus tables
 - [Survival, risk models and biomarkers](https://j-andrews7.github.io/sciVizModules/articles/clinical.html): patient-level tables
 - [Pharmacology and plate assays](https://j-andrews7.github.io/sciVizModules/articles/pharmacology.html): dose-response, kinetics, PK and plate data
 - [Structural biology](https://j-andrews7.github.io/sciVizModules/articles/structural-biology.html): AlphaFold, structure and GROMACS files
@@ -169,6 +170,27 @@ the TCGA LAML cohort maftools ships (so need maftools).
   from a MutationalPatterns, maftools or SigProfiler count matrix (wraps
   `VizModules::plotthis_BarPlot`).
 
+### Microbiome and microbiology
+
+The first four take a `phyloseq` or `TreeSummarizedExperiment` object, a table of Kraken 2
+reports or a plain count matrix with its taxonomy, and open on the GlobalPatterns data
+[phyloseq](https://bioconductor.org/packages/phyloseq/) ships. Their statistics are computed in
+the package and match [vegan](https://cran.r-project.org/package=vegan)'s.
+
+- **`taxaAbundanceBar`** — each sample's composition at a chosen rank, with the most abundant
+  taxa by name and the rest pooled (wraps `VizModules::plotthis_BarPlot`).
+- **`alphaDiversity`** — richness, diversity and evenness by group, with rarefied richness at a
+  common depth and group tests (wraps `VizModules::dittoViz_yPlot`).
+- **`betaOrdination`** — PCoA or NMDS of the samples on Bray-Curtis, Jaccard, Aitchison or
+  Hellinger distances, with a PERMANOVA of the groups (wraps `VizModules::dittoViz_scatterPlot`;
+  NMDS needs vegan).
+- **`rarefactionCurves`** — expected richness against sequencing depth per sample.
+- **`taxonomySunburst`** — where a metagenome's reads fall in the taxonomy, from Kraken 2 or
+  Bracken reports (`read_kraken_report()`), as a zoomable sunburst, icicle or treemap.
+- **`amrGenePresence`** — resistance genes per isolate from AMRFinderPlus, ABRicate or RGI
+  (`read_amr()`), split by drug class, with isolate annotations. Like the heatmaps below, it is an
+  InteractiveComplexHeatmap widget and not a plotly figure.
+
 ### Bulk expression
 
 Sample-level views of a bulk experiment in a `SummarizedExperiment`, with the counts transformed
@@ -267,9 +289,9 @@ sciFigureBuilderApp()
 own modules (or with the VizModules ones) and pass the result to
 `VizModules::figureBuilderApp()`.
 
-The single-cell modules, the bulk expression modules, `cnSegmentPlot`, `michaelisMenten`, the
+The single-cell modules, the bulk expression modules, the microbiome modules, `cnSegmentPlot`, `michaelisMenten`, the
 PCAtools modules and `alphafoldConfidence` are not registered: the builder's dataset catalogue
-holds data frames, and those take a `SingleCellExperiment`, a `SummarizedExperiment`, a
+holds data frames, and those take a `SingleCellExperiment`, a `SummarizedExperiment`, a `phyloseq`, a
 `CNSegment` object, a bundle carrying a model fit, a PCAtools `pca` object and a
 `read_alphafold()` result respectively. `structureViewer` is a 3D widget rather than a plotly
 figure, and `fusionView` pairs a plotly figure with the ProteinPaint widget. `mutationalProfile` is registered; `forestPlot` and the other newer data-frame modules

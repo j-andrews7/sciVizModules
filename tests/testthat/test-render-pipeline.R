@@ -144,6 +144,26 @@
             structural = list(show.values = FALSE),
             reactive_change = groups("junction_reads", "spanning_frags")
         ),
+        rarefaction = list(
+            server = rarefactionCurvesServer, data = small_microbiome(), builder = "rarefactionCurves",
+            package = "sciVizModules", base = "base_plot", generate = "generate_plot",
+            inputs = c(list(
+                auto.update = TRUE, color.by = "group", rank = "Feature", max.depth = NA, n.points = 10,
+                show.depth = TRUE, line.width = 2, download.format = "png"
+            ), test_axes_inputs(), test_legend_inputs()),
+            structural = list(n.points = 12), reactive_change = groups("A", "B")
+        ),
+        taxonomy = list(
+            server = taxonomySunburstServer, data = .kraken_example(), builder = "taxonomySunburst",
+            package = "sciVizModules", base = "base_plot", generate = "generate_plot",
+            inputs = list(
+                auto.update = TRUE, sample = "After", type = "sunburst", min.percent = 1, max.depth = NA,
+                color.rank = "P", main.ranks = TRUE, unclassified = TRUE, download.format = "png",
+                title.font.size = 20
+            ),
+            structural = list(min.percent = 2),
+            reactive_change = groups("Bacillota", "Pseudomonadota", "Bacteroidota", "Chordata"), no_axes = TRUE
+        ),
         gofan = list(
             server = goFanPlotServer, data = data.frame(id = c("GO:1", "GO:2"), p = c(0.1, 0.2)),
             builder = "goFanPlot", package = "sciVizModules",

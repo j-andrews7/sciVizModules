@@ -3,11 +3,25 @@
 S3method(print,alphafold_confidence)
 S3method(print,methylationCohort)
 S3method(print,sci_structure)
+export(alphaDiversityApp)
+export(alphaDiversityInputsUI)
+export(alphaDiversityOutputUI)
+export(alphaDiversityServer)
+export(alpha_diversity)
 export(alphafoldConfidence)
 export(alphafoldConfidenceApp)
 export(alphafoldConfidenceInputsUI)
 export(alphafoldConfidenceOutputUI)
 export(alphafoldConfidenceServer)
+export(amrGenePresenceApp)
+export(amrGenePresenceInputsUI)
+export(amrGenePresenceOutputUI)
+export(amrGenePresenceServer)
+export(betaOrdinationApp)
+export(betaOrdinationInputsUI)
+export(betaOrdinationOutputUI)
+export(betaOrdinationServer)
+export(beta_ordination)
 export(cnSegmentPlot)
 export(cnSegmentPlotApp)
 export(cnSegmentPlotInputsUI)
@@ -169,7 +183,14 @@ export(plateHeatmapInputsUI)
 export(plateHeatmapOutputUI)
 export(plateHeatmapServer)
 export(proteinpaintFusionOutput)
+export(rarefactionCurves)
+export(rarefactionCurvesApp)
+export(rarefactionCurvesInputsUI)
+export(rarefactionCurvesOutputUI)
+export(rarefactionCurvesServer)
 export(read_alphafold)
+export(read_amr)
+export(read_kraken_report)
 export(read_mageck)
 export(read_structure)
 export(read_xvg)
@@ -201,6 +222,15 @@ export(survivalCurveApp)
 export(survivalCurveInputsUI)
 export(survivalCurveOutputUI)
 export(survivalCurveServer)
+export(taxaAbundanceBarApp)
+export(taxaAbundanceBarInputsUI)
+export(taxaAbundanceBarOutputUI)
+export(taxaAbundanceBarServer)
+export(taxonomySunburst)
+export(taxonomySunburstApp)
+export(taxonomySunburstInputsUI)
+export(taxonomySunburstOutputUI)
+export(taxonomySunburstServer)
 export(volcanoPlotApp)
 export(volcanoPlotInputsUI)
 export(volcanoPlotOutputUI)
@@ -274,6 +304,9 @@ importFrom(VizModules,
   dittoViz_scatterPlotInputsUI,
   dittoViz_scatterPlotOutputUI,
   dittoViz_scatterPlotServer,
+  dittoViz_yPlotInputsUI,
+  dittoViz_yPlotOutputUI,
+  dittoViz_yPlotServer,
   figureBuilderApp,
   plotthis_BarPlotInputsUI,
   plotthis_BarPlotServer,
@@ -316,6 +349,10 @@ importFrom(ggplot2,
   xlab,
   ylab
 )
+importFrom(grDevices,
+  col2rgb,
+  rgb
+)
 importFrom(htmlwidgets,
   createWidget,
   shinyRenderWidget,
@@ -347,6 +384,7 @@ importFrom(stats,
   as.dist,
   as.formula,
   binomial,
+  cmdscale,
   coef,
   complete.cases,
   confint,

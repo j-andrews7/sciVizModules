@@ -62,7 +62,10 @@
             )
         }, label = "mm_kinetics"),
         example_alphafold = entry(.af_example, label = "TP53 (P04637)"),
-        example_structure = entry(.structure_example, label = "TP53 (P04637, AlphaFold)")
+        example_structure = entry(.structure_example, label = "TP53 (P04637, AlphaFold)"),
+        global_patterns = entry(.mb_example, needs = "phyloseq", label = "GlobalPatterns (phyloseq)"),
+        example_kraken = entry(.kraken_example, label = "Kraken 2 reports (simulated)"),
+        example_amr = entry(.amr_example, label = "AMRFinderPlus (simulated)")
     )
 }
 
@@ -112,7 +115,7 @@
 # The gallery's menus, in navbar order. Every showcase entry's `group` is one.
 .sci_gallery_groups <- c(
     "Expression", "Enrichment", "Single-cell", "PCA", "Genomics",
-    "Mutations", "Clinical", "Pharmacology", "Structure"
+    "Mutations", "Microbiology", "Clinical", "Pharmacology", "Structure"
 )
 
 
@@ -435,6 +438,53 @@
             "TPM3::NTRK1 in ProteinPaint's gene-fusion view, with its junction and spanning reads in every sample.",
             "example_fusions", "df",
             defaults = list(fusion = "TPM3::NTRK1", count.cols = c("junction_reads", "spanning_frags"))
+        ),
+
+        # ---- Microbiology --------------------------------------------------
+        taxabar = entry(
+            "taxaAbundanceBar", "Taxa Abundance Bar Plot", "Taxa Abundance", "Microbiology",
+            "Relative abundance of the ten most abundant phyla per sample, grouped by environment.",
+            "global_patterns", "object",
+            defaults = list(ta.rank = "Phylum", ta.top.n = 10, facet.by = "SampleType"),
+            preview = .mb_preview
+        ),
+        alphadiv = entry(
+            "alphaDiversity", "Alpha Diversity", "Alpha Diversity", "Microbiology",
+            "Expected richness per environment, every sample rarefied to 50,000 reads.",
+            "global_patterns", "object",
+            defaults = list(var = "Rarefied", group.by = "SampleType", ad.depth = 50000),
+            preview = .mb_preview
+        ),
+        betaord = entry(
+            "betaOrdination", "Beta Diversity Ordination", "Ordination", "Microbiology",
+            "Bray-Curtis dissimilarities between samples as a PCoA, with a PERMANOVA between environments.",
+            "global_patterns", "object",
+            defaults = list(bo.distance = "bray", bo.permanova = TRUE, color.by = "SampleType"),
+            preview = .mb_preview
+        ),
+        rarefaction = entry(
+            "rarefactionCurves", "Rarefaction Curves", "Rarefaction", "Microbiology",
+            "Expected richness against sequencing depth per sample, with the shallowest library's depth marked.",
+            "global_patterns", "object",
+            defaults = list(color.by = "SampleType"),
+            preview = .mb_preview
+        ),
+        taxonomy = entry(
+            "taxonomySunburst", "Taxonomy Sunburst", "Taxonomy", "Microbiology",
+            "Where a stool sample's reads fall in the taxonomy, from a Kraken 2 report, coloured by phylum.",
+            "example_kraken", "df",
+            defaults = list(sample = "After", min.percent = 0.2),
+            figure_builder = TRUE
+        ),
+        amr = entry(
+            "amrGenePresence", "AMR Gene Presence", "AMR Genes", "Microbiology",
+            "Resistance genes found in each isolate, split by drug class and annotated by species and ward.",
+            "example_amr", "df",
+            defaults = list(
+                amr.types = "AMR",
+                column_split_by = "Annotation", column_split_cols = "species", show_column_slice_titles = FALSE
+            ),
+            needs = heatmap
         ),
 
         # ---- Clinical ------------------------------------------------------

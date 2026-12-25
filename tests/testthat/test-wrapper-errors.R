@@ -25,6 +25,11 @@ test_that("data a wrapper cannot plot leaves the session running", {
     expect_survives(maPlotServer, results, c(cutoffs, x.by = "baseMean", y.by = "log2FoldChange", sig.by = "padj"))
     expect_survives(pcaBiplotServer, data.frame(a = 1:3))
     expect_survives(enrichmentDotPlotServer, data.frame(Description = character(0), pvalue = numeric(0)))
+    for (server in list(taxaAbundanceBarServer, alphaDiversityServer, betaOrdinationServer)) {
+        expect_survives(server, data.frame(a = 1:3))
+        expect_survives(server, .kraken_example()[0, ])
+        expect_survives(server, list(counts = matrix(0, 3, 5)))
+    }
 })
 
 test_that("a selection is read once the plot is drawn, and kept while the data report the same rows", {

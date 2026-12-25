@@ -48,6 +48,9 @@
 #' @param lines Logical; include the Lines tab.
 #' @param legend Logical; include the Legend tab.
 #' @param extra_tabs An optional named list of further tabs, placed after the Data tab.
+#' @param cartesian Logical; `FALSE` for a figure without x and y axes (a
+#'   sunburst, a network), which leaves out the Axes and Lines tabs and the
+#'   shape-drawing controls.
 #' @return The organised inputs.
 #'
 #' @import shiny
@@ -55,13 +58,13 @@
 #' @rdname INTERNAL_sci_plot_inputs_ui
 #' @keywords internal
 .sci_plot_inputs_ui <- function(ns, name, data_tab, aes_tab, defaults, title, columns, lines = TRUE,
-                                legend = TRUE, extra_tabs = NULL) {
+                                legend = TRUE, extra_tabs = NULL, cartesian = TRUE) {
     inputs <- c(list("Data" = data_tab), extra_tabs, list(
         "Aesthetics" = aes_tab,
         "Legend" = if (isTRUE(legend)) uniform_legend_inputs_ui(ns, defaults),
-        "Axes" = uniform_axes_inputs_ui(ns, defaults),
-        "Lines" = if (isTRUE(lines)) uniform_lines_inputs_ui(ns, defaults),
-        "Plotly" = uniform_plotly_inputs_ui(ns, defaults)
+        "Axes" = if (isTRUE(cartesian)) uniform_axes_inputs_ui(ns, defaults),
+        "Lines" = if (isTRUE(lines) && isTRUE(cartesian)) uniform_lines_inputs_ui(ns, defaults),
+        "Plotly" = uniform_plotly_inputs_ui(ns, defaults, include.shapes = isTRUE(cartesian))
     ))
     inputs <- inputs[!vapply(inputs, is.null, logical(1))]
 
@@ -225,6 +228,9 @@
 #'   it should write to the layout only, or the change is not a layout-only update.
 #' @param returns Optional `function(state, source)` returning the server's value,
 #'   for a module that returns more than its source-data reactive (`source`).
+#' @param cartesian Logical; `FALSE` for a figure without x and y axes, which is
+#'   styled by [.sci_finalize_noaxes()] instead of [.sci_finalize_plotly()]. Its
+#'   inputs come from [.sci_plot_inputs_ui()] with the same setting.
 #' @return The source-data reactive, or what `returns` gives.
 #'
 #' @import shiny
@@ -233,8 +239,9 @@
 #' @rdname INTERNAL_sci_plot_server
 #' @keywords internal
 .sci_plot_server <- function(id, data, hide.inputs, hide.tabs, defaults, name, build, reset, validate,
-                             setup = NULL, style = NULL, returns = NULL) {
+                             setup = NULL, style = NULL, returns = NULL, cartesian = TRUE) {
     stopifnot(is.reactive(data))
+    finalize <- if (isTRUE(cartesian)) .sci_finalize_plotly else .sci_finalize_noaxes
 
     moduleServer(id, function(input, output, session) {
         params <- setup_reactive_defaults(defaults, input, session)
@@ -271,7 +278,7 @@
             fig <- base_plot()$fig
             table <- attr(fig, "table")
             if (is.function(style)) fig <- style(fig, input, isolate_fn, state)
-            fig <- .sci_finalize_plotly(fig, input, isolate_fn)
+            fig <- finalize(fig, input, isolate_fn)
             attr(fig, "table") <- table
             fig
         })

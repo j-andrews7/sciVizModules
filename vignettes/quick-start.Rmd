@@ -62,6 +62,7 @@ particular analysis, see the guide for it:
 | A processed `SingleCellExperiment` or Seurat object | `vignette("single-cell")` |
 | GWAS summary statistics, MAGeCK output, copy number or methylation arrays | `vignette("genomics")` |
 | A MAF, substitution counts or fusion calls | `vignette("mutations")` |
+| A phyloseq or TreeSummarizedExperiment object, Kraken 2 reports or resistance genes | `vignette("microbiology")` |
 | Survival, clinical and biomarker data | `vignette("clinical")` |
 | Dose-response, enzyme kinetics, PK or plate assay data | `vignette("pharmacology")` |
 | AlphaFold or ColabFold output, structures or GROMACS `.xvg` files | `vignette("structural-biology")` |
@@ -108,8 +109,8 @@ sciModuleGalleryApp()
 ```
 
 Every module has its own tab, grouped into menus by field (Expression,
-Enrichment, Single-cell, PCA, Genomics, Mutations, Clinical, Pharmacology,
-Structure). Each opens on an example dataset with the module's main features
+Enrichment, Single-cell, PCA, Genomics, Mutations, Microbiology, Clinical,
+Pharmacology, Structure). Each opens on an example dataset with the module's main features
 switched on: labelled genes on the volcano and MA plots, lead variants on the
 Manhattan and QQ plots, a risk table and median survival on the Kaplan-Meier
 curves, an untreated-to-treated trajectory on the sample PCA, terminal
@@ -189,6 +190,9 @@ if (interactive()) structureViewerApp() # 3D AlphaFold model of p53
 if (interactive()) mdTrajectoryMetricsApp() # simulated GROMACS RMSD, Rg and RMSF
 if (interactive()) oncoPlotApp()        # somatic mutations, maftools' TCGA LAML
 if (interactive()) mutationalProfileApp() # simulated SBS96 spectra, example_sbs96
+if (interactive()) betaOrdinationApp()  # microbiome ordination, phyloseq's GlobalPatterns
+if (interactive()) taxonomySunburstApp() # simulated Kraken 2 reports
+if (interactive()) amrGenePresenceApp() # simulated AMRFinderPlus results
 if (interactive()) samplePCAApp()       # bulk RNA-seq counts, the airway package
 if (interactive()) deHeatmapApp()       # airway with its DESeq2 results (airway_deseq2)
 if (interactive()) dittoDotPlotApp()    # marker dot plot, example_sce
@@ -314,6 +318,17 @@ For the dot plot, dot size encodes the parsed `GeneRatio` and color encodes
 head(example_enrichment)
 #> Cluster, ONTOLOGY, ID, Description, GeneRatio, BgRatio, pvalue, p.adjust, qvalue, Count
 ```
+
+### Microbiome and microbiology
+
+| Module | Server function | Data type | Expected data | Example data |
+|---|---|---|---|---|
+| Taxa abundance | `taxaAbundanceBarServer()` | `phyloseq`, `TreeSummarizedExperiment`, `list` | Counts, and a taxonomy to sum them by; or a list with `counts` (features by samples), `taxonomy` and `samples` | phyloseq's `GlobalPatterns` |
+| Alpha diversity | `alphaDiversityServer()` | as above | Untransformed counts and sample metadata to group by | phyloseq's `GlobalPatterns` |
+| Ordination | `betaOrdinationServer()` | as above | Counts or relative abundances of four or more samples | phyloseq's `GlobalPatterns` |
+| Rarefaction curves | `rarefactionCurvesServer()` | as above | Untransformed counts | phyloseq's `GlobalPatterns` |
+| Taxonomy | `taxonomySunburstServer()` | `data.frame` | Kraken 2 or Bracken reports read with `read_kraken_report()` (the four modules above take this table too) | `extdata/example_kraken_*.txt.gz` |
+| AMR genes | `amrGenePresenceServer()` | `data.frame` | AMRFinderPlus, ABRicate or RGI tables read with `read_amr()`, with any per-isolate columns merged in | `extdata/example_amrfinder.tsv.gz` |
 
 ### Survival analysis
 

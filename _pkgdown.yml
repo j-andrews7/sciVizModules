@@ -23,6 +23,7 @@ articles:
   - single-cell
   - genomics
   - mutations
+  - microbiology
   - clinical
   - pharmacology
   - structural-biology
@@ -154,6 +155,45 @@ reference:
   - fusionViewOutputUI
   - fusionViewServer
   - fusionViewApp
+
+- title: Microbiome and microbiology
+  desc: >
+    Composition, diversity, ordination and rarefaction of a microbiome
+    experiment held in a `phyloseq` or `TreeSummarizedExperiment` object, the
+    taxonomy of a Kraken 2 report, and the resistance genes AMRFinderPlus,
+    ABRicate or RGI find in each isolate. `amrGenePresence` wraps VizModules'
+    ComplexHeatmap module, so it is not a plotly figure.
+  contents:
+  - taxaAbundanceBarInputsUI
+  - taxaAbundanceBarOutputUI
+  - taxaAbundanceBarServer
+  - taxaAbundanceBarApp
+  - alpha_diversity
+  - alphaDiversityInputsUI
+  - alphaDiversityOutputUI
+  - alphaDiversityServer
+  - alphaDiversityApp
+  - beta_ordination
+  - betaOrdinationInputsUI
+  - betaOrdinationOutputUI
+  - betaOrdinationServer
+  - betaOrdinationApp
+  - rarefactionCurves
+  - rarefactionCurvesInputsUI
+  - rarefactionCurvesOutputUI
+  - rarefactionCurvesServer
+  - rarefactionCurvesApp
+  - read_kraken_report
+  - taxonomySunburst
+  - taxonomySunburstInputsUI
+  - taxonomySunburstOutputUI
+  - taxonomySunburstServer
+  - taxonomySunburstApp
+  - read_amr
+  - amrGenePresenceInputsUI
+  - amrGenePresenceOutputUI
+  - amrGenePresenceServer
+  - amrGenePresenceApp
 
 - title: Survival analysis
   desc: Kaplan-Meier curves with confidence bands, censor marks and risk table.

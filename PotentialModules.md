@@ -16,6 +16,7 @@ Also implemented: `rocCurve` (#79; native; curves, AUCs and Youden cut-offs comp
 Also implemented: `pkConcentrationTime` (#83; native; per-subject or mean +/- SD profiles, linear or log, with terminal fits; NCA parameters computed in-package and tested equal to PKNCA's on `Theoph`).
 Also implemented: `plateHeatmap` (#89; native; plates in physical layout from any 6- to 1536-well format, raw, percent-of-control, percent-inhibition, z, robust-z or B-score per plate, outlined controls, Z' per plate, row/column means for edge effects; simulated `example_plate`).
 Also implemented (2026-10-08): `oncoPlot`, `mafSummary` and `mutationLollipop` (#1-3; native plotly from a maftools `MAF` object or a MAF data frame through a shared `.maf_table()`, with gene, sample, Ti/Tv and oncoplot-matrix summaries tested equal to maftools'; `mafSummary` is a native six-panel dashboard rather than a `plotthis_BarPlot` wrapper, since that base does not refresh its y range when its data changes; examples use the TCGA LAML cohort maftools ships), `mutationalProfile` (#4; wraps `plotthis_BarPlot`, reads MutationalPatterns, maftools and SigProfiler layouts, registered with the Figure Builder; simulated `example_sbs96`), `samplePCA` (#16; with `sample_pca()`, tested equal to `PCAtools::pca()`; MDS not included), `sampleDistanceHeatmap` and `deHeatmap` (#18, #19; examples use the airway package), and `dittoDotPlot` and `dittoHeatmap` (#35, #36). The three heatmaps wrap `ComplexHeatmap_Heatmap` through shared helpers in `R/heatmap_wrapper_helpers.R`.
+Also implemented (2026-12-25): `taxaAbundanceBar`, `alphaDiversity`, `betaOrdination` and `rarefactionCurves` (#60-62, #64; one reader, `.mb_input()`, for phyloseq, (Tree)SummarizedExperiment, Kraken reports and plain lists, needing neither phyloseq nor mia; indices, rarefaction, distances and PERMANOVA computed in-package and tested equal to vegan's; UniFrac needs the tree and is not offered), `taxonomySunburst` (#66, with `read_kraken_report()`) and `amrGenePresence` (#67, with `read_amr()`; the heatmap without the per-class bars). GlobalPatterns from phyloseq is the example for the first four; the Kraken and AMRFinderPlus examples are simulated.
 Their rows are marked **Done**.
 
 **How candidates were chosen.** Popular packages with a standard input structure (a MAF
@@ -126,14 +127,14 @@ in `sci_figure_builder_registry()`; **N** for S4 inputs (MAF, SE, phyloseq, ...)
 | 57 | `massSpectrum` | MS/MS spectrum with labelled peaks; mirror for library matches | Spectra | `Spectra` | Native | Bioc #132 | Spectra | N | 2 |
 | 58 | `chromatogram` | TIC / BPC / extracted-ion chromatograms per sample | xcms, Spectra, MsExperiment | `MsExperiment` / chromatogram df | VM base: `linePlot` | xcms Bioc #161 | xcms or Spectra | Y | 2 |
 | 59 | `multivariateScores` | PLS-DA / OPLS-DA score plots | ropls, mixOmics | model object | VM base: `dittoViz_scatterPlot` | ropls Bioc #182 | ropls | N | 3 |
-| 60 | `taxaAbundanceBar` | Stacked relative abundance, top-N taxa + Other | phyloseq, mia | phyloseq / TreeSE | VM base: `plotthis_BarPlot` | phyloseq Bioc #87 | phyloseq or mia | N | 1 |
-| 61 | `alphaDiversity` | Richness/Shannon by group, with stats | phyloseq, mia, vegan | phyloseq / TreeSE | VM base: `dittoViz_yPlot` (Stats tab) | vegan 146k/mo | vegan | N | 1 |
-| 62 | `betaOrdination` | PCoA / NMDS on Bray-Curtis etc. | vegan, mia, phyloseq | phyloseq / TreeSE | VM base: `dittoViz_scatterPlot` | vegan 146k/mo | vegan | N | 1 |
+| 60 | `taxaAbundanceBar` | Stacked relative abundance, top-N taxa + Other | phyloseq, mia | phyloseq / TreeSE | VM base: `plotthis_BarPlot` | phyloseq Bioc #87 | phyloseq or mia | N | Done |
+| 61 | `alphaDiversity` | Richness/Shannon by group, with stats | phyloseq, mia, vegan | phyloseq / TreeSE | VM base: `dittoViz_yPlot` (Stats tab) | vegan 146k/mo | vegan | N | Done |
+| 62 | `betaOrdination` | PCoA / NMDS on Bray-Curtis etc. | vegan, mia, phyloseq | phyloseq / TreeSE | VM base: `dittoViz_scatterPlot` | vegan 146k/mo | vegan | N | Done |
 | 63 | `phyloTree` | Phylogenetic tree with tip annotations | ape, treeio, ggtree (reference) | `phylo` / `treedata` | Native | ggtree Bioc #20 | ape | N | 2 |
-| 64 | `rarefactionCurves` | Richness vs sequencing depth per sample | vegan, iNEXT | counts / phyloseq / TreeSE | VM base: `linePlot` | vegan 146k/mo | vegan | N | 1 |
+| 64 | `rarefactionCurves` | Richness vs sequencing depth per sample | vegan, iNEXT | counts / phyloseq / TreeSE | VM base: `linePlot` | vegan 146k/mo | vegan | N | Done |
 | 65 | `differentialAbundance` | Taxon log-fold changes with CIs | ANCOMBC, Maaslin2 | results df | VM base via `forestPlot` | ANCOMBC Bioc #178, Maaslin2 #266 | none | Y | 2 |
-| 66 | `taxonomySunburst` | Krona-style taxonomic composition | Kraken2 / Bracken (non-R), Krona (reference) | Kraken2 report | Native (plotly sunburst / icicle) | Kraken2 GitHub 939 stars, Krona 502 | none (reader) | Y | 1 |
-| 67 | `amrGenePresence` | AMR genes and drug classes per isolate | AMRFinderPlus, ABRicate, RGI (non-R) | tool TSV | VM base: `ComplexHeatmap_Heatmap`, `plotthis_BarPlot` | ncbi/amr 389, abricate 514, rgi 434 GitHub stars | none (reader) | Y | 1 |
+| 66 | `taxonomySunburst` | Krona-style taxonomic composition | Kraken2 / Bracken (non-R), Krona (reference) | Kraken2 report | Native (plotly sunburst / icicle) | Kraken2 GitHub 939 stars, Krona 502 | none (reader) | Y | Done |
+| 67 | `amrGenePresence` | AMR genes and drug classes per isolate | AMRFinderPlus, ABRicate, RGI (non-R) | tool TSV | VM base: `ComplexHeatmap_Heatmap`, `plotthis_BarPlot` | ncbi/amr 389, abricate 514, rgi 434 GitHub stars | none (reader) | Y | Done |
 | 68 | `antibiogram` | % susceptible per organism x antibiotic; S/I/R proportions | AMR | AST df | VM base: `ComplexHeatmap_Heatmap`, `plotthis_BarPlot` | 1.7k/mo | AMR | Y | 2 |
 | 69 | `pangenomePresence` | Core/accessory partition, gene frequency, presence matrix | Panaroo, Roary (non-R) | `gene_presence_absence.Rtab` | VM base: `piePlot`, `plotthis_Histogram`, `ComplexHeatmap_Heatmap` | Panaroo 375, Roary 380 GitHub stars | none (reader) | Y | 2 |
 | 70 | `alphafoldConfidence` | Per-residue pLDDT and PAE heatmap | AlphaFold, ColabFold (non-R) | PAE / scores JSON + PDB/mmCIF | VM base: `linePlot`; native PAE heatmap | AlphaFold GitHub 14.9k stars, ColabFold 2.9k | jsonlite | N | Done |
@@ -528,16 +529,16 @@ phyloseq (Bioc #87) and mia's `TreeSummarizedExperiment` (Bioc #177, the newer s
 both well-defined structures, and all three core microbiome plots map directly onto VizModules
 bases. Example data: `GlobalPatterns`, shipped by both phyloseq and mia.
 
-60. **`taxaAbundanceBar`** - stacked relative abundance per sample at a chosen rank, top-N taxa
+60. **`taxaAbundanceBar`** - **Done.** stacked relative abundance per sample at a chosen rank, top-N taxa
     plus "Other" (`mia::agglomerateByRank()`, `getTop()`; `phyloseq::tax_glom()`).
     `plotthis_BarPlot`. The single most common microbiome figure. Bracken abundance tables and HUMAnN pathway
     tables (both non-R) are the same feature x sample shape and reuse it via readers.
 
-61. **`alphaDiversity`** - richness / Shannon / Simpson by group (`mia::addAlpha()`,
+61. **`alphaDiversity`** - **Done.** richness / Shannon / Simpson by group (`mia::addAlpha()`,
     `phyloseq::estimate_richness()`, `vegan::diversity()`). `dittoViz_yPlot`, whose Stats tab
     gives the pairwise tests reviewers ask for.
 
-62. **`betaOrdination`** - PCoA/NMDS on Bray-Curtis/UniFrac/Jaccard (`vegan::vegdist()`,
+62. **`betaOrdination`** - **Done.** PCoA/NMDS on Bray-Curtis/UniFrac/Jaccard (`vegan::vegdist()`,
     `metaMDS()`, `mia::runMDS()`), with group colouring and optional PERMANOVA in the title.
     `dittoViz_scatterPlot`.
 
@@ -547,7 +548,7 @@ bases. Example data: `GlobalPatterns`, shipped by both phyloseq and mia.
     ([ggtree#682](https://github.com/YuLab-SMU/ggtree/issues/682)). Compute the layout
     (ape / treeio node coordinates) and draw the segments natively.
 
-64. **`rarefactionCurves`** - observed richness against sequencing depth per sample, the
+64. **`rarefactionCurves`** - **Done.** observed richness against sequencing depth per sample, the
     check that sampling was deep enough. `vegan::rarecurve()` is base graphics and iNEXT's
     `ggiNEXT()` is ggplot (checked), but both compute a table first (`rarecurve(tidy =
     TRUE)`, iNEXT's `iNextEst`), so this is `linePlot` with a depth line.
@@ -561,7 +562,7 @@ bases. Example data: `GlobalPatterns`, shipped by both phyloseq and mia.
 Pathogen and isolate genomics runs on command-line tools with stable tabular outputs, and is
 a gap the R plotting ecosystem barely covers. Readers make these first-class.
 
-66. **`taxonomySunburst`** - Krona-style interactive taxonomy from Kraken2 reports (GitHub
+66. **`taxonomySunburst`** - **Done.** Krona-style interactive taxonomy from Kraken2 reports (GitHub
     939 stars; Bracken re-estimates on the same format). The report is a fixed-column TSV
     (percent, clade reads, direct reads, rank code, taxid, indented name; checked in the
     Kraken2 manual), with an 8-column variant when `--report-minimizer-data` is used, so
@@ -569,7 +570,7 @@ a gap the R plotting ecosystem barely covers. Readers make these first-class.
     table, the same trace type `goFanPlot` uses. Comparing samples falls to
     `taxaAbundanceBar`.
 
-67. **`amrGenePresence`** - antimicrobial-resistance genes per isolate from AMRFinderPlus
+67. **`amrGenePresence`** - **Done.** antimicrobial-resistance genes per isolate from AMRFinderPlus
     (NCBI), ABRicate or RGI (CARD). An isolate x gene presence heatmap annotated by drug
     class (`ComplexHeatmap_Heatmap`), plus counts per class (`plotthis_BarPlot`).
     AMRFinderPlus 4 renamed `Gene symbol` to `Element symbol` (checked in its README), so
