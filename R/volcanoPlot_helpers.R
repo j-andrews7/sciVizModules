@@ -20,7 +20,8 @@
     if (is.null(defaults)) defaults <- list()
 
     lfc_names <- c("log2FoldChange", "LFC", "logFC")
-    p_names <- c("padj", "adj.P.Val", "pval", "adj.p", "svalue", "FDR", "p")
+    # Adjusted values first, so a raw p-value is used only when there is nothing else.
+    p_names <- c("padj", "FDR", "adj.P.Val", "adj.p", "svalue", "pval", "p")
 
     if (!"x.by" %in% names(defaults)) {
         found_lfc <- .detect_column(data, lfc_names)

@@ -24,6 +24,19 @@ test_that("the volcano and MA defaults find each tool's adjusted p-value", {
     }
 })
 
+test_that("the volcano and MA defaults prefer an adjusted p-value to a raw one", {
+    df <- data.frame(baseMean = 1, logFC = 1, p = 0.01, pval = 0.01)
+    expect_identical(.volcano_defaults(df)$y.by, "pval")
+    for (column in c("padj", "FDR", "adj.P.Val", "svalue")) {
+        df[[column]] <- 0.05
+        expect_identical(.volcano_defaults(df)$y.by, column)
+        expect_identical(.ma_defaults(df)$sig.by, column)
+        df[[column]] <- NULL
+    }
+    df$adj.p <- 0.05
+    expect_identical(.volcano_defaults(df)$y.by, "adj.p")
+})
+
 test_that(".volcano_defaults lets user-supplied defaults take precedence", {
     data(airway_deseq2, package = "sciVizModules")
     d <- .volcano_defaults(
