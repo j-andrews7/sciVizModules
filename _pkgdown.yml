@@ -33,7 +33,8 @@ reference:
   desc: >
     Volcano and MA plots over a differential-expression results table. Both
     wrap the VizModules scatter plot module, adding threshold controls and an
-    auto-generated Up/Down/n.s. grouping.
+    auto-generated Up/Down/n.s. grouping. The p-value histogram checks the raw
+    p-values behind them.
   contents:
   - volcanoPlotInputsUI
   - volcanoPlotOutputUI
@@ -43,15 +44,31 @@ reference:
   - maPlotOutputUI
   - maPlotServer
   - maPlotApp
+  - pValueHistogram
+  - pValueHistogramInputsUI
+  - pValueHistogramOutputUI
+  - pValueHistogramServer
+  - pValueHistogramApp
 
 - title: Bulk expression
   desc: >
-    Sample-level views of a bulk RNA-seq (or array) experiment held in a
-    `SummarizedExperiment`: the sample PCA (feeding the PCAtools biplot), the
-    sample-distance heatmap, and the heatmap of the top differentially
-    expressed genes. The two heatmaps wrap VizModules' ComplexHeatmap module,
+    Views of a bulk RNA-seq (or array) experiment held in a
+    `SummarizedExperiment`: count distributions before and after
+    normalisation, the mean-variance trend of a fitted DESeq2, edgeR or limma
+    model, the sample PCA (feeding the PCAtools biplot), the sample-distance
+    heatmap, and the heatmap of the top differentially expressed genes. The two heatmaps wrap VizModules' ComplexHeatmap module,
     so they are InteractiveComplexHeatmap widgets rather than plotly figures.
   contents:
+  - countDistributions
+  - countDistributionsInputsUI
+  - countDistributionsOutputUI
+  - countDistributionsServer
+  - countDistributionsApp
+  - mean_variance
+  - meanVarianceInputsUI
+  - meanVarianceOutputUI
+  - meanVarianceServer
+  - meanVarianceApp
   - sample_pca
   - samplePCAInputsUI
   - samplePCAOutputUI
@@ -68,8 +85,10 @@ reference:
 
 - title: Functional enrichment
   desc: >
-    Dot plot and GO sunburst ("fan") plot over over-representation or GSEA
-    results, and the GSEA running enrichment score plot.
+    Dot plot, GO sunburst ("fan") plot, enrichment map and gene-concept network
+    over over-representation or GSEA results, the GSEA running enrichment score
+    plot, and the heatmap of per-sample gene set scores (GSVA), which wraps
+    VizModules' ComplexHeatmap module and so is not a plotly figure.
   contents:
   - enrichmentDotPlotInputsUI
   - enrichmentDotPlotOutputUI
@@ -85,6 +104,20 @@ reference:
   - gseaEnrichmentPlotOutputUI
   - gseaEnrichmentPlotServer
   - gseaEnrichmentPlotApp
+  - enrichmentMap
+  - enrichmentMapInputsUI
+  - enrichmentMapOutputUI
+  - enrichmentMapServer
+  - enrichmentMapApp
+  - geneConceptNetwork
+  - geneConceptNetworkInputsUI
+  - geneConceptNetworkOutputUI
+  - geneConceptNetworkServer
+  - geneConceptNetworkApp
+  - gsvaHeatmapInputsUI
+  - gsvaHeatmapOutputUI
+  - gsvaHeatmapServer
+  - gsvaHeatmapApp
 
 - title: Genetics (GWAS)
   desc: >
@@ -403,6 +436,8 @@ reference:
   - example_cn_segment
   - example_methylation
   - example_enrichment
+  - example_ora
+  - example_gsva
   - example_fusions
   - example_gsea
   - example_gwas

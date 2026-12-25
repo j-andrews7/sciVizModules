@@ -27,6 +27,11 @@ export(cnSegmentPlotApp)
 export(cnSegmentPlotInputsUI)
 export(cnSegmentPlotOutputUI)
 export(cnSegmentPlotServer)
+export(countDistributions)
+export(countDistributionsApp)
+export(countDistributionsInputsUI)
+export(countDistributionsOutputUI)
+export(countDistributionsServer)
 export(crisprScreenRankApp)
 export(crisprScreenRankInputsUI)
 export(crisprScreenRankOutputUI)
@@ -79,6 +84,11 @@ export(enrichmentDotPlotApp)
 export(enrichmentDotPlotInputsUI)
 export(enrichmentDotPlotOutputUI)
 export(enrichmentDotPlotServer)
+export(enrichmentMap)
+export(enrichmentMapApp)
+export(enrichmentMapInputsUI)
+export(enrichmentMapOutputUI)
+export(enrichmentMapServer)
 export(forestPlot)
 export(forestPlotApp)
 export(forestPlotInputsUI)
@@ -91,6 +101,11 @@ export(fusionViewInputsUI)
 export(fusionViewOutputUI)
 export(fusionViewServer)
 export(fusion_text)
+export(geneConceptNetwork)
+export(geneConceptNetworkApp)
+export(geneConceptNetworkInputsUI)
+export(geneConceptNetworkOutputUI)
+export(geneConceptNetworkServer)
 export(goFanPlot)
 export(goFanPlotApp)
 export(goFanPlotInputsUI)
@@ -101,6 +116,10 @@ export(gseaEnrichmentPlotApp)
 export(gseaEnrichmentPlotInputsUI)
 export(gseaEnrichmentPlotOutputUI)
 export(gseaEnrichmentPlotServer)
+export(gsvaHeatmapApp)
+export(gsvaHeatmapInputsUI)
+export(gsvaHeatmapOutputUI)
+export(gsvaHeatmapServer)
 export(gwasQQPlotApp)
 export(gwasQQPlotInputsUI)
 export(gwasQQPlotOutputUI)
@@ -123,6 +142,11 @@ export(mdTrajectoryMetricsApp)
 export(mdTrajectoryMetricsInputsUI)
 export(mdTrajectoryMetricsOutputUI)
 export(mdTrajectoryMetricsServer)
+export(meanVarianceApp)
+export(meanVarianceInputsUI)
+export(meanVarianceOutputUI)
+export(meanVarianceServer)
+export(mean_variance)
 export(methylationCohort)
 export(methylationTrack)
 export(methylationTrackApp)
@@ -148,6 +172,11 @@ export(oncoPlotApp)
 export(oncoPlotInputsUI)
 export(oncoPlotOutputUI)
 export(oncoPlotServer)
+export(pValueHistogram)
+export(pValueHistogramApp)
+export(pValueHistogramInputsUI)
+export(pValueHistogramOutputUI)
+export(pValueHistogramServer)
 export(pcaBiplotApp)
 export(pcaBiplotInputsUI)
 export(pcaBiplotOutputUI)
@@ -362,7 +391,8 @@ importFrom(htmlwidgets,
 importFrom(jsonlite,fromJSON)
 importFrom(methods,
   is,
-  slot
+  slot,
+  slotNames
 )
 importFrom(plotly,
   add_annotations,
@@ -395,8 +425,10 @@ importFrom(stats,
   glm,
   hclust,
   lm,
+  model.matrix,
   p.adjust,
   p.adjust.methods,
+  pf,
   prcomp,
   sd,
   setNames

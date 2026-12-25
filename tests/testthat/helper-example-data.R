@@ -31,3 +31,14 @@ small_microbiome <- function() {
         samples = data.frame(group = group, age = 1:8, row.names = colnames(counts))
     )
 }
+
+# Counts of 40 genes in six samples of two groups.
+small_counts <- function() {
+    set.seed(8)
+    counts <- matrix(rnbinom(240, mu = rep(2^runif(40, 3, 9), 6), size = 5), 40)
+    dimnames(counts) <- list(paste0("g", 1:40), paste0("s", 1:6))
+    SummarizedExperiment::SummarizedExperiment(
+        list(counts = counts),
+        colData = S4Vectors::DataFrame(arm = rep(c("a", "b"), 3), row.names = colnames(counts))
+    )
+}

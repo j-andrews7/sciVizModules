@@ -57,8 +57,8 @@ particular analysis, see the guide for it:
 
 | Starting from | Vignette |
 |---|---|
-| DESeq2, edgeR or limma results, and bulk counts | `vignette("rnaseq")` |
-| clusterProfiler or fgsea results | `vignette("enrichment")` |
+| DESeq2, edgeR or limma results and fits, and bulk counts | `vignette("rnaseq")` |
+| clusterProfiler, fgsea or GSVA results | `vignette("enrichment")` |
 | A processed `SingleCellExperiment` or Seurat object | `vignette("single-cell")` |
 | GWAS summary statistics, MAGeCK output, copy number or methylation arrays | `vignette("genomics")` |
 | A MAF, substitution counts or fusion calls | `vignette("mutations")` |
@@ -195,6 +195,8 @@ if (interactive()) taxonomySunburstApp() # simulated Kraken 2 reports
 if (interactive()) amrGenePresenceApp() # simulated AMRFinderPlus results
 if (interactive()) samplePCAApp()       # bulk RNA-seq counts, the airway package
 if (interactive()) deHeatmapApp()       # airway with its DESeq2 results (airway_deseq2)
+if (interactive()) meanVarianceApp()    # airway fitted with DESeq2
+if (interactive()) enrichmentMapApp()   # GO terms of the airway results, example_ora
 if (interactive()) dittoDotPlotApp()    # marker dot plot, example_sce
 ```
 
@@ -293,6 +295,7 @@ example dataset you can inspect (e.g. `head(airway_deseq2)`).
 |---|---|---|---|---|
 | Volcano plot | `volcanoPlotServer()` | `data.frame` | Effect-size column (e.g. `log2FoldChange`) and a significance column (e.g. `padj`) | `airway_deseq2` |
 | MA plot | `maPlotServer()` | `data.frame` | Mean-abundance column (`baseMean` / `logCPM` / `AveExpr`) and an effect-size column (`log2FoldChange` / `logFC`) | `airway_deseq2` |
+| P-value histogram | `pValueHistogramServer()` | `data.frame` | A column of raw p-values, and optionally a column naming the contrast | `airway_edger` |
 
 Column names differ between DE tools (`airway_deseq2`, `airway_edger`,
 `airway_voom` are all bundled). The modules auto-detect common conventions, and
@@ -310,6 +313,9 @@ head(airway_deseq2)
 |---|---|---|---|---|
 | Enrichment dot plot | `enrichmentDotPlotServer()` | `data.frame` | `clusterProfiler`-style table: a grouping column, a `Description` term column, a `"count/total"` `GeneRatio` string, and a p-value column | `example_enrichment` |
 | GO fan (sunburst) plot | `goFanPlotServer()` | `data.frame` | GO enrichment results with a GO-ID column (auto-detected), an ontology (BP/CC/MF), and a numeric `fill` column (e.g. `qvalue`) | `example_enrichment` |
+| Gene-concept network | `geneConceptNetworkServer()` | `data.frame`, `enrichResult`, `compareClusterResult`, `gseaResult` or bundle | An enrichment table with the genes of each term in one column (`geneID` or `core_enrichment`), or `list(enrichment = <that>, fold.changes = <named numeric>)` | `example_ora` |
+| Enrichment map | `enrichmentMapServer()` | `data.frame` | An enrichment table with the genes of each term in one column | `example_ora` |
+| Gene set scores | `gsvaHeatmapServer()` | `SummarizedExperiment` or matrix | Gene sets by samples, as `GSVA::gsva()` returns them | `example_gsva` |
 
 For the dot plot, dot size encodes the parsed `GeneRatio` and color encodes
 \eqn{-\log_{10}(p)}.
@@ -582,6 +588,8 @@ oncoPlot(laml, top.n = 15, clinical.tracks = "FAB_classification")
 | Sample PCA | `samplePCAServer()` | `SummarizedExperiment` | Counts (or any assay) with sample metadata in `colData` | `airway` (airway package) |
 | Sample distances | `sampleDistanceHeatmapServer()` | `SummarizedExperiment` | As above | `airway` (airway package) |
 | DE heatmap | `deHeatmapServer()` | bundle | `list(object = <SummarizedExperiment>, results = <DE results table>)`, or a `SummarizedExperiment` whose `rowData` holds the results | `airway` with `airway_deseq2` |
+| Count distributions | `countDistributionsServer()` | `SummarizedExperiment`, `DGEList` or matrix | Untransformed counts | `airway` (airway package) |
+| Mean-variance trend | `meanVarianceServer()` | `DESeqDataSet`, `DGEList`, `DGEGLM`, `EList`, `MArrayLM`, `SummarizedExperiment` or matrix | A fit with its dispersions or variances, or a matrix of transformed values | `airway` fitted with DESeq2 |
 
 Their `*App()` functions take a named list of experiments (or, for the DE
 heatmap, of bundles). The counts are transformed in the module: DESeq2's
@@ -717,7 +725,7 @@ app, and `vizmodules-custom-module` covers building a module to register in it.
 
 `mutationalProfile` is registered alongside the differential-expression,
 enrichment, dose-response and survival modules. The dittoSeq modules, the bulk
-expression modules, `cnSegmentPlot`, `methylationTrack`, `michaelisMenten`, the
+expression modules, `meanVariance`, `gsvaHeatmap`, `geneConceptNetwork`, `cnSegmentPlot`, `methylationTrack`, `michaelisMenten`, the
 PCAtools modules, `gseaEnrichmentPlot` and `alphafoldConfidence` are not: the builder's dataset
 catalogue holds data frames, and those take other objects. `structureViewer`
 is a 3D widget rather than a plotly figure. `forestPlot`, the GWAS modules,

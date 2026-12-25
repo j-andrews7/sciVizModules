@@ -53,8 +53,8 @@ Shiny server, shinyapps.io or Posit Connect.
 
 Each guide goes from the output of common analysis tools to the modules that show it:
 
-- [Bulk RNA-seq](https://j-andrews7.github.io/sciVizModules/articles/rnaseq.html): DESeq2, edgeR and limma results, counts and PCA
-- [Functional enrichment](https://j-andrews7.github.io/sciVizModules/articles/enrichment.html): clusterProfiler and fgsea results
+- [Bulk RNA-seq](https://j-andrews7.github.io/sciVizModules/articles/rnaseq.html): DESeq2, edgeR and limma results, their diagnostics, counts and PCA
+- [Functional enrichment](https://j-andrews7.github.io/sciVizModules/articles/enrichment.html): clusterProfiler, fgsea and GSVA results
 - [Single-cell RNA-seq](https://j-andrews7.github.io/sciVizModules/articles/single-cell.html): `SingleCellExperiment` and Seurat objects
 - [GWAS, CRISPR screens and methylation arrays](https://j-andrews7.github.io/sciVizModules/articles/genomics.html): summary statistics, MAGeCK and SeSAMe output
 - [Somatic mutations and gene fusions](https://j-andrews7.github.io/sciVizModules/articles/mutations.html): MAF files, substitution counts and fusion calls
@@ -126,6 +126,13 @@ holds the logic. Every module also ships a standalone `*App()` you can run to se
   `VizModules::dittoViz_scatterPlot`).
 - **`gseaEnrichmentPlot`** — the GSEA running enrichment score for one or more gene sets, with
   hit ticks and the ranked statistic, from fgsea output or a clusterProfiler `gseaResult`.
+- **`geneConceptNetwork`** — the genes behind each enriched term as a network (a cnetplot),
+  coloured by fold change, from a clusterProfiler result or any table with a gene list per term.
+- **`enrichmentMap`** — enriched terms joined where they share genes (an emapplot), so groups of
+  related terms show as clusters.
+- **`gsvaHeatmap`** — per-sample gene set scores from
+  [GSVA](https://bioconductor.org/packages/GSVA/) or a similar tool, for the sets that differ most
+  between groups. It is an InteractiveComplexHeatmap widget and not a plotly figure.
 - **`crisprScreenRank`** — gene rank plot of a pooled CRISPR screen from a MAGeCK RRA or MLE
   gene summary (`read_mageck()`), with depletion and enrichment on one signed axis and FDR hits
   coloured (wraps `VizModules::dittoViz_scatterPlot`).
@@ -177,17 +184,17 @@ reports or a plain count matrix with its taxonomy, and open on the GlobalPattern
 [phyloseq](https://bioconductor.org/packages/phyloseq/) ships. Their statistics are computed in
 the package and match [vegan](https://cran.r-project.org/package=vegan)'s.
 
-- **`taxaAbundanceBar`** � each sample's composition at a chosen rank, with the most abundant
+- **`taxaAbundanceBar`** — each sample's composition at a chosen rank, with the most abundant
   taxa by name and the rest pooled (wraps `VizModules::plotthis_BarPlot`).
-- **`alphaDiversity`** � richness, diversity and evenness by group, with rarefied richness at a
+- **`alphaDiversity`** — richness, diversity and evenness by group, with rarefied richness at a
   common depth and group tests (wraps `VizModules::dittoViz_yPlot`).
-- **`betaOrdination`** � PCoA or NMDS of the samples on Bray-Curtis, Jaccard, Aitchison or
+- **`betaOrdination`** — PCoA or NMDS of the samples on Bray-Curtis, Jaccard, Aitchison or
   Hellinger distances, with a PERMANOVA of the groups (wraps `VizModules::dittoViz_scatterPlot`;
   NMDS needs vegan).
-- **`rarefactionCurves`** � expected richness against sequencing depth per sample.
-- **`taxonomySunburst`** � where a metagenome's reads fall in the taxonomy, from Kraken 2 or
+- **`rarefactionCurves`** — expected richness against sequencing depth per sample.
+- **`taxonomySunburst`** — where a metagenome's reads fall in the taxonomy, from Kraken 2 or
   Bracken reports (`read_kraken_report()`), as a zoomable sunburst, icicle or treemap.
-- **`amrGenePresence`** � resistance genes per isolate from AMRFinderPlus, ABRicate or RGI
+- **`amrGenePresence`** — resistance genes per isolate from AMRFinderPlus, ABRicate or RGI
   (`read_amr()`), split by drug class, with isolate annotations. Like the heatmaps below, it is an
   InteractiveComplexHeatmap widget and not a plotly figure.
 
@@ -204,8 +211,18 @@ need airway.
   clustered, with `colData` annotations.
 - **`deHeatmap`** — per-gene z-scores of the top differentially expressed genes from a results
   table, split into up and down.
+- **`countDistributions`** — library sizes, per-sample boxes or densities, and relative log
+  expression, before and after normalisation.
 
-The two heatmaps, like `dittoHeatmap` below, wrap VizModules' `ComplexHeatmap_Heatmap` module:
+Two more check the test itself:
+
+- **`meanVariance`** — the mean-variance diagnostic of the fit it is given: DESeq2's dispersion
+  plot, edgeR's BCV and quasi-likelihood plots, limma's voom trend or `plotSA()`, or a mean-SD
+  plot of transformed values (wraps `VizModules::dittoViz_scatterPlot`).
+- **`pValueHistogram`** — the raw p-values of each contrast against the level expected of true
+  nulls, with the estimated share of them.
+
+`sampleDistanceHeatmap` and `deHeatmap`, like `dittoHeatmap` below, wrap VizModules' `ComplexHeatmap_Heatmap` module:
 they are [InteractiveComplexHeatmap](https://bioconductor.org/packages/InteractiveComplexHeatmap/)
 widgets (hover, click, brush a sub-heatmap) rather than plotly figures, and need ComplexHeatmap,
 InteractiveComplexHeatmap and circlize.

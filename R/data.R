@@ -176,6 +176,73 @@
 #' @keywords datasets
 "example_enrichment"
 
+#' Example over-representation analysis with gene lists
+#'
+#' GO biological processes over-represented among the genes that dexamethasone
+#' raises and lowers in the airway experiment, tested with clusterProfiler from
+#' [airway_deseq2] (adjusted p-value below 0.01 and an absolute log2 fold change
+#' above 1, against all tested genes). Each term lists its genes, which
+#' [enrichmentMap()] and [geneConceptNetwork()] need.
+#'
+#' @format A data frame, as `as.data.frame()` gives it for a
+#'   `clusterProfiler::compareCluster()` result. The columns used are:
+#' \describe{
+#'   \item{Cluster}{`"Induced"` or `"Repressed"` by dexamethasone}
+#'   \item{ID, Description}{GO identifier and name}
+#'   \item{GeneRatio, BgRatio}{Genes in the term among those tested, and among
+#'     the background, as "count/total" strings}
+#'   \item{pvalue, p.adjust, qvalue}{Raw and adjusted p-values}
+#'   \item{geneID}{The term's genes among those tested, as symbols separated by
+#'     slashes}
+#'   \item{Count}{Their number}
+#' }
+#'
+#' @source `data-raw/generate_example_ora.R`, from [airway_deseq2] with
+#'   clusterProfiler and org.Hs.eg.db. It keeps the 40 most significant terms
+#'   per direction, of 15 to 300 genes.
+#'
+#' @references Himes BE et al. (2014). RNA-Seq transcriptome profiling identifies
+#' CRISPLD2 as a glucocorticoid responsive gene that modulates cytokine function
+#' in airway smooth muscle cells. *PLOS ONE* 9, e99625.
+#'
+#' @examples
+#' library(sciVizModules)
+#' data(example_ora)
+#' head(example_ora[c("Cluster", "Description", "p.adjust", "geneID")])
+#'
+#' @author Jared Andrews
+#' @keywords datasets
+"example_ora"
+
+#' Example gene set scores (GSVA)
+#'
+#' GSVA scores of 60 GO biological processes in the eight samples of the airway
+#' experiment, for [gsvaHeatmapServer()]. Thirty are those limma finds most
+#' changed by dexamethasone and thirty are spread evenly over the rest, so the
+#' sets are not a random sample of GO, and the share that differs says nothing
+#' about the experiment.
+#'
+#' @format A `SummarizedExperiment` with 60 gene sets and 8 samples: assay `es`
+#'   holds the scores, `colData` the cell line (`cell`) and treatment (`dex`),
+#'   and `rowData` the GO identifier (`GO`) and number of measured genes
+#'   (`genes`).
+#'
+#' @source `data-raw/generate_example_gsva.R`, from the airway package's counts
+#'   with GSVA, edgeR, limma and org.Hs.eg.db.
+#'
+#' @references Himes BE et al. (2014). RNA-Seq transcriptome profiling identifies
+#' CRISPLD2 as a glucocorticoid responsive gene that modulates cytokine function
+#' in airway smooth muscle cells. *PLOS ONE* 9, e99625.
+#'
+#' @examples
+#' library(sciVizModules)
+#' data(example_gsva)
+#' example_gsva
+#'
+#' @author Jared Andrews
+#' @keywords datasets
+"example_gsva"
+
 #' Example Michaelis-Menten enzyme-kinetics observations (simulated)
 #'
 #' A small, self-contained set of enzyme-kinetics observations (substrate

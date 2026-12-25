@@ -30,6 +30,8 @@ test_that("data a wrapper cannot plot leaves the session running", {
         expect_survives(server, .kraken_example()[0, ])
         expect_survives(server, list(counts = matrix(0, 3, 5)))
     }
+    expect_survives(meanVarianceServer, data.frame(a = "x"))
+    expect_survives(meanVarianceServer, matrix(0, 5, 4), list(mv.view = "meansd", mv.transform = "log2"))
 })
 
 test_that("a selection is read once the plot is drawn, and kept while the data report the same rows", {

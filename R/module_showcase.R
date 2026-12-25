@@ -32,6 +32,9 @@
         airway_edger = bundled("airway_edger"),
         airway_voom = bundled("airway_voom"),
         example_enrichment = bundled("example_enrichment"),
+        example_ora = bundled("example_ora"),
+        ora_fold_changes = entry(.ora_example, label = "airway (GO enrichment)"),
+        example_gsva = bundled("example_gsva"),
         survival_lung = bundled("survival_lung"),
         dose_response = bundled("dose_response"),
         example_gwas = bundled("example_gwas"),
@@ -61,6 +64,7 @@
                 stats = .sci_example_data("mm_kinetics_fit")
             )
         }, label = "mm_kinetics"),
+        airway_dds = entry(.dds_example, needs = c("airway", "DESeq2"), label = "airway (DESeq2 dispersions)"),
         example_alphafold = entry(.af_example, label = "TP53 (P04637)"),
         example_structure = entry(.structure_example, label = "TP53 (P04637, AlphaFold)"),
         global_patterns = entry(.mb_example, needs = "phyloseq", label = "GlobalPatterns (phyloseq)"),
@@ -238,6 +242,28 @@
             needs = heatmap, preview = .de_preview
         ),
 
+        pvalhist = entry(
+            "pValueHistogram", "P-value Histogram", "P-values", "Expression",
+            "The raw p-values of a differential test, with the level expected of the genes it does not affect.",
+            "airway_edger", "df",
+            defaults = list(p.col = "PValue", bins = 40, show.null = TRUE),
+            app_datasets = c("airway_deseq2", "airway_voom"), figure_builder = TRUE
+        ),
+        countdist = entry(
+            "countDistributions", "Count Distributions", "Count Distributions", "Expression",
+            "Relative log expression of each sample before and after normalisation, grouped by treatment.",
+            "airway", "object",
+            defaults = list(view = "rle", color.by = "dex"),
+            preview = .se_coldata
+        ),
+        meanvar = entry(
+            "meanVariance", "Mean-Variance Plot", "Mean-Variance", "Expression",
+            "DESeq2's dispersions before and after shrinkage to the fitted trend, with three outliers labelled.",
+            "airway_dds", "object",
+            defaults = list(mv.view = "dispersion", mv.min.disp = 1e-4, highlight.points = "IGFBP3, PDK1, MMP1"),
+            preview = mean_variance
+        ),
+
         # ---- Enrichment ----------------------------------------------------
         enrichment = entry(
             "enrichmentDotPlot", "Enrichment Dot Plot", "Enrichment Dot", "Enrichment",
@@ -258,6 +284,36 @@
             "Running enrichment scores of the top gene sets along the ranked gene list.",
             "example_gsea", "object",
             preview = .gsea_preview
+        ),
+        cnet = entry(
+            "geneConceptNetwork", "Gene-Concept Network", "Gene-Concept", "Enrichment",
+            "The genes behind five enriched GO terms, coloured by fold change, with shared genes between their terms.",
+            "ora_fold_changes", "object",
+            defaults = list(
+                terms = c(
+                    "axon guidance", "regulation of metal ion transport", "extracellular matrix organization",
+                    "muscle adaptation", "sprouting angiogenesis"
+                ),
+                label.genes = "all", fold.limit = 3
+            ),
+            needs = "igraph", preview = .cnet_preview
+        ),
+        emap = entry(
+            "enrichmentMap", "Enrichment Map", "Enrichment Map", "Enrichment",
+            "Enriched GO terms joined where they share genes, coloured by cluster and named by its top term.",
+            "example_ora", "df",
+            defaults = list(n.terms = 40, min.similarity = 0.25, similarity = "jaccard"),
+            needs = "igraph", figure_builder = TRUE
+        ),
+        gsva = entry(
+            "gsvaHeatmap", "Gene Set Score Heatmap", "GSVA Heatmap", "Enrichment",
+            "GSVA scores of the gene sets that differ most with treatment, tested within cell line.",
+            "example_gsva", "object",
+            defaults = list(
+                gs.group = "dex", gs.block = "cell", gs.top.n = 30,
+                column_split_by = "Annotation", column_split_cols = "dex"
+            ),
+            needs = heatmap, preview = .gs_preview
         ),
 
         # ---- Single-cell ---------------------------------------------------

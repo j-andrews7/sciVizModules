@@ -22,6 +22,7 @@
     cases <- .all_pipeline_cases()
     # dittoSeq draws its hexes with hexbin, a Suggests.
     if (!requireNamespace("hexbin", quietly = TRUE)) cases$hex <- NULL
+    if (!requireNamespace("igraph", quietly = TRUE)) cases$cnet <- cases$emap <- NULL
     cases
 }
 
@@ -29,6 +30,7 @@
     data("example_cn_segment", package = "sciVizModules", envir = environment())
     data("example_fusions", package = "sciVizModules", envir = environment())
     data("example_methylation", package = "sciVizModules", envir = environment())
+    data("example_ora", package = "sciVizModules", envir = environment())
     data("mm_kinetics", package = "sciVizModules", envir = environment())
     data("mm_kinetics_line", package = "sciVizModules", envir = environment())
     data("survival_lung", package = "sciVizModules", envir = environment())
@@ -163,6 +165,48 @@
             ),
             structural = list(min.percent = 2),
             reactive_change = groups("Bacillota", "Pseudomonadota", "Bacteroidota", "Chordata"), no_axes = TRUE
+        ),
+        pvalhist = list(
+            server = pValueHistogramServer, data = data.frame(pvalue = seq(0, 1, length.out = 50)),
+            builder = "pValueHistogram", package = "sciVizModules", base = "base_plot", generate = "generate_plot",
+            inputs = c(list(
+                auto.update = TRUE, p.col = "pvalue", split.by = "", bins = 10, show.null = TRUE, lambda = 0.5,
+                alpha = 0.05, ncol = 2, fill = "#7BA0C4", null.color = "#B2182B", download.format = "png"
+            ), test_axes_inputs()),
+            structural = list(bins = 20)
+        ),
+        countdist = list(
+            server = countDistributionsServer, data = small_counts(), builder = "countDistributions",
+            package = "sciVizModules", base = "base_plot", generate = "generate_plot",
+            inputs = c(list(
+                auto.update = TRUE, view = "box", normalize = "ratio", compare = TRUE, assay = "counts",
+                color.by = "arm", order.by.group = TRUE, min.count = 10, ncol = 2, download.format = "png"
+            ), test_axes_inputs(), test_legend_inputs()),
+            structural = list(view = "rle"), reactive_change = groups("a", "b")
+        ),
+        cnet = list(
+            server = geneConceptNetworkServer, data = example_ora, builder = "geneConceptNetwork",
+            package = "sciVizModules", base = "base_plot", generate = "generate_plot",
+            inputs = c(list(
+                auto.update = TRUE, terms = character(0), n.terms = 2, label.genes = "auto", label.terms = TRUE,
+                layout = "kk", low.color = "#0000FF", mid.color = "#FFFFFF", high.color = "#FF0000",
+                fold.limit = NA, gene.color = "#B0B0B0", gene.size = 11, label.size = 10, download.format = "png",
+                title.font.size = 20
+            ), test_legend_inputs()),
+            structural = list(layout = "circle"),
+            reactive_change = groups("axon guidance", "neuron projection guidance"),
+            no_axes = TRUE
+        ),
+        emap = list(
+            server = enrichmentMapServer, data = example_ora, builder = "enrichmentMap",
+            package = "sciVizModules", base = "base_plot", generate = "generate_plot",
+            inputs = c(list(
+                auto.update = TRUE, n.terms = 5, similarity = "jaccard", min.similarity = 0.2, color.by = "group",
+                label = "all", layout = "kk", low.color = "#0000FF", mid.color = "#FFFFFF", high.color = "#FF0000",
+                edge.color = "#B8B8B8", node.size = 40, label.size = 11, download.format = "png",
+                title.font.size = 20
+            ), test_legend_inputs()),
+            structural = list(label = "none"), reactive_change = groups("Induced", "Repressed"), no_axes = TRUE
         ),
         gofan = list(
             server = goFanPlotServer, data = data.frame(id = c("GO:1", "GO:2"), p = c(0.1, 0.2)),
