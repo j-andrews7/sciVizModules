@@ -43,6 +43,12 @@
         example_sbs96 = bundled("example_sbs96"),
         example_fusions = bundled("example_fusions"),
         example_sce = bundled("example_sce"),
+        overclustered = entry(.sil_example, label = "example_sce (six clusters)"),
+        example_cell_qc = bundled("example_cell_qc"),
+        example_droplets = bundled("example_droplets"),
+        example_singler = bundled("example_singler"),
+        example_trajectory = bundled("example_trajectory"),
+        example_spatial = entry(.sp_example, label = "example_spatial"),
         example_cn_segment = bundled("example_cn_segment"),
         example_methylation = bundled("example_methylation"),
         example_pca = bundled("example_pca"),
@@ -317,6 +323,50 @@
         ),
 
         # ---- Single-cell ---------------------------------------------------
+        scqc = entry(
+            "scQC", "Cell Quality Control", "Cell QC", "Single-cell",
+            "Library size, genes and mitochondrial share of four samples, with each sample's outlying cells marked.",
+            "example_cell_qc", "df",
+            defaults = list(sample.by = "sample", nmads = 3, points = "flagged"),
+            figure_builder = TRUE
+        ),
+        barcoderank = entry(
+            "barcodeRankPlot", "Barcode Rank Plot", "Barcode Ranks", "Single-cell",
+            "The barcodes of two droplet runs by rank, with the cells emptyDrops() called and the knee of each.",
+            "example_droplets", "df",
+            defaults = list(sample.by = "sample", call.by = "FDR", fdr = 0.001),
+            figure_builder = TRUE
+        ),
+        silhouette = entry(
+            "clusterSilhouette", "Cluster Silhouettes", "Silhouettes", "Single-cell",
+            "How well each cell sits in its cluster, where two of four cell types were split in two.",
+            "overclustered", "object",
+            defaults = list(clusters = "overclustered", reduction = "PCA"),
+            preview = .sil_preview
+        ),
+        annotation = entry(
+            "annotationHeatmap", "Annotation Score Heatmap", "Annotation Scores", "Single-cell",
+            "SingleR's scores for each cell and label, with the margin of each call and the ones it pruned.",
+            "example_singler", "object",
+            defaults = list(sa.order.by = "label", sa.normalize = TRUE),
+            needs = heatmap, preview = .sa_preview
+        ),
+        pseudotime = entry(
+            "pseudotimeExpression", "Expression along Pseudotime", "Pseudotime", "Single-cell",
+            "Six genes along two slingshot lineages, with a smooth curve and its confidence band for each.",
+            "example_trajectory", "object",
+            defaults = list(
+                genes = c("Early1", "Transient1", "Late1", "LineageA1", "LineageB1", "Constant1"), ncol = 3
+            ),
+            preview = .ditto_preview
+        ),
+        spatial = entry(
+            "spatialSpotPlot", "Spatial Plot", "Spatial", "Single-cell",
+            "Simulated Visium spots over a mouse brain section, coloured by a gene of the hippocampus.",
+            "example_spatial", "object",
+            defaults = list(sp.color = "Hippocampus1", sp.image.opacity = 0.8),
+            preview = .ditto_preview
+        ),
         dimplot = entry(
             "dittoDimPlot", "Dimensionality Reduction Plot", "DimPlot", "Single-cell",
             "Cells on a UMAP embedding coloured by cell type and split by condition, with three cells labelled.",

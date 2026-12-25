@@ -413,6 +413,44 @@ reference:
   - dittoFreqPlotServer
   - dittoFreqPlotApp
 
+- title: Single-cell workflows and spatial
+  desc: >
+    The steps around a single-cell analysis: empty droplets and damaged cells,
+    the separation of clusters, automated cell type annotation, trajectories, and
+    spots or cells in the tissue. `scQC` and `barcodeRankPlot` take a data frame,
+    and the others the objects of the usual Bioconductor packages.
+    `annotationHeatmap` wraps VizModules' ComplexHeatmap module, so it is an
+    InteractiveComplexHeatmap widget rather than a plotly figure.
+  contents:
+  - scQC
+  - scQCInputsUI
+  - scQCOutputUI
+  - scQCServer
+  - scQCApp
+  - barcodeRankPlot
+  - barcodeRankPlotInputsUI
+  - barcodeRankPlotOutputUI
+  - barcodeRankPlotServer
+  - barcodeRankPlotApp
+  - clusterSilhouette
+  - clusterSilhouetteInputsUI
+  - clusterSilhouetteOutputUI
+  - clusterSilhouetteServer
+  - clusterSilhouetteApp
+  - pseudotimeExpression
+  - pseudotimeExpressionInputsUI
+  - pseudotimeExpressionOutputUI
+  - pseudotimeExpressionServer
+  - pseudotimeExpressionApp
+  - annotationHeatmapInputsUI
+  - annotationHeatmapOutputUI
+  - annotationHeatmapServer
+  - annotationHeatmapApp
+  - spatialSpotPlotInputsUI
+  - spatialSpotPlotOutputUI
+  - spatialSpotPlotServer
+  - spatialSpotPlotApp
+
 - title: Module Gallery & Figure Builder
   desc: >
     Every module in one app, each on example data with its main features
@@ -433,7 +471,9 @@ reference:
   - airway_voom
   - dose_response
   - example_biomarkers
+  - example_cell_qc
   - example_cn_segment
+  - example_droplets
   - example_methylation
   - example_enrichment
   - example_ora
@@ -445,6 +485,9 @@ reference:
   - example_plate
   - example_sbs96
   - example_sce
+  - example_singler
+  - example_spatial
+  - example_trajectory
   - mm_kinetics
   - mm_kinetics_line
   - mm_kinetics_fit

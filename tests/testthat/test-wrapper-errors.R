@@ -32,6 +32,12 @@ test_that("data a wrapper cannot plot leaves the session running", {
     }
     expect_survives(meanVarianceServer, data.frame(a = "x"))
     expect_survives(meanVarianceServer, matrix(0, 5, 4), list(mv.view = "meansd", mv.transform = "log2"))
+    expect_survives(spatialSpotPlotServer, data.frame(a = 1:3))
+    nowhere <- SingleCellExperiment::SingleCellExperiment(
+        list(counts = matrix(1, 2, 3, dimnames = list(c("a", "b"), 1:3))),
+        colData = S4Vectors::DataFrame(x = NA_real_, y = 1:3)
+    )
+    expect_survives(spatialSpotPlotServer, nowhere, list(sp.color = "a", sp.image = FALSE))
 })
 
 test_that("a selection is read once the plot is drawn, and kept while the data report the same rows", {

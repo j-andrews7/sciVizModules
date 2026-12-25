@@ -55,7 +55,7 @@ Each guide goes from the output of common analysis tools to the modules that sho
 
 - [Bulk RNA-seq](https://j-andrews7.github.io/sciVizModules/articles/rnaseq.html): DESeq2, edgeR and limma results, their diagnostics, counts and PCA
 - [Functional enrichment](https://j-andrews7.github.io/sciVizModules/articles/enrichment.html): clusterProfiler, fgsea and GSVA results
-- [Single-cell RNA-seq](https://j-andrews7.github.io/sciVizModules/articles/single-cell.html): `SingleCellExperiment` and Seurat objects
+- [Single-cell RNA-seq](https://j-andrews7.github.io/sciVizModules/articles/single-cell.html): droplet and cell quality, `SingleCellExperiment` and Seurat objects, SingleR labels, slingshot lineages and spatial data
 - [GWAS, CRISPR screens and methylation arrays](https://j-andrews7.github.io/sciVizModules/articles/genomics.html): summary statistics, MAGeCK and SeSAMe output
 - [Somatic mutations and gene fusions](https://j-andrews7.github.io/sciVizModules/articles/mutations.html): MAF files, substitution counts and fusion calls
 - [Microbiome, metagenomes and resistance genes](https://j-andrews7.github.io/sciVizModules/articles/microbiology.html): phyloseq and TreeSummarizedExperiment objects, Kraken 2 reports, AMRFinderPlus tables
@@ -272,6 +272,26 @@ and reuses the standard VizModules aesthetic/axis/legend/reference-line controls
   metadata (wraps `dittoSeq::dittoHeatmap`'s data through VizModules'
   `ComplexHeatmap_Heatmap`; an InteractiveComplexHeatmap widget, not plotly).
 
+### Single-cell workflows and spatial
+
+These cover the steps around the plots above, and take what the tool at each step returns:
+
+- **`barcodeRankPlot`** — the total count of every droplet barcode against its rank, with the knee,
+  the inflection and the cells called by
+  [DropletUtils](https://bioconductor.org/packages/DropletUtils/)' `emptyDrops()`.
+- **`scQC`** — library size, detected genes and mitochondrial share per sample, with the cells that
+  lie too many median absolute deviations from their sample's median marked.
+- **`clusterSilhouette`** — how well each cell sits in its cluster, from the silhouette widths in an
+  embedding.
+- **`annotationHeatmap`** — the scores behind [SingleR](https://bioconductor.org/packages/SingleR/)'s
+  cell type labels, with the margin of each call and the pruned cells. It is an
+  InteractiveComplexHeatmap widget and not a plotly figure.
+- **`pseudotimeExpression`** — genes along the lineages of
+  [slingshot](https://bioconductor.org/packages/slingshot/) or another tool, with splines or the
+  curves of a [tradeSeq](https://bioconductor.org/packages/tradeSeq/) model, or as a heatmap.
+- **`spatialSpotPlot`** — spots or cells of a `SpatialExperiment` where they lie in the tissue, over
+  its image, coloured by a gene or annotation (wraps `VizModules::dittoViz_scatterPlot`).
+
 ### Example
 
 ```r
@@ -306,7 +326,7 @@ sciFigureBuilderApp()
 own modules (or with the VizModules ones) and pass the result to
 `VizModules::figureBuilderApp()`.
 
-The single-cell modules, the bulk expression modules, the microbiome modules, `cnSegmentPlot`, `michaelisMenten`, the
+The single-cell modules other than `scQC` and `barcodeRankPlot`, the bulk expression modules, the microbiome modules, `cnSegmentPlot`, `michaelisMenten`, the
 PCAtools modules and `alphafoldConfidence` are not registered: the builder's dataset catalogue
 holds data frames, and those take a `SingleCellExperiment`, a `SummarizedExperiment`, a `phyloseq`, a
 `CNSegment` object, a bundle carrying a model fit, a PCAtools `pca` object and a

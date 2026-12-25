@@ -31,6 +31,8 @@
     data("example_fusions", package = "sciVizModules", envir = environment())
     data("example_methylation", package = "sciVizModules", envir = environment())
     data("example_ora", package = "sciVizModules", envir = environment())
+    data("example_sce", package = "sciVizModules", envir = environment())
+    data("example_trajectory", package = "sciVizModules", envir = environment())
     data("mm_kinetics", package = "sciVizModules", envir = environment())
     data("mm_kinetics_line", package = "sciVizModules", envir = environment())
     data("survival_lung", package = "sciVizModules", envir = environment())
@@ -183,6 +185,49 @@
                 color.by = "arm", order.by.group = TRUE, min.count = 10, ncol = 2, download.format = "png"
             ), test_axes_inputs(), test_legend_inputs()),
             structural = list(view = "rle"), reactive_change = groups("a", "b")
+        ),
+        scqc = list(
+            server = scQCServer, builder = "scQC", package = "sciVizModules", base = "base_plot",
+            generate = "generate_plot",
+            data = data.frame(sum = 2^seq(8, 12, length.out = 40), detected = 2^seq(6, 10, length.out = 40),
+                donor = rep(c("a", "b"), 20)),
+            inputs = c(list(
+                auto.update = TRUE, metrics = c("sum", "detected"), sample.by = "donor", view = "violin", nmads = 3,
+                flag.high = FALSE, min.counts = NA, min.features = NA, max.percent = NA, points = "flagged", ncol = NA,
+                flag.color = "#D7191C", cutoff.color = "#333333", download.format = "png"
+            ), test_axes_inputs(), test_legend_inputs()),
+            structural = list(view = "scatter"), reactive_change = groups("a", "b")
+        ),
+        barcoderank = list(
+            server = barcodeRankPlotServer, builder = "barcodeRankPlot", package = "sciVizModules", base = "base_plot",
+            generate = "generate_plot",
+            data = data.frame(Total = round(10^seq(4, 0, length.out = 400)), FDR = seq(0, 1, length.out = 400),
+                sample = "run"),
+            inputs = c(list(
+                auto.update = TRUE, total.by = "Total", sample.by = "sample", call.by = "FDR", fdr = 0.01, lower = 100,
+                show.knee = TRUE, show.inflection = TRUE, download.format = "png"
+            ), test_axes_inputs(), test_legend_inputs()),
+            structural = list(fdr = 0.2), reactive_change = groups("run")
+        ),
+        silhouette = list(
+            server = clusterSilhouetteServer, data = example_sce, builder = "clusterSilhouette",
+            package = "sciVizModules", base = "base_plot", generate = "generate_plot",
+            inputs = c(list(
+                auto.update = TRUE, clusters = "celltype", reduction = "PCA", n.dims = NA, method = "approximate",
+                view = "profile", points = "negative", show.mean = TRUE, download.format = "png"
+            ), test_axes_inputs(), test_legend_inputs()),
+            structural = list(view = "distribution"), reactive_change = celltypes
+        ),
+        pseudotime = list(
+            server = pseudotimeExpressionServer, data = example_trajectory, builder = "pseudotimeExpression",
+            package = "sciVizModules", base = "base_plot", generate = "generate_plot",
+            inputs = c(list(
+                auto.update = TRUE, genes = "Early1", pseudotime = c("slingPseudotime_1", "slingPseudotime_2"),
+                view = "curves", smoother = "spline", df = 4, assay = "logcounts", color.by = "", ncol = 3,
+                show.points = TRUE, show.band = TRUE, level = 0.95, point.size = 4, line.width = 3,
+                low.color = "#0000FF", mid.color = "#FFFFFF", high.color = "#FF0000", download.format = "png"
+            ), test_axes_inputs(), test_legend_inputs()),
+            structural = list(df = 3), reactive_change = groups("Lineage 1", "Lineage 2", "Shared")
         ),
         cnet = list(
             server = geneConceptNetworkServer, data = example_ora, builder = "geneConceptNetwork",

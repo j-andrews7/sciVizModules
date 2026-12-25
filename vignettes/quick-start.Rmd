@@ -59,7 +59,7 @@ particular analysis, see the guide for it:
 |---|---|
 | DESeq2, edgeR or limma results and fits, and bulk counts | `vignette("rnaseq")` |
 | clusterProfiler, fgsea or GSVA results | `vignette("enrichment")` |
-| A processed `SingleCellExperiment` or Seurat object | `vignette("single-cell")` |
+| Droplet counts, a `SingleCellExperiment` or Seurat object, or spatial data | `vignette("single-cell")` |
 | GWAS summary statistics, MAGeCK output, copy number or methylation arrays | `vignette("genomics")` |
 | A MAF, substitution counts or fusion calls | `vignette("mutations")` |
 | A phyloseq or TreeSummarizedExperiment object, Kraken 2 reports or resistance genes | `vignette("microbiology")` |
@@ -198,6 +198,9 @@ if (interactive()) deHeatmapApp()       # airway with its DESeq2 results (airway
 if (interactive()) meanVarianceApp()    # airway fitted with DESeq2
 if (interactive()) enrichmentMapApp()   # GO terms of the airway results, example_ora
 if (interactive()) dittoDotPlotApp()    # marker dot plot, example_sce
+if (interactive()) scQCApp()            # simulated cell quality metrics, example_cell_qc
+if (interactive()) pseudotimeExpressionApp() # two slingshot lineages, example_trajectory
+if (interactive()) spatialSpotPlotApp() # Visium spots, example_spatial
 ```
 
 Every `*App()` also takes `defaults`, `hide.inputs` and `hide.tabs`. With the
@@ -699,6 +702,23 @@ data(example_sce)
 example_sce
 ```
 
+### Single-cell workflows and spatial
+
+| Module | Server function | Data type | Expected data | Example data |
+|---|---|---|---|---|
+| Barcode ranks | `barcodeRankPlotServer()` | `data.frame`, matrix or `SingleCellExperiment` | `DropletUtils::emptyDrops()` results, another table with a total count per barcode, or unfiltered counts | `example_droplets` |
+| Cell quality | `scQCServer()` | `data.frame`, `SingleCellExperiment` or `Seurat` | One row per cell with its library size, detected genes and mitochondrial share, and optionally a sample column | `example_cell_qc` |
+| Silhouettes | `clusterSilhouetteServer()` | `SingleCellExperiment`, `Seurat`, or silhouette widths | An embedding and a metadata column of clusters | `example_sce` |
+| Annotation scores | `annotationHeatmapServer()` | `SingleR` result or `list` | Scores of cells by labels, with the labels given | `example_singler` |
+| Pseudotime | `pseudotimeExpressionServer()` | `SingleCellExperiment` or `Seurat` | A metadata column of pseudotimes per lineage, or a `tradeSeq::fitGAM()` result | `example_trajectory` |
+| Spatial plot | `spatialSpotPlotServer()` | `SpatialExperiment`, `SingleCellExperiment` or `Seurat` | Positions in `spatialCoords()`, a reduced dimension called `spatial`, or metadata columns | `example_spatial` |
+
+```{r trajectory-format}
+data(example_trajectory)
+head(SummarizedExperiment::colData(example_trajectory), 3)
+#> slingPseudotime_1 and slingPseudotime_2, missing outside each lineage, ...
+```
+
 ## Multi-panel figures
 
 The data-frame modules are registered with the VizModules Figure Builder, so
@@ -724,8 +744,8 @@ The `vizmodules-app` agent skill covers embedding the Figure Builder in your own
 app, and `vizmodules-custom-module` covers building a module to register in it.
 
 `mutationalProfile` is registered alongside the differential-expression,
-enrichment, dose-response and survival modules. The dittoSeq modules, the bulk
-expression modules, `meanVariance`, `gsvaHeatmap`, `geneConceptNetwork`, `cnSegmentPlot`, `methylationTrack`, `michaelisMenten`, the
+enrichment, dose-response and survival modules, `scQC` and `barcodeRankPlot`. The other
+single-cell modules, the bulk expression modules, `meanVariance`, `gsvaHeatmap`, `geneConceptNetwork`, `cnSegmentPlot`, `methylationTrack`, `michaelisMenten`, the
 PCAtools modules, `gseaEnrichmentPlot` and `alphafoldConfidence` are not: the builder's dataset
 catalogue holds data frames, and those take other objects. `structureViewer`
 is a 3D widget rather than a plotly figure. `forestPlot`, the GWAS modules,

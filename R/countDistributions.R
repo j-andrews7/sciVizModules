@@ -392,21 +392,20 @@ countDistributions <- function(object, view = c("box", "density", "rle", "librar
 }
 
 
-#' Name the samples once in a stack of panels
+#' Name the samples once in each column of panels
 #'
 #' @param panels The panels, all with the same samples in the same order.
 #' @param ncol The number of panel columns.
-#' @return The panels, with sample names under the last only when they are
-#'   stacked.
+#' @return The panels, with sample names only where no other panel is below.
 #'
 #' @author Jared Andrews
 #' @rdname INTERNAL_count_stacked
 #' @keywords internal
 .count_stacked <- function(panels, ncol) {
-    if (ncol >= 2 || length(panels) < 2) {
-        return(panels)
-    }
-    upper <- seq_len(length(panels) - 1)
+    n <- length(panels)
+    # The columns .sci_panel_grid() ends up with.
+    across <- ceiling(n / ceiling(n / max(1, ncol)))
+    upper <- which(seq_len(n) + across <= n)
     panels[upper] <- lapply(panels[upper], function(p) layout(p, xaxis = list(showticklabels = FALSE)))
     panels
 }

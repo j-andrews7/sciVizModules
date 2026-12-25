@@ -169,12 +169,35 @@ pValueHistogram <- function(data, p.col = NULL, split.by = NULL, bins = 20, show
 }
 
 
+#' Sizes that make the panels of a grid equal
+#'
+#' [plotly::subplot()] takes the margins out of each panel's share, so an inner
+#' panel, with two, would be smaller than an outer one.
+#'
+#' @param n The number of rows or columns.
+#' @param before,after The margin on each side of a panel.
+#' @return Shares that add up to 1, or `NULL` when the margins leave no room.
+#'
+#' @author Jared Andrews
+#' @rdname INTERNAL_even_panels
+#' @keywords internal
+.even_panels <- function(n, before, after) {
+    size <- (1 - (n - 1) * (before + after)) / n
+    if (n < 2 || size <= 0) {
+        return(NULL)
+    }
+    rep(size, n) + c(0, rep(before, n - 1)) + c(rep(after, n - 1), 0)
+}
+
+
 #' Arrange panels in a grid, each with a title above it
 #'
 #' @param panels A list of `plotly` figures with their own axis titles.
 #' @param ncol The number of columns.
 #' @param titles One title per panel; an empty one is left out.
 #' @param margin Space between panels, as [plotly::subplot()] takes it.
+#' @param outer.titles Logical; keep the axis titles on the outer panels only, for
+#'   panels that all have the same axes.
 #' @param ... Passed to [plotly::subplot()].
 #' @return A `plotly` figure. The titles are annotations at the top left of each
 #'   panel's area.
@@ -183,13 +206,29 @@ pValueHistogram <- function(data, p.col = NULL, split.by = NULL, bins = 20, show
 #' @author Jared Andrews
 #' @rdname INTERNAL_sci_panel_grid
 #' @keywords internal
-.sci_panel_grid <- function(panels, ncol = 2, titles = NULL, margin = c(0.05, 0.05, 0.09, 0.09), ...) {
+.sci_panel_grid <- function(panels, ncol = 2, titles = NULL, margin = c(0.05, 0.05, 0.09, 0.09),
+                            outer.titles = FALSE, ...) {
     n <- length(panels)
     ncol <- max(1L, min(as.integer(ncol), n))
+    nrow <- ceiling(n / ncol)
+    # subplot() fills whole rows, so it can use fewer columns than asked for.
+    ncol <- ceiling(n / nrow)
+    margin <- rep_len(margin, 4)
+    if (isTRUE(outer.titles)) {
+        panels <- lapply(seq_len(n), function(i) {
+            fig <- plotly_build(panels[[i]])
+            if (i + ncol <= n) fig$x$layout$xaxis$title <- list(text = "")
+            if ((i - 1) %% ncol > 0) fig$x$layout$yaxis$title <- list(text = "")
+            fig
+        })
+    }
     fig <- if (n == 1) {
         plotly_build(panels[[1]])
     } else {
-        subplot(unname(panels), nrows = ceiling(n / ncol), titleX = TRUE, titleY = TRUE, margin = margin, ...)
+        subplot(unname(panels),
+            nrows = nrow, titleX = TRUE, titleY = TRUE, margin = margin,
+            widths = .even_panels(ncol, margin[1], margin[2]), heights = .even_panels(nrow, margin[3], margin[4]), ...
+        )
     }
     if (is.null(titles)) {
         return(fig)
@@ -200,7 +239,7 @@ pValueHistogram <- function(data, p.col = NULL, split.by = NULL, bins = 20, show
         list(
             text = titles[[i]], x = domain(axes[[i]][1])[1], y = domain(axes[[i]][2])[2],
             xref = "paper", yref = "paper", xanchor = "left", yanchor = "bottom", showarrow = FALSE,
-            font = list(size = 13)
+            align = "left", font = list(size = 13)
         )
     })
     fig$x$layout$annotations <- c(fig$x$layout$annotations, notes)

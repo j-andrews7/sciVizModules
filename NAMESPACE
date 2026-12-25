@@ -17,11 +17,25 @@ export(amrGenePresenceApp)
 export(amrGenePresenceInputsUI)
 export(amrGenePresenceOutputUI)
 export(amrGenePresenceServer)
+export(annotationHeatmapApp)
+export(annotationHeatmapInputsUI)
+export(annotationHeatmapOutputUI)
+export(annotationHeatmapServer)
+export(barcodeRankPlot)
+export(barcodeRankPlotApp)
+export(barcodeRankPlotInputsUI)
+export(barcodeRankPlotOutputUI)
+export(barcodeRankPlotServer)
 export(betaOrdinationApp)
 export(betaOrdinationInputsUI)
 export(betaOrdinationOutputUI)
 export(betaOrdinationServer)
 export(beta_ordination)
+export(clusterSilhouette)
+export(clusterSilhouetteApp)
+export(clusterSilhouetteInputsUI)
+export(clusterSilhouetteOutputUI)
+export(clusterSilhouetteServer)
 export(cnSegmentPlot)
 export(cnSegmentPlotApp)
 export(cnSegmentPlotInputsUI)
@@ -212,6 +226,11 @@ export(plateHeatmapInputsUI)
 export(plateHeatmapOutputUI)
 export(plateHeatmapServer)
 export(proteinpaintFusionOutput)
+export(pseudotimeExpression)
+export(pseudotimeExpressionApp)
+export(pseudotimeExpressionInputsUI)
+export(pseudotimeExpressionOutputUI)
+export(pseudotimeExpressionServer)
 export(rarefactionCurves)
 export(rarefactionCurvesApp)
 export(rarefactionCurvesInputsUI)
@@ -238,9 +257,18 @@ export(samplePCAInputsUI)
 export(samplePCAOutputUI)
 export(samplePCAServer)
 export(sample_pca)
+export(scQC)
+export(scQCApp)
+export(scQCInputsUI)
+export(scQCOutputUI)
+export(scQCServer)
 export(sciFigureBuilderApp)
 export(sciModuleGalleryApp)
 export(sci_figure_builder_registry)
+export(spatialSpotPlotApp)
+export(spatialSpotPlotInputsUI)
+export(spatialSpotPlotOutputUI)
+export(spatialSpotPlotServer)
 export(structureViewer)
 export(structureViewerApp)
 export(structureViewerInputsUI)
@@ -293,6 +321,7 @@ importFrom(IRanges,
   reduce,
   resize
 )
+importFrom(Matrix,colSums)
 importFrom(NGLVieweR,
   NGLVieweR,
   NGLVieweROutput,
@@ -380,7 +409,16 @@ importFrom(ggplot2,
 )
 importFrom(grDevices,
   col2rgb,
+  dev.off,
+  jpeg,
+  png,
   rgb
+)
+importFrom(graphics,
+  par,
+  plot.new,
+  plot.window,
+  rasterImage
 )
 importFrom(htmlwidgets,
   createWidget,
@@ -388,7 +426,10 @@ importFrom(htmlwidgets,
   shinyWidgetOutput,
   sizingPolicy
 )
-importFrom(jsonlite,fromJSON)
+importFrom(jsonlite,
+  base64_enc,
+  fromJSON
+)
 importFrom(methods,
   is,
   slot,
@@ -410,6 +451,7 @@ importFrom(shinyWidgets,
 )
 importFrom(shinyjqui,jqui_resizable)
 importFrom(shinyjs,useShinyjs)
+importFrom(splines,ns)
 importFrom(stats,
   as.dist,
   as.formula,
@@ -425,6 +467,8 @@ importFrom(stats,
   glm,
   hclust,
   lm,
+  mad,
+  median,
   model.matrix,
   p.adjust,
   p.adjust.methods,

@@ -626,3 +626,144 @@
 #' @author Jared Andrews
 #' @keywords datasets
 "example_fusions"
+
+
+#' Per-cell quality metrics of four simulated samples
+#'
+#' The metrics `scuttle::perCellQCMetrics()` computes, for [scQC()]. Each sample is
+#' a mix of intact cells, damaged cells (few counts, many of them mitochondrial)
+#' and near-empty droplets. `Donor 3` is a poor sample, and `Donor 4` was sequenced
+#' more deeply, so one cut-off does not suit them all.
+#'
+#' @format A data frame with 2,340 cells in rows, named by barcode, and 5 columns:
+#' \describe{
+#'   \item{sample}{Sample.}
+#'   \item{sum}{Total count of the cell.}
+#'   \item{detected}{Genes with a count.}
+#'   \item{subsets_Mito_sum, subsets_Mito_percent}{Mitochondrial counts, and
+#'     their percentage of the total.}
+#' }
+#'
+#' @source Simulated by `data-raw/generate_example_cell_qc.R`.
+#'
+#' @examples
+#' library(sciVizModules)
+#' data(example_cell_qc)
+#' head(example_cell_qc)
+#'
+#' @author Jared Andrews
+#' @keywords datasets
+"example_cell_qc"
+
+
+#' Barcodes of two simulated droplet runs
+#'
+#' The total count of every barcode with the calls of `DropletUtils::emptyDrops()`,
+#' for [barcodeRankPlot()]. The second run has fewer cells and more ambient RNA.
+#'
+#' @format A data frame with 17,950 barcodes in rows and 4 columns:
+#' \describe{
+#'   \item{sample}{Run.}
+#'   \item{Total}{Total count of the barcode.}
+#'   \item{PValue}{p-value against the ambient profile. Missing for barcodes with
+#'     100 counts or fewer, which are not tested.}
+#'   \item{FDR}{False discovery rate.}
+#' }
+#'
+#' @source Counts simulated and called with DropletUtils by
+#'   `data-raw/generate_example_droplets.R`.
+#'
+#' @examples
+#' library(sciVizModules)
+#' data(example_droplets)
+#' table(example_droplets$sample, example_droplets$FDR <= 0.001, useNA = "ifany")
+#'
+#' @author Jared Andrews
+#' @keywords datasets
+"example_droplets"
+
+
+#' A SingleR annotation of simulated blood cells
+#'
+#' `SingleR::SingleR()`'s result for 420 cells of ten types in four lineages, for
+#' [annotationHeatmapServer()]. A few cells mix two types, as doublets do.
+#'
+#' @format A `DataFrame` with 420 cells in rows and 6 columns:
+#' \describe{
+#'   \item{scores}{A matrix of the cells' scores for each of the ten labels.}
+#'   \item{labels}{The label given.}
+#'   \item{delta.next}{Its margin over the next label.}
+#'   \item{pruned.labels}{The label, or missing where SingleR pruned it.}
+#'   \item{cluster, sample}{Cell metadata, added to SingleR's result.}
+#' }
+#'
+#' @source Cells and reference simulated, and annotated with SingleR, by
+#'   `data-raw/generate_example_singler.R`.
+#'
+#' @examples
+#' library(sciVizModules)
+#' data(example_singler)
+#' table(example_singler$labels, example_singler$cluster)
+#'
+#' @author Jared Andrews
+#' @keywords datasets
+"example_singler"
+
+
+#' Simulated cells along two lineages
+#'
+#' 500 cells that share a path and then part into lineages A and B, ordered by
+#' `slingshot::slingshot()`, for [pseudotimeExpression()].
+#'
+#' @format A `SingleCellExperiment` with 12 genes and 500 cells:
+#' \describe{
+#'   \item{genes}{Named after their pattern: `Early`, `Transient`, `Late`,
+#'     `LineageA`, `LineageB` and `Constant`, two of each.}
+#'   \item{assays}{`counts` and `logcounts`.}
+#'   \item{cell metadata}{`cluster`, `sample`, and `slingPseudotime_1` and
+#'     `slingPseudotime_2`, which are missing for cells outside the lineage.}
+#'   \item{reduced dimensions}{`PCA`, two components of all 200 simulated genes.}
+#' }
+#'
+#' @source Simulated and ordered by `data-raw/generate_example_trajectory.R`.
+#'
+#' @examples
+#' library(sciVizModules)
+#' data(example_trajectory)
+#' example_trajectory
+#'
+#' @author Jared Andrews
+#' @keywords datasets
+"example_trajectory"
+
+
+#' Simulated Visium spots of a mouse brain section
+#'
+#' The Visium spots that lie on the tissue of the brain section whose image
+#' SpatialExperiment ships, for [spatialSpotPlotServer()]. The regions were
+#' outlined by hand on the image, and the counts of the ten genes simulated from
+#' them, so neither says anything about a real brain. The image is not part of the
+#' data; [spatialSpotPlotApp()] adds it when SpatialExperiment is installed.
+#'
+#' @format A `SingleCellExperiment` with 10 genes and 2,671 spots:
+#' \describe{
+#'   \item{genes}{One per region (`Cortex1`, ...), `GradientX`, `GradientY`,
+#'     `Patchy` and `Constant`.}
+#'   \item{assays}{`counts` and `logcounts`.}
+#'   \item{cell metadata}{`sample_id`, the spot's `array_row` and `array_col`,
+#'     `region`, and `total` count.}
+#'   \item{reduced dimensions}{`spatial`, the spots' positions in the pixels of
+#'     the full-resolution image, where converted AnnData objects have them.}
+#' }
+#'
+#' @source Simulated by `data-raw/generate_example_spatial.R`, on the positions and
+#'   image of the 10x Genomics Visium mouse brain section in SpatialExperiment.
+#'
+#' @examples
+#' library(sciVizModules)
+#' data(example_spatial)
+#' example_spatial
+#'
+#' @author Jared Andrews
+#' @keywords datasets
+"example_spatial"
