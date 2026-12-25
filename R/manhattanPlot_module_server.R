@@ -40,7 +40,7 @@ manhattanPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = c("Tra
             bp <- isolate_fn(input$bp.col)
             p <- isolate_fn(input$p.col)
             req(nz_value(chr), nz_value(bp), nz_value(p))
-            .gwas_prepare(df, chr, bp, p)
+            .sci_soft_errors(.gwas_prepare(df, chr, bp, p))
         })
 
         thinned <- reactive({

@@ -205,7 +205,7 @@
                 invokeRestart("muffleWarning")
             }
         )
-        if (is.null(hit) || !is.logical(hit) || !length(hit) %in% c(1L, nrow(samples))) {
+        if (is.null(hit)) {
             stop(problem %||% "The sample filter must be a condition, such as age > 40.", call. = FALSE)
         }
         keep <- keep & hit & !is.na(hit)

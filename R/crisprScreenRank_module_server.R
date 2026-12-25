@@ -49,11 +49,12 @@ crisprScreenRankServer <- function(id, data, hide.inputs = NULL, hide.tabs = c("
         reactive({
             df <- data()
             req(df)
+            validate(need(NROW(df) > 0, "There are no rows to plot."))
             isolate_fn <- setup_auto_update_logic(input)
             metric <- isolate_fn(input$metric)
             thr <- isolate_fn(input$fdr.threshold)
             req(nz_value(metric), !is.null(thr))
-            .crispr_prepare(df, metric, thr, isolate_fn(input$condition))
+            .sci_soft_errors(.crispr_prepare(df, metric, thr, isolate_fn(input$condition)))
         })
     })
 

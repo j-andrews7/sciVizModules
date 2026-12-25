@@ -80,7 +80,7 @@ test_that("samples are chosen by level and by condition", {
 
 test_that("a sample filter that is not a condition says so", {
     samples <- meth_cohort()$samples
-    expect_error(.meth_select_samples(samples, expression = "age + 1"), "must be a condition")
+    expect_error(.meth_select_samples(samples, expression = "age + 1"), "TRUE or FALSE for each row")
     expect_error(.meth_select_samples(samples, expression = "system('whoami')"), "disallowed")
     expect_error(.meth_select_samples(samples, expression = "age >"), "Could not parse")
 
@@ -571,6 +571,9 @@ test_that("the figure survives the shared styling", {
     styled <- plotly::plotly_build(.sci_finalize_plotly(framed, input, identity))
     layout <- styled$x$layout
     heat <- attr(fig, "heat.axes")
+
+    # Its legend has a section per strip, set apart from one another.
+    expect_identical(layout$legend$tracegroupgap, 8)
 
     # The Axes tab reaches the labels but boxes the heatmap, not the strips.
     expect_identical(layout$yaxis$tickfont$size, 7)

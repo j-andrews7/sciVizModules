@@ -27,6 +27,7 @@
 
 .all_pipeline_cases <- function() {
     data("example_cn_segment", package = "sciVizModules", envir = environment())
+    data("example_fusions", package = "sciVizModules", envir = environment())
     data("example_methylation", package = "sciVizModules", envir = environment())
     data("mm_kinetics", package = "sciVizModules", envir = environment())
     data("mm_kinetics_line", package = "sciVizModules", envir = environment())
@@ -73,7 +74,7 @@
             vars = c("Gene32", "Gene20", "Gene1"), group.by = "celltype", split.by = "", scale = TRUE,
             vars.dir = "x", assay = "logcounts", summary.fxn.color = "nonzero.mean", min.color = "grey90",
             max.color = "#C51B7D", mid.color = "", size = 6, min.percent = 0.01, max.percent = NA,
-            size.legend.x = 1.04, size.legend.y = 0.35
+            size.legend.x = 1.02, size.legend.y = 0.5
         ), list(size = 8)),
         forest = list(
             server = forestPlotServer, data = survival_lung, builder = "forestPlot", package = "sciVizModules",
@@ -128,6 +129,20 @@
             structural = list(group.gap = 2),
             reactive_change = list(gene = "MLH1"),
             debounced = list(sample.filter = "platform == 'EPIC'")
+        ),
+        fusion = list(
+            server = fusionViewServer, data = example_fusions, builder = "fusionReadSupport",
+            package = "sciVizModules", base = "base_plot", generate = "generate_plot",
+            inputs = c(list(
+                auto.update = TRUE, fusion.col = "fusion", sample.col = "sample", text.col = "",
+                gene5.col = "gene5", isoform5.col = "isoform5", breakpoint5.col = "breakpoint5", gene3.col = "gene3",
+                isoform3.col = "isoform3", breakpoint3.col = "breakpoint3",
+                count.cols = c("junction_reads", "spanning_frags"), fusion = "BCR::ABL1", view.sample = "Sample_03",
+                genome = "hg38", position.type = "genomic", host = "https://proteinpaint.stjude.org",
+                show.values = TRUE, download.format = "png"
+            ), test_axes_inputs(), test_legend_inputs()),
+            structural = list(show.values = FALSE),
+            reactive_change = groups("junction_reads", "spanning_frags")
         ),
         gofan = list(
             server = goFanPlotServer, data = data.frame(id = c("GO:1", "GO:2"), p = c(0.1, 0.2)),
@@ -191,7 +206,7 @@ test_that("a styling change restyles the figure without redrawing the plot", {
 
             if (!isTRUE(case$no_axes)) {
                 set(list(
-                    hline.intercepts = "1", axis.tickfont.size = 7, grid.color = "#ABCDEF", legend.text.size = 19,
+                    hline.intercepts = "1", axis.tickfont.size.x = 7, grid.color = "#ABCDEF", legend.text.size = 19,
                     legend.title.size = 21, legend.font.family = "Courier New", legend.font.color = "#FF0000"
                 ))
                 styled()

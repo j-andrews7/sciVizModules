@@ -97,7 +97,7 @@ dittoDimPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, d
 
         # What the Annotations tab labels. plotly reports a picked cell by its place in
         # its trace, so the selection goes whenever the traces are drawn differently.
-        annotations <- .ditto_annotation_state(input, plot_source, params, function() {
+        annotations <- .ditto_annotation_state(input, plot_source, edit_store$drawn, params, function() {
             list(data_reactive(), input$var, input$shape.by, input$split.by, input$order)
         })
 

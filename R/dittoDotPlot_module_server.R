@@ -132,7 +132,6 @@ dittoDotPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, d
                 limits = base$limits,
                 size.range = c(0, base$size),
                 breaks = .ddp_size_breaks(base$legend_data$percent, base$limits),
-                gap = 0.04,
                 title.size = isolate_fn(input$legend.title.size),
                 text.size = isolate_fn(input$legend.text.size),
                 start.y = isolate_fn(input$size.legend.y),

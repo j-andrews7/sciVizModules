@@ -457,6 +457,22 @@ test_that("pairwise comparisons are listed on the plot and returned beside the s
     expect_null(attr(two, "pairwise"))
 })
 
+test_that("strata whose names contain ' vs ' are compared by name", {
+    data(survival_lung, package = "sciVizModules")
+    df <- survival_lung
+    df$arm <- c("KO vs WT", "Het vs WT", "WT")[(seq_len(nrow(df)) %% 3) + 1]
+    shiny::testServer(survivalCurveServer, args = list(data = shiny::reactive(df)), expr = {
+        do.call(session$setInputs, c(
+            list(auto.update = TRUE, time = "time", status = "status", group.by = "arm", pairwise = TRUE,
+                 stat.pairs = "Het vs WT vs KO vs WT", stat.p.adjust = "BH", download.format = "png"),
+            test_axes_inputs(), test_legend_inputs()
+        ))
+        pw <- plot_source_reactive()$stats$pairwise
+        expect_identical(nrow(pw), 1L)
+        expect_setequal(unlist(pw[1, 1:2], use.names = FALSE), c("Het vs WT", "KO vs WT"))
+    })
+})
+
 test_that("the server exports the pairwise table beside the strata summary", {
     data(survival_lung, package = "sciVizModules")
     shiny::testServer(

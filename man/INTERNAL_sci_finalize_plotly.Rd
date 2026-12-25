@@ -41,6 +41,9 @@ The panels of a figure stacked with shared axes are boxed by
 \code{\link[=.sci_shared_panel_borders]{.sci_shared_panel_borders()}}, since plotly draws a shared axis's lines on
 one panel only. A faceted figure takes its panel borders from its ggplot
 theme instead.
+
+A legend made up of titled sections (\code{legendgrouptitle}) keeps a gap between
+them.
 }
 \author{
 Jacob Martin, Jared Andrews

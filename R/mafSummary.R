@@ -146,7 +146,7 @@ mafSummary <- function(maf, panels = c("classification", "type", "snv", "per.sam
     plots <- lapply(panels, function(p) build[[p]]())
     ncol <- min(3, length(plots))
     nrow <- ceiling(length(plots) / ncol)
-    fig <- subplot(plots, nrows = nrow, titleX = TRUE, titleY = TRUE, margin = c(0.05, 0.05, 0.07, 0.07))
+    fig <- subplot(plots, nrows = nrow, titleX = TRUE, titleY = TRUE, margin = c(0.05, 0.05, 0.08, 0.08))
     fig <- layout(fig, barmode = "stack", title = list(text = main %||% ""),
         legend = list(traceorder = "normal"))
 

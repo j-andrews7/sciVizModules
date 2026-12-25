@@ -38,7 +38,7 @@
 #' @rdname INTERNAL_heatmap_available
 #' @keywords internal
 .heatmap_available <- function() {
-    all(vapply(.heatmap_pkgs, requireNamespace, logical(1), quietly = TRUE))
+    length(.sci_missing_packages(.heatmap_pkgs)) == 0
 }
 
 
@@ -50,7 +50,7 @@
 #' @rdname INTERNAL_assert_heatmap_packages
 #' @keywords internal
 .assert_heatmap_packages <- function() {
-    missing <- .heatmap_pkgs[!vapply(.heatmap_pkgs, requireNamespace, logical(1), quietly = TRUE)]
+    missing <- .sci_missing_packages(.heatmap_pkgs)
     if (length(missing)) {
         stop(
             "This module draws with ComplexHeatmap and needs ", paste(missing, collapse = ", "), ". ",
@@ -203,78 +203,6 @@
 }
 
 
-#' Turn a preparation error into a validation message
-#'
-#' An error raised while the wrapped heatmap builds would end the session, since
-#' the base draws inside an observer; a [shiny::validate()] failure only stops
-#' that build. Pauses from [shiny::req()] pass through untouched.
-#'
-#' @param expr The expression to evaluate.
-#' @return The value of `expr`.
-#'
-#' @import shiny
-#' @author Jared Andrews
-#' @rdname INTERNAL_sci_soft_errors
-#' @keywords internal
-.sci_soft_errors <- function(expr) {
-    tryCatch(
-        expr,
-        error = function(e) {
-            if (inherits(e, "shiny.silent.error")) stop(e)
-            validate(need(FALSE, conditionMessage(e)))
-        }
-    )
-}
-
-
-#' The message, if any, a wrapper's preparation stopped with
-#'
-#' @param prepared The wrapper's prepared-data reactive.
-#' @return A tag with the message, or `NULL`.
-#'
-#' @import shiny
-#' @author Jared Andrews
-#' @rdname INTERNAL_heatmap_status
-#' @keywords internal
-.heatmap_status <- function(prepared) {
-    msg <- tryCatch(
-        {
-            prepared()
-            NULL
-        },
-        error = function(e) {
-            if (inherits(e, "shiny.silent.error") && !inherits(e, "validation")) NULL else conditionMessage(e)
-        }
-    )
-    if (nz_value(msg)) tags$p(class = "text-danger", msg)
-}
-
-
-#' Output UI shared by the heatmap wrappers
-#'
-#' The wrapped module's interactive heatmap, with a line above it that shows why
-#' the wrapper could not build the matrix (the widget otherwise keeps showing
-#' the last heatmap it drew).
-#'
-#' @param id The module id.
-#' @param resizable Passed to [VizModules::ComplexHeatmap_HeatmapOutputUI()],
-#'   which ignores it.
-#' @param ... Passed to [VizModules::ComplexHeatmap_HeatmapOutputUI()].
-#' @return The output UI.
-#'
-#' @import shiny
-#' @importFrom VizModules ComplexHeatmap_HeatmapOutputUI
-#' @author Jared Andrews
-#' @rdname INTERNAL_heatmap_wrapper_output_ui
-#' @keywords internal
-.heatmap_wrapper_output_ui <- function(id, resizable = TRUE, ...) {
-    tagList(
-        uiOutput(NS(id)("wrapper.status")),
-        ComplexHeatmap_HeatmapOutputUI(id, resizable = resizable, ...)
-    )
-}
-
-
 #' Input UI shared by the heatmap wrappers
 #'
 #' The wrapper's own controls above the wrapped module's tabs.
@@ -363,8 +291,6 @@
             isolate_fn <- setup_auto_update_logic(input)
             .sci_soft_errors(prepare(s, input, isolate_fn))
         })
-
-        output$wrapper.status <- renderUI(.heatmap_status(prepared))
 
         # Read when the base server is built, before any input exists, so a
         # pause (or any error) is a NULL rather than the end of the session.

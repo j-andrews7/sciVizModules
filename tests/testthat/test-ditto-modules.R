@@ -257,7 +257,7 @@ test_that("dittoDotPlot draws the dot-size legend as the VizModules DotPlot modu
             list(auto.update = TRUE, vars = c("Gene32", "Gene20", "Gene1"), group.by = "celltype", split.by = "",
                 scale = TRUE, vars.dir = "x", assay = "logcounts", summary.fxn.color = "nonzero.mean",
                 min.color = "grey90", max.color = "#C51B7D", mid.color = "", size = 6, min.percent = 0.01,
-                max.percent = NA, size.legend.x = 1.04, size.legend.y = 0.35, download.format = "png"),
+                max.percent = NA, size.legend.x = 1.02, size.legend.y = 0.5, download.format = "png"),
             test_axes_inputs(), test_legend_inputs()
         )
         inputs$legend.show <- TRUE
@@ -276,6 +276,12 @@ test_that("dittoDotPlot draws the dot-size legend as the VizModules DotPlot modu
         # The colour bar keeps to the upper half, clear of the size legend.
         cb <- Filter(Negate(is.null), lapply(built$x$data, function(t) t$marker$colorbar))
         expect_equal(cb[[1]]$len, 0.5)
+        expect_identical(cb[[1]]$yanchor, "top")
+        legend_title <- built$x$layout$annotations[[which(texts == "percent<br>expression")]]
+        expect_equal(legend_title$y, 0.5)
+        # Its rows are spaced in pixels, close to one another.
+        shifts <- vapply(built$x$layout$annotations[grepl("^[0-9]+$", texts)], function(a) a$yshift %||% 0, numeric(1))
+        expect_true(all(abs(diff(shifts)) > 10 & abs(diff(shifts)) < 40))
 
         # Hiding the legend hides the size legend too.
         session$setInputs(legend.show = FALSE)

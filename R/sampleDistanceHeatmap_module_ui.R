@@ -110,8 +110,9 @@ sampleDistanceHeatmapInputsUI <- function(id, data, defaults = NULL, title = "Sa
 #' if (requireNamespace("InteractiveComplexHeatmap", quietly = TRUE)) {
 #'     sampleDistanceHeatmapOutputUI("dist")
 #' }
+#' @importFrom VizModules ComplexHeatmap_HeatmapOutputUI
 #' @export
 #' @author Jared Andrews
 sampleDistanceHeatmapOutputUI <- function(id, resizable = TRUE, ...) {
-    .heatmap_wrapper_output_ui(id, resizable = resizable, ...)
+    ComplexHeatmap_HeatmapOutputUI(id, resizable = resizable, ...)
 }

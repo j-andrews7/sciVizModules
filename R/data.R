@@ -522,3 +522,40 @@
 #' @author Jared Andrews
 #' @keywords datasets
 "example_sbs96"
+
+#' Example gene fusion calls (synthetic)
+#'
+#' Synthetic fusion calls for the [fusionViewServer()] module, one row per
+#' sample and fusion, in the shape of a fusion caller's output. The sample IDs
+#' and every count are made up. The fusions are real recurrent ones at canonical
+#' exon boundaries on hg38, on the Ensembl canonical (MANE Select) transcripts:
+#' TPM3::NTRK1 (TPM3 exon 8 to NTRK1 exon 10), EML4::ALK (EML4 exon 13 or exon 6
+#' to ALK exon 20, variants 1 and 3a) and BCR::ABL1 (BCR exon 14 or exon 13 to
+#' ABL1 exon 2, e14a2 and e13a2). One sample carries both BCR::ABL1 junctions.
+#'
+#' @format A data frame with 9 rows and 11 columns:
+#' \describe{
+#'   \item{sample}{Sample identifier (made up)}
+#'   \item{fusion}{Fusion label, `"<5' gene>::<3' gene>"`}
+#'   \item{gene5, gene3}{The 5' and 3' partner genes}
+#'   \item{isoform5, isoform3}{The partners' Ensembl transcripts, with their
+#'     versions, as fusion callers report them}
+#'   \item{breakpoint5, breakpoint3}{The breakpoints, `chr:position` (hg38,
+#'     1-based): the last transcribed base of the 5' partner's exon and the first
+#'     of the 3' partner's}
+#'   \item{junction_reads}{Reads spanning the fusion junction (made up)}
+#'   \item{spanning_frags}{Fragments whose mates fall either side of it (made up)}
+#'   \item{FFPM}{Fusion fragments per million total fragments (made up)}
+#' }
+#'
+#' @source Built in `data-raw/generate_example_fusions.R`, with exon coordinates
+#'   from the Ensembl REST API (release 116).
+#'
+#' @examples
+#' data(example_fusions)
+#' head(example_fusions)
+#' with(example_fusions, fusion_text(gene5, isoform5, breakpoint5, gene3, isoform3, breakpoint3))
+#'
+#' @author Jared Andrews
+#' @keywords datasets
+"example_fusions"

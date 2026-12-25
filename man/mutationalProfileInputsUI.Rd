@@ -61,7 +61,7 @@ takes precedence):
 palette (\code{palette.colours})
 \item \code{group.by} - \code{""}
 \item \code{facet.by} - \code{"sample"}, with \code{facet.scale = "free_y"} and \code{facet.ncol = 1}
-\item \code{axis.tickangle.x} - -90, with \code{axis.tickfont.size} 7
+\item \code{axis.tickangle.x} - -90, with \code{axis.tickfont.size.x} 7
 \item All other \code{\link[VizModules:plotthis_BarPlotInputsUI]{VizModules::plotthis_BarPlotInputsUI()}} parameters
 }
 }

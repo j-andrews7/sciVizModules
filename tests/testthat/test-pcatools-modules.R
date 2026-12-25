@@ -138,6 +138,8 @@ test_that("the scree plot shows variance and its cumulative sum, and marks the e
     expect_identical(.pca_elbow(example_pca), as.integer(PCAtools::findElbowPoint(unname(example_pca$variance))))
     elbow <- plotly::plotly_build(pcaScreePlot(example_pca))
     expect_true(any(grepl("Elbow", vapply(elbow$x$layout$annotations, `[[`, "", "text"))))
+    # Inside the panel, clear of the title above it.
+    expect_identical(unique(vapply(elbow$x$layout$annotations, `[[`, "", "yanchor")), "top")
 })
 
 test_that("the loadings plot keeps the variables PCAtools' rangeRetain rule keeps", {

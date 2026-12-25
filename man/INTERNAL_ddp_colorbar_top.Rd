@@ -14,7 +14,7 @@ The figure with its colour bar anchored at the top, half the height.
 }
 \description{
 \code{ggplotly()} gives the colour bar the full plot height, where the size
-legend (default \code{size.legend.y} 0.35) would overlap it.
+legend (default \code{size.legend.y} 0.5) would overlap it.
 }
 \author{
 Jared Andrews

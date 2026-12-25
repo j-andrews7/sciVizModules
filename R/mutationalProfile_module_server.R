@@ -29,7 +29,8 @@ mutationalProfileServer <- function(id, data, hide.inputs = NULL, hide.tabs = NU
     long <- reactive({
         x <- data()
         req(x)
-        .sbs96_long(x)
+        validate(need(NROW(x) > 0, "There are no rows to plot."))
+        .sci_soft_errors(.sbs96_long(x))
     })
 
     plotthis_BarPlotServer(

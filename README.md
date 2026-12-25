@@ -20,7 +20,7 @@ Developed by [Jared Andrews](https://github.com/j-andrews7) and [Jacob Martin](h
 
 Note that this package is in development and may break at any time.
 
-VizModules 0.6.0 or newer must be installed first:
+VizModules 0.7.0 or newer must be installed first:
 
 ```r
 install.packages("VizModules")
@@ -123,13 +123,20 @@ holds the logic. Every module also ships a standalone `*App()` you can run to se
 - **`structureViewer`** — an interactive 3D viewer for protein and molecule structures
   (PDB / mmCIF, read with `read_structure()`), coloured by AlphaFold pLDDT band, B-factor,
   chain, residue index, secondary structure or hydrophobicity, with residues highlighted by
-  number. It is the one module that is not a plotly figure: it is an
+  number. It is not a plotly figure: it is an
   [NGL](https://nglviewer.org/) widget (via
   [NGLVieweR](https://cran.r-project.org/package=NGLVieweR)) with its own PNG snapshot, and it
   restyles in place without resetting the camera.
 - **`mdTrajectoryMetrics`** — molecular dynamics trajectory metrics (RMSD, radius of gyration,
   RMSF, ...) from GROMACS `.xvg` files read with `read_xvg()`, one line per replica, with
   running-mean smoothing, ps/ns and nm/Å conversion, and a panel per metric.
+- **`fusionView`** — one gene fusion at a time from a table of fusion calls (STAR-Fusion,
+  Arriba and similar column names are detected): the fusion in the gene-fusion view of St. Jude's
+  [ProteinPaint](https://proteinpaint.stjude.org), drawn from one sample's call, above the
+  fusion's junction and spanning reads in every sample carrying it. `fusion_text()` builds
+  ProteinPaint's fusion text from the partner genes, isoforms and breakpoints. The ProteinPaint
+  view is not a plotly figure: its client is loaded from the ProteinPaint server, so it needs a
+  network connection, and it exports through the SVG button on its own toolbar.
 
 ### Somatic mutations
 
@@ -252,7 +259,7 @@ PCAtools modules and `alphafoldConfidence` are not registered: the builder's dat
 holds data frames, and those take a `SingleCellExperiment`, a `SummarizedExperiment`, a
 `CNSegment` object, a bundle carrying a model fit, a PCAtools `pca` object and a
 `read_alphafold()` result respectively. `structureViewer` is a 3D widget rather than a plotly
-figure. `mutationalProfile` is registered; `forestPlot` and the other newer data-frame modules
+figure, and `fusionView` pairs a plotly figure with the ProteinPaint widget. `mutationalProfile` is registered; `forestPlot` and the other newer data-frame modules
 (GWAS, GSEA, CRISPR, the MAF modules, ROC, PK, plate and MD) are not registered yet. Run their
 `*App()` functions instead.
 

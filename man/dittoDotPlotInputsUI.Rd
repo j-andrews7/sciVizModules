@@ -90,10 +90,10 @@ Fraction", "Max Fraction"; default: 0.01, NA)
 
 The following parameters implementing new functionality are also available:
 \itemize{
-\item \code{size.legend.x} - Size legend x position, in paper coordinates (UI: "Size
-Legend X Position", default: 1.04); values just above 1 sit right of the plot
-\item \code{size.legend.y} - Size legend y position (UI: "Size Legend Y Position",
-default: 0.35); lower it to clear the colour bar
+\item \code{size.legend.x} - Left edge of the size legend, in paper coordinates (UI: "Size
+Legend X Position", default: 1.02); values just above 1 sit right of the plot
+\item \code{size.legend.y} - Top of the size legend (UI: "Size Legend Y Position",
+default: 0.5, just below the colour bar)
 }
 
 Hiding the legend (\code{legend.show}) hides the size legend too. The Legend,

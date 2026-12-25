@@ -117,6 +117,23 @@ reference:
   - mutationalProfileServer
   - mutationalProfileApp
 
+- title: Gene fusions
+  desc: >
+    One fusion at a time from a table of fusion calls: ProteinPaint's
+    gene-fusion view of one sample's call above the fusion's read support in
+    every sample carrying it. The ProteinPaint view is not a plotly figure: it
+    is drawn by ProteinPaint's own client, loaded from the ProteinPaint server,
+    and exports through the SVG button on its toolbar.
+  contents:
+  - fusion_text
+  - fusionView
+  - proteinpaintFusionOutput
+  - fusionReadSupport
+  - fusionViewInputsUI
+  - fusionViewOutputUI
+  - fusionViewServer
+  - fusionViewApp
+
 - title: Survival analysis
   desc: Kaplan-Meier curves with confidence bands, censor marks and risk table.
   contents:
@@ -325,6 +342,7 @@ reference:
   - example_cn_segment
   - example_methylation
   - example_enrichment
+  - example_fusions
   - example_gsea
   - example_gwas
   - example_pca

@@ -1013,7 +1013,7 @@ methylationTrack <- function(cohort, gene = NULL, region = NULL, probes = NULL, 
         plot_bgcolor = "#FFFFFF",
         coloraxis = list(colorbar = list(len = 0.32, y = 1, yanchor = "top", thickness = 12)),
         coloraxis2 = list(cmin = 1, cmax = 2, showscale = FALSE),
-        legend = list(y = 0.64, yanchor = "top", tracegroupgap = 8),
+        legend = list(y = 0.64, yanchor = "top"),
         hovermode = "closest",
         margin = list(l = 40, r = 40, t = 40, b = 20)
     )))

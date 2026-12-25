@@ -323,7 +323,9 @@ get_default_reduction <- function(object) {
 #' so both belong in its `extra`.
 #'
 #' @param input The module's input.
-#' @param plot_source The event source from [VizModules::setup_manual_edits()].
+#' @param plot_source The module's plotly event source.
+#' @param drawn The `drawn` entry of the store from [VizModules::setup_manual_edits()],
+#'   `TRUE` once the figure is drawn. plotly warns about an event read before that.
 #' @param params The reactive-defaults store, or `NULL`.
 #' @param redrawn A function reading whatever regroups the module's traces.
 #' @return A list of `highlights`, the debounced Points to Highlight text (free
@@ -334,16 +336,24 @@ get_default_reduction <- function(object) {
 #' @author Jared Andrews
 #' @rdname INTERNAL_ditto_annotation_state
 #' @keywords internal
-.ditto_annotation_state <- function(input, plot_source, params, redrawn) {
+.ditto_annotation_state <- function(input, plot_source, drawn, params, redrawn) {
     selected <- reactiveVal()
-    observeEvent(event_data("plotly_selected", source = plot_source), {
+    observeEvent(if (drawn()) event_data("plotly_selected", source = plot_source), {
         req(nz_value(input$annotate.by))
         picked <- rbind(selected(), event_data("plotly_selected", source = plot_source))
         picked <- picked[!duplicated(picked), ]
         selected(if (nrow(picked) > 0) picked)
     })
     observeEvent(input$annotation.clear, selected(NULL))
-    observeEvent(redrawn(), selected(NULL), ignoreInit = TRUE, priority = 1000)
+    # Compared by value: a table that reports the same rows again keeps the selection.
+    last <- NULL
+    observeEvent(redrawn(), {
+        now <- redrawn()
+        if (!identical(now, last)) {
+            last <<- now
+            selected(NULL)
+        }
+    }, priority = 1000)
     list(highlights = .sci_debounced_input(input, "highlight.points", params), selected = selected)
 }
 

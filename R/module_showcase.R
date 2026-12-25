@@ -38,6 +38,7 @@
         example_biomarkers = bundled("example_biomarkers"),
         example_plate = bundled("example_plate"),
         example_sbs96 = bundled("example_sbs96"),
+        example_fusions = bundled("example_fusions"),
         example_sce = bundled("example_sce"),
         example_cn_segment = bundled("example_cn_segment"),
         example_methylation = bundled("example_methylation"),
@@ -93,15 +94,18 @@
 
 #' Packages among those given that are not installed
 #'
+#' Looks for them without loading them, so an app or the gallery does not wait
+#' for every package its modules might use.
+#'
 #' @param pkgs Package names.
-#' @return The ones [requireNamespace()] cannot load.
+#' @return The ones that are not installed.
 #'
 #' @author Jared Andrews
 #' @rdname INTERNAL_sci_missing_packages
 #' @keywords internal
 .sci_missing_packages <- function(pkgs) {
     pkgs <- unique(as.character(pkgs))
-    pkgs[!vapply(pkgs, requireNamespace, logical(1), quietly = TRUE)]
+    pkgs[!vapply(pkgs, function(pkg) nzchar(system.file(package = pkg)), logical(1))]
 }
 
 
@@ -425,6 +429,13 @@
             "example_sbs96", "df",
             figure_builder = TRUE
         ),
+        # Not in the Figure Builder: the ProteinPaint view is a widget, not plotly.
+        fusion = entry(
+            "fusionView", "Gene Fusion View", "Fusions", "Mutations",
+            "TPM3::NTRK1 in ProteinPaint's gene-fusion view, with its junction and spanning reads in every sample.",
+            "example_fusions", "df",
+            defaults = list(fusion = "TPM3::NTRK1", count.cols = c("junction_reads", "spanning_frags"))
+        ),
 
         # ---- Clinical ------------------------------------------------------
         survival = entry(
@@ -544,13 +555,13 @@
 }
 
 
-#' Layer a caller's defaults over a module's showcase defaults
+#' Layer a caller's defaults over a module's own
 #'
-#' A key the caller sets replaces the showcase value whole, rather than being
+#' A key the caller sets replaces the module's value whole, rather than being
 #' merged into it as [utils::modifyList()] would merge a nested list (an
 #' annotation-track list, say).
 #'
-#' @param base The showcase defaults.
+#' @param base The module's defaults, e.g. those of its showcase entry.
 #' @param over The caller's defaults, or `NULL`.
 #' @return The combined list, or `NULL` when both are empty.
 #'

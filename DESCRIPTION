@@ -26,13 +26,14 @@ License: MIT + file LICENSE
 Depends:
     R (>= 4.6.0),
     shiny,
-    VizModules (>= 0.6.0)
+    VizModules (>= 0.7.0)
 Imports:
     colourpicker,
     dittoSeq,
     DT,
     GenomicRanges,
     ggplot2,
+    htmlwidgets,
     IRanges,
     jsonlite,
     methods,

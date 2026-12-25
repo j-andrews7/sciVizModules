@@ -75,7 +75,8 @@ maPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = c("Trajectory
             # Handle potential NA values in significance column
             dat[[sig_col]][is.na(dat[[sig_col]])] <- 1
 
-            dat$group <- "n.s."
+            # A filter can leave no rows, which a single value could not fill.
+            dat$group <- rep("n.s.", nrow(dat))
             # Fold change threshold logic - compare directly to fc.thresh since logFC is already log2 scale
             dat$group[dat[[sig_col]] < sig_thresh & dat[[y_col]] > fc_thresh] <- "Up"
             dat$group[dat[[sig_col]] < sig_thresh & dat[[y_col]] < -fc_thresh] <- "Down"

@@ -25,7 +25,7 @@ and physical sciences. Each module wraps a plotting function with scientifically
 meaningful defaults, axis conventions, and annotation layers, while preserving
 the interactivity-first philosophy of the parent package.
 
-Every module follows the same three-function contract:
+Every module follows the same three-function design:
 
 - `*InputsUI(id, data, ...)` — the interactive controls.
 - `*OutputUI(id)` — the (Plotly) plot output.

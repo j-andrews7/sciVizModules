@@ -145,8 +145,9 @@ deHeatmapInputsUI <- function(id, data, defaults = NULL, title = "DE Heatmap Set
 #' if (requireNamespace("InteractiveComplexHeatmap", quietly = TRUE)) {
 #'     deHeatmapOutputUI("de")
 #' }
+#' @importFrom VizModules ComplexHeatmap_HeatmapOutputUI
 #' @export
 #' @author Jared Andrews
 deHeatmapOutputUI <- function(id, resizable = TRUE, ...) {
-    .heatmap_wrapper_output_ui(id, resizable = resizable, ...)
+    ComplexHeatmap_HeatmapOutputUI(id, resizable = resizable, ...)
 }

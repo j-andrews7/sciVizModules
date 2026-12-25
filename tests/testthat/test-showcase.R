@@ -98,7 +98,9 @@ test_that("every menu has a module, and the gallery groups have no strays", {
     "x.by", "y.by", "x.data", "y.data", "color.by", "size.by", "fill.by", "group.by", "annotate.by",
     "split.by", "time", "status", "covariates", "response", "predictors", "clinical.tracks", "var",
     "vars", "sample.by", "trajectory.group.by", "dh.genes", "dh.order.by", "annot.by", "color.var",
-    "x.var", "y.var", "fill", "sub_rect", "column_split_cols", "anno.left", "anno.right", "filter.col"
+    "x.var", "y.var", "fill", "sub_rect", "column_split_cols", "anno.left", "anno.right", "filter.col",
+    "fusion.col", "sample.col", "text.col", "gene5.col", "isoform5.col", "breakpoint5.col", "gene3.col",
+    "isoform3.col", "breakpoint3.col", "count.cols"
 )
 
 # The names a dataset's column-valued defaults may take.
@@ -161,6 +163,8 @@ test_that("the highlighted genes, variants and residues exist", {
 
     residues <- as.integer(split_values(showcase$structure$defaults$highlight.residues))
     expect_true(all(residues %in% .sci_example_dataset("example_structure")$residues$residue))
+
+    expect_true(showcase$fusion$defaults$fusion %in% .sci_example_dataset("example_fusions")$fusion)
 
     skip_if_not_installed("maftools")
     expect_true(showcase$lollipop$defaults$gene %in% .sci_example_dataset("tcga_laml")$Hugo_Symbol)

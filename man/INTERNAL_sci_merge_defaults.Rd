@@ -2,12 +2,12 @@
 % Please edit documentation in R/module_showcase.R
 \name{.sci_merge_defaults}
 \alias{.sci_merge_defaults}
-\title{Layer a caller's defaults over a module's showcase defaults}
+\title{Layer a caller's defaults over a module's own}
 \usage{
 .sci_merge_defaults(base, over)
 }
 \arguments{
-\item{base}{The showcase defaults.}
+\item{base}{The module's defaults, e.g. those of its showcase entry.}
 
 \item{over}{The caller's defaults, or \code{NULL}.}
 }
@@ -15,7 +15,7 @@
 The combined list, or \code{NULL} when both are empty.
 }
 \description{
-A key the caller sets replaces the showcase value whole, rather than being
+A key the caller sets replaces the module's value whole, rather than being
 merged into it as \code{\link[utils:modifyList]{utils::modifyList()}} would merge a nested list (an
 annotation-track list, say).
 }

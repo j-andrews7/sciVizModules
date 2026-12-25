@@ -73,7 +73,8 @@ volcanoPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = c("Traje
             # Handle potential NA values in p-value column
             dat[[y_col]][is.na(dat[[y_col]])] <- 1
 
-            dat$group <- "n.s."
+            # A filter can leave no rows, which a single value could not fill.
+            dat$group <- rep("n.s.", nrow(dat))
             # Fold change threshold logic - compare directly to fc.thresh since log2FoldChange is already log2 scale
             # Using abs() comparison handles both up/down in one check, then assign direction
             dat$group[dat[[y_col]] < sig_thresh & dat[[x_col]] > fc_thresh] <- "Up"

@@ -22,6 +22,12 @@ test_that(".dose_response_defaults falls back to numeric columns by position", {
     expect_identical(d$y.by, "y")
 })
 
+test_that("a caller's models replace the drc curve rather than being merged into it", {
+    data(dose_response, package = "sciVizModules")
+    mine <- list(model1 = list(model_type = "lm", formula = "y ~ x"))
+    expect_identical(.dose_response_defaults(dose_response, list(custom.models = mine))$custom.models, mine)
+})
+
 test_that(".dose_response_defaults lets user defaults win", {
     data(dose_response, package = "sciVizModules")
     d <- .dose_response_defaults(

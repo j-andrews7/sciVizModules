@@ -36,7 +36,7 @@ enrichmentDotPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NU
     # column so the DotPlot server sees the same columns the UI offered.
     enriched_data <- reactive({
         req(data())
-        .prepare_enrichment(data())$data
+        .sci_soft_errors(.prepare_enrichment(data())$data)
     })
 
     # Resolve reset defaults from an isolated snapshot so the reset button

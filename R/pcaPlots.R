@@ -62,8 +62,10 @@ pcaScreePlot <- function(pcaobj, components = NULL, show.cumulative = TRUE, show
             type = "line", x0 = pos - 1, x1 = pos - 1, xref = "x", y0 = 0, y1 = 1, yref = "paper",
             line = list(color = "#000000", dash = "dash", width = 1)
         )
+        # Beside the top of its line, as the main title sits just above the plot.
         annos[[length(annos) + 1]] <- list(
-            x = pos - 1, xref = "x", y = 1, yref = "paper", yanchor = "bottom",
+            x = pos - 1, xref = "x", y = 1, yref = "paper", yanchor = "top",
+            xanchor = if (pos > length(components) / 2) "right" else "left",
             text = if (identical(lab, "Elbow")) paste0("Elbow (", comps[marks[[lab]]], ")") else lab,
             showarrow = FALSE
         )
@@ -72,7 +74,7 @@ pcaScreePlot <- function(pcaobj, components = NULL, show.cumulative = TRUE, show
     fig <- layout(fig,
         title = list(text = main %||% ""),
         xaxis = list(title = list(text = "Principal component"), type = "category"),
-        yaxis = list(title = list(text = "Explained variance (%)"), range = c(0, 105)),
+        yaxis = list(title = list(text = "Explained variance (%)"), range = c(0, if (length(annos)) 112 else 105)),
         shapes = shapes, annotations = annos
     )
     attr(fig, "table") <- tab

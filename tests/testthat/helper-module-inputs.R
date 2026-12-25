@@ -4,8 +4,8 @@ test_axes_inputs <- function() {
     list(
         axis.showline = TRUE, axis.mirror = TRUE, axis.linecolor = "#000000", axis.linewidth = 1,
         axis.ticks = "outside", axis.ticklen = 5, axis.tickwidth = 1, axis.tickcolor = "#000000",
-        axis.tickangle.x = 0, axis.tickangle.y = 0, axis.tickfont.size = 12,
-        axis.tickfont.color = "#000000", axis.tickfont.family = "Arial",
+        axis.tickangle.x = 0, axis.tickangle.y = 0, axis.tickfont.size.x = 12, axis.tickfont.size.y = 12,
+        axis.tickfont.color.x = "#000000", axis.tickfont.color.y = "#000000", axis.tickfont.family = "Arial",
         axis.title.font.size = 14, axis.title.font.color = "#000000", axis.title.font.family = "Arial",
         show.grid.x = FALSE, show.grid.y = FALSE, grid.color = "#EEEEEE"
     )

@@ -54,10 +54,10 @@
 #' @section Parameters controlling additional functionality:
 #' The following parameters implementing new functionality are also available:
 #'
-#' - `size.legend.x` - Size legend x position, in paper coordinates (UI: "Size
-#'   Legend X Position", default: 1.04); values just above 1 sit right of the plot
-#' - `size.legend.y` - Size legend y position (UI: "Size Legend Y Position",
-#'   default: 0.35); lower it to clear the colour bar
+#' - `size.legend.x` - Left edge of the size legend, in paper coordinates (UI: "Size
+#'   Legend X Position", default: 1.02); values just above 1 sit right of the plot
+#' - `size.legend.y` - Top of the size legend (UI: "Size Legend Y Position",
+#'   default: 0.5, just below the colour bar)
 #'
 #' Hiding the legend (`legend.show`) hides the size legend too. The Legend,
 #' Axes, Lines and Plotly tabs carry the shared VizModules inputs (see
@@ -146,12 +146,12 @@ dittoDotPlotInputsUI <- function(id, data, defaults = NULL, title = "dittoDotPlo
             .sci_tip(numericInput(ns("size.legend.x"), "Size Legend X Position",
                 value = d$size.legend.x, step = 0.02
             ), paste(
-                "Horizontal position (paper coordinates) of the dot-size legend. Values just above 1 sit",
+                "Left edge (paper coordinates) of the dot-size legend. Values just above 1 sit",
                 "to the right of the plot; lower it to pull the legend inward on narrow plots."
             )),
             .sci_tip(numericInput(ns("size.legend.y"), "Size Legend Y Position",
                 value = d$size.legend.y, step = 0.05
-            ), "Vertical position (paper coordinates) of the dot-size legend. Lower it to clear the colour bar."),
+            ), "Top (paper coordinates) of the dot-size legend. Lower it to clear the colour bar."),
             uniform_legend_inputs_ui(ns, defaults)
         ),
         "Lines" = uniform_lines_inputs_ui(ns, defaults)
@@ -223,8 +223,8 @@ dittoDotPlotOutputUI <- function(id, resizable = TRUE) {
         size = 6,
         min.percent = 0.01,
         max.percent = NA,
-        size.legend.x = 1.04,
-        size.legend.y = 0.35
+        size.legend.x = 1.02,
+        size.legend.y = 0.5
     )
     lapply(stats::setNames(names(base), names(base)), function(k) get_default(defaults, k, base[[k]]))
 }
@@ -275,7 +275,7 @@ dittoDotPlotOutputUI <- function(id, resizable = TRUE) {
 #' Keep the dot plot's colour bar in the upper half of the legend area
 #'
 #' `ggplotly()` gives the colour bar the full plot height, where the size
-#' legend (default `size.legend.y` 0.35) would overlap it.
+#' legend (default `size.legend.y` 0.5) would overlap it.
 #'
 #' @param fig The `ggplotly()` figure.
 #' @return The figure with its colour bar anchored at the top, half the height.

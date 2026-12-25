@@ -15,7 +15,8 @@
   reset,
   validate,
   setup = NULL,
-  style = NULL
+  style = NULL,
+  returns = NULL
 )
 }
 \arguments{
@@ -43,9 +44,12 @@ stores the build and reset functions need.}
 figure, run on the cached figure before the shared styling. It is not
 cached, so what it sets (a \code{layout.coloraxis}, say) changes without a redraw;
 it should write to the layout only, or the change is not a layout-only update.}
+
+\item{returns}{Optional \verb{function(state, source)} returning the server's value,
+for a module that returns more than its source-data reactive (\code{source}).}
 }
 \value{
-The source-data reactive.
+The source-data reactive, or what \code{returns} gives.
 }
 \description{
 The PCAtools scree, loadings, pairs and correlation modules and the AlphaFold

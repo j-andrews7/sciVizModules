@@ -128,7 +128,7 @@
         facet.ncol = 1,
         palette.colours = .sbs_colors,
         axis.tickangle.x = -90,
-        axis.tickfont.size = 7
+        axis.tickfont.size.x = 7
     )
     base[names(defaults %||% list())] <- defaults
     base

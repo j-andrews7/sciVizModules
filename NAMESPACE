@@ -70,6 +70,13 @@ export(forestPlotApp)
 export(forestPlotInputsUI)
 export(forestPlotOutputUI)
 export(forestPlotServer)
+export(fusionReadSupport)
+export(fusionView)
+export(fusionViewApp)
+export(fusionViewInputsUI)
+export(fusionViewOutputUI)
+export(fusionViewServer)
+export(fusion_text)
 export(goFanPlot)
 export(goFanPlotApp)
 export(goFanPlotInputsUI)
@@ -161,10 +168,12 @@ export(plateHeatmapApp)
 export(plateHeatmapInputsUI)
 export(plateHeatmapOutputUI)
 export(plateHeatmapServer)
+export(proteinpaintFusionOutput)
 export(read_alphafold)
 export(read_mageck)
 export(read_structure)
 export(read_xvg)
+export(renderProteinpaintFusion)
 export(rocCurve)
 export(rocCurveApp)
 export(rocCurveInputsUI)
@@ -306,6 +315,12 @@ importFrom(ggplot2,
   vars,
   xlab,
   ylab
+)
+importFrom(htmlwidgets,
+  createWidget,
+  shinyRenderWidget,
+  shinyWidgetOutput,
+  sizingPolicy
 )
 importFrom(jsonlite,fromJSON)
 importFrom(methods,

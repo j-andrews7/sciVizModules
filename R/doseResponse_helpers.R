@@ -80,8 +80,8 @@ NULL
         custom.model.enable = TRUE
     )
 
-    # User-supplied defaults win.
-    utils::modifyList(base, defaults)
+    # User-supplied defaults win, and `custom.models` is replaced as a whole.
+    .sci_merge_defaults(base, defaults)
 }
 
 #' Register the **drc** dose-response model backend

@@ -125,8 +125,9 @@ dittoHeatmapInputsUI <- function(id, data, defaults = NULL, title = "dittoHeatma
 #' if (requireNamespace("InteractiveComplexHeatmap", quietly = TRUE)) {
 #'     dittoHeatmapOutputUI("heatmap")
 #' }
+#' @importFrom VizModules ComplexHeatmap_HeatmapOutputUI
 #' @export
 #' @author Jared Andrews
 dittoHeatmapOutputUI <- function(id, resizable = TRUE, ...) {
-    .heatmap_wrapper_output_ui(id, resizable = resizable, ...)
+    ComplexHeatmap_HeatmapOutputUI(id, resizable = resizable, ...)
 }

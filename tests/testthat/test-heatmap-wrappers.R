@@ -146,7 +146,7 @@ test_that("the heatmap wrappers drive the wrapped module's matrix", {
             matrix.cols = colnames(example_sce), rowname.col = "gene", column_key = "cell")
         pd <- session$returned()$plot_data
         # The column order reaches the base through the reactive matrix.cols default.
-        expect_identical(colnames(pd), .ditto_heatmap_order(example_sce, "celltype"))
+        expect_identical(colnames(pd), c("row", .ditto_heatmap_order(example_sce, "celltype")))
         expect_identical(rownames(pd), genes)
         session$setInputs(dh.genes = genes[1:3])
         expect_identical(nrow(session$returned()$plot_data), 3L)
@@ -157,7 +157,7 @@ test_that("the heatmap wrappers drive the wrapped module's matrix", {
         session$setInputs(auto.update = TRUE, sd.assay = "counts", sd.transform = "log2cpm", sd.ntop = 500,
             sd.method = "euclidean", sd.order = "data", rowname.col = "sample")
         pd <- session$returned()$plot_data
-        expect_identical(colnames(pd), colnames(airway))
+        expect_identical(colnames(pd), c("row", colnames(airway)))
         expect_identical(rownames(pd), colnames(airway))
     })
 
@@ -173,6 +173,6 @@ test_that("the heatmap wrappers drive the wrapped module's matrix", {
         # Cut-offs nothing passes stop the build with a message, not the session.
         session$setInputs(de.padj.cutoff = 1e-300)
         expect_error(session$returned(), "loosen")
-        expect_match(as.character(output$wrapper.status$html), "loosen")
+        expect_match(output$HeatmapMessage, "loosen")
     })
 })

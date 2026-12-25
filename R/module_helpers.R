@@ -13,6 +13,31 @@
 }
 
 
+#' Turn a preparation error into a validation message
+#'
+#' The VizModules servers read their `data` in observers, where an error ends the
+#' session. A [shiny::validate()] failure there does nothing, and the plot shows
+#' its message. So a wrapper prepares the data it hands to one of them in here.
+#' Pauses from [shiny::req()] pass through untouched.
+#'
+#' @param expr The expression to evaluate.
+#' @return The value of `expr`.
+#'
+#' @import shiny
+#' @author Jared Andrews
+#' @rdname INTERNAL_sci_soft_errors
+#' @keywords internal
+.sci_soft_errors <- function(expr) {
+    tryCatch(
+        expr,
+        error = function(e) {
+            if (inherits(e, "shiny.silent.error")) stop(e)
+            validate(need(FALSE, conditionMessage(e)))
+        }
+    )
+}
+
+
 #' Shared input layout for the native plot modules
 #'
 #' @param ns The module's namespace function.
@@ -198,7 +223,9 @@
 #'   figure, run on the cached figure before the shared styling. It is not
 #'   cached, so what it sets (a `layout.coloraxis`, say) changes without a redraw;
 #'   it should write to the layout only, or the change is not a layout-only update.
-#' @return The source-data reactive.
+#' @param returns Optional `function(state, source)` returning the server's value,
+#'   for a module that returns more than its source-data reactive (`source`).
+#' @return The source-data reactive, or what `returns` gives.
 #'
 #' @import shiny
 #' @import plotly
@@ -206,7 +233,7 @@
 #' @rdname INTERNAL_sci_plot_server
 #' @keywords internal
 .sci_plot_server <- function(id, data, hide.inputs, hide.tabs, defaults, name, build, reset, validate,
-                             setup = NULL, style = NULL) {
+                             setup = NULL, style = NULL, returns = NULL) {
     stopifnot(is.reactive(data))
 
     moduleServer(id, function(input, output, session) {
@@ -268,7 +295,7 @@
             filename_base = paste0(name, "_source")
         )
 
-        plot_source_reactive
+        if (is.function(returns)) returns(state, plot_source_reactive) else plot_source_reactive
     })
 }
 

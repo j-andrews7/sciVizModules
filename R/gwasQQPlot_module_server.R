@@ -41,7 +41,7 @@ gwasQQPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = c("Trajec
             isolate_fn <- setup_auto_update_logic(input)
             p <- isolate_fn(input$p.col)
             req(nz_value(p))
-            .gwas_qq_frame(df, p, blank_to_null(isolate_fn(input$snp.col)))
+            .sci_soft_errors(.gwas_qq_frame(df, p, blank_to_null(isolate_fn(input$snp.col))))
         })
 
         plotted <- reactive({

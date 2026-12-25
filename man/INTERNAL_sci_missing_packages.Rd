@@ -10,10 +10,11 @@
 \item{pkgs}{Package names.}
 }
 \value{
-The ones \code{\link[=requireNamespace]{requireNamespace()}} cannot load.
+The ones that are not installed.
 }
 \description{
-Packages among those given that are not installed
+Looks for them without loading them, so an app or the gallery does not wait
+for every package its modules might use.
 }
 \author{
 Jared Andrews

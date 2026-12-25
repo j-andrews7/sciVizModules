@@ -4,12 +4,15 @@
 \alias{.ditto_annotation_state}
 \title{What a dittoSeq module's Annotations tab labels}
 \usage{
-.ditto_annotation_state(input, plot_source, params, redrawn)
+.ditto_annotation_state(input, plot_source, drawn, params, redrawn)
 }
 \arguments{
 \item{input}{The module's input.}
 
-\item{plot_source}{The event source from \code{\link[VizModules:setup_manual_edits]{VizModules::setup_manual_edits()}}.}
+\item{plot_source}{The module's plotly event source.}
+
+\item{drawn}{The \code{drawn} entry of the store from \code{\link[VizModules:setup_manual_edits]{VizModules::setup_manual_edits()}},
+\code{TRUE} once the figure is drawn. plotly warns about an event read before that.}
 
 \item{params}{The reactive-defaults store, or \code{NULL}.}
 

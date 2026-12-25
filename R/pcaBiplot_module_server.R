@@ -35,7 +35,7 @@ pcaBiplotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, defa
     pca_data <- reactive({
         p <- data()
         req(p)
-        .assert_pca(p)
+        .sci_soft_errors(.assert_pca(p))
     })
 
     bi_defaults <- .pca_biplot_defaults(tryCatch(isolate(data()), error = function(e) NULL), defaults)

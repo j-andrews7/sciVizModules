@@ -32,7 +32,7 @@
 #'   palette (`palette.colours`)
 #' - `group.by` - `""`
 #' - `facet.by` - `"sample"`, with `facet.scale = "free_y"` and `facet.ncol = 1`
-#' - `axis.tickangle.x` - -90, with `axis.tickfont.size` 7
+#' - `axis.tickangle.x` - -90, with `axis.tickfont.size.x` 7
 #' - All other [VizModules::plotthis_BarPlotInputsUI()] parameters
 #'
 #' @param id The ID for the Shiny module.

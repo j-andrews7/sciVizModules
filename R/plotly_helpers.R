@@ -28,6 +28,9 @@
 #' one panel only. A faceted figure takes its panel borders from its ggplot
 #' theme instead.
 #'
+#' A legend made up of titled sections (`legendgrouptitle`) keeps a gap between
+#' them.
+#'
 #' @import plotly
 #' @author Jacob Martin, Jared Andrews
 #' @rdname INTERNAL_sci_finalize_plotly
@@ -36,8 +39,8 @@
     fixed <- attr(fig, "fixed.axes")
     fig <- apply_uniform_styling(
         fig, input, isolate_fn,
-        facet.by = isTRUE(faceted), title_y = 0.95,
-        ggplot.axis.styling = FALSE, legend.position = c(1.02, "left")
+        facet.by = isTRUE(faceted), ggplot.axis.styling = FALSE,
+        legend.position = c(1.02, "left")
     )
 
     # The figure is built by now, so these direct writes are not undone by the
@@ -49,6 +52,14 @@
             linecolor = isolate_fn(input$axis.linecolor),
             linewidth = isolate_fn(input$axis.linewidth)
         )
+    }
+    # The Legend tab closes the gap between legend groups, since ggplotly() puts
+    # each entry in one of its own. A legend made up of titled sections needs it.
+    entries <- Filter(function(tr) isTRUE(tr$showlegend), fig$x$data)
+    group <- vapply(entries, function(tr) as.character(tr$legendgroup %||% NA)[1], character(1))
+    titled <- vapply(entries, function(tr) !is.null(tr$legendgrouptitle), logical(1))
+    if (length(entries) && all(group %in% group[titled])) {
+        fig$x$layout$legend$tracegroupgap <- 8
     }
     for (ax in names(fixed)) {
         fig$x$layout[[ax]] <- utils::modifyList(fig$x$layout[[ax]] %||% list(), fixed[[ax]])

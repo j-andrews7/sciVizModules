@@ -94,6 +94,7 @@ survivalCurveServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, 
             time_col <- isolate_fn(input$time)
             status_col <- isolate_fn(input$status)
             req(time_col, status_col, time_col %in% names(df), status_col %in% names(df))
+            group_col <- blank_to_null(isolate_fn(input$group.by))
 
             fun <- isolate_fn(input$fun)
             break.time.by <- isolate_fn(input$break.time.by)
@@ -103,14 +104,16 @@ survivalCurveServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, 
             pairwise <- isTRUE(isolate_fn(input$pairwise))
             # Read only while the comparisons are on, so their controls do not
             # redraw a plot that shows none.
-            pairs <- if (pairwise) parse_pair_strings(isolate_fn(input$stat.pairs))
+            pairs <- if (pairwise && !is.null(group_col)) {
+                parse_pair_strings(isolate_fn(input$stat.pairs), levels = .surv_levels(df[[group_col]]))
+            }
             p.adjust.method <- if (pairwise) isolate_fn(input$stat.p.adjust)
 
             fig <- survivalCurve(
                 data = df,
                 time = time_col,
                 status = status_col,
-                group.by = blank_to_null(isolate_fn(input$group.by)),
+                group.by = group_col,
                 conf.int = !isFALSE(isolate_fn(input$conf.int)),
                 conf.level = isolate_fn(input$conf.level),
                 conf.type = conf.type,
