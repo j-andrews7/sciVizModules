@@ -39,6 +39,18 @@ jobs:
           http-user-agent: ${{ matrix.config.http-user-agent }}
           use-public-rspm: true
 
+      # R resolves to the Bioconductor release that was current when it came out, so an R
+      # that spans two of them (4.6: 3.23 and 3.24) keeps installing the older one, whose
+      # packages can stop compiling against current CRAN ones. Ask for the current one.
+      - name: Use the current Bioconductor version
+        env:
+          FIELD: ${{ matrix.config.r == 'devel' && 'devel_version' || 'release_version' }}
+        run: |
+          version=$(curl -fsSL https://bioconductor.org/config.yaml | sed -nE "s/^$FIELD: \"([0-9.]+)\".*/\1/p")
+          test -n "$version"
+          echo "R_BIOC_VERSION=$version" >> "$GITHUB_ENV"
+        shell: bash
+
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           extra-packages: any::rcmdcheck
