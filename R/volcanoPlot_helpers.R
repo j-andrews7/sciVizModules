@@ -20,7 +20,7 @@
     if (is.null(defaults)) defaults <- list()
 
     lfc_names <- c("log2FoldChange", "LFC", "logFC")
-    p_names <- c("padj", "pval", "adj.p", "svalue", "FDR", "p")
+    p_names <- c("padj", "adj.P.Val", "pval", "adj.p", "svalue", "FDR", "p")
 
     if (!"x.by" %in% names(defaults)) {
         found_lfc <- .detect_column(data, lfc_names)
@@ -36,7 +36,7 @@
         if (!is.null(found_p)) {
             defaults$y.by <- found_p
         } else {
-            stop("Could not find a significance column (e.g. 'padj', 'adj.p', 'FDR'). Please specify one in defaults$y.by.")
+            stop("Could not find a significance column (e.g. 'padj', 'adj.P.Val', 'FDR'). Please specify one in defaults$y.by.")
         }
     }
 

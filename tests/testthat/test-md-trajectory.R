@@ -59,6 +59,24 @@ test_that("the plot draws a line per group, smooths, and panels by metric", {
     expect_error(mdTrajectoryMetrics(ex$rmsf, x = "nope"), "not in the data")
 })
 
+test_that("a series missing from the first panel still gets one legend entry", {
+    df <- data.frame(
+        x = rep(1:20, 4), value = seq_len(80),
+        series = rep(c("a", "b", "b", "c"), each = 20),
+        metric = rep(c("first", "first", "second", "second"), each = 20)
+    )
+    legend_of <- function(...) {
+        built <- plotly::plotly_build(mdTrajectoryMetrics(df, ...))
+        shown <- vapply(built$x$data, function(t) isTRUE(t$showlegend), logical(1))
+        vapply(built$x$data[shown], function(t) t$name, character(1))
+    }
+    expect_identical(legend_of(facet = "metric"), c("a", "b", "c"))
+    expect_identical(legend_of(facet = "metric", smooth.window = 3), c("a", "b", "c"))
+    expect_identical(legend_of(facet = "metric", smooth.window = 3, show.raw = FALSE), c("a", "b", "c"))
+    expect_identical(legend_of(), c("a", "b", "c"))
+    expect_identical(legend_of(facet = "metric", group = NULL), character(0))
+})
+
 test_that("the server builds, finishes and exports the summary", {
     ex <- .md_example()
     shiny::testServer(

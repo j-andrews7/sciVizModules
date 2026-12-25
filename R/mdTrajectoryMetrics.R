@@ -67,6 +67,9 @@ mdTrajectoryMetrics <- function(df, x = "x", y = "value", group = "series", face
     palette <- resolve_palette(groups, NULL, default_palettes()[["choices"]][["Defaults"]][["dittoColors"]], colors)
     k <- suppressWarnings(as.integer(smooth.window))
     smoothing <- !is.na(k) && k > 1
+    # A group's legend entry comes from the first panel it is drawn in, which need not be the first panel.
+    legend_panel <- match(df$.facet[match(groups, df$.group)], facets)
+    names(legend_panel) <- groups
 
     panels <- lapply(seq_along(facets), function(fi) {
         sub <- df[df$.facet == facets[fi], , drop = FALSE]
@@ -75,7 +78,7 @@ mdTrajectoryMetrics <- function(df, x = "x", y = "value", group = "series", face
             d <- sub[sub$.group == g, , drop = FALSE]
             if (nrow(d) == 0) next
             d <- d[order(d$.x), , drop = FALSE]
-            show_legend <- fi == 1 && !is.null(group)
+            show_legend <- !is.null(group) && fi == legend_panel[[g]]
             if (!smoothing || isTRUE(show.raw)) {
                 p <- add_trace(p, x = d$.x, y = d$.y, type = "scatter", mode = "lines", name = g, legendgroup = g,
                     showlegend = show_legend && !smoothing, opacity = if (smoothing) raw.opacity else 1,

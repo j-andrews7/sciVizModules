@@ -15,6 +15,15 @@ test_that(".volcano_defaults detects DESeq2 effect-size and significance columns
     expect_equal(d$fc.thresh, 0)
 })
 
+test_that("the volcano and MA defaults find each tool's adjusted p-value", {
+    data(list = c("airway_deseq2", "airway_edger", "airway_voom"), package = "sciVizModules", envir = environment())
+    tools <- list(padj = airway_deseq2, FDR = airway_edger, adj.P.Val = airway_voom)
+    for (column in names(tools)) {
+        expect_identical(.volcano_defaults(tools[[column]])$y.by, column)
+        expect_identical(.ma_defaults(tools[[column]])$sig.by, column)
+    }
+})
+
 test_that(".volcano_defaults lets user-supplied defaults take precedence", {
     data(airway_deseq2, package = "sciVizModules")
     d <- .volcano_defaults(

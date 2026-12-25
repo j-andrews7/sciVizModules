@@ -28,7 +28,7 @@
 #' The following parameters can be accessed via UI inputs and/or the `defaults` argument:
 #'
 #' - `x.by` - X-axis variable (auto-detected from effect size columns: log2FoldChange, LFC, logFC)
-#' - `y.by` - Y-axis variable (auto-detected from significance columns: padj, pval, adj.p, svalue, FDR, p)
+#' - `y.by` - Y-axis variable (auto-detected from significance columns: padj, adj.P.Val, pval, adj.p, svalue, FDR, p)
 #' - `color.by` - Coloring variable (default: "group", auto-generated from thresholds)
 #' - `y.adj.fxn` - Y adjustment function (default: "neg_log10" for -log10(p-value))
 #' - `show.others` - Show others (default: FALSE)

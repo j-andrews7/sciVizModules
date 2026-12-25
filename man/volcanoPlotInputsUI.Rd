@@ -58,7 +58,7 @@ red / blue / lightgray) and therefore fully editable and covered by Reset.
 The following parameters can be accessed via UI inputs and/or the \code{defaults} argument:
 \itemize{
 \item \code{x.by} - X-axis variable (auto-detected from effect size columns: log2FoldChange, LFC, logFC)
-\item \code{y.by} - Y-axis variable (auto-detected from significance columns: padj, pval, adj.p, svalue, FDR, p)
+\item \code{y.by} - Y-axis variable (auto-detected from significance columns: padj, adj.P.Val, pval, adj.p, svalue, FDR, p)
 \item \code{color.by} - Coloring variable (default: "group", auto-generated from thresholds)
 \item \code{y.adj.fxn} - Y adjustment function (default: "neg_log10" for -log10(p-value))
 \item \code{show.others} - Show others (default: FALSE)
