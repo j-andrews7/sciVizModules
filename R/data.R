@@ -185,12 +185,16 @@
 #' [enrichmentMap()] and [geneConceptNetwork()] need.
 #'
 #' @format A data frame, as `as.data.frame()` gives it for a
-#'   `clusterProfiler::compareCluster()` result. The columns used are:
+#'   `clusterProfiler::compareCluster()` result:
 #' \describe{
 #'   \item{Cluster}{`"Induced"` or `"Repressed"` by dexamethasone}
 #'   \item{ID, Description}{GO identifier and name}
 #'   \item{GeneRatio, BgRatio}{Genes in the term among those tested, and among
 #'     the background, as "count/total" strings}
+#'   \item{RichFactor}{Share of the term's genes that are among those tested}
+#'   \item{FoldEnrichment, oddsRatio}{GeneRatio over BgRatio, and the odds ratio
+#'     of the same two-by-two table}
+#'   \item{zScore}{Standard deviations of `Count` from its hypergeometric mean}
 #'   \item{pvalue, p.adjust, qvalue}{Raw and adjusted p-values}
 #'   \item{geneID}{The term's genes among those tested, as symbols separated by
 #'     slashes}

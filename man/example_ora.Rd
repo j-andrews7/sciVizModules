@@ -6,12 +6,16 @@
 \title{Example over-representation analysis with gene lists}
 \format{
 A data frame, as \code{as.data.frame()} gives it for a
-\code{clusterProfiler::compareCluster()} result. The columns used are:
+\code{clusterProfiler::compareCluster()} result:
 \describe{
 \item{Cluster}{\code{"Induced"} or \code{"Repressed"} by dexamethasone}
 \item{ID, Description}{GO identifier and name}
 \item{GeneRatio, BgRatio}{Genes in the term among those tested, and among
 the background, as "count/total" strings}
+\item{RichFactor}{Share of the term's genes that are among those tested}
+\item{FoldEnrichment, oddsRatio}{GeneRatio over BgRatio, and the odds ratio
+of the same two-by-two table}
+\item{zScore}{Standard deviations of \code{Count} from its hypergeometric mean}
 \item{pvalue, p.adjust, qvalue}{Raw and adjusted p-values}
 \item{geneID}{The term's genes among those tested, as symbols separated by
 slashes}
