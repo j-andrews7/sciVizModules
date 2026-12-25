@@ -38,6 +38,28 @@
 }
 
 
+#' Turn a table's factor columns into text
+#'
+#' The filter table that feeds the data-frame modules in [sciModuleGalleryApp()]
+#' and [VizModules::createModuleApp()] turns every text column into a factor,
+#' which `strsplit()` and `nzchar()` refuse. A reader that takes text apart
+#' passes its table through this first.
+#'
+#' @param df A data frame.
+#' @param cols Names of the columns to convert; those not in `df` are ignored.
+#' @return `df` with those columns as character vectors where they were factors.
+#'
+#' @author Jared Andrews
+#' @rdname INTERNAL_factors_to_text
+#' @keywords internal
+.factors_to_text <- function(df, cols = names(df)) {
+    for (col in intersect(cols, names(df))) {
+        if (is.factor(df[[col]])) df[[col]] <- as.character(df[[col]])
+    }
+    df
+}
+
+
 #' Columns fit to colour, shape or group by
 #'
 #' [VizModules::discrete_choices()] (the categorical columns

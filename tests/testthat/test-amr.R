@@ -90,6 +90,14 @@ test_that("the heatmap data hold presence or the best identity, after the filter
     all_have <- rbind(hits, transform(hits[5, ], gene = "g1"))
     expect_false("g1" %in% .amr_heatmap_data(all_have, accessory = TRUE)$matrix$gene)
 
+    # The gallery's filter table hands over factors; an annotation keeps its levels.
+    factors <- hits
+    factors[] <- lapply(hits, function(x) if (is.character(x)) factor(x) else x)
+    factors$ward <- factor(hits$ward, levels = c("y", "x"))
+    from_factors <- .amr_heatmap_data(factors)
+    expect_identical(from_factors$matrix, presence$matrix)
+    expect_identical(levels(from_factors$column_annotations$ward), c("y", "x"))
+
     expect_error(.amr_heatmap_data(hits[0, ]), "no gene hits")
     expect_error(.amr_heatmap_data(hits, min.identity = 101), "pass the filters")
     expect_error(.amr_heatmap_data(hits, min.isolates = 9), "many isolates")

@@ -334,6 +334,7 @@ Bioconductor packages appear throughout; some example data depends on `sesame`/`
 | `shiny::testServer()` cannot drive a plotly output | Expected; assert on the server's own reactives instead, or verify structurally with `plotly::plotly_build()` |
 | `test-showcase.R` fails with "No analysis vignette covers: ..." | A module was added without a place in a vignette. Add it to its field's (see "Analysis Vignettes") |
 | `test-showcase.R` fails with "No gallery showcase entry for: ..." | A module was added without its gallery entry. Add one to `.sci_module_showcase()` and open its `*App()` on it (see "Adding a Module: Gallery, App and Figure Builder") |
+| A data-frame module works in a script or a test but shows "non-character argument" or "'nzchar()' requires a character vector" in the gallery | The filter table turns every text column into a factor. Pass the table through `.factors_to_text()` (`R/input_helpers.R`) in its reader; `test-render-pipeline.R` runs each data-frame case both ways |
 | A showcase default "does nothing" | `get_default()` drops a value its control rejects and ignores a key no control reads; `test-showcase.R` reports both. Check the key against the module's `*InputsUI()` docs |
 | `Shiny server has sent a progress message ... unexpected state` in the browser console | Comes from the VizModules scatter module under Shiny 1.14 and shows in its standalone apps too; not caused by the gallery |
 

@@ -101,7 +101,7 @@
     miss <- setdiff(need, names(d))
     if (length(miss)) stop("The MAF is missing column(s): ", paste(miss, collapse = ", "), ".", call. = FALSE)
 
-    for (cl in names(d)) if (is.factor(d[[cl]])) d[[cl]] <- as.character(d[[cl]])
+    d <- .factors_to_text(d)
     d <- d[!is.na(d$Tumor_Sample_Barcode) & nzchar(d$Tumor_Sample_Barcode), , drop = FALSE]
     d$nonsyn <- d$Variant_Classification %in% .maf_nonsyn
     rownames(d) <- NULL
@@ -110,7 +110,7 @@
     if (is.null(clinical)) {
         clinical <- .maf_sample_columns(d)
     } else {
-        for (cl in names(clinical)) if (is.factor(clinical[[cl]])) clinical[[cl]] <- as.character(clinical[[cl]])
+        clinical <- .factors_to_text(clinical)
         samples <- union(samples, as.character(clinical$Tumor_Sample_Barcode))
     }
     out <- list(data = d, samples = samples, clinical = clinical)

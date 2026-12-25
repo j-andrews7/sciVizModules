@@ -88,7 +88,8 @@ read_amr <- function(files, isolates = NULL) {
 .amr_table <- function(raw, file = "The table") {
     raw <- as.data.frame(raw)
     if (all(c("isolate", "gene") %in% names(raw))) {
-        return(raw)
+        # Columns describing the isolates keep their level order.
+        return(.factors_to_text(raw, c("isolate", "gene", "product", "class", "type", "method", "contig", "tool")))
     }
     nm <- make.names(names(raw))
     tool <- if (any(c("Element.symbol", "Gene.symbol") %in% nm)) {

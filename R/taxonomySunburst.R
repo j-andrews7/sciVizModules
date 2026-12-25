@@ -99,8 +99,9 @@ taxonomySunburst <- function(data, sample = NULL, type = c("sunburst", "icicle",
     if (!is.data.frame(data) || !all(needed %in% names(data))) {
         stop("The data must come from read_kraken_report().", call. = FALSE)
     }
-    sample <- if (nz_value(sample)) sample else as.character(data$sample)[1]
-    x <- data[as.character(data$sample) %in% sample, , drop = FALSE]
+    data <- .factors_to_text(data)
+    sample <- if (nz_value(sample)) sample else data$sample[1]
+    x <- data[data$sample %in% sample, , drop = FALSE]
     if (!nrow(x)) stop("There are no taxa to plot.", call. = FALSE)
 
     # All of the sample's reads: what was not classified, and everything under

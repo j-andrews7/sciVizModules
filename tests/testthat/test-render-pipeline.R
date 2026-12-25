@@ -344,6 +344,25 @@ test_that("a structural change redraws the plot once, and going back is cached",
     }
 })
 
+# The filter table feeding these modules in the gallery and in createModuleApp()
+# turns every text column into a factor.
+test_that("a data-frame module draws the same figure from the filter table's factors", {
+    cases <- Filter(function(case) is.data.frame(case$data), .pipeline_cases())
+    expect_gt(length(cases), 5)
+    for (nm in names(cases)) {
+        case <- cases[[nm]]
+        case$data[] <- lapply(case$data, function(x) if (is.factor(x)) as.character(x) else x)
+        if (!any(vapply(case$data, is.character, logical(1)))) next
+        figures <- lapply(c(text = FALSE, factors = TRUE), function(as_factors) {
+            if (as_factors) case$data[] <- lapply(case$data, function(x) if (is.character(x)) factor(x) else x)
+            fig <- NULL
+            .with_pipeline(case, fig <<- plotly::plotly_build(styled()))
+            fig$x$data
+        })
+        expect_equal(figures$factors, figures$text, info = nm)
+    }
+})
+
 test_that("every reactive a draw step reads redraws it", {
     cases <- .pipeline_cases()
     for (nm in names(cases)) {

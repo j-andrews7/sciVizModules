@@ -125,7 +125,8 @@ read_kraken_report <- function(files, sample.names = NULL) {
 #' @keywords internal
 .kraken_counts <- function(x) {
     if (!nrow(x)) stop("There are no taxa to plot.", call. = FALSE)
-    samples <- unique(as.character(x$sample))
+    x <- .factors_to_text(x)
+    samples <- unique(x$sample)
     taxa <- x[!duplicated(x$taxid), , drop = FALSE]
     counts <- matrix(0, nrow(taxa), length(samples), dimnames = list(taxa$taxid, samples))
     counts[cbind(match(x$taxid, taxa$taxid), match(x$sample, samples))] <- x$taxon_reads

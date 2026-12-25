@@ -62,6 +62,10 @@ test_that("direct reads become the feature table, so no read counts twice", {
     expect_equal(phylum["Bacillota", "One"], 50)
     expect_equal(phylum["Bacteroidota", "One"], 27)
     expect_equal(phylum["Unclassified", "One"], 23)
+
+    # The filter table hands its text over as factors.
+    x[] <- lapply(x, function(v) if (is.character(v)) factor(v) else v)
+    expect_identical(.mb_input(x), mb)
 })
 
 test_that("the bundled reports add up", {
