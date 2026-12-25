@@ -100,28 +100,28 @@ data(example_pca)
 pcaScreePlotInputsUI("scree", example_pca)
 #> <h3>Scree Plot Settings</h3>
 #> <div class="tabbable vizmodules-input-tabs">
-#>   <ul class="nav nav-tabs shiny-tab-input" id="scree-pcaScreePlotTabsetPanel" data-tabsetid="8411">
+#>   <ul class="nav nav-tabs shiny-tab-input" id="scree-pcaScreePlotTabsetPanel" data-tabsetid="7952">
 #>     <li class="active">
-#>       <a href="#tab-8411-1" data-toggle="tab" data-bs-toggle="tab" data-value="Data">Data</a>
+#>       <a href="#tab-7952-1" data-toggle="tab" data-bs-toggle="tab" data-value="Data">Data</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-8411-2" data-toggle="tab" data-bs-toggle="tab" data-value="Aesthetics">Aesthetics</a>
+#>       <a href="#tab-7952-2" data-toggle="tab" data-bs-toggle="tab" data-value="Aesthetics">Aesthetics</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-8411-3" data-toggle="tab" data-bs-toggle="tab" data-value="Legend">Legend</a>
+#>       <a href="#tab-7952-3" data-toggle="tab" data-bs-toggle="tab" data-value="Legend">Legend</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-8411-4" data-toggle="tab" data-bs-toggle="tab" data-value="Axes">Axes</a>
+#>       <a href="#tab-7952-4" data-toggle="tab" data-bs-toggle="tab" data-value="Axes">Axes</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-8411-5" data-toggle="tab" data-bs-toggle="tab" data-value="Lines">Lines</a>
+#>       <a href="#tab-7952-5" data-toggle="tab" data-bs-toggle="tab" data-value="Lines">Lines</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-8411-6" data-toggle="tab" data-bs-toggle="tab" data-value="Plotly">Plotly</a>
+#>       <a href="#tab-7952-6" data-toggle="tab" data-bs-toggle="tab" data-value="Plotly">Plotly</a>
 #>     </li>
 #>   </ul>
-#>   <div class="tab-content" data-tabsetid="8411">
-#>     <div class="tab-pane active" data-value="Data" id="tab-8411-1">
+#>   <div class="tab-content" data-tabsetid="7952">
+#>     <div class="tab-pane active" data-value="Data" id="tab-7952-1">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify9959624">
@@ -161,7 +161,7 @@ pcaScreePlotInputsUI("scree", example_pca)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Aesthetics" id="tab-8411-2">
+#>     <div class="tab-pane" data-value="Aesthetics" id="tab-7952-2">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify4500197">
@@ -179,7 +179,7 @@ pcaScreePlotInputsUI("scree", example_pca)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Legend" id="tab-8411-3">
+#>     <div class="tab-pane" data-value="Legend" id="tab-7952-3">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container sw-material-switch-input" id="tipify7576211">
@@ -223,7 +223,7 @@ pcaScreePlotInputsUI("scree", example_pca)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Axes" id="tab-8411-4">
+#>     <div class="tab-pane" data-value="Axes" id="tab-7952-4">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;">
@@ -446,7 +446,7 @@ pcaScreePlotInputsUI("scree", example_pca)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Lines" id="tab-8411-5">
+#>     <div class="tab-pane" data-value="Lines" id="tab-7952-5">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container" id="tipify1191094">
@@ -562,7 +562,7 @@ pcaScreePlotInputsUI("scree", example_pca)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Plotly" id="tab-8411-6">
+#>     <div class="tab-pane" data-value="Plotly" id="tab-7952-6">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;">

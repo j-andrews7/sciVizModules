@@ -181,31 +181,31 @@ data(example_fusions)
 fusionViewInputsUI("fusion", example_fusions)
 #> <h3>Fusion View Settings</h3>
 #> <div class="tabbable vizmodules-input-tabs">
-#>   <ul class="nav nav-tabs shiny-tab-input" id="fusion-fusionViewTabsetPanel" data-tabsetid="6320">
+#>   <ul class="nav nav-tabs shiny-tab-input" id="fusion-fusionViewTabsetPanel" data-tabsetid="1517">
 #>     <li class="active">
-#>       <a href="#tab-6320-1" data-toggle="tab" data-bs-toggle="tab" data-value="Data">Data</a>
+#>       <a href="#tab-1517-1" data-toggle="tab" data-bs-toggle="tab" data-value="Data">Data</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-6320-2" data-toggle="tab" data-bs-toggle="tab" data-value="Columns">Columns</a>
+#>       <a href="#tab-1517-2" data-toggle="tab" data-bs-toggle="tab" data-value="Columns">Columns</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-6320-3" data-toggle="tab" data-bs-toggle="tab" data-value="Aesthetics">Aesthetics</a>
+#>       <a href="#tab-1517-3" data-toggle="tab" data-bs-toggle="tab" data-value="Aesthetics">Aesthetics</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-6320-4" data-toggle="tab" data-bs-toggle="tab" data-value="Legend">Legend</a>
+#>       <a href="#tab-1517-4" data-toggle="tab" data-bs-toggle="tab" data-value="Legend">Legend</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-6320-5" data-toggle="tab" data-bs-toggle="tab" data-value="Axes">Axes</a>
+#>       <a href="#tab-1517-5" data-toggle="tab" data-bs-toggle="tab" data-value="Axes">Axes</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-6320-6" data-toggle="tab" data-bs-toggle="tab" data-value="Lines">Lines</a>
+#>       <a href="#tab-1517-6" data-toggle="tab" data-bs-toggle="tab" data-value="Lines">Lines</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-6320-7" data-toggle="tab" data-bs-toggle="tab" data-value="Plotly">Plotly</a>
+#>       <a href="#tab-1517-7" data-toggle="tab" data-bs-toggle="tab" data-value="Plotly">Plotly</a>
 #>     </li>
 #>   </ul>
-#>   <div class="tab-content" data-tabsetid="6320">
-#>     <div class="tab-pane active" data-value="Data" id="tab-6320-1">
+#>   <div class="tab-content" data-tabsetid="1517">
+#>     <div class="tab-pane active" data-value="Data" id="tab-1517-1">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify8474799">
@@ -252,7 +252,7 @@ fusionViewInputsUI("fusion", example_fusions)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Columns" id="tab-6320-2">
+#>     <div class="tab-pane" data-value="Columns" id="tab-1517-2">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify1929435">
@@ -346,7 +346,7 @@ fusionViewInputsUI("fusion", example_fusions)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Aesthetics" id="tab-6320-3">
+#>     <div class="tab-pane" data-value="Aesthetics" id="tab-1517-3">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div id="fusion-palette.selection" class="shiny-html-output"></div>
@@ -363,7 +363,7 @@ fusionViewInputsUI("fusion", example_fusions)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Legend" id="tab-6320-4">
+#>     <div class="tab-pane" data-value="Legend" id="tab-1517-4">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container sw-material-switch-input" id="tipify24925">
@@ -407,7 +407,7 @@ fusionViewInputsUI("fusion", example_fusions)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Axes" id="tab-6320-5">
+#>     <div class="tab-pane" data-value="Axes" id="tab-1517-5">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;">
@@ -630,7 +630,7 @@ fusionViewInputsUI("fusion", example_fusions)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Lines" id="tab-6320-6">
+#>     <div class="tab-pane" data-value="Lines" id="tab-1517-6">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container" id="tipify7344441">
@@ -746,7 +746,7 @@ fusionViewInputsUI("fusion", example_fusions)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Plotly" id="tab-6320-7">
+#>     <div class="tab-pane" data-value="Plotly" id="tab-1517-7">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;">

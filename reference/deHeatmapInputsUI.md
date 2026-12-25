@@ -243,28 +243,28 @@ if (requireNamespace("ComplexHeatmap", quietly = TRUE) &&
 #> </div>
 #> <h3>DE Heatmap Settings</h3>
 #> <div class="tabbable vizmodules-input-tabs">
-#>   <ul class="nav nav-tabs shiny-tab-input" id="de-HeatmapTabsetPanel" data-tabsetid="3840">
+#>   <ul class="nav nav-tabs shiny-tab-input" id="de-HeatmapTabsetPanel" data-tabsetid="8219">
 #>     <li class="active">
-#>       <a href="#tab-3840-1" data-toggle="tab" data-bs-toggle="tab" data-value="Matrix">Matrix</a>
+#>       <a href="#tab-8219-1" data-toggle="tab" data-bs-toggle="tab" data-value="Matrix">Matrix</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-3840-2" data-toggle="tab" data-bs-toggle="tab" data-value="Filter">Filter</a>
+#>       <a href="#tab-8219-2" data-toggle="tab" data-bs-toggle="tab" data-value="Filter">Filter</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-3840-3" data-toggle="tab" data-bs-toggle="tab" data-value="Colors">Colors</a>
+#>       <a href="#tab-8219-3" data-toggle="tab" data-bs-toggle="tab" data-value="Colors">Colors</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-3840-4" data-toggle="tab" data-bs-toggle="tab" data-value="Clustering">Clustering</a>
+#>       <a href="#tab-8219-4" data-toggle="tab" data-bs-toggle="tab" data-value="Clustering">Clustering</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-3840-5" data-toggle="tab" data-bs-toggle="tab" data-value="Labels">Labels</a>
+#>       <a href="#tab-8219-5" data-toggle="tab" data-bs-toggle="tab" data-value="Labels">Labels</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-3840-6" data-toggle="tab" data-bs-toggle="tab" data-value="Annotations">Annotations</a>
+#>       <a href="#tab-8219-6" data-toggle="tab" data-bs-toggle="tab" data-value="Annotations">Annotations</a>
 #>     </li>
 #>   </ul>
-#>   <div class="tab-content" data-tabsetid="3840">
-#>     <div class="tab-pane active" data-value="Matrix" id="tab-3840-1">
+#>   <div class="tab-content" data-tabsetid="8219">
+#>     <div class="tab-pane active" data-value="Matrix" id="tab-8219-1">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify287126">
@@ -309,7 +309,7 @@ if (requireNamespace("ComplexHeatmap", quietly = TRUE) &&
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Filter" id="tab-3840-2">
+#>     <div class="tab-pane" data-value="Filter" id="tab-8219-2">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container" id="tipify1743864">
@@ -327,7 +327,7 @@ if (requireNamespace("ComplexHeatmap", quietly = TRUE) &&
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Colors" id="tab-3840-3">
+#>     <div class="tab-pane" data-value="Colors" id="tab-8219-3">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify8054637">
@@ -406,7 +406,7 @@ if (requireNamespace("ComplexHeatmap", quietly = TRUE) &&
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Clustering" id="tab-3840-4">
+#>     <div class="tab-pane" data-value="Clustering" id="tab-8219-4">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container" id="tipify3874820">
@@ -554,7 +554,7 @@ if (requireNamespace("ComplexHeatmap", quietly = TRUE) &&
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Labels" id="tab-3840-5">
+#>     <div class="tab-pane" data-value="Labels" id="tab-8219-5">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container" id="tipify3177902">
@@ -662,7 +662,7 @@ if (requireNamespace("ComplexHeatmap", quietly = TRUE) &&
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Annotations" id="tab-3840-6">
+#>     <div class="tab-pane" data-value="Annotations" id="tab-8219-6">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="multi-dynamic-input shiny-input-container form-group " id="de-row_annotations" data-keys="[&quot;column&quot;,&quot;side&quot;,&quot;label_side&quot;,&quot;label_size&quot;,&quot;show_legend&quot;]" data-initial="[{&quot;fields&quot;:[{&quot;key&quot;:&quot;column&quot;,&quot;value&quot;:&quot;direction&quot;},{&quot;key&quot;:&quot;side&quot;,&quot;value&quot;:&quot;Left&quot;},{&quot;key&quot;:&quot;label_side&quot;,&quot;value&quot;:&quot;Bottom&quot;},{&quot;key&quot;:&quot;label_size&quot;,&quot;value&quot;:10},{&quot;key&quot;:&quot;show_legend&quot;,&quot;value&quot;:true}]}]" data-input-id="de-row_annotations" data-row-prefix="row annotations">

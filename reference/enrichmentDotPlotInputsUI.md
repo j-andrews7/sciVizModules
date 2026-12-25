@@ -114,31 +114,31 @@ data(example_enrichment)
 enrichmentDotPlotInputsUI("enrichmentDotPlot", example_enrichment)
 #> <h3>Enrichment DotPlot Settings</h3>
 #> <div class="tabbable vizmodules-input-tabs">
-#>   <ul class="nav nav-tabs shiny-tab-input" id="enrichmentDotPlot-DotPlotTabsetPanel" data-tabsetid="2698">
+#>   <ul class="nav nav-tabs shiny-tab-input" id="enrichmentDotPlot-DotPlotTabsetPanel" data-tabsetid="5832">
 #>     <li class="active">
-#>       <a href="#tab-2698-1" data-toggle="tab" data-bs-toggle="tab" data-value="Data">Data</a>
+#>       <a href="#tab-5832-1" data-toggle="tab" data-bs-toggle="tab" data-value="Data">Data</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-2698-2" data-toggle="tab" data-bs-toggle="tab" data-value="Facet">Facet</a>
+#>       <a href="#tab-5832-2" data-toggle="tab" data-bs-toggle="tab" data-value="Facet">Facet</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-2698-3" data-toggle="tab" data-bs-toggle="tab" data-value="Aesthetics">Aesthetics</a>
+#>       <a href="#tab-5832-3" data-toggle="tab" data-bs-toggle="tab" data-value="Aesthetics">Aesthetics</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-2698-4" data-toggle="tab" data-bs-toggle="tab" data-value="Legend">Legend</a>
+#>       <a href="#tab-5832-4" data-toggle="tab" data-bs-toggle="tab" data-value="Legend">Legend</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-2698-5" data-toggle="tab" data-bs-toggle="tab" data-value="Plotly">Plotly</a>
+#>       <a href="#tab-5832-5" data-toggle="tab" data-bs-toggle="tab" data-value="Plotly">Plotly</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-2698-6" data-toggle="tab" data-bs-toggle="tab" data-value="Axes">Axes</a>
+#>       <a href="#tab-5832-6" data-toggle="tab" data-bs-toggle="tab" data-value="Axes">Axes</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-2698-7" data-toggle="tab" data-bs-toggle="tab" data-value="Lines">Lines</a>
+#>       <a href="#tab-5832-7" data-toggle="tab" data-bs-toggle="tab" data-value="Lines">Lines</a>
 #>     </li>
 #>   </ul>
-#>   <div class="tab-content" data-tabsetid="2698">
-#>     <div class="tab-pane active" data-value="Data" id="tab-2698-1">
+#>   <div class="tab-content" data-tabsetid="5832">
+#>     <div class="tab-pane active" data-value="Data" id="tab-5832-1">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify1393594">
@@ -194,7 +194,7 @@ enrichmentDotPlotInputsUI("enrichmentDotPlot", example_enrichment)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Facet" id="tab-2698-2">
+#>     <div class="tab-pane" data-value="Facet" id="tab-5832-2">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify7195228">
@@ -254,7 +254,7 @@ enrichmentDotPlotInputsUI("enrichmentDotPlot", example_enrichment)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Aesthetics" id="tab-2698-3">
+#>     <div class="tab-pane" data-value="Aesthetics" id="tab-5832-3">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify150323">
@@ -337,7 +337,7 @@ enrichmentDotPlotInputsUI("enrichmentDotPlot", example_enrichment)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Legend" id="tab-2698-4">
+#>     <div class="tab-pane" data-value="Legend" id="tab-5832-4">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container" id="tipify6865140">
@@ -423,7 +423,7 @@ enrichmentDotPlotInputsUI("enrichmentDotPlot", example_enrichment)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Plotly" id="tab-2698-5">
+#>     <div class="tab-pane" data-value="Plotly" id="tab-5832-5">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;">
@@ -500,7 +500,7 @@ enrichmentDotPlotInputsUI("enrichmentDotPlot", example_enrichment)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Axes" id="tab-2698-6">
+#>     <div class="tab-pane" data-value="Axes" id="tab-5832-6">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container sw-material-switch-input">
@@ -732,7 +732,7 @@ enrichmentDotPlotInputsUI("enrichmentDotPlot", example_enrichment)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Lines" id="tab-2698-7">
+#>     <div class="tab-pane" data-value="Lines" id="tab-5832-7">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container" id="tipify6123770">

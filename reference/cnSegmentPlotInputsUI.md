@@ -81,25 +81,25 @@ data(example_cn_segment)
 cnSegmentPlotInputsUI("cn_plot", example_cn_segment)
 #> <h3>CN Segment Settings</h3>
 #> <div class="tabbable vizmodules-input-tabs">
-#>   <ul class="nav nav-tabs shiny-tab-input" id="cn_plot-cnSegmentPlotTabsetPanel" data-tabsetid="9668">
+#>   <ul class="nav nav-tabs shiny-tab-input" id="cn_plot-cnSegmentPlotTabsetPanel" data-tabsetid="8607">
 #>     <li class="active">
-#>       <a href="#tab-9668-1" data-toggle="tab" data-bs-toggle="tab" data-value="Data">Data</a>
+#>       <a href="#tab-8607-1" data-toggle="tab" data-bs-toggle="tab" data-value="Data">Data</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-9668-2" data-toggle="tab" data-bs-toggle="tab" data-value="Aesthetics">Aesthetics</a>
+#>       <a href="#tab-8607-2" data-toggle="tab" data-bs-toggle="tab" data-value="Aesthetics">Aesthetics</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-9668-3" data-toggle="tab" data-bs-toggle="tab" data-value="Axes">Axes</a>
+#>       <a href="#tab-8607-3" data-toggle="tab" data-bs-toggle="tab" data-value="Axes">Axes</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-9668-4" data-toggle="tab" data-bs-toggle="tab" data-value="Plotly">Plotly</a>
+#>       <a href="#tab-8607-4" data-toggle="tab" data-bs-toggle="tab" data-value="Plotly">Plotly</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-9668-5" data-toggle="tab" data-bs-toggle="tab" data-value="Lines">Lines</a>
+#>       <a href="#tab-8607-5" data-toggle="tab" data-bs-toggle="tab" data-value="Lines">Lines</a>
 #>     </li>
 #>   </ul>
-#>   <div class="tab-content" data-tabsetid="9668">
-#>     <div class="tab-pane active" data-value="Data" id="tab-9668-1">
+#>   <div class="tab-content" data-tabsetid="8607">
+#>     <div class="tab-pane active" data-value="Data" id="tab-8607-1">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container" id="tipify6118524">
@@ -153,7 +153,7 @@ cnSegmentPlotInputsUI("cn_plot", example_cn_segment)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Aesthetics" id="tab-9668-2">
+#>     <div class="tab-pane" data-value="Aesthetics" id="tab-8607-2">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container" id="tipify9062972">
@@ -296,7 +296,7 @@ cnSegmentPlotInputsUI("cn_plot", example_cn_segment)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Axes" id="tab-9668-3">
+#>     <div class="tab-pane" data-value="Axes" id="tab-8607-3">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container" id="tipify2149426">
@@ -544,7 +544,7 @@ cnSegmentPlotInputsUI("cn_plot", example_cn_segment)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Plotly" id="tab-9668-4">
+#>     <div class="tab-pane" data-value="Plotly" id="tab-8607-4">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;">
@@ -621,7 +621,7 @@ cnSegmentPlotInputsUI("cn_plot", example_cn_segment)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Lines" id="tab-9668-5">
+#>     <div class="tab-pane" data-value="Lines" id="tab-8607-5">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container" id="tipify8561321">

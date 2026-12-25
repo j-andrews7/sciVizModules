@@ -109,28 +109,28 @@ rmsd <- read_xvg(system.file("extdata", "example_rmsd_rep1.xvg.gz", package = "s
 mdTrajectoryMetricsInputsUI("md", rmsd)
 #> <h3>MD Trajectory Settings</h3>
 #> <div class="tabbable vizmodules-input-tabs">
-#>   <ul class="nav nav-tabs shiny-tab-input" id="md-mdTrajectoryMetricsTabsetPanel" data-tabsetid="3075">
+#>   <ul class="nav nav-tabs shiny-tab-input" id="md-mdTrajectoryMetricsTabsetPanel" data-tabsetid="6657">
 #>     <li class="active">
-#>       <a href="#tab-3075-1" data-toggle="tab" data-bs-toggle="tab" data-value="Data">Data</a>
+#>       <a href="#tab-6657-1" data-toggle="tab" data-bs-toggle="tab" data-value="Data">Data</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-3075-2" data-toggle="tab" data-bs-toggle="tab" data-value="Aesthetics">Aesthetics</a>
+#>       <a href="#tab-6657-2" data-toggle="tab" data-bs-toggle="tab" data-value="Aesthetics">Aesthetics</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-3075-3" data-toggle="tab" data-bs-toggle="tab" data-value="Legend">Legend</a>
+#>       <a href="#tab-6657-3" data-toggle="tab" data-bs-toggle="tab" data-value="Legend">Legend</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-3075-4" data-toggle="tab" data-bs-toggle="tab" data-value="Axes">Axes</a>
+#>       <a href="#tab-6657-4" data-toggle="tab" data-bs-toggle="tab" data-value="Axes">Axes</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-3075-5" data-toggle="tab" data-bs-toggle="tab" data-value="Lines">Lines</a>
+#>       <a href="#tab-6657-5" data-toggle="tab" data-bs-toggle="tab" data-value="Lines">Lines</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-3075-6" data-toggle="tab" data-bs-toggle="tab" data-value="Plotly">Plotly</a>
+#>       <a href="#tab-6657-6" data-toggle="tab" data-bs-toggle="tab" data-value="Plotly">Plotly</a>
 #>     </li>
 #>   </ul>
-#>   <div class="tab-content" data-tabsetid="3075">
-#>     <div class="tab-pane active" data-value="Data" id="tab-3075-1">
+#>   <div class="tab-content" data-tabsetid="6657">
+#>     <div class="tab-pane active" data-value="Data" id="tab-6657-1">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify2580382">
@@ -195,7 +195,7 @@ mdTrajectoryMetricsInputsUI("md", rmsd)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Aesthetics" id="tab-3075-2">
+#>     <div class="tab-pane" data-value="Aesthetics" id="tab-6657-2">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div id="md-palette.selection" class="shiny-html-output"></div>
@@ -219,7 +219,7 @@ mdTrajectoryMetricsInputsUI("md", rmsd)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Legend" id="tab-3075-3">
+#>     <div class="tab-pane" data-value="Legend" id="tab-6657-3">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container sw-material-switch-input" id="tipify1789609">
@@ -263,7 +263,7 @@ mdTrajectoryMetricsInputsUI("md", rmsd)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Axes" id="tab-3075-4">
+#>     <div class="tab-pane" data-value="Axes" id="tab-6657-4">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;">
@@ -486,7 +486,7 @@ mdTrajectoryMetricsInputsUI("md", rmsd)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Lines" id="tab-3075-5">
+#>     <div class="tab-pane" data-value="Lines" id="tab-6657-5">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container" id="tipify5616738">
@@ -602,7 +602,7 @@ mdTrajectoryMetricsInputsUI("md", rmsd)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Plotly" id="tab-3075-6">
+#>     <div class="tab-pane" data-value="Plotly" id="tab-6657-6">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;">

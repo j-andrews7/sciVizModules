@@ -110,19 +110,19 @@ p53 <- read_structure(system.file("extdata", "AF-P04637-F1-model_v6.pdb.gz",
 structureViewerInputsUI("viewer", p53)
 #> <h3>Structure Viewer Settings</h3>
 #> <div class="tabbable vizmodules-input-tabs">
-#>   <ul class="nav nav-tabs shiny-tab-input" id="viewer-structureViewerTabsetPanel" data-tabsetid="9861">
+#>   <ul class="nav nav-tabs shiny-tab-input" id="viewer-structureViewerTabsetPanel" data-tabsetid="9729">
 #>     <li class="active">
-#>       <a href="#tab-9861-1" data-toggle="tab" data-bs-toggle="tab" data-value="Style">Style</a>
+#>       <a href="#tab-9729-1" data-toggle="tab" data-bs-toggle="tab" data-value="Style">Style</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-9861-2" data-toggle="tab" data-bs-toggle="tab" data-value="Highlight">Highlight</a>
+#>       <a href="#tab-9729-2" data-toggle="tab" data-bs-toggle="tab" data-value="Highlight">Highlight</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-9861-3" data-toggle="tab" data-bs-toggle="tab" data-value="View">View</a>
+#>       <a href="#tab-9729-3" data-toggle="tab" data-bs-toggle="tab" data-value="View">View</a>
 #>     </li>
 #>   </ul>
-#>   <div class="tab-content" data-tabsetid="9861">
-#>     <div class="tab-pane active" data-value="Style" id="tab-9861-1">
+#>   <div class="tab-content" data-tabsetid="9729">
+#>     <div class="tab-pane active" data-value="Style" id="tab-9729-1">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify7495021">
@@ -160,7 +160,7 @@ structureViewerInputsUI("viewer", p53)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Highlight" id="tab-9861-2">
+#>     <div class="tab-pane" data-value="Highlight" id="tab-9729-2">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container" id="tipify4463458">
@@ -187,7 +187,7 @@ structureViewerInputsUI("viewer", p53)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="View" id="tab-9861-3">
+#>     <div class="tab-pane" data-value="View" id="tab-9729-3">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container sw-material-switch-input" id="tipify2288647">

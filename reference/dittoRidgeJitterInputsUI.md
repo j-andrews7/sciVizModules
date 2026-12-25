@@ -113,28 +113,28 @@ data(example_sce)
 dittoRidgeJitterInputsUI("dittoRidgeJitter", example_sce)
 #> <h3>RidgeJitter Settings</h3>
 #> <div class="tabbable vizmodules-input-tabs">
-#>   <ul class="nav nav-tabs shiny-tab-input" id="dittoRidgeJitter-dittoRidgeJitterTabsetPanel" data-tabsetid="1685">
+#>   <ul class="nav nav-tabs shiny-tab-input" id="dittoRidgeJitter-dittoRidgeJitterTabsetPanel" data-tabsetid="6268">
 #>     <li class="active">
-#>       <a href="#tab-1685-1" data-toggle="tab" data-bs-toggle="tab" data-value="Data">Data</a>
+#>       <a href="#tab-6268-1" data-toggle="tab" data-bs-toggle="tab" data-value="Data">Data</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-1685-2" data-toggle="tab" data-bs-toggle="tab" data-value="Aesthetics">Aesthetics</a>
+#>       <a href="#tab-6268-2" data-toggle="tab" data-bs-toggle="tab" data-value="Aesthetics">Aesthetics</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-1685-3" data-toggle="tab" data-bs-toggle="tab" data-value="Plotly">Plotly</a>
+#>       <a href="#tab-6268-3" data-toggle="tab" data-bs-toggle="tab" data-value="Plotly">Plotly</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-1685-4" data-toggle="tab" data-bs-toggle="tab" data-value="Axes">Axes</a>
+#>       <a href="#tab-6268-4" data-toggle="tab" data-bs-toggle="tab" data-value="Axes">Axes</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-1685-5" data-toggle="tab" data-bs-toggle="tab" data-value="Legend">Legend</a>
+#>       <a href="#tab-6268-5" data-toggle="tab" data-bs-toggle="tab" data-value="Legend">Legend</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-1685-6" data-toggle="tab" data-bs-toggle="tab" data-value="Lines">Lines</a>
+#>       <a href="#tab-6268-6" data-toggle="tab" data-bs-toggle="tab" data-value="Lines">Lines</a>
 #>     </li>
 #>   </ul>
-#>   <div class="tab-content" data-tabsetid="1685">
-#>     <div class="tab-pane active" data-value="Data" id="tab-1685-1">
+#>   <div class="tab-content" data-tabsetid="6268">
+#>     <div class="tab-pane active" data-value="Data" id="tab-6268-1">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify1933127">
@@ -174,7 +174,7 @@ dittoRidgeJitterInputsUI("dittoRidgeJitter", example_sce)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Aesthetics" id="tab-1685-2">
+#>     <div class="tab-pane" data-value="Aesthetics" id="tab-6268-2">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div id="dittoRidgeJitter-palette.selection" class="shiny-html-output"></div>
@@ -243,7 +243,7 @@ dittoRidgeJitterInputsUI("dittoRidgeJitter", example_sce)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Plotly" id="tab-1685-3">
+#>     <div class="tab-pane" data-value="Plotly" id="tab-6268-3">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;">
@@ -320,7 +320,7 @@ dittoRidgeJitterInputsUI("dittoRidgeJitter", example_sce)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Axes" id="tab-1685-4">
+#>     <div class="tab-pane" data-value="Axes" id="tab-6268-4">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;">
@@ -543,7 +543,7 @@ dittoRidgeJitterInputsUI("dittoRidgeJitter", example_sce)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Legend" id="tab-1685-5">
+#>     <div class="tab-pane" data-value="Legend" id="tab-6268-5">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container sw-material-switch-input" id="tipify2424544">
@@ -587,7 +587,7 @@ dittoRidgeJitterInputsUI("dittoRidgeJitter", example_sce)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Lines" id="tab-1685-6">
+#>     <div class="tab-pane" data-value="Lines" id="tab-6268-6">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container" id="tipify1182768">

@@ -189,31 +189,31 @@ data(example_methylation)
 methylationTrackInputsUI("track", example_methylation)
 #> <h3>Methylation Track Settings</h3>
 #> <div class="tabbable vizmodules-input-tabs">
-#>   <ul class="nav nav-tabs shiny-tab-input" id="track-methylationTrackTabsetPanel" data-tabsetid="5664">
+#>   <ul class="nav nav-tabs shiny-tab-input" id="track-methylationTrackTabsetPanel" data-tabsetid="4034">
 #>     <li class="active">
-#>       <a href="#tab-5664-1" data-toggle="tab" data-bs-toggle="tab" data-value="Data">Data</a>
+#>       <a href="#tab-4034-1" data-toggle="tab" data-bs-toggle="tab" data-value="Data">Data</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-5664-2" data-toggle="tab" data-bs-toggle="tab" data-value="Samples">Samples</a>
+#>       <a href="#tab-4034-2" data-toggle="tab" data-bs-toggle="tab" data-value="Samples">Samples</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-5664-3" data-toggle="tab" data-bs-toggle="tab" data-value="Tracks">Tracks</a>
+#>       <a href="#tab-4034-3" data-toggle="tab" data-bs-toggle="tab" data-value="Tracks">Tracks</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-5664-4" data-toggle="tab" data-bs-toggle="tab" data-value="Aesthetics">Aesthetics</a>
+#>       <a href="#tab-4034-4" data-toggle="tab" data-bs-toggle="tab" data-value="Aesthetics">Aesthetics</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-5664-5" data-toggle="tab" data-bs-toggle="tab" data-value="Legend">Legend</a>
+#>       <a href="#tab-4034-5" data-toggle="tab" data-bs-toggle="tab" data-value="Legend">Legend</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-5664-6" data-toggle="tab" data-bs-toggle="tab" data-value="Axes">Axes</a>
+#>       <a href="#tab-4034-6" data-toggle="tab" data-bs-toggle="tab" data-value="Axes">Axes</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-5664-7" data-toggle="tab" data-bs-toggle="tab" data-value="Plotly">Plotly</a>
+#>       <a href="#tab-4034-7" data-toggle="tab" data-bs-toggle="tab" data-value="Plotly">Plotly</a>
 #>     </li>
 #>   </ul>
-#>   <div class="tab-content" data-tabsetid="5664">
-#>     <div class="tab-pane active" data-value="Data" id="tab-5664-1">
+#>   <div class="tab-content" data-tabsetid="4034">
+#>     <div class="tab-pane active" data-value="Data" id="tab-4034-1">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify3527889">
@@ -279,7 +279,7 @@ methylationTrackInputsUI("track", example_methylation)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Samples" id="tab-5664-2">
+#>     <div class="tab-pane" data-value="Samples" id="tab-4034-2">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify5424376">
@@ -417,7 +417,7 @@ methylationTrackInputsUI("track", example_methylation)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Tracks" id="tab-5664-3">
+#>     <div class="tab-pane" data-value="Tracks" id="tab-4034-3">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify8239078">
@@ -525,7 +525,7 @@ methylationTrackInputsUI("track", example_methylation)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Aesthetics" id="tab-5664-4">
+#>     <div class="tab-pane" data-value="Aesthetics" id="tab-4034-4">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="multi-color-picker shiny-input-container form-group is-compact " id="track-colorscale.colors" data-palettes="{&quot;RdYlBu&quot;:[&quot;#2C7BB6&quot;,&quot;#ABD9E9&quot;,&quot;#FFFFBF&quot;,&quot;#FDAE61&quot;,&quot;#D7191C&quot;],&quot;Jet&quot;:[&quot;#0000FF&quot;,&quot;#00FFFF&quot;,&quot;#80FF80&quot;,&quot;#FFFF00&quot;,&quot;#FF0000&quot;],&quot;Blue-White-Red&quot;:[&quot;#2166AC&quot;,&quot;#92C5DE&quot;,&quot;#F7F7F7&quot;,&quot;#F4A582&quot;,&quot;#B2182B&quot;],&quot;Viridis&quot;:[&quot;#440154&quot;,&quot;#3B528B&quot;,&quot;#21908C&quot;,&quot;#5DC863&quot;,&quot;#FDE725&quot;],&quot;Magma&quot;:[&quot;#000004&quot;,&quot;#51127C&quot;,&quot;#B63679&quot;,&quot;#FB8861&quot;,&quot;#FCFDBF&quot;],&quot;Cividis&quot;:[&quot;#00224E&quot;,&quot;#434E6C&quot;,&quot;#7D7C78&quot;,&quot;#BCAF6F&quot;,&quot;#FEE838&quot;]}" data-initial="{&quot;Lowest&quot;:&quot;#2C7BB6&quot;,&quot;Low&quot;:&quot;#ABD9E9&quot;,&quot;Middle&quot;:&quot;#FFFFBF&quot;,&quot;High&quot;:&quot;#FDAE61&quot;,&quot;Highest&quot;:&quot;#D7191C&quot;}" data-groups="[&quot;Lowest&quot;,&quot;Low&quot;,&quot;Middle&quot;,&quot;High&quot;,&quot;Highest&quot;]" data-default-palette="RdYlBu" data-compact="true">
@@ -630,7 +630,7 @@ methylationTrackInputsUI("track", example_methylation)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Legend" id="tab-5664-5">
+#>     <div class="tab-pane" data-value="Legend" id="tab-4034-5">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container sw-material-switch-input" id="tipify8660587">
@@ -674,7 +674,7 @@ methylationTrackInputsUI("track", example_methylation)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Axes" id="tab-5664-6">
+#>     <div class="tab-pane" data-value="Axes" id="tab-4034-6">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;">
@@ -897,7 +897,7 @@ methylationTrackInputsUI("track", example_methylation)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Plotly" id="tab-5664-7">
+#>     <div class="tab-pane" data-value="Plotly" id="tab-4034-7">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;">
