@@ -1,0 +1,193 @@
+---
+title: "Functional Enrichment Results"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Functional Enrichment Results}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(
+    collapse = TRUE, comment = "#>", message = FALSE,
+    fig.width = 7, fig.height = 5, out.width = "100%"
+)
+# Each interactive figure embeds plotly.js, so figures are drawn on the website
+# only, which keeps the installed vignettes small.
+on_site <- identical(Sys.getenv("IN_PKGDOWN"), "true")
+has_gofan <- requireNamespace("GOfan", quietly = TRUE) && requireNamespace("org.Hs.eg.db", quietly = TRUE)
+```
+
+This guide covers the output of the two common kinds of enrichment analysis:
+over-representation tests on a list of genes, and gene set enrichment analysis (GSEA)
+on a ranked list.
+
+| Module | Takes | Shows |
+|---|---|---|
+| `enrichmentDotPlot` | clusterProfiler-style table | Terms by gene cluster, sized and coloured by the test's results |
+| `goFanPlot` | table of GO terms | Enriched terms in their place in the GO hierarchy |
+| `gseaEnrichmentPlot` | fgsea results or a clusterProfiler `gseaResult` | Running enrichment scores along the ranked list |
+
+The figures below are drawn in the
+[online version](https://j-andrews7.github.io/sciVizModules/articles/enrichment.html)
+of this vignette. The dot plot runs only in a Shiny app.
+
+## Over-representation results
+
+A clusterProfiler analysis of the genes up- and down-regulated in a differential
+expression table:
+
+```{r clusterprofiler, eval = FALSE}
+library(clusterProfiler)
+data(airway_deseq2, package = "sciVizModules")
+
+sig <- subset(airway_deseq2, padj < 0.05 & abs(log2FoldChange) > 1)
+direction <- ifelse(sig$log2FoldChange > 0, "Upregulated", "Downregulated")
+genes <- split(sig$ensembl, direction)
+
+ck <- compareCluster(genes,
+    fun = "enrichGO", OrgDb = "org.Hs.eg.db", keyType = "ENSEMBL", ont = "BP",
+    universe = airway_deseq2$ensembl[!is.na(airway_deseq2$padj)], readable = TRUE
+)
+enrichment <- as.data.frame(ck)
+```
+
+The modules take the plain data frame, so call `as.data.frame()` on the result. A small
+simulated table in the same format ships with the package:
+
+```{r table}
+library(sciVizModules)
+data(example_enrichment)
+head(example_enrichment, 3)
+```
+
+### Dot plot
+
+The module reads the `"count/total"` strings in `GeneRatio` as numbers, and adds a
+`neg_log10_pvalue` column from the first significance column it finds. By default the dots
+are sized by the ratio and coloured by that column, with terms on the y-axis and
+`Cluster` on the x-axis. A result with a single gene list has no `Cluster` column, and
+its terms are drawn in one column.
+
+```{r dot-plot}
+dot_defaults <- list(size.by = "Count", fill.by = "p.adjust")
+
+if (interactive()) {
+    enrichmentDotPlotApp(list(GO = example_enrichment))
+    enrichmentDotPlotApp(list(GO = example_enrichment), defaults = dot_defaults)
+}
+```
+
+A full enrichment table can hold hundreds of terms. Cut it to the ones you want to show
+first, or use the filterable table under the plot.
+
+### GO sunburst
+
+Many enriched GO terms are parents and children of one another. `goFanPlot()` draws them
+as a sunburst, a ring for each level of the hierarchy, so related terms sit together. It
+needs the GOfan package and the organism's annotation package, and draws one ontology at a
+time:
+
+```{r go-fan, eval = on_site && has_gofan, fig.height = 6}
+goFanPlot(example_enrichment,
+    org = "org.Hs.eg.db", fill = "p.adjust", onto = "BP"
+)
+```
+
+```{r go-fan-app}
+if (interactive()) {
+    goFanPlotApp(
+        list(GO = example_enrichment),
+        defaults = list(fill = "p.adjust")
+    )
+}
+```
+
+For another organism, install its annotation package and pass its name as `org`, for
+example `"org.Mm.eg.db"` for mouse.
+
+## GSEA results
+
+The running-score plot needs the ranked statistics and the gene sets as well as the
+results, so an fgsea analysis goes in as a list of all three:
+
+```{r fgsea, eval = FALSE}
+library(fgsea)
+data(exampleRanks)
+data(examplePathways)
+
+results <- fgsea(examplePathways, exampleRanks, minSize = 15, maxSize = 500)
+gsea <- list(stats = exampleRanks, pathways = examplePathways, results = results)
+```
+
+`stats` is a numeric vector named by gene, with the same identifiers as `pathways`. From a
+differential expression table, the test statistic is a common choice:
+
+```{r ranks, eval = FALSE}
+stats <- setNames(airway_deseq2$stat, airway_deseq2$ensembl)
+stats <- sort(stats[!is.na(stats)], decreasing = TRUE)
+```
+
+The `gseaResult` object from clusterProfiler's `GSEA()`, `gseGO()` or `gseKEGG()` already
+holds everything and can be passed directly.
+
+`example_gsea` is the fgsea analysis above with its 40 most significant pathways kept:
+
+```{r gsea-data}
+data(example_gsea)
+head(example_gsea$results[, c("pathway", "padj", "NES", "size")], 3)
+```
+
+```{r gsea, eval = on_site, fig.height = 6}
+gseaEnrichmentPlot(example_gsea) |>
+    plotly::layout(legend = list(orientation = "h", y = -0.15))
+```
+
+By default it draws the three most significant sets. Name others with `pathways`. Pathway
+names are long, so the legend is moved below the plot here with `plotly::layout()`, which
+works on any of the package's plotly figures. In the module, the legend can be dragged. The
+scores of the sets drawn, with their leading edge genes, are attached to the figure and go
+in the module's source data download:
+
+```{r gsea-table}
+fig <- gseaEnrichmentPlot(example_gsea,
+    pathways = names(example_gsea$pathways)[1:2]
+)
+names(attr(fig, "table"))
+```
+
+```{r gsea-app}
+if (interactive()) gseaEnrichmentPlotApp(list(fgsea = example_gsea))
+```
+
+## One app for both
+
+Each module has its own `id`, and `*InputsUI()` and `*Server()` share one `defaults` list:
+
+```{r app}
+module_tab <- function(title, inputs, output) {
+    tabPanel(title, sidebarLayout(sidebarPanel(inputs), mainPanel(output)))
+}
+
+ui <- fluidPage(
+    shinyjs::useShinyjs(),
+    titlePanel("Enrichment results"),
+    tabsetPanel(
+        module_tab("GO terms",
+            enrichmentDotPlotInputsUI("dots", example_enrichment, defaults = dot_defaults),
+            enrichmentDotPlotOutputUI("dots")
+        ),
+        module_tab("GSEA",
+            gseaEnrichmentPlotInputsUI("gsea", example_gsea),
+            gseaEnrichmentPlotOutputUI("gsea")
+        )
+    )
+)
+
+server <- function(input, output, session) {
+    enrichmentDotPlotServer("dots", reactive(example_enrichment), defaults = dot_defaults)
+    gseaEnrichmentPlotServer("gsea", reactive(example_gsea))
+}
+
+if (interactive()) shinyApp(ui, server)
+```

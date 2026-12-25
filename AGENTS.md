@@ -11,10 +11,10 @@ The package targets Bioconductor (see `biocViews` in DESCRIPTION), so keep R CMD
 ## Repository Structure
 
 - **R/** - source files: `*_module_ui.R` (UI), `*_module_server.R` (logic), `*_module_app.R` (examples), plus `*_helpers.R` and standalone plot functions. Package-wide helpers live in `example_data.R`, `input_helpers.R` and `figure_builder_registry.R`. `module_showcase.R` holds the example-data catalogue and the showcase registry every module needs an entry in; `moduleGallery_app.R` builds the gallery from it (see "Adding a Module: Gallery, App and Figure Builder")
-- **man/** - Auto-generated roxygen2 docs
+- **man/** - Auto-generated roxygen2 docs. The internal helpers' pages (`INTERNAL_*.Rd`) are git-ignored: `document()` writes them locally, but CI and installs from GitHub have none. So a public help page must not link to an internal topic (write `` `.helper()` ``, not `[.helper()]`), or `R CMD check` warns of a missing link on CI only
 - **data/** - example datasets used by tests, examples, and vignettes. `DESCRIPTION` sets no `LazyData`, so package code reaches them through `.sci_example_data()`, never by bare name. Save them with `save()`, since `usethis::use_data()` turns `LazyData` on. Do not ship data a dependency already ships: read it from that package with a small internal loader (`.maf_example()` reads maftools' TCGA LAML MAF, `.se_example()` the airway package's counts), guard examples with `requireNamespace()`, and in tests use the skipping helpers in `tests/testthat/helper-example-data.R`
 - **data-raw/** - scripts that build the example datasets
-- **vignettes/** - `quick-start.Rmd`. Every chunk is `eval = FALSE`; these are Shiny apps
+- **vignettes/** - `quick-start.Rmd` (every chunk `eval = FALSE`), and an analysis vignette per field that goes from the usual tools' output to its modules: `rnaseq` (Expression and PCA), `enrichment`, `single-cell`, `genomics`, `mutations`, `clinical`, `pharmacology` and `structural-biology`. Every module is in one of them (see "Analysis Vignettes")
 - **tests/testthat/** - testthat tests, plus `testthat.R` to run the suite
 - **inst/apps/module-gallery/** - a thin `app.R` deploying `sciModuleGalleryApp()` (to shinyapps.io or Posit Connect), with its rsconnect `manifest.json` (build-ignored)
 - **.github/workflows/** - `R-CMD-check.yaml` and `pkgdown.yaml`
@@ -81,6 +81,7 @@ R CMD check --no-build-vignettes sciVizModules_*.tar.gz      # Quick check
 ## CI/CD
 
 - **R-CMD-check.yaml** - Runs `R CMD check` on push to `main`/`master` and on pull requests, across an OS/R version matrix.
+- Both workflows set `R_BIOC_VERSION` from Bioconductor's `config.yaml` before installing dependencies. Left alone, R uses the Bioconductor release that was current when it came out, so an R that spans two (4.6: 3.23 and 3.24) keeps installing the older one, whose source packages can stop compiling against current CRAN ones (BiocParallel 1.46 against BH 1.93).
 - **pkgdown.yaml** - Triggers on push/PR to `devel`/`main`, releases, or manual dispatch. Builds the docs website and deploys to `gh-pages`. Uses `use-public-rspm: true` for fast binary installs on Ubuntu.
 
 ## Coding Conventions
@@ -239,8 +240,30 @@ fails, naming the module, when one has no entry. So when you add a module:
    `@inheritParams volcanoPlotApp`.
 5. **Set `figure_builder = TRUE`** if it takes a data frame and renders plotly.
 6. **Add it to `_pkgdown.yml`** and to the module list in this file.
-7. **Open its tab in `sciModuleGalleryApp()`** and check that it renders as
+7. **Add it to its field's analysis vignette** (see "Analysis Vignettes").
+8. **Open its tab in `sciModuleGalleryApp()`** and check that it renders as
    intended on its showcase settings.
+
+### Analysis Vignettes
+
+Each analysis vignette starts from what a common tool writes (a DESeq2 results table, a MAGeCK
+gene summary, an AlphaFold JSON) and ends with that output in the modules. Keep them current:
+when a module is added, or its input format, column detection, exported plot function or
+showcase inputs change, update its vignette in the same change.
+`tests/testthat/test-showcase.R` fails, naming the module, when none of them calls its
+`*App()` or `*Server()`.
+
+- Cover a new module where its field is. Add a vignette only for a new field, and list it under
+  `articles:` in `_pkgdown.yml`, in `quick-start.Rmd` and in the README.
+- For each module give the tool code that makes its input (`eval = FALSE` if slow or not in
+  Suggests), the input itself, any columns or conversions the tool's output needs, and the
+  `*App()` call on the user's own data. Check claims about a tool's output against real output.
+- A figure chunk uses an exported plot function and `eval = on_site`, so it is drawn on the pkgdown
+  site only. An interactive figure embeds plotly.js, several MB in each vignette the package ships.
+  App calls go in `if (interactive())`, in a chunk that is otherwise evaluated.
+- Each vignette ends with one app that combines its modules. Its UI is built when the vignette is,
+  which catches a broken `*InputsUI()` call. Check the running app with the `vizmodules-app`
+  skill's `scripts/check_app.R`.
 
 ### Module Structure Pattern
 
@@ -305,6 +328,7 @@ Bioconductor packages appear throughout; some example data depends on `sesame`/`
 | A plot renders two or three times for one change | See "Avoiding Double Renders" above - pick the right one of reactive `defaults`, `freezeReactiveValue()`, or a server-side store |
 | A plot ignores a change, or shows an earlier one | A read `cached_structure()` cannot see: a wrapped `isolate_fn()` read, a bare `input$key`, or a reactive missing from `extra` (see "Modules In This Package") |
 | `shiny::testServer()` cannot drive a plotly output | Expected; assert on the server's own reactives instead, or verify structurally with `plotly::plotly_build()` |
+| `test-showcase.R` fails with "No analysis vignette covers: ..." | A module was added without a place in a vignette. Add it to its field's (see "Analysis Vignettes") |
 | `test-showcase.R` fails with "No gallery showcase entry for: ..." | A module was added without its gallery entry. Add one to `.sci_module_showcase()` and open its `*App()` on it (see "Adding a Module: Gallery, App and Figure Builder") |
 | A showcase default "does nothing" | `get_default()` drops a value its control rejects and ignores a key no control reads; `test-showcase.R` reports both. Check the key against the module's `*InputsUI()` docs |
 | `Shiny server has sent a progress message ... unexpected state` in the browser console | Comes from the VizModules scatter module under Shiny 1.14 and shows in its standalone apps too; not caused by the gallery |
@@ -324,7 +348,8 @@ Bioconductor packages appear throughout; some example data depends on `sesame`/`
 11. **Scope every CSS selector** on a class this package invents (see "CSS Containment")
 12. **Load the matching VizModules skill before module work** - adding, wrapping or wiring a module starts from `vizmodules-custom-module`, `vizmodules-new-module` or `vizmodules-app` (see "Use the VizModules Skills for Module Work")
 13. **Every module is in the gallery** - a new module ships with its `.sci_module_showcase()` entry, showcase defaults that switch on its distinctive features, and an `*App()` that opens on them (see "Adding a Module: Gallery, App and Figure Builder"). `tests/testthat/test-showcase.R` enforces this
-14. **Draw once, style often** - a module building its own plotly figure draws it in `cached_structure()` and styles it afterwards, rendering through `.sci_render_plotly()` (see "Modules In This Package"). `finalize_manual_edits()` must stay the last call in a render: on a layout-only update it cancels the render
+14. **Every module is in an analysis vignette** - add a new module to its field's, and update the vignette when a module's inputs change (see "Analysis Vignettes"). `tests/testthat/test-showcase.R` enforces the first
+15. **Draw once, style often** - a module building its own plotly figure draws it in `cached_structure()` and styles it afterwards, rendering through `.sci_render_plotly()` (see "Modules In This Package"). `finalize_manual_edits()` must stay the last call in a render: on a layout-only update it cancels the render
 
 ## Best Practices
 

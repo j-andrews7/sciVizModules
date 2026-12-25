@@ -54,6 +54,36 @@ test_that("the completeness check reports a module whose entry is removed", {
     expect_length(gaps$stale, 0)
 })
 
+# The analysis vignettes, one per field, from the source tree or the installed
+# package. quick-start is left out: it lists every module without covering it.
+.analysis_vignettes <- function() {
+    dirs <- c(test_path("..", "..", "vignettes"), system.file("doc", package = "sciVizModules"))
+    files <- list.files(dirs[dir.exists(dirs)][1], pattern = "[.]Rmd$", full.names = TRUE)
+    files[basename(files) != "quick-start.Rmd"]
+}
+
+# Modules none of the vignettes run, by their *App() or *Server().
+.vignette_gaps <- function(files, modules = .exported_modules()) {
+    text <- unlist(lapply(files, readLines, warn = FALSE))
+    modules[!vapply(modules, function(m) any(grepl(paste0("\\b", m, "(App|Server)\\("), text)), logical(1))]
+}
+
+test_that("every module is covered by an analysis vignette", {
+    files <- .analysis_vignettes()
+    skip_if(!length(files), "The vignette sources are not available")
+
+    gaps <- .vignette_gaps(files)
+    expect(
+        !length(gaps),
+        paste0(
+            "No analysis vignette covers: ", paste(gaps, collapse = ", "), ". ",
+            "Show each module on its field's usual analysis output in one of ",
+            paste(basename(files), collapse = ", "), "."
+        )
+    )
+    expect_identical(.vignette_gaps(files, c("volcanoPlot", "noSuchModule")), "noSuchModule")
+})
+
 test_that("every showcase entry is well-formed", {
     showcase <- .sci_module_showcase()
     catalogue <- .sci_example_catalogue()

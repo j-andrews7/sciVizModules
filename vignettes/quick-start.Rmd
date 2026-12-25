@@ -50,6 +50,22 @@ data(example_sce)
 data(survival_lung)
 ```
 
+## Guides by analysis
+
+This vignette covers what all the modules share. To start from the output of a
+particular analysis, see the guide for it:
+
+| Starting from | Vignette |
+|---|---|
+| DESeq2, edgeR or limma results, and bulk counts | `vignette("rnaseq")` |
+| clusterProfiler or fgsea results | `vignette("enrichment")` |
+| A processed `SingleCellExperiment` or Seurat object | `vignette("single-cell")` |
+| GWAS summary statistics, MAGeCK output, copy number or methylation arrays | `vignette("genomics")` |
+| A MAF, substitution counts or fusion calls | `vignette("mutations")` |
+| Survival, clinical and biomarker data | `vignette("clinical")` |
+| Dose-response, enzyme kinetics, PK or plate assay data | `vignette("pharmacology")` |
+| AlphaFold or ColabFold output, structures or GROMACS `.xvg` files | `vignette("structural-biology")` |
+
 ## Working with an AI coding agent
 
 sciVizModules builds on VizModules, which ships three agent skills describing

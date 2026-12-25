@@ -1,0 +1,273 @@
+---
+title: "Bulk RNA-seq Results"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Bulk RNA-seq Results}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(
+    collapse = TRUE, comment = "#>", message = FALSE,
+    fig.width = 7, fig.height = 5, out.width = "100%"
+)
+# Each interactive figure embeds plotly.js, so figures are drawn on the website
+# only, which keeps the installed vignettes small.
+on_site <- identical(Sys.getenv("IN_PKGDOWN"), "true")
+has_airway <- requireNamespace("airway", quietly = TRUE)
+has_heatmap <- all(vapply(
+    c("ComplexHeatmap", "InteractiveComplexHeatmap", "circlize"),
+    requireNamespace, logical(1), quietly = TRUE
+))
+```
+
+This guide starts from the two objects a bulk RNA-seq analysis leaves you with, a
+table of differential expression results and a `SummarizedExperiment` of counts,
+and passes them to the expression and PCA modules.
+
+| Module | Takes | Shows |
+|---|---|---|
+| `volcanoPlot` | results table | Fold change against significance |
+| `maPlot` | results table | Fold change against mean expression |
+| `deHeatmap` | counts and results table | Top differentially expressed genes per sample |
+| `samplePCA` | counts | Samples on their principal components |
+| `sampleDistanceHeatmap` | counts | Distances or correlations between samples |
+| `pcaBiplot`, `pcaScreePlot`, `pcaLoadingsPlot`, `pcaPairsPlot`, `pcaEigencorPlot` | PCAtools `pca` object | The PCA in more detail |
+
+The figures below are drawn in the
+[online version](https://j-andrews7.github.io/sciVizModules/articles/rnaseq.html)
+of this vignette. The modules without a figure run only in a Shiny app.
+
+## Differential expression results
+
+The examples use the airway experiment: four airway smooth muscle cell lines, each
+with and without dexamethasone. This is the DESeq2 analysis:
+
+```{r deseq2, eval = FALSE}
+library(DESeq2)
+data("airway", package = "airway")
+airway$dex <- relevel(airway$dex, ref = "untrt")
+
+dds <- DESeq(DESeqDataSet(airway, design = ~ dex))
+res <- as.data.frame(results(dds, contrast = c("dex", "trt", "untrt")))
+res$ensembl <- rownames(res)
+res$symbol <- rowData(dds)$symbol
+```
+
+Its output ships with the package as `airway_deseq2`, with edgeR and limma-voom
+results for the same contrast beside it:
+
+```{r results}
+library(sciVizModules)
+data(airway_deseq2)
+data(airway_edger)
+data(airway_voom)
+
+head(airway_deseq2, 3)
+```
+
+Convert the results to a plain data frame first (`as.data.frame()`), and add a
+column of gene symbols if you want to label genes by name. The modules recognise
+the columns each tool writes:
+
+| Tool | Fold change | Mean expression | Adjusted p-value |
+|---|---|---|---|
+| DESeq2, `results()` | `log2FoldChange` | `baseMean` | `padj` |
+| edgeR, `topTags()$table` | `logFC` | `logCPM` | `FDR` |
+| limma, `topTable()` | `logFC` | `AveExpr` | `adj.P.Val` |
+
+For any other column names, set `x.by` and `y.by` in `defaults` (and `sig.by`, the
+p-value column that groups the points, for the MA plot).
+
+### Volcano and MA plots
+
+`sig.thresh` and `fc.thresh` set the cut-offs that sort genes into up, down and not
+significant. `highlight.points` labels genes by their value in the `annotate.by`
+column:
+
+```{r volcano}
+de_defaults <- list(
+    sig.thresh = 0.05, fc.thresh = 1,
+    annotate.by = "symbol", highlight.points = "SPARCL1, PER1, DUSP1, FKBP5"
+)
+
+if (interactive()) {
+    volcanoPlotApp(list(DESeq2 = airway_deseq2), defaults = de_defaults)
+    volcanoPlotApp(list(edgeR = airway_edger), defaults = de_defaults)
+    volcanoPlotApp(list(limma = airway_voom), defaults = de_defaults)
+
+    maPlotApp(list(DESeq2 = airway_deseq2), defaults = de_defaults)
+}
+```
+
+The MA plot puts `baseMean` on a log10 axis and leaves edgeR's and limma's
+abundances as they are, since those are already logged.
+
+## Counts and sample metadata
+
+The sample-level modules take a `SummarizedExperiment`. A `DESeqDataSet` is one, so
+`dds` can be passed as it is. Counts from another source need only a matrix and a
+sample table:
+
+```{r build-se, eval = FALSE}
+se <- SummarizedExperiment::SummarizedExperiment(
+    assays = list(counts = count_matrix), # genes in rows, samples in columns
+    colData = sample_table                # one row per sample, in the same order
+)
+```
+
+```{r airway, eval = has_airway}
+data("airway", package = "airway")
+airway$dex <- relevel(airway$dex, ref = "untrt")
+airway
+```
+
+The modules transform the counts themselves, with DESeq2's variance-stabilising
+transformation when DESeq2 is installed and log2 counts per million otherwise. If an
+assay is already transformed, choose it and set the transformation to `"none"`.
+
+### Do the samples group as expected?
+
+```{r samples, eval = has_airway}
+if (interactive()) {
+    samplePCAApp(
+        list(airway = airway),
+        defaults = list(color.by = "dex", shape.by = "cell")
+    )
+    sampleDistanceHeatmapApp(
+        list(airway = airway),
+        defaults = list(sd.method = "pearson")
+    )
+}
+```
+
+### Expression of the top genes
+
+`deHeatmap` needs both objects, in a list with elements `object` and `results`. It
+matches them on the experiment's row names, using the results' row names or whichever
+identifier column fits best:
+
+```{r de-heatmap, eval = has_airway}
+airway_bundle <- list(object = airway, results = airway_deseq2)
+
+if (interactive()) {
+    deHeatmapApp(
+        list(airway = airway_bundle),
+        defaults = list(de.top.n = 40, de.lfc.cutoff = 1)
+    )
+}
+```
+
+The two heatmaps are InteractiveComplexHeatmap widgets and need ComplexHeatmap,
+InteractiveComplexHeatmap and circlize.
+
+## Looking further into the PCA
+
+The PCA modules take the object `PCAtools::pca()` returns. `sample_pca()` builds the
+same object from a `SummarizedExperiment`, without needing PCAtools:
+
+```{r sample-pca, eval = has_airway}
+pca <- sample_pca(airway, transform = "log2cpm", feature.labels = "symbol")
+round(pca$variance[1:4], 1)
+```
+
+If you already have a transformed matrix, PCAtools does the same job:
+
+```{r pcatools, eval = FALSE}
+vsd <- SummarizedExperiment::assay(DESeq2::vst(dds))
+sample_info <- as.data.frame(SummarizedExperiment::colData(dds))
+pca <- PCAtools::pca(vsd, metadata = sample_info, removeVar = 0.1)
+```
+
+The variance each component explains, with the cumulative total:
+
+```{r scree, eval = on_site && has_airway}
+pcaScreePlot(pca)
+```
+
+How strongly each component follows the sample variables. Here the second component
+follows treatment. Factors are correlated through their level numbers, so for one with
+more than two unordered levels, such as `cell`, the value depends on the order of the
+levels:
+
+```{r eigencor, eval = on_site && has_airway}
+pcaEigencorPlot(pca,
+    components = paste0("PC", 1:5),
+    metavars = c("dex", "cell", "avgLength")
+)
+```
+
+The genes that contribute most to the first two:
+
+```{r loadings, eval = on_site && has_airway, fig.height = 6}
+pcaLoadingsPlot(pca, components = c("PC1", "PC2"))
+```
+
+And every pair of components at once:
+
+```{r pairs, eval = on_site && has_airway, fig.height = 7}
+pcaPairsPlot(pca,
+    components = paste0("PC", 1:4), color.by = "dex", shape.by = "cell"
+)
+```
+
+Each of these is a module as well, and the biplot, which can draw the top loadings as
+arrows, is only a module:
+
+```{r pca-apps, eval = has_airway}
+if (interactive()) {
+    pcaBiplotApp(
+        list(airway = pca),
+        defaults = list(color.by = "dex", show.loadings = TRUE)
+    )
+    pcaScreePlotApp(list(airway = pca))
+    pcaEigencorPlotApp(list(airway = pca))
+    pcaLoadingsPlotApp(list(airway = pca))
+    pcaPairsPlotApp(list(airway = pca))
+}
+```
+
+## One app for the experiment
+
+The `*App()` functions show one module each. To put several in your own app, give
+each its own `id` and pass the same `defaults` to its `*InputsUI()` and `*Server()`:
+
+```{r app, eval = has_airway && has_heatmap}
+module_tab <- function(title, inputs, output) {
+    tabPanel(title, sidebarLayout(sidebarPanel(inputs), mainPanel(output)))
+}
+pca_defaults <- list(color.by = "dex", shape.by = "cell")
+heatmap_defaults <- list(de.top.n = 40)
+
+ui <- fluidPage(
+    shinyjs::useShinyjs(),
+    titlePanel("Airway: dexamethasone response"),
+    tabsetPanel(
+        module_tab("Samples",
+            samplePCAInputsUI("pca", airway, defaults = pca_defaults),
+            samplePCAOutputUI("pca")
+        ),
+        module_tab("Volcano",
+            volcanoPlotInputsUI("volcano", airway_deseq2, defaults = de_defaults),
+            volcanoPlotOutputUI("volcano")
+        ),
+        module_tab("Top genes",
+            deHeatmapInputsUI("heatmap", airway_bundle, defaults = heatmap_defaults),
+            deHeatmapOutputUI("heatmap")
+        )
+    )
+)
+
+server <- function(input, output, session) {
+    samplePCAServer("pca", reactive(airway), defaults = pca_defaults)
+    volcanoPlotServer("volcano", reactive(airway_deseq2), defaults = de_defaults)
+    deHeatmapServer("heatmap", reactive(airway_bundle), defaults = heatmap_defaults)
+}
+
+if (interactive()) shinyApp(ui, server)
+```
+
+`vignette("enrichment")` continues from the same results table to functional
+enrichment, and `vignette("quick-start")` covers hiding controls, exporting the data
+behind a plot and building multi-panel figures.

@@ -49,6 +49,19 @@ Each module's `*App()` opens on the same settings as its gallery tab. The same g
 ships as `system.file("apps/module-gallery", package = "sciVizModules")` for deployment to a
 Shiny server, shinyapps.io or Posit Connect.
 
+## Guides by Analysis
+
+Each guide goes from the output of common analysis tools to the modules that show it:
+
+- [Bulk RNA-seq](https://j-andrews7.github.io/sciVizModules/articles/rnaseq.html): DESeq2, edgeR and limma results, counts and PCA
+- [Functional enrichment](https://j-andrews7.github.io/sciVizModules/articles/enrichment.html): clusterProfiler and fgsea results
+- [Single-cell RNA-seq](https://j-andrews7.github.io/sciVizModules/articles/single-cell.html): `SingleCellExperiment` and Seurat objects
+- [GWAS, CRISPR screens and methylation arrays](https://j-andrews7.github.io/sciVizModules/articles/genomics.html): summary statistics, MAGeCK and SeSAMe output
+- [Somatic mutations and gene fusions](https://j-andrews7.github.io/sciVizModules/articles/mutations.html): MAF files, substitution counts and fusion calls
+- [Survival, risk models and biomarkers](https://j-andrews7.github.io/sciVizModules/articles/clinical.html): patient-level tables
+- [Pharmacology and plate assays](https://j-andrews7.github.io/sciVizModules/articles/pharmacology.html): dose-response, kinetics, PK and plate data
+- [Structural biology](https://j-andrews7.github.io/sciVizModules/articles/structural-biology.html): AlphaFold, structure and GROMACS files
+
 ## Available Modules
 
 Each module follows the VizModules trio contract: `*InputsUI(id, data, ...)` renders the

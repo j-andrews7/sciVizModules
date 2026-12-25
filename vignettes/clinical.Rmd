@@ -1,0 +1,196 @@
+---
+title: "Survival, Risk Models and Biomarkers"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Survival, Risk Models and Biomarkers}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(
+    collapse = TRUE, comment = "#>", message = FALSE,
+    fig.width = 7, fig.height = 5, out.width = "100%"
+)
+# Each interactive figure embeds plotly.js, so figures are drawn on the website
+# only, which keeps the installed vignettes small.
+on_site <- identical(Sys.getenv("IN_PKGDOWN"), "true")
+```
+
+The clinical modules take the patient-level table, one row per subject, and fit the
+statistics themselves. There is no model object to prepare.
+
+| Module | Columns needed | Shows |
+|---|---|---|
+| `survivalCurve` | follow-up time, event status, optional group | Kaplan-Meier curves |
+| `forestPlot` | outcome and covariates | Hazard ratios, odds ratios or coefficients |
+| `rocCurve` | binary outcome, one or more numeric markers | ROC curves with their AUC |
+
+The figures below are drawn in the
+[online version](https://j-andrews7.github.io/sciVizModules/articles/clinical.html)
+of this vignette.
+
+## Preparing the table
+
+```{r data}
+library(sciVizModules)
+data(survival_lung)
+head(survival_lung, 3)
+```
+
+- **Time** is numeric, from the start of follow-up to the event or censoring. Work it out
+  from dates first: `as.numeric(last_contact - diagnosis)`.
+- **Status** follows `survival::Surv()`: 0 and 1, or 1 and 2, with the higher value the event.
+- **Groups and categorical covariates** should be factors. The first level is the reference in
+  the forest plot, so set it with `relevel()`.
+
+## Survival curves
+
+```{r survival, eval = on_site, fig.height = 6}
+survivalCurve(survival_lung,
+    time = "time", status = "status", group.by = "sex",
+    risk.table = TRUE, surv.median.line = "hv"
+)
+```
+
+The p-value is the log-rank test across all the groups. With three or more groups, `pairwise`
+also compares each pair, with p-values adjusted for the number of comparisons:
+
+```{r pairwise}
+fig <- survivalCurve(survival_lung,
+    time = "time", status = "status", group.by = "ph.ecog", pairwise = TRUE
+)
+attr(fig, "pairwise")[, c("group1", "group2", "n1", "n2", "p.adj", "hr")]
+```
+
+Check the group sizes before reading the p-values. The "In bed >50%" group here is a single
+patient. `vignette("quick-start")` covers the pairwise tests in more detail.
+
+```{r survival-app}
+km_defaults <- list(
+    time = "time", status = "status", group.by = "sex",
+    risk.table = TRUE, surv.median.line = "hv"
+)
+
+if (interactive()) {
+    survivalCurveApp(list(Lung = survival_lung), defaults = km_defaults)
+}
+```
+
+## Regression models
+
+`forestPlot()` fits a Cox, logistic or linear model and draws its estimates. The Kaplan-Meier
+curves above compare the sexes without allowing for anything else. This model adjusts for age
+and performance status:
+
+```{r forest, eval = on_site}
+forestPlot(survival_lung,
+    model = "cox", time = "time", status = "status",
+    covariates = c("age", "sex", "ph.ecog")
+)
+```
+
+For a binary or continuous outcome, name it with `outcome`:
+
+```{r biomarkers}
+data(example_biomarkers)
+head(example_biomarkers, 3)
+```
+
+```{r logistic, eval = on_site}
+forestPlot(example_biomarkers,
+    model = "logistic", outcome = "disease",
+    covariates = c("marker_strong", "age", "sex")
+)
+```
+
+Set `multivariable = FALSE` to fit a separate model for each covariate. The estimates for
+numeric covariates are per unit, so rescale a column (age in decades, say) if that makes a
+clearer comparison.
+
+```{r forest-app}
+cox_defaults <- list(
+    model = "cox", time = "time", status = "status",
+    covariates = c("age", "sex", "ph.ecog")
+)
+
+if (interactive()) {
+    forestPlotApp(list(Lung = survival_lung), defaults = cox_defaults)
+}
+```
+
+## Diagnostic markers
+
+`rocCurve()` compares markers for one binary outcome. Name the level that counts as a case with
+`positive`:
+
+```{r roc, eval = on_site}
+rocCurve(example_biomarkers,
+    response = "disease", positive = "Disease",
+    predictors = c("marker_strong", "marker_moderate", "marker_weak")
+) |>
+    plotly::layout(legend = list(orientation = "h", y = -0.2))
+```
+
+The AUCs and the cut-off that maximises Youden's J are attached to the figure:
+
+```{r roc-table}
+roc <- rocCurve(example_biomarkers,
+    response = "disease", positive = "Disease",
+    predictors = c("marker_strong", "marker_weak")
+)
+attr(roc, "table")
+```
+
+A cut-off chosen and evaluated on the same patients looks better than it will on new ones.
+Confirm it in a separate cohort.
+
+The confidence intervals need the pROC package. To assess a model rather than a single marker,
+add its predicted probabilities to the table as a column and use that as a predictor.
+
+```{r roc-app}
+roc_defaults <- list(
+    response = "disease", positive = "Disease",
+    predictors = c("marker_strong", "marker_moderate", "marker_weak")
+)
+
+if (interactive()) {
+    rocCurveApp(list(Biomarkers = example_biomarkers), defaults = roc_defaults)
+}
+```
+
+## One app for the cohort
+
+Here one filtered table feeds both modules, so restricting it to a subgroup refits the curves
+and the model together. `dataFilterUI()` and `dataFilterServer()` come from VizModules, which
+loads with this package:
+
+```{r app}
+module_tab <- function(title, inputs, output) {
+    tabPanel(title, sidebarLayout(sidebarPanel(inputs), mainPanel(output)))
+}
+
+ui <- fluidPage(
+    shinyjs::useShinyjs(),
+    titlePanel("Lung cancer survival"),
+    tabsetPanel(
+        module_tab("Kaplan-Meier",
+            survivalCurveInputsUI("km", survival_lung, defaults = km_defaults),
+            survivalCurveOutputUI("km")
+        ),
+        module_tab("Cox model",
+            forestPlotInputsUI("cox", survival_lung, defaults = cox_defaults),
+            forestPlotOutputUI("cox")
+        )
+    ),
+    dataFilterUI("filter")
+)
+
+server <- function(input, output, session) {
+    patients <- dataFilterServer("filter", reactive(survival_lung))
+    survivalCurveServer("km", patients, defaults = km_defaults)
+    forestPlotServer("cox", patients, defaults = cox_defaults)
+}
+
+if (interactive()) shinyApp(ui, server)
+```

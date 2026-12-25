@@ -1,0 +1,211 @@
+---
+title: "GWAS, CRISPR Screens and Methylation Arrays"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{GWAS, CRISPR Screens and Methylation Arrays}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(
+    collapse = TRUE, comment = "#>", message = FALSE,
+    fig.width = 7, fig.height = 5, out.width = "100%"
+)
+# Each interactive figure embeds plotly.js, so figures are drawn on the website
+# only, which keeps the installed vignettes small.
+on_site <- identical(Sys.getenv("IN_PKGDOWN"), "true")
+```
+
+This guide covers four genome-wide analyses and the files or objects they produce.
+
+| Analysis | Output | Modules |
+|---|---|---|
+| GWAS (PLINK, REGENIE, ...) | summary statistics | `manhattanPlot`, `gwasQQPlot` |
+| CRISPR screen (MAGeCK) | gene summary | `crisprScreenRank` |
+| Array copy number (SeSAMe) | `CNSegment` object | `cnSegmentPlot` |
+| DNA methylation arrays (SeSAMe, minfi, ...) | beta values | `methylationTrack` |
+
+The figures below are drawn in the
+[online version](https://j-andrews7.github.io/sciVizModules/articles/genomics.html)
+of this vignette. The GWAS and CRISPR modules run only in a Shiny app.
+
+## GWAS summary statistics
+
+Both modules need a p-value column, and the Manhattan plot also needs the chromosome and
+position. They find these under the names the common tools use:
+
+| Tool | Chromosome | Position | p-value | Variant |
+|---|---|---|---|---|
+| PLINK 1.9 | `CHR` | `BP` | `P` | `SNP` |
+| PLINK 2 | `#CHROM` | `POS` | `P` | `ID` |
+| REGENIE | `CHROM` | `GENPOS` | see below | `ID` |
+| GWAS Catalog | `chromosome` | `base_pair_location` | `p_value` | `variant_id` |
+
+```{r read-gwas, eval = FALSE}
+# PLINK 2. Without check.names = FALSE, R renames "#CHROM".
+gwas <- read.delim("results.PHENO1.glm.linear", check.names = FALSE)
+gwas <- gwas[gwas$TEST == "ADD", ]
+
+# REGENIE reports -log10(p), so work the p-value out.
+gwas <- read.table("results_PHENO1.regenie", header = TRUE)
+gwas$P <- 10^-gwas$LOG10P
+```
+
+For large files, `data.table::fread()` is much faster. Pass the modules a plain data frame
+(`data.table = FALSE`).
+
+`example_gwas` holds simulated summary statistics:
+
+```{r gwas}
+library(sciVizModules)
+data(example_gwas)
+head(example_gwas, 3)
+
+gwas_defaults <- list(highlight.points = "rs102919, rs110059")
+
+if (interactive()) {
+    manhattanPlotApp(list(GWAS = example_gwas), defaults = gwas_defaults)
+    gwasQQPlotApp(list(GWAS = example_gwas), defaults = gwas_defaults)
+}
+```
+
+Look at the QQ plot first. Its genomic inflation factor (lambda GC) and null band show
+whether the test statistics are inflated overall, for example by population structure, which
+would raise the whole Manhattan plot.
+
+## CRISPR screens
+
+`read_mageck()` reads the `gene_summary.txt` that either `mageck test` (RRA) or `mageck mle`
+writes:
+
+```{r mageck}
+rra <- read_mageck(system.file("extdata", "example_mageck.gene_summary.txt.gz",
+    package = "sciVizModules"))
+mle <- read_mageck(system.file("extdata", "example_mageck_mle.gene_summary.txt.gz",
+    package = "sciVizModules"))
+```
+
+The module ranks genes by a signed statistic, with depleted genes on the left and enriched
+genes on the right. `metric` is `"lfc"` (beta for MLE), `"score"` or `"fdr"`. An MLE summary
+holds a set of columns per condition, and the module plots one condition at a time:
+
+```{r crispr}
+screen_defaults <- list(metric = "fdr", highlight.points = "PLK1, KEAP1")
+
+if (interactive()) {
+    crisprScreenRankApp(list(RRA = rra), defaults = screen_defaults)
+    crisprScreenRankApp(list(MLE = mle))
+}
+```
+
+## Copy number from methylation arrays
+
+`sesame::cnSegmentation()` returns the `CNSegment` object the module takes:
+
+```{r segmentation, eval = FALSE}
+library(sesame)
+sdf <- sesameDataGet("EPIC.1.SigDF")            # or readIDATpair()
+normals <- sesameDataGet("EPIC.5.SigDF.normal") # normal samples, same array
+seg <- cnSegmentation(sdf, normals)
+```
+
+To label genes, supply a `GRanges` with a column of gene names. The bundled
+`example_cn_segment` carries one:
+
+```{r cn, eval = on_site, warning = FALSE}
+data(example_cn_segment)
+genes <- example_cn_segment$genomeInfo$genes
+genes <- genes[genes$gene_name %in% c("EGFR", "CDKN2A", "RB1")]
+
+cnSegmentPlot(example_cn_segment, genes = genes, id.col = "gene_name")
+```
+
+Pass a named list to stack several samples over one genomic axis:
+
+```{r cn-app}
+if (interactive()) {
+    data(example_cn_segment)
+    cnSegmentPlotApp(example_cn_segment)
+    # Two samples; here the same one twice.
+    cnSegmentPlotApp(list(A = example_cn_segment, B = example_cn_segment))
+}
+```
+
+## Methylation over a gene or region
+
+`methylationCohort()` gathers beta values from one array type or several. Give it matrices
+with probes in rows (from `sesame::openSesame()`, `minfi::getBeta()` or any other pipeline)
+or `SummarizedExperiment`s, and a sample table whose row names are the sample names:
+
+```{r cohort, eval = FALSE}
+betas <- sesame::openSesame("idat_directory")
+cohort <- methylationCohort(list(EPIC = betas), samples = sample_info)
+
+# Several arrays: one entry each.
+cohort <- methylationCohort(
+    list(HM450 = betas_450k, EPIC = betas_epic, EPICv2 = betas_epicv2),
+    samples = sample_info
+)
+```
+
+Probe positions, transcripts and cytobands come from the sesameData package unless you
+supply them. The bundled cohort holds samples from three arrays:
+
+```{r methylation-data}
+data(example_methylation)
+example_methylation
+```
+
+```{r methylation, eval = on_site, fig.height = 6}
+methylationTrack(example_methylation,
+    gene = "DNMT1", group.by = "platform", cluster.samples = TRUE,
+    anno.left = "cell.type", txn.view = "collapsed", show.sample.names = FALSE
+)
+```
+
+Arrays are joined on genomic position. Grey cells are CpGs that a sample's array does
+not measure, which differ from missing values. Differences between platforms can be
+technical, so compare samples within an array before reading them as biology.
+`vignette("quick-start")` says more about reading a mixed cohort.
+
+```{r methylation-app}
+if (interactive()) {
+    methylationTrackApp(example_methylation, defaults = list(gene = "DNMT1"))
+}
+```
+
+## Both GWAS plots in one app
+
+Here one filtered table feeds both modules. `dataFilterUI()` and `dataFilterServer()` come
+from VizModules, which loads with this package:
+
+```{r app}
+module_tab <- function(title, inputs, output) {
+    tabPanel(title, sidebarLayout(sidebarPanel(inputs), mainPanel(output)))
+}
+
+ui <- fluidPage(
+    shinyjs::useShinyjs(),
+    titlePanel("GWAS results"),
+    tabsetPanel(
+        module_tab("Manhattan",
+            manhattanPlotInputsUI("manhattan", example_gwas, defaults = gwas_defaults),
+            manhattanPlotOutputUI("manhattan")
+        ),
+        module_tab("QQ",
+            gwasQQPlotInputsUI("qq", example_gwas, defaults = gwas_defaults),
+            gwasQQPlotOutputUI("qq")
+        )
+    ),
+    dataFilterUI("filter")
+)
+
+server <- function(input, output, session) {
+    filtered <- dataFilterServer("filter", reactive(example_gwas))
+    manhattanPlotServer("manhattan", filtered, defaults = gwas_defaults)
+    gwasQQPlotServer("qq", filtered, defaults = gwas_defaults)
+}
+
+if (interactive()) shinyApp(ui, server)
+```

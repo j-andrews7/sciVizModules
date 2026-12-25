@@ -6,6 +6,27 @@ template:
 development:
   mode: auto
 
+articles:
+- title: Getting started
+  navbar: ~
+  contents:
+  - quick-start
+
+- title: By analysis
+  navbar: By analysis
+  desc: >
+    From the output of common analysis tools to the modules that show it. Every
+    module is covered by one of these.
+  contents:
+  - rnaseq
+  - enrichment
+  - single-cell
+  - genomics
+  - mutations
+  - clinical
+  - pharmacology
+  - structural-biology
+
 reference:
 - title: Differential expression
   desc: >
