@@ -118,174 +118,174 @@ data(example_plate)
 plateHeatmapInputsUI("plate", example_plate)
 #> <h3>Plate Settings</h3>
 #> <div class="tabbable vizmodules-input-tabs">
-#>   <ul class="nav nav-tabs shiny-tab-input" id="plate-plateHeatmapTabsetPanel" data-tabsetid="1404">
+#>   <ul class="nav nav-tabs shiny-tab-input" id="plate-plateHeatmapTabsetPanel" data-tabsetid="9298">
 #>     <li class="active">
-#>       <a href="#tab-1404-1" data-toggle="tab" data-bs-toggle="tab" data-value="Data">Data</a>
+#>       <a href="#tab-9298-1" data-toggle="tab" data-bs-toggle="tab" data-value="Data">Data</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-1404-2" data-toggle="tab" data-bs-toggle="tab" data-value="Aesthetics">Aesthetics</a>
+#>       <a href="#tab-9298-2" data-toggle="tab" data-bs-toggle="tab" data-value="Aesthetics">Aesthetics</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-1404-3" data-toggle="tab" data-bs-toggle="tab" data-value="Axes">Axes</a>
+#>       <a href="#tab-9298-3" data-toggle="tab" data-bs-toggle="tab" data-value="Axes">Axes</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-1404-4" data-toggle="tab" data-bs-toggle="tab" data-value="Plotly">Plotly</a>
+#>       <a href="#tab-9298-4" data-toggle="tab" data-bs-toggle="tab" data-value="Plotly">Plotly</a>
 #>     </li>
 #>   </ul>
-#>   <div class="tab-content" data-tabsetid="1404">
-#>     <div class="tab-pane active" data-value="Data" id="tab-1404-1">
+#>   <div class="tab-content" data-tabsetid="9298">
+#>     <div class="tab-pane active" data-value="Data" id="tab-9298-1">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" style="width:100%;" id="tipify9214927">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify4593261">
 #>             <label class="control-label" id="plate-well.col-label" for="plate-well.col">Well Column</label>
 #>             <div id="plate-well.col" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="plate-well.col">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["plate","well","type","compound","signal"],"value":["plate","well","type","compound","signal"]}},"config":{"multiple":false,"search":false,"selectedValue":"well","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9214927', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Well identifiers such as A01 or B7.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify4593261', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Well identifiers such as A01 or B7.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" style="width:100%;" id="tipify442822">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify162950">
 #>             <label class="control-label" id="plate-value.col-label" for="plate-value.col">Value Column</label>
 #>             <div id="plate-value.col" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="plate-value.col">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["signal"],"value":["signal"]}},"config":{"multiple":false,"search":false,"selectedValue":"signal","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify442822', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'The readout to map.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify162950', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'The readout to map.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" style="width:100%;" id="tipify7131148">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify6259620">
 #>             <label class="control-label" id="plate-plate.col-label" for="plate-plate.col">Plate Column</label>
 #>             <div id="plate-plate.col" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="plate-plate.col">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["(none)","plate","well","type","compound","signal"],"value":["","plate","well","type","compound","signal"]}},"config":{"multiple":false,"search":false,"selectedValue":"plate","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify7131148', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Plate identifier; each plate is drawn and normalised separately.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify6259620', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Plate identifier; each plate is drawn and normalised separately.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" style="width:100%;" id="tipify9038860">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify4616787">
 #>             <label class="control-label" id="plate-control.col-label" for="plate-control.col">Control Column</label>
 #>             <div id="plate-control.col" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="plate-control.col">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["(none)","plate","well","type","compound","signal"],"value":["","plate","well","type","compound","signal"]}},"config":{"multiple":false,"search":false,"selectedValue":"type","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9038860', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Column labelling the control wells.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify4616787', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Column labelling the control wells.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" style="width:100%;" id="tipify7395815">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify3449301">
 #>             <label class="control-label" id="plate-positive-label" for="plate-positive">Positive Control</label>
 #>             <div id="plate-positive" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="plate-positive">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["(none)","negative","positive","sample"],"value":["","negative","positive","sample"]}},"config":{"multiple":false,"search":false,"selectedValue":"positive","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify7395815', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Label of the positive (e.g. fully inhibited) control wells.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify3449301', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Label of the positive (e.g. fully inhibited) control wells.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" style="width:100%;" id="tipify1721757">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify7563185">
 #>             <label class="control-label" id="plate-negative-label" for="plate-negative">Negative Control</label>
 #>             <div id="plate-negative" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="plate-negative">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["(none)","negative","positive","sample"],"value":["","negative","positive","sample"]}},"config":{"multiple":false,"search":false,"selectedValue":"negative","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify1721757', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Label of the negative (e.g. vehicle) control wells.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify7563185', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Label of the negative (e.g. vehicle) control wells.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" style="width:100%;" id="tipify1865900">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify777542">
 #>             <label class="control-label" id="plate-normalise-label" for="plate-normalise">Normalisation</label>
 #>             <div id="plate-normalise" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="plate-normalise">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["Raw","Percent of negative control","Percent inhibition","Z-score","Robust z (median/MAD)","B-score"],"value":["raw","percent.control","percent.inhibition","zscore","robust.z","bscore"]}},"config":{"multiple":false,"search":false,"selectedValue":"raw","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify1865900', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Per plate. Z-scores are against the sample wells; the B-score removes row and column effects.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify777542', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Per plate. Z-scores are against the sample wells; the B-score removes row and column effects.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" style="width:100%;" id="tipify3824884">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify3175392">
 #>             <label class="control-label" id="plate-plate.format-label" for="plate-plate.format">Plate Format</label>
 #>             <div id="plate-plate.format" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="plate-plate.format">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["Auto","6 well","12 well","24 well","48 well","96 well","384 well","1536 well"],"value":["auto","6","12","24","48","96","384","1536"]}},"config":{"multiple":false,"search":false,"selectedValue":"auto","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify3824884', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Auto picks the smallest standard plate that holds every well.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify3175392', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Auto picks the smallest standard plate that holds every well.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify4536133">
+#>           <div class="form-group shiny-input-container sw-material-switch-input" id="tipify1823221">
 #>             <div class="material-switch">
 #>               <label for="plate-marginals" style="padding-right: 10px;">Row/Column Means</label>
 #>               <input id="plate-marginals" type="checkbox"/>
 #>               <label class="switch label-success bg-success" for="plate-marginals"></label>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify4536133', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Sample-well means per row and column, for spotting edge effects.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify1823221', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Sample-well means per row and column, for spotting edge effects.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify4551315">
+#>           <div class="form-group shiny-input-container sw-material-switch-input" id="tipify9610607">
 #>             <div class="material-switch">
 #>               <label for="plate-show.controls" style="padding-right: 10px;">Outline Controls</label>
 #>               <input id="plate-show.controls" type="checkbox" checked="checked"/>
 #>               <label class="switch label-success bg-success" for="plate-show.controls"></label>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify4551315', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Outline the positive and negative control wells.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9610607', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Outline the positive and negative control wells.'})}, 500)});</script>
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Aesthetics" id="tab-1404-2">
+#>     <div class="tab-pane" data-value="Aesthetics" id="tab-9298-2">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify1731028">
+#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify7961235">
 #>             <label class="control-label" for="plate-color.low">Low Color</label>
 #>             <input id="plate-color.low" type="text" class="form-control shiny-colour-input" data-init-value="#2166AC" data-show-colour="both" data-palette="square"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify1731028', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Colour of the lowest values.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify7961235', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Colour of the lowest values.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify3054173">
+#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify9786097">
 #>             <label class="control-label" for="plate-color.mid">Mid Color</label>
 #>             <input id="plate-color.mid" type="text" class="form-control shiny-colour-input" data-init-value="#F7F7F7" data-show-colour="both" data-palette="square"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify3054173', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Colour at the midpoint.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9786097', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Colour at the midpoint.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify8677521">
+#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify948828">
 #>             <label class="control-label" for="plate-color.high">High Color</label>
 #>             <input id="plate-color.high" type="text" class="form-control shiny-colour-input" data-init-value="#B2182B" data-show-colour="both" data-palette="square"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify8677521', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Colour of the highest values.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify948828', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Colour of the highest values.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify2602323">
+#>           <div class="form-group shiny-input-container" id="tipify6655356">
 #>             <label class="control-label" id="plate-midpoint-label" for="plate-midpoint">Midpoint</label>
 #>             <input id="plate-midpoint" type="number" class="shiny-input-number form-control" value="NA" data-update-on="change"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify2602323', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Value at the mid colour. Empty for 0 (z, B-score), 50 or 100 (percentages) or the median (raw).'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify6655356', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Value at the mid colour. Empty for 0 (z, B-score), 50 or 100 (percentages) or the median (raw).'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify6808707">
+#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify8575061">
 #>             <label class="control-label" for="plate-positive.color">Positive Outline</label>
 #>             <input id="plate-positive.color" type="text" class="form-control shiny-colour-input" data-init-value="#E7298A" data-show-colour="both" data-palette="square"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify6808707', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Outline colour of the positive control wells.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify8575061', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Outline colour of the positive control wells.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify8535765">
+#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify2855340">
 #>             <label class="control-label" for="plate-negative.color">Negative Outline</label>
 #>             <input id="plate-negative.color" type="text" class="form-control shiny-colour-input" data-init-value="#000000" data-show-colour="both" data-palette="square"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify8535765', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Outline colour of the negative control wells.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify2855340', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Outline colour of the negative control wells.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify8052743">
+#>           <div class="form-group shiny-input-container" id="tipify5482236">
 #>             <label class="control-label" id="plate-ncols-label" for="plate-ncols">Plates per Row</label>
 #>             <input id="plate-ncols" type="number" class="shiny-input-number form-control" value="2" data-update-on="change" min="1" step="1"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify8052743', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'How many plates to draw side by side.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify5482236', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'How many plates to draw side by side.'})}, 500)});</script>
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Axes" id="tab-1404-3">
+#>     <div class="tab-pane" data-value="Axes" id="tab-9298-3">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" style="width:100%;">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;">
 #>             <label class="control-label" id="plate-title.font.family-label" for="plate-title.font.family">Title Font</label>
 #>             <div id="plate-title.font.family" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="plate-title.font.family">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["Arial","Balto","Courier New","Droid Sans","Droid Serif","Droid Sans Mono","Gravitas One","Old Standard TT","Open Sans","Overpass","PT Sans Narrow","Raleway","Times New Roman","Verdana","sans-serif","serif","monospace"],"value":["Arial","Balto","Courier New","Droid Sans","Droid Serif","Droid Sans Mono","Gravitas One","Old Standard TT","Open Sans","Overpass","PT Sans Narrow","Raleway","Times New Roman","Verdana","sans-serif","serif","monospace"]}},"config":{"multiple":false,"search":true,"selectedValue":"Arial","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
@@ -323,7 +323,7 @@ plateHeatmapInputsUI("plate", example_plate)
 #>           </div>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" style="width:100%;">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;">
 #>             <label class="control-label" id="plate-axis.title.font.family-label" for="plate-axis.title.font.family">Axis Title Font</label>
 #>             <div id="plate-axis.title.font.family" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="plate-axis.title.font.family">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["Arial","Balto","Courier New","Droid Sans","Droid Serif","Droid Sans Mono","Gravitas One","Old Standard TT","Open Sans","Overpass","PT Sans Narrow","Raleway","Times New Roman","Verdana","sans-serif","serif","monospace"],"value":["Arial","Balto","Courier New","Droid Sans","Droid Serif","Droid Sans Mono","Gravitas One","Old Standard TT","Open Sans","Overpass","PT Sans Narrow","Raleway","Times New Roman","Verdana","sans-serif","serif","monospace"]}},"config":{"multiple":false,"search":true,"selectedValue":"Arial","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
@@ -390,18 +390,30 @@ plateHeatmapInputsUI("plate", example_plate)
 #>         </div>
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container">
-#>             <label class="control-label" id="plate-axis.tickfont.size-label" for="plate-axis.tickfont.size">Tick Label Size</label>
-#>             <input id="plate-axis.tickfont.size" type="number" class="shiny-input-number form-control" value="12" data-update-on="change" min="1" step="1"/>
+#>             <label class="control-label" id="plate-axis.tickfont.size.x-label" for="plate-axis.tickfont.size.x">X Tick Label Size</label>
+#>             <input id="plate-axis.tickfont.size.x" type="number" class="shiny-input-number form-control" value="12" data-update-on="change" min="1" step="1"/>
+#>           </div>
+#>         </div>
+#>         <div class="vizmodules-input-cell">
+#>           <div class="form-group shiny-input-container">
+#>             <label class="control-label" id="plate-axis.tickfont.size.y-label" for="plate-axis.tickfont.size.y">Y Tick Label Size</label>
+#>             <input id="plate-axis.tickfont.size.y" type="number" class="shiny-input-number form-control" value="12" data-update-on="change" min="1" step="1"/>
 #>           </div>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container" data-shiny-input-type="colour">
-#>             <label class="control-label" for="plate-axis.tickfont.color">Tick Label Color</label>
-#>             <input id="plate-axis.tickfont.color" type="text" class="form-control shiny-colour-input" data-init-value="black" data-show-colour="both" data-palette="square"/>
+#>             <label class="control-label" for="plate-axis.tickfont.color.x">X Tick Label Color</label>
+#>             <input id="plate-axis.tickfont.color.x" type="text" class="form-control shiny-colour-input" data-init-value="black" data-show-colour="both" data-palette="square"/>
 #>           </div>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" style="width:100%;">
+#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour">
+#>             <label class="control-label" for="plate-axis.tickfont.color.y">Y Tick Label Color</label>
+#>             <input id="plate-axis.tickfont.color.y" type="text" class="form-control shiny-colour-input" data-init-value="black" data-show-colour="both" data-palette="square"/>
+#>           </div>
+#>         </div>
+#>         <div class="vizmodules-input-cell">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;">
 #>             <label class="control-label" id="plate-axis.tickfont.family-label" for="plate-axis.tickfont.family">Tick Label Font</label>
 #>             <div id="plate-axis.tickfont.family" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="plate-axis.tickfont.family">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["Arial","Balto","Courier New","Droid Sans","Droid Serif","Droid Sans Mono","Gravitas One","Old Standard TT","Open Sans","Overpass","PT Sans Narrow","Raleway","Times New Roman","Verdana","sans-serif","serif","monospace"],"value":["Arial","Balto","Courier New","Droid Sans","Droid Serif","Droid Sans Mono","Gravitas One","Old Standard TT","Open Sans","Overpass","PT Sans Narrow","Raleway","Times New Roman","Verdana","sans-serif","serif","monospace"]}},"config":{"multiple":false,"search":true,"selectedValue":"Arial","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
@@ -421,7 +433,7 @@ plateHeatmapInputsUI("plate", example_plate)
 #>           </div>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" style="width:100%;">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;">
 #>             <label class="control-label" id="plate-axis.ticks-label" for="plate-axis.ticks">Tick Position</label>
 #>             <div id="plate-axis.ticks" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="plate-axis.ticks">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["Outside","Inside","(none)"],"value":["outside","inside",""]}},"config":{"multiple":false,"search":false,"selectedValue":"outside","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
@@ -447,6 +459,31 @@ plateHeatmapInputsUI("plate", example_plate)
 #>           </div>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
+#>           <div class="form-group shiny-input-container" id="tipify2021869">
+#>             <div class="checkbox">
+#>               <label>
+#>                 <input id="plate-axis.scientific" type="checkbox" class="shiny-input-checkbox"/>
+#>                 <span>Scientific Notation Ticks</span>
+#>               </label>
+#>             </div>
+#>           </div>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify2021869', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Write numeric tick labels as powers of ten. Off, they are never in scientific notation.'})}, 500)});</script>
+#>         </div>
+#>         <div class="vizmodules-input-cell">
+#>           <div class="form-group shiny-input-container" id="tipify9424059">
+#>             <label class="control-label" id="plate-axis.padding.x-label" for="plate-axis.padding.x">X Axis Padding</label>
+#>             <input id="plate-axis.padding.x" type="number" class="shiny-input-number form-control" value="NA" data-update-on="change" min="0" step="0.01"/>
+#>           </div>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9424059', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Space between the data and the edges of the plot area along X, as a fraction of the data&#39;s extent at each end. 0 fills the plot area. Leave blank for the default.'})}, 500)});</script>
+#>         </div>
+#>         <div class="vizmodules-input-cell">
+#>           <div class="form-group shiny-input-container" id="tipify6547804">
+#>             <label class="control-label" id="plate-axis.padding.y-label" for="plate-axis.padding.y">Y Axis Padding</label>
+#>             <input id="plate-axis.padding.y" type="number" class="shiny-input-number form-control" value="NA" data-update-on="change" min="0" step="0.01"/>
+#>           </div>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify6547804', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Space between the data and the edges of the plot area along Y, as a fraction of the data&#39;s extent at each end. 0 fills the plot area. Leave blank for the default.'})}, 500)});</script>
+#>         </div>
+#>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container">
 #>             <label class="control-label" id="plate-facet.title.font.size-label" for="plate-facet.title.font.size">Facet Subplot Title Size</label>
 #>             <input id="plate-facet.title.font.size" type="number" class="shiny-input-number form-control" value="18" data-update-on="change" min="1" step="1"/>
@@ -459,7 +496,7 @@ plateHeatmapInputsUI("plate", example_plate)
 #>           </div>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" style="width:100%;">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;">
 #>             <label class="control-label" id="plate-facet.title.font.family-label" for="plate-facet.title.font.family">Facet Title Font</label>
 #>             <div id="plate-facet.title.font.family" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="plate-facet.title.font.family">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["Arial","Balto","Courier New","Droid Sans","Droid Serif","Droid Sans Mono","Gravitas One","Old Standard TT","Open Sans","Overpass","PT Sans Narrow","Raleway","Times New Roman","Verdana","sans-serif","serif","monospace"],"value":["Arial","Balto","Courier New","Droid Sans","Droid Serif","Droid Sans Mono","Gravitas One","Old Standard TT","Open Sans","Overpass","PT Sans Narrow","Raleway","Times New Roman","Verdana","sans-serif","serif","monospace"]}},"config":{"multiple":false,"search":true,"selectedValue":"Arial","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
@@ -468,10 +505,10 @@ plateHeatmapInputsUI("plate", example_plate)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Plotly" id="tab-1404-4">
+#>     <div class="tab-pane" data-value="Plotly" id="tab-9298-4">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" style="width:100%;">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;">
 #>             <label class="control-label" id="plate-download.format-label" for="plate-download.format">Download Format</label>
 #>             <div id="plate-download.format" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="plate-download.format">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["svg","png","jpeg","webp"],"value":["svg","png","jpeg","webp"]}},"config":{"multiple":false,"search":false,"selectedValue":"svg","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
@@ -479,69 +516,69 @@ plateHeatmapInputsUI("plate", example_plate)
 #>           </div>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify1635164">
+#>           <div class="form-group shiny-input-container" id="tipify9437307">
 #>             <label class="control-label" id="plate-margin.t-label" for="plate-margin.t">Margin Top</label>
-#>             <input id="plate-margin.t" type="number" class="shiny-input-number form-control" value="70" data-update-on="change" min="0" step="5"/>
+#>             <input id="plate-margin.t" type="number" class="shiny-input-number form-control" value="40" data-update-on="change" min="0" step="5"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify1635164', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Top margin of the plot in pixels'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9437307', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Minimum top margin of the plot in pixels; it grows to fit the plot title'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify4719390">
+#>           <div class="form-group shiny-input-container" id="tipify701685">
 #>             <label class="control-label" id="plate-margin.b-label" for="plate-margin.b">Margin Bottom</label>
-#>             <input id="plate-margin.b" type="number" class="shiny-input-number form-control" value="70" data-update-on="change" min="0" step="5"/>
+#>             <input id="plate-margin.b" type="number" class="shiny-input-number form-control" value="30" data-update-on="change" min="0" step="5"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify4719390', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Bottom margin of the plot in pixels'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify701685', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Minimum bottom margin of the plot in pixels; it grows to fit the X axis title and tick labels'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify7183186">
+#>           <div class="form-group shiny-input-container" id="tipify719735">
 #>             <label class="control-label" id="plate-margin.l-label" for="plate-margin.l">Margin Left</label>
-#>             <input id="plate-margin.l" type="number" class="shiny-input-number form-control" value="70" data-update-on="change" min="0" step="5"/>
+#>             <input id="plate-margin.l" type="number" class="shiny-input-number form-control" value="30" data-update-on="change" min="0" step="5"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify7183186', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Left margin of the plot in pixels'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify719735', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Minimum left margin of the plot in pixels; it grows to fit the Y axis title and tick labels'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify2698786">
+#>           <div class="form-group shiny-input-container" id="tipify3462587">
 #>             <label class="control-label" id="plate-margin.r-label" for="plate-margin.r">Margin Right</label>
-#>             <input id="plate-margin.r" type="number" class="shiny-input-number form-control" value="90" data-update-on="change" min="0" step="5"/>
+#>             <input id="plate-margin.r" type="number" class="shiny-input-number form-control" value="30" data-update-on="change" min="0" step="5"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify2698786', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Right margin of the plot in pixels'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify3462587', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Minimum right margin of the plot in pixels; it grows to fit the size legend'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify6082372">
+#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify8352655">
 #>             <label class="control-label" for="plate-shape.fill">Shape Fill</label>
 #>             <input id="plate-shape.fill" type="text" class="form-control shiny-colour-input" data-init-value="rgba(0, 0, 0, 0)" data-show-colour="both" data-palette="square" data-allow-alpha="true"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify6082372', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Interior fill color for shapes drawn on the plot using Plotly&#39;s drawing tools'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify8352655', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Interior fill color for shapes drawn on the plot using Plotly&#39;s drawing tools'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify3681659">
+#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify4480053">
 #>             <label class="control-label" for="plate-shape.line.color">Shape Line Color</label>
 #>             <input id="plate-shape.line.color" type="text" class="form-control shiny-colour-input" data-init-value="black" data-show-colour="both" data-palette="square" data-allow-alpha="true"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify3681659', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Outline color for shapes drawn on the plot using Plotly&#39;s drawing tools'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify4480053', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Outline color for shapes drawn on the plot using Plotly&#39;s drawing tools'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify6117696">
+#>           <div class="form-group shiny-input-container" id="tipify8674794">
 #>             <label class="control-label" id="plate-shape.line.width-label" for="plate-shape.line.width">Shape Line Width</label>
 #>             <input id="plate-shape.line.width" type="number" class="shiny-input-number form-control" value="4" data-update-on="change" min="0" step="0.25"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify6117696', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Outline width for shapes drawn on the plot using Plotly&#39;s drawing tools'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify8674794', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Outline width for shapes drawn on the plot using Plotly&#39;s drawing tools'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" style="width:100%;" id="tipify4145562">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify227775">
 #>             <label class="control-label" id="plate-shape.linetype-label" for="plate-shape.linetype">Shape Linetype</label>
 #>             <div id="plate-shape.linetype" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="plate-shape.linetype">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["solid","dot","dash","longdash","dashdot","longdashdot"],"value":["solid","dot","dash","longdash","dashdot","longdashdot"]}},"config":{"multiple":false,"search":false,"selectedValue":"solid","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify4145562', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Line dash style for shapes drawn on the plot using Plotly&#39;s drawing tools'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify227775', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Line dash style for shapes drawn on the plot using Plotly&#39;s drawing tools'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify2123919">
+#>           <div class="form-group shiny-input-container" id="tipify9955748">
 #>             <label class="control-label" id="plate-shape.opacity-label" for="plate-shape.opacity">Shape Opacity</label>
 #>             <input id="plate-shape.opacity" type="number" class="shiny-input-number form-control" value="1" data-update-on="change" min="0" max="1" step="0.01"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify2123919', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Opacity of shapes drawn on the plot, where 0 is fully transparent and 1 is fully opaque'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9955748', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Opacity of shapes drawn on the plot, where 0 is fully transparent and 1 is fully opaque'})}, 500)});</script>
 #>         </div>
 #>       </div>
 #>     </div>
@@ -549,7 +586,7 @@ plateHeatmapInputsUI("plate", example_plate)
 #> </div>
 #> <div class="module-tack" style="margin-top: 12px;">
 #>   <div class="module-tack-switch" style="margin-bottom: 4px;">
-#>     <div class="form-group shiny-input-container">
+#>     <div class="form-group shiny-input-container sw-material-switch-input">
 #>       <div class="material-switch">
 #>         <label for="plate-auto.update" style="padding-right: 10px;">Auto Update</label>
 #>         <input id="plate-auto.update" type="checkbox" checked="checked"/>

@@ -33,6 +33,16 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><a class="dropdown-item" href="../articles/quick-start.html">Quick Start</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>By analysis</h6></li>
+    <li><a class="dropdown-item" href="../articles/rnaseq.html">Bulk RNA-seq Results</a></li>
+    <li><a class="dropdown-item" href="../articles/enrichment.html">Functional Enrichment Results</a></li>
+    <li><a class="dropdown-item" href="../articles/single-cell.html">Single-cell RNA-seq Results</a></li>
+    <li><a class="dropdown-item" href="../articles/genomics.html">GWAS, CRISPR Screens and Methylation Arrays</a></li>
+    <li><a class="dropdown-item" href="../articles/mutations.html">Somatic Mutations and Gene Fusions</a></li>
+    <li><a class="dropdown-item" href="../articles/clinical.html">Survival, Risk Models and Biomarkers</a></li>
+    <li><a class="dropdown-item" href="../articles/pharmacology.html">Pharmacology and Plate Assays</a></li>
+    <li><a class="dropdown-item" href="../articles/structural-biology.html">Structural Biology Results</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -73,7 +83,7 @@ chemical, and physical sciences. Each module wraps a plotting function
 with scientifically meaningful defaults, axis conventions, and
 annotation layers, while preserving the interactivity-first philosophy
 of the parent package.</p>
-<p>Every module follows the same three-function contract:</p>
+<p>Every module follows the same three-function design:</p>
 <ul>
 <li>
 <code>*InputsUI(id, data, ...)</code> — the interactive
@@ -99,6 +109,58 @@ by name:</p>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="va">airway_deseq2</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="va">example_sce</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="va">survival_lung</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="guides-by-analysis">Guides by analysis<a class="anchor" aria-label="anchor" href="#guides-by-analysis"></a>
+</h2>
+<p>This vignette covers what all the modules share. To start from the
+output of a particular analysis, see the guide for it:</p>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr class="header">
+<th>Starting from</th>
+<th>Vignette</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>DESeq2, edgeR or limma results, and bulk counts</td>
+<td><code><a href="../articles/rnaseq.html">vignette("rnaseq")</a></code></td>
+</tr>
+<tr class="even">
+<td>clusterProfiler or fgsea results</td>
+<td><code><a href="../articles/enrichment.html">vignette("enrichment")</a></code></td>
+</tr>
+<tr class="odd">
+<td>A processed <code>SingleCellExperiment</code> or Seurat object</td>
+<td><code><a href="../articles/single-cell.html">vignette("single-cell")</a></code></td>
+</tr>
+<tr class="even">
+<td>GWAS summary statistics, MAGeCK output, copy number or methylation
+arrays</td>
+<td><code><a href="../articles/genomics.html">vignette("genomics")</a></code></td>
+</tr>
+<tr class="odd">
+<td>A MAF, substitution counts or fusion calls</td>
+<td><code><a href="../articles/mutations.html">vignette("mutations")</a></code></td>
+</tr>
+<tr class="even">
+<td>Survival, clinical and biomarker data</td>
+<td><code><a href="../articles/clinical.html">vignette("clinical")</a></code></td>
+</tr>
+<tr class="odd">
+<td>Dose-response, enzyme kinetics, PK or plate assay data</td>
+<td><code><a href="../articles/pharmacology.html">vignette("pharmacology")</a></code></td>
+</tr>
+<tr class="even">
+<td>AlphaFold or ColabFold output, structures or GROMACS
+<code>.xvg</code> files</td>
+<td><code><a href="../articles/structural-biology.html">vignette("structural-biology")</a></code></td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="section level2">
 <h2 id="working-with-an-ai-coding-agent">Working with an AI coding agent<a class="anchor" aria-label="anchor" href="#working-with-an-ai-coding-agent"></a>
@@ -1380,7 +1442,7 @@ well in the interactive Plotly output.</p>
 <h2 id="contributing-a-module">Contributing a module<a class="anchor" aria-label="anchor" href="#contributing-a-module"></a>
 </h2>
 <p>Every module in sciVizModules is in the gallery. A module’s entry in
-the gallery’s registry (<code><a href="../reference/INTERNAL_sci_module_showcase.html">.sci_module_showcase()</a></code> in
+the gallery’s registry (<code>.sci_module_showcase()</code> in
 <code>R/module_showcase.R</code>) is part of the module: it gives the
 module its gallery tab, the example its <code>*App()</code> opens on,
 and, for a data-frame module, its Figure Builder entry, with showcase

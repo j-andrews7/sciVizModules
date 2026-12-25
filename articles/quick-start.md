@@ -10,7 +10,7 @@ scientifically meaningful defaults, axis conventions, and annotation
 layers, while preserving the interactivity-first philosophy of the
 parent package.
 
-Every module follows the same three-function contract:
+Every module follows the same three-function design:
 
 - `*InputsUI(id, data, ...)` — the interactive controls.
 - `*OutputUI(id)` — the (Plotly) plot output.
@@ -39,6 +39,22 @@ data(airway_deseq2)
 data(example_sce)
 data(survival_lung)
 ```
+
+## Guides by analysis
+
+This vignette covers what all the modules share. To start from the
+output of a particular analysis, see the guide for it:
+
+| Starting from | Vignette |
+|----|----|
+| DESeq2, edgeR or limma results, and bulk counts | [`vignette("rnaseq")`](https://j-andrews7.github.io/sciVizModules/articles/rnaseq.md) |
+| clusterProfiler or fgsea results | [`vignette("enrichment")`](https://j-andrews7.github.io/sciVizModules/articles/enrichment.md) |
+| A processed `SingleCellExperiment` or Seurat object | [`vignette("single-cell")`](https://j-andrews7.github.io/sciVizModules/articles/single-cell.md) |
+| GWAS summary statistics, MAGeCK output, copy number or methylation arrays | [`vignette("genomics")`](https://j-andrews7.github.io/sciVizModules/articles/genomics.md) |
+| A MAF, substitution counts or fusion calls | [`vignette("mutations")`](https://j-andrews7.github.io/sciVizModules/articles/mutations.md) |
+| Survival, clinical and biomarker data | [`vignette("clinical")`](https://j-andrews7.github.io/sciVizModules/articles/clinical.md) |
+| Dose-response, enzyme kinetics, PK or plate assay data | [`vignette("pharmacology")`](https://j-andrews7.github.io/sciVizModules/articles/pharmacology.md) |
+| AlphaFold or ColabFold output, structures or GROMACS `.xvg` files | [`vignette("structural-biology")`](https://j-andrews7.github.io/sciVizModules/articles/structural-biology.md) |
 
 ## Working with an AI coding agent
 
@@ -797,13 +813,12 @@ well in the interactive Plotly output.
 ## Contributing a module
 
 Every module in sciVizModules is in the gallery. A module’s entry in the
-gallery’s registry
-([`.sci_module_showcase()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_sci_module_showcase.md)
-in `R/module_showcase.R`) is part of the module: it gives the module its
-gallery tab, the example its `*App()` opens on, and, for a data-frame
-module, its Figure Builder entry, with showcase settings that switch on
-the features the module is worth reaching for. The test suite derives
-the package’s modules from its exports and fails when one has no entry,
-or when an entry’s settings name a column, value or control that does
-not exist, so a new module cannot ship without a working gallery tab.
-`AGENTS.md` in the repository walks through the steps.
+gallery’s registry (`.sci_module_showcase()` in `R/module_showcase.R`)
+is part of the module: it gives the module its gallery tab, the example
+its `*App()` opens on, and, for a data-frame module, its Figure Builder
+entry, with showcase settings that switch on the features the module is
+worth reaching for. The test suite derives the package’s modules from
+its exports and fails when one has no entry, or when an entry’s settings
+name a column, value or control that does not exist, so a new module
+cannot ship without a working gallery tab. `AGENTS.md` in the repository
+walks through the steps.

@@ -20,7 +20,7 @@ Martin](https://github.com/Jacob1106)
 
 Note that this package is in development and may break at any time.
 
-VizModules 0.6.0 or newer must be installed first:
+VizModules 0.7.0 or newer must be installed first:
 
 ``` r
 
@@ -52,6 +52,36 @@ Each module’s `*App()` opens on the same settings as its gallery tab.
 The same gallery ships as
 `system.file("apps/module-gallery", package = "sciVizModules")` for
 deployment to a Shiny server, shinyapps.io or Posit Connect.
+
+## Guides by Analysis
+
+Each guide goes from the output of common analysis tools to the modules
+that show it:
+
+- [Bulk
+  RNA-seq](https://j-andrews7.github.io/sciVizModules/articles/rnaseq.html):
+  DESeq2, edgeR and limma results, counts and PCA
+- [Functional
+  enrichment](https://j-andrews7.github.io/sciVizModules/articles/enrichment.html):
+  clusterProfiler and fgsea results
+- [Single-cell
+  RNA-seq](https://j-andrews7.github.io/sciVizModules/articles/single-cell.html):
+  `SingleCellExperiment` and Seurat objects
+- [GWAS, CRISPR screens and methylation
+  arrays](https://j-andrews7.github.io/sciVizModules/articles/genomics.html):
+  summary statistics, MAGeCK and SeSAMe output
+- [Somatic mutations and gene
+  fusions](https://j-andrews7.github.io/sciVizModules/articles/mutations.html):
+  MAF files, substitution counts and fusion calls
+- [Survival, risk models and
+  biomarkers](https://j-andrews7.github.io/sciVizModules/articles/clinical.html):
+  patient-level tables
+- [Pharmacology and plate
+  assays](https://j-andrews7.github.io/sciVizModules/articles/pharmacology.html):
+  dose-response, kinetics, PK and plate data
+- [Structural
+  biology](https://j-andrews7.github.io/sciVizModules/articles/structural-biology.html):
+  AlphaFold, structure and GROMACS files
 
 ## Available Modules
 
@@ -157,7 +187,7 @@ it in action.
   [`read_structure()`](https://j-andrews7.github.io/sciVizModules/reference/read_structure.md)),
   coloured by AlphaFold pLDDT band, B-factor, chain, residue index,
   secondary structure or hydrophobicity, with residues highlighted by
-  number. It is the one module that is not a plotly figure: it is an
+  number. It is not a plotly figure: it is an
   [NGL](https://nglviewer.org/) widget (via
   [NGLVieweR](https://cran.r-project.org/package=NGLVieweR)) with its
   own PNG snapshot, and it restyles in place without resetting the
@@ -168,6 +198,17 @@ it in action.
   [`read_xvg()`](https://j-andrews7.github.io/sciVizModules/reference/read_xvg.md),
   one line per replica, with running-mean smoothing, ps/ns and nm/Å
   conversion, and a panel per metric.
+- **`fusionView`** — one gene fusion at a time from a table of fusion
+  calls (STAR-Fusion, Arriba and similar column names are detected): the
+  fusion in the gene-fusion view of St. Jude’s
+  [ProteinPaint](https://proteinpaint.stjude.org), drawn from one
+  sample’s call, above the fusion’s junction and spanning reads in every
+  sample carrying it.
+  [`fusion_text()`](https://j-andrews7.github.io/sciVizModules/reference/fusion_text.md)
+  builds ProteinPaint’s fusion text from the partner genes, isoforms and
+  breakpoints. The ProteinPaint view is not a plotly figure: its client
+  is loaded from the ProteinPaint server, so it needs a network
+  connection, and it exports through the SVG button on its own toolbar.
 
 ### Somatic mutations
 
@@ -323,8 +364,9 @@ those take a `SingleCellExperiment`, a `SummarizedExperiment`, a
 object and a
 [`read_alphafold()`](https://j-andrews7.github.io/sciVizModules/reference/read_alphafold.md)
 result respectively. `structureViewer` is a 3D widget rather than a
-plotly figure. `mutationalProfile` is registered; `forestPlot` and the
-other newer data-frame modules (GWAS, GSEA, CRISPR, the MAF modules,
+plotly figure, and `fusionView` pairs a plotly figure with the
+ProteinPaint widget. `mutationalProfile` is registered; `forestPlot` and
+the other newer data-frame modules (GWAS, GSEA, CRISPR, the MAF modules,
 ROC, PK, plate and MD) are not registered yet. Run their `*App()`
 functions instead.
 

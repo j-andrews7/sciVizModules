@@ -35,6 +35,16 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><a class="dropdown-item" href="articles/quick-start.html">Quick Start</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>By analysis</h6></li>
+    <li><a class="dropdown-item" href="articles/rnaseq.html">Bulk RNA-seq Results</a></li>
+    <li><a class="dropdown-item" href="articles/enrichment.html">Functional Enrichment Results</a></li>
+    <li><a class="dropdown-item" href="articles/single-cell.html">Single-cell RNA-seq Results</a></li>
+    <li><a class="dropdown-item" href="articles/genomics.html">GWAS, CRISPR Screens and Methylation Arrays</a></li>
+    <li><a class="dropdown-item" href="articles/mutations.html">Somatic Mutations and Gene Fusions</a></li>
+    <li><a class="dropdown-item" href="articles/clinical.html">Survival, Risk Models and Biomarkers</a></li>
+    <li><a class="dropdown-item" href="articles/pharmacology.html">Pharmacology and Plate Assays</a></li>
+    <li><a class="dropdown-item" href="articles/structural-biology.html">Structural Biology Results</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
@@ -62,7 +72,7 @@
 <h2 id="install">Install<a class="anchor" aria-label="anchor" href="#install"></a>
 </h2>
 <p>Note that this package is in development and may break at any time.</p>
-<p>VizModules 0.6.0 or newer must be installed first:</p>
+<p>VizModules 0.7.0 or newer must be installed first:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"VizModules"</span><span class="op">)</span></span>
 <span><span class="co"># ... or, for the development version:</span></span>
@@ -78,6 +88,29 @@
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/j-andrews7/sciVizModules" class="external-link">sciVizModules</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/sciModuleGalleryApp.html">sciModuleGalleryApp</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p>Each module’s <code>*App()</code> opens on the same settings as its gallery tab. The same gallery ships as <code>system.file("apps/module-gallery", package = "sciVizModules")</code> for deployment to a Shiny server, shinyapps.io or Posit Connect.</p>
+</div>
+<div class="section level2">
+<h2 id="guides-by-analysis">Guides by Analysis<a class="anchor" aria-label="anchor" href="#guides-by-analysis"></a>
+</h2>
+<p>Each guide goes from the output of common analysis tools to the modules that show it:</p>
+<ul>
+<li>
+<a href="https://j-andrews7.github.io/sciVizModules/articles/rnaseq.html">Bulk RNA-seq</a>: DESeq2, edgeR and limma results, counts and PCA</li>
+<li>
+<a href="https://j-andrews7.github.io/sciVizModules/articles/enrichment.html">Functional enrichment</a>: clusterProfiler and fgsea results</li>
+<li>
+<a href="https://j-andrews7.github.io/sciVizModules/articles/single-cell.html">Single-cell RNA-seq</a>: <code>SingleCellExperiment</code> and Seurat objects</li>
+<li>
+<a href="https://j-andrews7.github.io/sciVizModules/articles/genomics.html">GWAS, CRISPR screens and methylation arrays</a>: summary statistics, MAGeCK and SeSAMe output</li>
+<li>
+<a href="https://j-andrews7.github.io/sciVizModules/articles/mutations.html">Somatic mutations and gene fusions</a>: MAF files, substitution counts and fusion calls</li>
+<li>
+<a href="https://j-andrews7.github.io/sciVizModules/articles/clinical.html">Survival, risk models and biomarkers</a>: patient-level tables</li>
+<li>
+<a href="https://j-andrews7.github.io/sciVizModules/articles/pharmacology.html">Pharmacology and plate assays</a>: dose-response, kinetics, PK and plate data</li>
+<li>
+<a href="https://j-andrews7.github.io/sciVizModules/articles/structural-biology.html">Structural biology</a>: AlphaFold, structure and GROMACS files</li>
+</ul>
 </div>
 <div class="section level2">
 <h2 id="available-modules">Available Modules<a class="anchor" aria-label="anchor" href="#available-modules"></a>
@@ -117,9 +150,11 @@
 <li>
 <strong><code>alphafoldConfidence</code></strong> — AlphaFold prediction confidence: the per-residue pLDDT over the AlphaFold DB confidence bands, above the predicted aligned error (PAE) heatmap on the same residue axis, with chain boundaries for multimers. <code><a href="reference/read_alphafold.html">read_alphafold()</a></code> reads AlphaFold DB PAE/confidence JSON, ColabFold score files, or the pLDDT stored in a model’s PDB/mmCIF B-factors.</li>
 <li>
-<strong><code>structureViewer</code></strong> — an interactive 3D viewer for protein and molecule structures (PDB / mmCIF, read with <code><a href="reference/read_structure.html">read_structure()</a></code>), coloured by AlphaFold pLDDT band, B-factor, chain, residue index, secondary structure or hydrophobicity, with residues highlighted by number. It is the one module that is not a plotly figure: it is an <a href="https://nglviewer.org/" class="external-link">NGL</a> widget (via <a href="https://cran.r-project.org/package=NGLVieweR" class="external-link">NGLVieweR</a>) with its own PNG snapshot, and it restyles in place without resetting the camera.</li>
+<strong><code>structureViewer</code></strong> — an interactive 3D viewer for protein and molecule structures (PDB / mmCIF, read with <code><a href="reference/read_structure.html">read_structure()</a></code>), coloured by AlphaFold pLDDT band, B-factor, chain, residue index, secondary structure or hydrophobicity, with residues highlighted by number. It is not a plotly figure: it is an <a href="https://nglviewer.org/" class="external-link">NGL</a> widget (via <a href="https://cran.r-project.org/package=NGLVieweR" class="external-link">NGLVieweR</a>) with its own PNG snapshot, and it restyles in place without resetting the camera.</li>
 <li>
 <strong><code>mdTrajectoryMetrics</code></strong> — molecular dynamics trajectory metrics (RMSD, radius of gyration, RMSF, …) from GROMACS <code>.xvg</code> files read with <code><a href="reference/read_xvg.html">read_xvg()</a></code>, one line per replica, with running-mean smoothing, ps/ns and nm/Å conversion, and a panel per metric.</li>
+<li>
+<strong><code>fusionView</code></strong> — one gene fusion at a time from a table of fusion calls (STAR-Fusion, Arriba and similar column names are detected): the fusion in the gene-fusion view of St. Jude’s <a href="https://proteinpaint.stjude.org" class="external-link">ProteinPaint</a>, drawn from one sample’s call, above the fusion’s junction and spanning reads in every sample carrying it. <code><a href="reference/fusion_text.html">fusion_text()</a></code> builds ProteinPaint’s fusion text from the partner genes, isoforms and breakpoints. The ProteinPaint view is not a plotly figure: its client is loaded from the ProteinPaint server, so it needs a network connection, and it exports through the SVG button on its own toolbar.</li>
 </ul>
 <div class="section level3">
 <h3 id="somatic-mutations">Somatic mutations<a class="anchor" aria-label="anchor" href="#somatic-mutations"></a>
@@ -218,7 +253,7 @@
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/j-andrews7/sciVizModules" class="external-link">sciVizModules</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/sciFigureBuilderApp.html">sciFigureBuilderApp</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p><code><a href="reference/sci_figure_builder_registry.html">sci_figure_builder_registry()</a></code> returns the registry itself, so you can combine it with your own modules (or with the VizModules ones) and pass the result to <code><a href="https://j-andrews7.github.io/VizModules/reference/figureBuilderApp.html" class="external-link">VizModules::figureBuilderApp()</a></code>.</p>
-<p>The single-cell modules, the bulk expression modules, <code>cnSegmentPlot</code>, <code>michaelisMenten</code>, the PCAtools modules and <code>alphafoldConfidence</code> are not registered: the builder’s dataset catalogue holds data frames, and those take a <code>SingleCellExperiment</code>, a <code>SummarizedExperiment</code>, a <code>CNSegment</code> object, a bundle carrying a model fit, a PCAtools <code>pca</code> object and a <code><a href="reference/read_alphafold.html">read_alphafold()</a></code> result respectively. <code>structureViewer</code> is a 3D widget rather than a plotly figure. <code>mutationalProfile</code> is registered; <code>forestPlot</code> and the other newer data-frame modules (GWAS, GSEA, CRISPR, the MAF modules, ROC, PK, plate and MD) are not registered yet. Run their <code>*App()</code> functions instead.</p>
+<p>The single-cell modules, the bulk expression modules, <code>cnSegmentPlot</code>, <code>michaelisMenten</code>, the PCAtools modules and <code>alphafoldConfidence</code> are not registered: the builder’s dataset catalogue holds data frames, and those take a <code>SingleCellExperiment</code>, a <code>SummarizedExperiment</code>, a <code>CNSegment</code> object, a bundle carrying a model fit, a PCAtools <code>pca</code> object and a <code><a href="reference/read_alphafold.html">read_alphafold()</a></code> result respectively. <code>structureViewer</code> is a 3D widget rather than a plotly figure, and <code>fusionView</code> pairs a plotly figure with the ProteinPaint widget. <code>mutationalProfile</code> is registered; <code>forestPlot</code> and the other newer data-frame modules (GWAS, GSEA, CRISPR, the MAF modules, ROC, PK, plate and MD) are not registered yet. Run their <code>*App()</code> functions instead.</p>
 </div>
 <div class="section level2">
 <h2 id="working-with-an-ai-coding-agent">Working with an AI Coding Agent<a class="anchor" aria-label="anchor" href="#working-with-an-ai-coding-agent"></a>

@@ -7,12 +7,11 @@ modules for scientific analyses and plots. Prefer composition and
 extension of VizModules over parallel reimplementations of general
 plotting-module behavior.
 
-**Stack**: R (\>= 4.6.0), Shiny, VizModules (\>= 0.6.0), plotly,
+**Stack**: R (\>= 4.6.0), Shiny, VizModules (\>= 0.7.0), plotly,
 roxygen2 \| **Version**: 0.99.0 \| **License**: MIT + file LICENSE
 
-The package targets Bioconductor (see `biocViews` in DESCRIPTION and
-`BIOCONDUCTOR_SUBMISSION_PLAN.md`), so keep R CMD check clean and follow
-Bioconductor packaging conventions.
+The package targets Bioconductor (see `biocViews` in DESCRIPTION), so
+keep R CMD check clean and follow Bioconductor packaging conventions.
 
 ## Repository Structure
 
@@ -24,25 +23,29 @@ Bioconductor packaging conventions.
   registry every module needs an entry in; `moduleGallery_app.R` builds
   the gallery from it (see “Adding a Module: Gallery, App and Figure
   Builder”)
-- **man/** - Auto-generated roxygen2 docs
+- **man/** - Auto-generated roxygen2 docs. The internal helpers’ pages
+  (`INTERNAL_*.Rd`) are git-ignored: `document()` writes them locally,
+  but CI and installs from GitHub have none. So a public help page must
+  not link to an internal topic (write `` `.helper()` ``, not
+  `[.helper()]`), or `R CMD check` warns of a missing link on CI only
 - **data/** - example datasets used by tests, examples, and vignettes.
   `DESCRIPTION` sets no `LazyData`, so package code reaches them through
-  [`.sci_example_data()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_sci_example_data.md),
-  never by bare name. Save them with
+  `.sci_example_data()`, never by bare name. Save them with
   [`save()`](https://rdrr.io/r/base/save.html), since
   `usethis::use_data()` turns `LazyData` on. Do not ship data a
   dependency already ships: read it from that package with a small
-  internal loader
-  ([`.maf_example()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_maf_example.md)
-  reads maftools’ TCGA LAML MAF,
-  [`.se_example()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_se_example.md)
-  the airway package’s counts), guard examples with
+  internal loader (`.maf_example()` reads maftools’ TCGA LAML MAF,
+  `.se_example()` the airway package’s counts), guard examples with
   [`requireNamespace()`](https://rdrr.io/r/base/ns-load.html), and in
   tests use the skipping helpers in
   `tests/testthat/helper-example-data.R`
 - **data-raw/** - scripts that build the example datasets
-- **vignettes/** - `quick-start.Rmd`. Every chunk is `eval = FALSE`;
-  these are Shiny apps
+- **vignettes/** - `quick-start.Rmd` (every chunk `eval = FALSE`), and
+  an analysis vignette per field that goes from the usual tools’ output
+  to its modules: `rnaseq` (Expression and PCA), `enrichment`,
+  `single-cell`, `genomics`, `mutations`, `clinical`, `pharmacology` and
+  `structural-biology`. Every module is in one of them (see “Analysis
+  Vignettes”)
 - **tests/testthat/** - testthat tests, plus `testthat.R` to run the
   suite
 - **inst/apps/module-gallery/** - a thin `app.R` deploying
@@ -63,75 +66,65 @@ Bioconductor packaging conventions.
 `dittoDimHex`, `dittoDimPlot`, `dittoDotPlot`, `dittoFreqPlot`,
 `dittoHeatmap`, `dittoPlot`, `dittoRidgeJitter`, `dittoScatterPlot`,
 `crisprScreenRank`, `doseResponse`, `enrichmentDotPlot`, `forestPlot`,
-`goFanPlot`, `gseaEnrichmentPlot`, `gwasQQPlot`, `mafSummary`, `maPlot`,
-`manhattanPlot`, `mdTrajectoryMetrics`, `methylationTrack`,
-`michaelisMenten`, `mutationalProfile`, `mutationLollipop`, `oncoPlot`,
-`pcaBiplot`, `pcaEigencorPlot`, `pcaLoadingsPlot`, `pcaPairsPlot`,
-`pcaScreePlot`, `pkConcentrationTime`, `plateHeatmap`, `rocCurve`,
+`fusionView`, `goFanPlot`, `gseaEnrichmentPlot`, `gwasQQPlot`,
+`mafSummary`, `maPlot`, `manhattanPlot`, `mdTrajectoryMetrics`,
+`methylationTrack`, `michaelisMenten`, `mutationalProfile`,
+`mutationLollipop`, `oncoPlot`, `pcaBiplot`, `pcaEigencorPlot`,
+`pcaLoadingsPlot`, `pcaPairsPlot`, `pcaScreePlot`,
+`pkConcentrationTime`, `plateHeatmap`, `rocCurve`,
 `sampleDistanceHeatmap`, `samplePCA`, `structureViewer`,
 `survivalCurve`, `volcanoPlot`.
 
 The modules that build their own plotly figure (the PCAtools family
 except `pcaBiplot`, `alphafoldConfidence`, `gseaEnrichmentPlot`, the MAF
 modules `oncoPlot`, `mafSummary` and `mutationLollipop`,
-`methylationTrack`, and the data-frame modules `forestPlot`, `rocCurve`,
-`pkConcentrationTime`, `plateHeatmap`, `mdTrajectoryMetrics` and
-`survivalCurve`) share their server, input layout and app scaffolding
-through
-[`.sci_plot_server()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_sci_plot_server.md),
-[`.sci_plot_inputs_ui()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_sci_plot_inputs_ui.md)
-and
-[`.sci_object_app()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_sci_object_app.md)
-in `R/module_helpers.R`; a new module of that kind should too. Every
-module that builds its own plotly figure, whether through
-[`.sci_plot_server()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_sci_plot_server.md)
-or by hand, works in two steps, so a styling change never redraws the
-plot and reaches the browser as a layout-only update: a draw function of
-`isolate_fn` handed to `cached_structure()`, then a `generate_*`
-reactive that styles the cached figure (tests read `generate_*` by
-name).
-[`.sci_plot_server()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_sci_plot_server.md)
+`methylationTrack`, and the data-frame modules `rocCurve`,
+`pkConcentrationTime`, `plateHeatmap`, `mdTrajectoryMetrics`,
+`survivalCurve` and `fusionView`‘s read-support plot; `forestPlot` has a
+hand-written server in the same two steps) share their server, input
+layout and app scaffolding through `.sci_plot_server()`,
+`.sci_plot_inputs_ui()` and `.sci_object_app()` in `R/module_helpers.R`;
+a new module of that kind should too. Every module that builds its own
+plotly figure, whether through `.sci_plot_server()` or by hand, works in
+two steps, so a styling change never redraws the plot and reaches the
+browser as a layout-only update: a draw function of `isolate_fn` handed
+to `cached_structure()`, then a `generate_*` reactive that styles the
+cached figure (tests read `generate_*` by name). `.sci_plot_server()`
 takes an optional `style` for anything of a module’s own in that second
-step. It renders through
-[`.sci_render_plotly()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_sci_render_plotly.md),
-which ends in `finalize_manual_edits()`, wired with
-`setup_manual_edits()` and `reset_manual_edits()` in Reset. Three rules
-keep the cache honest, and breaking one draws a stale plot rather than
-failing: read every input as the literal `isolate_fn(input$key)`, name
-every other reactive the draw function reads in `extra`
-([`.sci_plot_server()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_sci_plot_server.md)
-does this for everything in `state`, so a reactive `build` reads goes in
-`state`, as `mutationLollipop`‘s `domains` does; one that only derives
-from `data` needs no entry), and give it no side effects, returning
-anything else the module needs in its list. Inputs that style the figure
-go after the cache, in `generate_*`, unless they feed the ggplot theme,
-as the ditto modules’ axis lines do.
-`tests/testthat/test-render-pipeline.R` holds every module to this, so a
-new one adds a case there.
-[`.sci_finalize_plotly()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_sci_finalize_plotly.md)
-(`R/plotly_helpers.R`) is that styling step: `apply_uniform_styling()`
-plus the panel handling below. It styles every axis, so a panel whose
-axes must keep their own settings (the risk table’s gridlines) names
-them in `attr(fig, "fixed.axes")`; and since plotly draws a shared
-axis’s lines on one panel only, it boxes each panel of a `subplot()`
-with shared axes through
-[`.sci_shared_panel_borders()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_sci_shared_panel_borders.md).
-A panel that needs gridlines or borders of its own, independent of its
-neighbours, gets an x axis of its own matched to theirs
-(`matches = "x"`, as `survivalCurve`‘s risk table does). A data-frame
-module passes `validate = .sci_require_df` and uses `createModuleApp()`
-for its app; a group-colour picker goes through `setup_group_colors()`
-plus
-[`.sci_palette_picker_ui()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_sci_palette_picker_ui.md).
-A categorical colour, shape or group select takes its choices from
-[`.sci_discrete_cols()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_sci_discrete_cols.md)
-(`R/input_helpers.R`), a thin wrapper of VizModules’
-`discrete_choices()` that also accepts non-data-frame metadata and, with
-`numeric = TRUE`, low-cardinality numeric columns (a dose). It keeps
-`facet_check()`‘s columns (fewer than 50 levels) plus logicals, so an ID
-column is never offered, and takes `keep` for the column a caller named
-in `defaults`, which is offered whatever its size, as in the VizModules
-modules. A confidence band or error bars around a line go through
+step. It renders through `.sci_render_plotly()`, which ends in
+`finalize_manual_edits()`, wired with `setup_manual_edits()` and
+`reset_manual_edits()` in Reset. Three rules keep the cache honest, and
+breaking one draws a stale plot rather than failing: read every input as
+the literal `isolate_fn(input$key)`, name every other reactive the draw
+function reads in `extra` (`.sci_plot_server()` does this for everything
+in `state`, so a reactive `build` reads goes in `state`, as
+`mutationLollipop`’s `domains` does; one that only derives from `data`
+needs no entry), and give it no side effects, returning anything else
+the module needs in its list. Inputs that style the figure go after the
+cache, in `generate_*`, unless they feed the ggplot theme, as the ditto
+modules’ axis lines do. `tests/testthat/test-render-pipeline.R` holds
+every module to this, so a new one adds a case there.
+`.sci_finalize_plotly()` (`R/plotly_helpers.R`) is that styling step:
+`apply_uniform_styling()` plus the panel handling below. It styles every
+axis, so a panel whose axes must keep their own settings (the risk
+table’s gridlines) names them in `attr(fig, "fixed.axes")`; and since
+plotly draws a shared axis’s lines on one panel only, it boxes each
+panel of a `subplot()` with shared axes through
+`.sci_shared_panel_borders()`. A panel that needs gridlines or borders
+of its own, independent of its neighbours, gets an x axis of its own
+matched to theirs (`matches = "x"`, as `survivalCurve`‘s risk table
+does). A data-frame module passes `validate = .sci_require_df` and uses
+`createModuleApp()` for its app; a group-colour picker goes through
+`setup_group_colors()` plus `.sci_palette_picker_ui()`. A categorical
+colour, shape or group select takes its choices from
+`.sci_discrete_cols()` (`R/input_helpers.R`), a thin wrapper of
+VizModules’ `discrete_choices()` that also accepts non-data-frame
+metadata and, with `numeric = TRUE`, low-cardinality numeric columns (a
+dose). It keeps `facet_check()`‘s columns (fewer than 50 levels) plus
+logicals, so an ID column is never offered, and takes `keep` for the
+column a caller named in `defaults`, which is offered whatever its size,
+as in the VizModules modules. A confidence band or error bars around a
+line go through
 [`VizModules::linePlot()`](https://j-andrews7.github.io/VizModules/reference/linePlot.html)
 with `error.type = "columns"` and `error.ribbon` / `error.bar`, so the
 band takes its line’s colour and legend group as in the line plot
@@ -139,15 +132,13 @@ module, rather than hand-built fill traces; work out a group’s
 half-width with
 [`VizModules::error_bar_halfwidth()`](https://j-andrews7.github.io/VizModules/reference/error_bar_halfwidth.html)
 (`pkConcentrationTime`’s group means), and draw a step function from
-duplicated step coordinates (`survivalCurve`’s
-[`.km_steps()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_km_steps.md)).
+duplicated step coordinates (`survivalCurve`’s `.km_steps()`).
 `ggplotly()` cannot convert survminer’s stepped confidence band and
 drops it. Statistics the module computes (AUCs, NCA parameters, plate
 Z’, Kaplan-Meier medians and the log-rank test) are attached to the
-figure as `attr(fig, "table")`, which
-[`.sci_plot_server()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_sci_plot_server.md)
-routes into the source-data download. A module with more than one table
-attaches a named list of them, which the download writes as one CSV each
+figure as `attr(fig, "table")`, which `.sci_plot_server()` routes into
+the source-data download. A module with more than one table attaches a
+named list of them, which the download writes as one CSV each
 (`survivalCurve`’s `strata` summary and, while pairwise comparisons are
 on, its `pairwise` table); the plot function itself keeps a single
 `"table"` and returns the others as attributes of their own
@@ -166,107 +157,117 @@ package under `skip_if_not_installed()`, keeping the reference in
 Suggests.
 
 The Annotations tab of `dittoDimPlot`, `dittoScatterPlot` and
-`dittoPlot` shares
-[`.ditto_annotation_inputs_ui()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_ditto_annotation_inputs_ui.md),
-[`.ditto_annotation_state()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_ditto_annotation_state.md)
-and
-[`.ditto_reset_annotations()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_ditto_reset_annotations.md),
-and goes through
-[`.ditto_annotate()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_ditto_annotate.md)
-in the draw step, with the selection and the debounced highlight text in
-`extra`. `dittoPlot` can only label jitter points, and dittoSeq draws no
-hover text over ridges, so it needs Jitter and not Ridge. The VizModules
-helpers find a point from its `annotate.by` line of hover text, so
-dittoSeq draws that text (`do.hover`) while Annotate By is set, and
-`.ditto_cell_id` (`"cell.id"`) stands for the cell names. A selection is
-held by each point’s place in its trace, so it is dropped when the
-traces are drawn differently, or it would label other cells. dittoSeq’s
-`do.label` is not offered in any module, since `ggplotly()` drops
-`GeomLabel` and `GeomLabelRepel`.
+`dittoPlot` shares `.ditto_annotation_inputs_ui()`,
+`.ditto_annotation_state()` and `.ditto_reset_annotations()`, and goes
+through `.ditto_annotate()` in the draw step, with the selection and the
+debounced highlight text in `extra`. `dittoPlot` can only label jitter
+points, and dittoSeq draws no hover text over ridges, so it needs Jitter
+and not Ridge. The VizModules helpers find a point from its
+`annotate.by` line of hover text, so dittoSeq draws that text
+(`do.hover`) while Annotate By is set, and `.ditto_cell_id`
+(`"cell.id"`) stands for the cell names. A selection is held by each
+point’s place in its trace, so it is dropped when the traces are drawn
+differently, or it would label other cells. It is read only once
+`edit_store$drawn()` is `TRUE`, since plotly warns about an event read
+before the figure that registers it is drawn. dittoSeq’s `do.label` is
+not offered in any module, since `ggplotly()` drops `GeomLabel` and
+`GeomLabelRepel`.
 
-`structureViewer` is the reference for a non-plotly widget module (see
-Critical Rule 6). It renders the NGLVieweR widget once per structure,
-restyles through `NGLVieweR_proxy()` with named representations so the
-camera is kept, and builds its own control strip (Reset, PNG snapshot,
-structure download) because `module_tack_ui()` always carries the plotly
-Source Data button. Wrappers of the VizModules scatter module add layers
-through its `fig.fn` hook via a testable internal
-`.<module>_layers(fig, ..., input, isolate_fn)` function (see
-[`.pca_biplot_layers()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_pca_biplot_layers.md),
-[`.manhattan_layers()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_manhattan_layers.md)).
-The scatter server draws trajectories (arrowheads as annotations) and
-the Marginals tab’s strips in its cached step, and runs `fig.fn`
-afterwards, in the styling step. So a layer function appends to
-`layout$annotations` and `layout$shapes` rather than replacing them, and
-it runs on every restyle, so it stays cheap and adds the same thing each
-time. `add_marginal_plots()` moved only what was already there, so a
-layer spanning the panel uses `xref = "x domain"` / `yref = "y domain"`,
-not `"paper"`, which would run across the strips. A wrapper whose axes
-are not distributions (genomic position, expected quantiles, rank, dose)
-hides “Marginals” by default, as `manhattanPlot`, `gwasQQPlot`,
-`crisprScreenRank` and `doseResponse` do.
+`fusionView` pairs a non-plotly widget with a plotly figure. Its
+read-support bars
+([`fusionReadSupport()`](https://j-andrews7.github.io/sciVizModules/reference/fusionReadSupport.md))
+go through `.sci_plot_server()` like any data-frame module, and the
+ProteinPaint gene-fusion view sits above them as an htmlwidget of the
+package’s own (`proteinpaintFusion`, `inst/htmlwidgets/`), whose script
+loads ProteinPaint’s client from the chosen server at render time, so it
+needs the network and tests never load it. `.sci_plot_server()`’s
+`returns` hook lets it return a list (`selected`, `text`, `source`).
+Which call is drawn is held server-side (`.fusion_view_state()`), so the
+view never draws a sample left over from the previous fusion while the
+Sample control catches up, and the widget’s arguments pass through a
+reactive that ignores identical values, so it re-renders only when its
+text, genome, position type or host changes. The drawn sample is set in
+bold in the `style` step, so picking another sample is a layout-only
+update. Its reactives sit in `state` inside a plain list, out of the
+cache key. The view’s image export is the SVG button on ProteinPaint’s
+own toolbar. `structureViewer` is the reference for a non-plotly widget
+module (see Critical Rule 6). It renders the NGLVieweR widget once per
+structure, restyles through `NGLVieweR_proxy()` with named
+representations so the camera is kept, and builds its own control strip
+(Reset, PNG snapshot, structure download) because `module_tack_ui()`
+always carries the plotly Source Data button. The VizModules servers
+read their `data` in observers, where an error ends the session, so a
+wrapper prepares the data it hands to one inside `.sci_soft_errors()`
+(`R/module_helpers.R`), which turns an error into the plot’s message. A
+table filter that matches nothing passes on zero rows, so preparation
+must cope with those too. `tests/testthat/test-wrapper-errors.R` checks
+both, and a new wrapper adds a case there. Wrappers of the VizModules
+scatter module add layers through its `fig.fn` hook via a testable
+internal `.<module>_layers(fig, ..., input, isolate_fn)` function (see
+`.pca_biplot_layers()`, `.manhattan_layers()`). The scatter server draws
+trajectories (arrowheads as annotations) and the Marginals tab’s strips
+in its cached step, and runs `fig.fn` afterwards, in the styling step.
+So a layer function appends to `layout$annotations` and `layout$shapes`
+rather than replacing them, and it runs on every restyle, so it stays
+cheap and adds the same thing each time. `add_marginal_plots()` moved
+only what was already there, so a layer spanning the panel uses
+`xref = "x domain"` / `yref = "y domain"`, not `"paper"`, which would
+run across the strips. A wrapper whose axes are not distributions
+(genomic position, expected quantiles, rank, dose) hides “Marginals” by
+default, as `manhattanPlot`, `gwasQQPlot`, `crisprScreenRank` and
+`doseResponse` do.
 
 The heatmap modules (`dittoHeatmap`, `sampleDistanceHeatmap`,
 `deHeatmap`) wrap VizModules’ `ComplexHeatmap_Heatmap` (non-plotly,
 InteractiveComplexHeatmap; ComplexHeatmap, InteractiveComplexHeatmap and
-circlize are Suggests) through
-[`.heatmap_wrapper_server()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_heatmap_wrapper_server.md)
-and friends in `R/heatmap_wrapper_helpers.R`; a new heatmap wrapper
-should too. The wrapper builds `list(matrix =, column_annotations =)`
-with
-[`.heatmap_frame()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_heatmap_frame.md)
-(key column first, names made unique), fixes and hides the base’s
-`matrix.cols` / `rowname.col`, and hands the column order to the base as
-a reactive `matrix.cols` default, since the base reads the order from
-that input, not the data. Things that bite: an error inside the base’s
-build observer ends the session, so preparation goes through
-[`.sci_soft_errors()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_sci_soft_errors.md)
-(a `validate()` failure, shown in the wrapper’s status line); rows with
-no variance or a missing value break Pearson distances and row scaling
-([`.heatmap_clean_rows()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_heatmap_clean_rows.md));
+circlize are Suggests) through `.heatmap_wrapper_server()` and friends
+in `R/heatmap_wrapper_helpers.R`; a new heatmap wrapper should too. The
+wrapper builds `list(matrix =, column_annotations =)` with
+`.heatmap_frame()` (key column first, names made unique), fixes and
+hides the base’s `matrix.cols` / `rowname.col`, and hands the column
+order to the base as a reactive `matrix.cols` default, since the base
+reads the order from that input, not the data. Things that bite:
+preparation goes through `.sci_soft_errors()`, whose message the base
+shows above the heatmap; rows with no variance or a missing value break
+Pearson distances and row scaling (`.heatmap_clean_rows()`);
 `column_annotations` defaults must stay static (a reactive one breaks
 the multiDynamicInput JS); `column_key` cannot be hidden (it shares a
 grid cell with the annotation editor); and reactive defaults are
 `isolate()`d when the base server is built, so they must fall back
 rather than `req()`. The somatic-mutation modules read a maftools `MAF`
-object or a MAF data frame through
-[`.maf_table()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_maf_table.md)
-(`R/maf_helpers.R`), whose summaries are tested equal to maftools’;
-maftools itself is needed only for protein domains.
+object or a MAF data frame through `.maf_table()` (`R/maf_helpers.R`),
+whose summaries are tested equal to maftools’; maftools itself is needed
+only for protein domains.
 
 `methylationTrack` reads a
 [`methylationCohort()`](https://j-andrews7.github.io/sciVizModules/reference/methylationCohort.md)
 (`R/methylationCohort.R`), which holds one entry per array and never
-builds the union of their CpGs:
-[`.meth_query()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_meth_query.md)
-pulls a region from each array, and only then joins them, on genomic
-position rather than probe ID, because cg IDs do not identify a CpG
-across arrays. Its results are tested equal to
+builds the union of their CpGs: `.meth_query()` pulls a region from each
+array, and only then joins them, on genomic position rather than probe
+ID, because cg IDs do not identify a CpG across arrays. Its results are
+tested equal to
 [`sesame::visualizeRegion()`](https://rdrr.io/pkg/sesame/man/visualizeRegion.html)
 and `visualizeGene()`. Which cells a sample’s array lacks is kept apart
 from which are `NA` (`absent`), since most cells of a mixed cohort are
 one or the other. It is the reference for a figure with hand-set
 domains, used where panels must share a coordinate system but a
 `subplot()` would not do. Each panel has axes of its own, linked with
-`matches`, since a shared axis makes
-[`.sci_shared_panel_borders()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_sci_shared_panel_borders.md)
-box every panel and an axis with no traces does not draw. The primary
+`matches`, since a shared axis makes `.sci_shared_panel_borders()` box
+every panel and an axis with no traces does not draw. The primary
 `xaxis` and `yaxis` go on the outermost panels, so the Axes tab styles
 the labels, and every other axis goes through `mark_overlay_axes()`.
 Colour lives on `layout.coloraxis` and is set in the `style` step of
-[`.sci_plot_server()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_sci_plot_server.md)
-([`.meth_apply_scale()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_meth_figure.md)),
-so a colour change is layout-only and a dragged colourbar is restored,
-which `.reapply_manual_edits()` does only from there or a marker.
+`.sci_plot_server()` (`.meth_apply_scale()`), so a colour change is
+layout-only and a dragged colourbar is restored, which
+`.reapply_manual_edits()` does only from there or a marker.
 `edits$colorbar` holds one position, so such a figure has one colorbar:
 numeric annotation strips use legend swatches. An annotation picker over
 strips that come and go is seeded with a cohort-wide level-to-colour map
-through a reactive in `defaults`
-([`.meth_level_colors()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_meth_strips.md)),
-since `resolve_palette()` starts new groups from the palette’s first
-colour. Neither `gene` nor `filter.levels` is frozen around its update,
-because a value that does not change is never echoed: readers tolerate
-stale values instead.
+through a reactive in `defaults` (`.meth_level_colors()`), since
+`resolve_palette()` starts new groups from the palette’s first colour.
+Neither `gene` nor `filter.levels` is frozen around its update, because
+a value that does not change is never echoed: readers tolerate stale
+values instead.
 
 Each exposes the `*InputsUI()` / `*OutputUI()` / `*Server()` / `*App()`
 set. Run the `*App()` to inspect one interactively, or
@@ -292,11 +293,11 @@ and `michaelisMenten` (a bundle carrying a model fit), the PCAtools
 modules (a `pca` object) and `alphafoldConfidence` (a
 [`read_alphafold()`](https://j-andrews7.github.io/sciVizModules/reference/read_alphafold.md)
 result) cannot be registered - the builder’s dataset catalogue holds
-data frames - and `structureViewer` is not a plotly figure.
-`forestPlot`, the GWAS modules, `crisprScreenRank`, the MAF modules
-(`oncoPlot`, `mafSummary`, `mutationLollipop`), `rocCurve`,
-`pkConcentrationTime`, `plateHeatmap` and `mdTrajectoryMetrics` take a
-data frame but are not flagged yet.
+data frames - and `structureViewer` is not a plotly figure, nor, as a
+whole, is `fusionView`. `forestPlot`, the GWAS modules,
+`crisprScreenRank`, the MAF modules (`oncoPlot`, `mafSummary`,
+`mutationLollipop`), `rocCurve`, `pkConcentrationTime`, `plateHeatmap`
+and `mdTrajectoryMetrics` take a data frame but are not flagged yet.
 
 ## Build and Validation
 
@@ -340,6 +341,12 @@ R CMD check --no-build-vignettes sciVizModules_*.tar.gz      # Quick check
 
 - **R-CMD-check.yaml** - Runs `R CMD check` on push to `main`/`master`
   and on pull requests, across an OS/R version matrix.
+- Both workflows set `R_BIOC_VERSION` from Bioconductor’s `config.yaml`
+  before installing dependencies. Left alone, R uses the Bioconductor
+  release that was current when it came out, so an R that spans two
+  (4.6: 3.23 and 3.24) keeps installing the older one, whose source
+  packages can stop compiling against current CRAN ones (BiocParallel
+  1.46 against BH 1.93).
 - **pkgdown.yaml** - Triggers on push/PR to `devel`/`main`, releases, or
   manual dispatch. Builds the docs website and deploys to `gh-pages`.
   Uses `use-public-rspm: true` for fast binary installs on Ubuntu.
@@ -348,7 +355,7 @@ R CMD check --no-build-vignettes sciVizModules_*.tar.gz      # Quick check
 
 ### VizModules Foundation
 
-VizModules is a hard dependency (`Depends: VizModules (>= 0.6.0)`) and
+VizModules is a hard dependency (`Depends: VizModules (>= 0.7.0)`) and
 the primary foundation for generic interactive plotting, UI
 organization, downloads, annotations, and module infrastructure.
 
@@ -416,7 +423,18 @@ organization, downloads, annotations, and module infrastructure.
     size encodes a column, as the DotPlot module and `dittoDotPlot` draw
     it; give it the plot’s size-scale `limits` and `size.range` so its
     circles match the points, and `breaks` to leave out an empty size-0
-    circle), `empty_plot()`. A module that renders
+    circle; its `gap` is in pixels, and `start.x` / `start.y` are its
+    top-left corner), `empty_plot()`. The Margins inputs are minimums:
+    `apply_render_margins()` widens them to fit the axis titles and size
+    legend, and a typed title widens the top. The main title sits just
+    above the plot area, so leave `title_y` unset, as a fraction of the
+    figure’s height lands on the plot in a tall figure. Tick label size
+    and color are set per axis (`axis.tickfont.size.x` / `.y`,
+    `axis.tickfont.color.x` / `.y`); the shared `axis.tickfont.size`
+    still works in `defaults` and `hide.inputs`, for both axes.
+    `apply_legend_inputs()` closes the gap between legend groups, which
+    `.sci_finalize_plotly()` restores for a legend made up of titled
+    sections (`legendgrouptitle`). A module that renders
     `uniform_legend_inputs_ui()` must apply all of it (`legend.show`,
     `legend.font.family`, `legend.font.color` and the two sizes), and
     one that renders the shape controls of `uniform_plotly_inputs_ui()`
@@ -476,14 +494,13 @@ them after a VizModules upgrade).
 | Task in this package | Skill |
 |----|----|
 | A new module that wraps a VizModules base module (as `volcanoPlot`, `maPlot`, `doseResponse`, `enrichmentDotPlot` do), or changes to one | `vizmodules-custom-module` |
-| A new standalone module with its own plotting function (as `cnSegmentPlot`, `survivalCurve`, `goFanPlot` and the dittoSeq modules are) | `vizmodules-custom-module` for the module wiring, plus `vizmodules-new-module` for the InputsUI/OutputUI/Server/App quartet, its roxygen sections, uniform helpers, gallery registration and tests. That skill is written for the VizModules source tree, so map its file and registry steps onto this repo: its `.module_showcase()`, `.module_example()`, `.example_datasets()` and `moduleGalleryApp()` are this package’s [`.sci_module_showcase()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_sci_module_showcase.md), [`.sci_module_example()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_sci_module_example.md), [`.sci_example_catalogue()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_sci_example_catalogue.md) / [`.sci_example_dataset()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_sci_example_dataset.md) and [`sciModuleGalleryApp()`](https://j-andrews7.github.io/sciVizModules/reference/sciModuleGalleryApp.md) (all in `R/module_showcase.R` and `R/moduleGallery_app.R`), plus `_pkgdown.yml`. See “Adding a Module: Gallery, App and Figure Builder” |
+| A new standalone module with its own plotting function (as `cnSegmentPlot`, `survivalCurve`, `goFanPlot` and the dittoSeq modules are) | `vizmodules-custom-module` for the module wiring, plus `vizmodules-new-module` for the InputsUI/OutputUI/Server/App quartet, its roxygen sections, uniform helpers, gallery registration and tests. That skill is written for the VizModules source tree, so map its file and registry steps onto this repo: its `.module_showcase()`, `.module_example()`, `.example_datasets()` and `moduleGalleryApp()` are this package’s `.sci_module_showcase()`, `.sci_module_example()`, `.sci_example_catalogue()` / `.sci_example_dataset()` and [`sciModuleGalleryApp()`](https://j-andrews7.github.io/sciVizModules/reference/sciModuleGalleryApp.md) (all in `R/module_showcase.R` and `R/moduleGallery_app.R`), plus `_pkgdown.yml`. See “Adding a Module: Gallery, App and Figure Builder” |
 | `*App()` functions, the module gallery ([`sciModuleGalleryApp()`](https://j-andrews7.github.io/sciVizModules/reference/sciModuleGalleryApp.md)), [`sciFigureBuilderApp()`](https://j-andrews7.github.io/sciVizModules/reference/sciFigureBuilderApp.md), `defaults` / `hide.inputs` / `hide.tabs` usage in examples and vignettes | `vizmodules-app` |
 
 Where a skill and this file disagree, this file wins on
 sciVizModules-specific conventions (no `LazyData`,
-[`.sci_debounced_input()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_sci_debounced_input.md),
-Bioconductor packaging); the skill wins on how VizModules itself
-behaves.
+`.sci_debounced_input()`, Bioconductor packaging); the skill wins on how
+VizModules itself behaves.
 
 ### VizModules Reference Sources
 
@@ -504,10 +521,11 @@ replacement helper:
     - `vizmodules-custom-module` - wrapping or extending a base module,
       which is what most of this package does. Its
       `references/reactive-and-rerender.md` is the canonical write-up of
-      the double-render problem.
+      the double-render problem, and `references/own-figure.md` covers a
+      module that draws its own figure.
     - `vizmodules-new-module` - authoring a module inside VizModules
-      itself. Its `references/css-containment.md` and
-      `references/uniform-helpers.md` apply here too.
+      itself. Its `references/css.md` and `references/helpers.md` apply
+      here too.
 2.  Installed package help and vignettes:
     [`help(package = "VizModules")`](https://j-andrews7.github.io/VizModules/reference),
     [`vignette("quick-start", package = "VizModules")`](https://j-andrews7.github.io/VizModules/articles/quick-start.html),
@@ -574,8 +592,7 @@ a real one.
     handler beside an `error` handler does not help:
     [`tryCatch()`](https://rdrr.io/r/base/conditions.html) nests the
     second around the first, so the re-raise is caught there. Test the
-    class inside a single `error` handler, as
-    [`.sci_rendered_figure()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_sci_rendered_figure.md)
+    class inside a single `error` handler, as `.sci_rendered_figure()`
     does.
 3.  **A module updates an input that `renderUI()` rebuilds** -\> a
     server-side store. Freezing cannot help: it pauses only readers that
@@ -624,16 +641,14 @@ CSS custom property. Do not assume the parent’s padding - use `gap`, and
 class of its own.
 
 This package currently ships no package-level CSS; the only stylesheet
-is the module gallery’s
-([`.sci_gallery_css()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_sci_gallery_css.md)
-in `R/moduleGallery_app.R`), every rule scoped to
+is the module gallery’s (`.sci_gallery_css()` in
+`R/moduleGallery_app.R`), every rule scoped to
 `.scivizmodules-gallery` - `tests/testthat/test-module-gallery.R` checks
 that. Keep it that way.
 
 ### Adding a Module: Gallery, App and Figure Builder
 
-Every module is in the gallery. Its entry in
-[`.sci_module_showcase()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_sci_module_showcase.md)
+Every module is in the gallery. Its entry in `.sci_module_showcase()`
 (`R/module_showcase.R`) is part of the module, not an afterthought: one
 entry gives it its gallery tab and Overview card, the example its
 `*App()` opens on, and, for a data-frame module, its Figure Builder
@@ -642,9 +657,8 @@ from its exports (every `X` with `XInputsUI`, `XOutputUI`, `XServer` and
 `XApp` exported) and fails, naming the module, when one has no entry. So
 when you add a module:
 
-1.  **Add its showcase entry** with
-    [`.sci_showcase_entry()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_sci_showcase_entry.md):
-    the module’s base name, its label and shorter tab label, its `group`
+1.  **Add its showcase entry** with `.sci_showcase_entry()`: the
+    module’s base name, its label and shorter tab label, its `group`
     (one of `.sci_gallery_groups`, the gallery’s menus), a one-line
     `description`, its `dataset`, its `kind` (`"df"` for a data frame
     fed through the gallery’s filterable table, `"object"` for anything
@@ -656,11 +670,10 @@ when you add a module:
     The defaults must name real columns and values and be accepted by
     the controls they seed; `test-showcase.R` checks both, so a key no
     control reads fails as well.
-3.  **Add a catalogue loader** to
-    [`.sci_example_catalogue()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_sci_example_catalogue.md)
-    if the module brings new example data (list the Suggests it is read
-    from in `needs`, and use `app_datasets` for further datasets its
-    `*App()` should offer).
+3.  **Add a catalogue loader** to `.sci_example_catalogue()` if the
+    module brings new example data (list the Suggests it is read from in
+    `needs`, and use `app_datasets` for further datasets its `*App()`
+    should offer).
 4.  **Open its `*App()` on the showcase example**: give it
     `defaults = NULL, hide.inputs = NULL, hide.tabs = NULL`, and when
     its data argument is `NULL`, take
@@ -668,15 +681,43 @@ when you add a module:
     `example$data_list` and `example$defaults`. Pass `defaults`,
     `hide.inputs` and `hide.tabs` on to `createModuleApp()` or the
     internal app factory, which drop the `NULL` ones
-    ([`.sci_server_args()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_sci_server_args.md))
-    so a server’s own `hide.tabs` default survives. Document them with
-    `@inheritParams volcanoPlotApp`.
+    (`.sci_server_args()`) so a server’s own `hide.tabs` default
+    survives. Document them with `@inheritParams volcanoPlotApp`.
 5.  **Set `figure_builder = TRUE`** if it takes a data frame and renders
     plotly.
 6.  **Add it to `_pkgdown.yml`** and to the module list in this file.
-7.  **Open its tab in
+7.  **Add it to its field’s analysis vignette** (see “Analysis
+    Vignettes”).
+8.  **Open its tab in
     [`sciModuleGalleryApp()`](https://j-andrews7.github.io/sciVizModules/reference/sciModuleGalleryApp.md)**
     and check that it renders as intended on its showcase settings.
+
+### Analysis Vignettes
+
+Each analysis vignette starts from what a common tool writes (a DESeq2
+results table, a MAGeCK gene summary, an AlphaFold JSON) and ends with
+that output in the modules. Keep them current: when a module is added,
+or its input format, column detection, exported plot function or
+showcase inputs change, update its vignette in the same change.
+`tests/testthat/test-showcase.R` fails, naming the module, when none of
+them calls its `*App()` or `*Server()`.
+
+- Cover a new module where its field is. Add a vignette only for a new
+  field, and list it under `articles:` in `_pkgdown.yml`, in
+  `quick-start.Rmd` and in the README.
+- For each module give the tool code that makes its input
+  (`eval = FALSE` if slow or not in Suggests), the input itself, any
+  columns or conversions the tool’s output needs, and the `*App()` call
+  on the user’s own data. Check claims about a tool’s output against
+  real output.
+- A figure chunk uses an exported plot function and `eval = on_site`, so
+  it is drawn on the pkgdown site only. An interactive figure embeds
+  plotly.js, several MB in each vignette the package ships. App calls go
+  in `if (interactive())`, in a chunk that is otherwise evaluated.
+- Each vignette ends with one app that combines its modules. Its UI is
+  built when the vignette is, which catches a broken `*InputsUI()` call.
+  Check the running app with the `vizmodules-app` skill’s
+  `scripts/check_app.R`.
 
 ### Module Structure Pattern
 
@@ -695,8 +736,7 @@ Package”).
 Where the UI and server both need the same defaults or input choices,
 factor them into a shared internal helper rather than duplicating the
 literal in both files — the two drift otherwise (see
-[`.cn_seg_base_defaults()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_cn_seg_base_defaults.md)
-and friends in `R/cnSegmentPlot.R`).
+`.cn_seg_base_defaults()` and friends in `R/cnSegmentPlot.R`).
 
 ### Critical Namespace Pattern for Wrapper Modules
 
@@ -735,11 +775,11 @@ markdown enabled (`Roxygen: list(markdown = TRUE)`).
 
 ### Dependencies
 
-**Depends**: R (\>= 4.6.0), shiny, VizModules (\>= 0.6.0)
+**Depends**: R (\>= 4.6.0), shiny, VizModules (\>= 0.7.0)
 
 **Imports**: colourpicker, dittoSeq, DT, GenomicRanges, ggplot2,
-IRanges, jsonlite, methods, NGLVieweR, plotly, readxl, S4Vectors,
-scales, Seqinfo, shinyBS, shinyjqui, shinyjs, shinyWidgets,
+htmlwidgets, IRanges, jsonlite, methods, NGLVieweR, plotly, readxl,
+S4Vectors, scales, Seqinfo, shinyBS, shinyjqui, shinyjs, shinyWidgets,
 SingleCellExperiment, stats, SummarizedExperiment, survival
 
 **Suggests**: airway, circlize, ComplexHeatmap, DelayedArray, DESeq2,
@@ -771,12 +811,10 @@ for quantities computed in-package, as `survminer` is for
 `ComplexHeatmap`, `InteractiveComplexHeatmap` and `circlize`; `DESeq2`
 supplies the variance-stabilising transformation of the bulk modules;
 `maftools` supplies `mutationLollipop`’s protein domains and the example
-MAF (its TCGA LAML cohort, read by
-[`.maf_example()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_maf_example.md)),
-and with `edgeR` is otherwise a test reference; `airway` supplies the
-bulk modules’ example experiment
-([`.se_example()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_se_example.md)).
-All are Suggests and must be reached through
+MAF (its TCGA LAML cohort, read by `.maf_example()`), and with `edgeR`
+is otherwise a test reference; `airway` supplies the bulk modules’
+example experiment (`.se_example()`). All are Suggests and must be
+reached through
 [`requireNamespace()`](https://rdrr.io/r/base/ns-load.html) and guarded
 in examples and tests. `DelayedArray` is a test dependency, for
 [`methylationCohort()`](https://j-andrews7.github.io/sciVizModules/reference/methylationCohort.md)
@@ -798,7 +836,8 @@ on a delayed matrix.
 | A plot renders two or three times for one change | See “Avoiding Double Renders” above - pick the right one of reactive `defaults`, `freezeReactiveValue()`, or a server-side store |
 | A plot ignores a change, or shows an earlier one | A read `cached_structure()` cannot see: a wrapped `isolate_fn()` read, a bare `input$key`, or a reactive missing from `extra` (see “Modules In This Package”) |
 | [`shiny::testServer()`](https://rdrr.io/pkg/shiny/man/testServer.html) cannot drive a plotly output | Expected; assert on the server’s own reactives instead, or verify structurally with [`plotly::plotly_build()`](https://rdrr.io/pkg/plotly/man/plotly_build.html) |
-| `test-showcase.R` fails with “No gallery showcase entry for: …” | A module was added without its gallery entry. Add one to [`.sci_module_showcase()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_sci_module_showcase.md) and open its `*App()` on it (see “Adding a Module: Gallery, App and Figure Builder”) |
+| `test-showcase.R` fails with “No analysis vignette covers: …” | A module was added without a place in a vignette. Add it to its field’s (see “Analysis Vignettes”) |
+| `test-showcase.R` fails with “No gallery showcase entry for: …” | A module was added without its gallery entry. Add one to `.sci_module_showcase()` and open its `*App()` on it (see “Adding a Module: Gallery, App and Figure Builder”) |
 | A showcase default “does nothing” | `get_default()` drops a value its control rejects and ignores a key no control reads; `test-showcase.R` reports both. Check the key against the module’s `*InputsUI()` docs |
 | `Shiny server has sent a progress message ... unexpected state` in the browser console | Comes from the VizModules scatter module under Shiny 1.14 and shows in its standalone apps too; not caused by the gallery |
 
@@ -846,18 +885,19 @@ on a delayed matrix.
     `vizmodules-new-module` or `vizmodules-app` (see “Use the VizModules
     Skills for Module Work”)
 13. **Every module is in the gallery** - a new module ships with its
-    [`.sci_module_showcase()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_sci_module_showcase.md)
-    entry, showcase defaults that switch on its distinctive features,
-    and an `*App()` that opens on them (see “Adding a Module: Gallery,
-    App and Figure Builder”). `tests/testthat/test-showcase.R` enforces
-    this
-14. **Draw once, style often** - a module building its own plotly figure
+    `.sci_module_showcase()` entry, showcase defaults that switch on its
+    distinctive features, and an `*App()` that opens on them (see
+    “Adding a Module: Gallery, App and Figure Builder”).
+    `tests/testthat/test-showcase.R` enforces this
+14. **Every module is in an analysis vignette** - add a new module to
+    its field’s, and update the vignette when a module’s inputs change
+    (see “Analysis Vignettes”). `tests/testthat/test-showcase.R`
+    enforces the first
+15. **Draw once, style often** - a module building its own plotly figure
     draws it in `cached_structure()` and styles it afterwards, rendering
-    through
-    [`.sci_render_plotly()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_sci_render_plotly.md)
-    (see “Modules In This Package”). `finalize_manual_edits()` must stay
-    the last call in a render: on a layout-only update it cancels the
-    render
+    through `.sci_render_plotly()` (see “Modules In This Package”).
+    `finalize_manual_edits()` must stay the last call in a render: on a
+    layout-only update it cancels the render
 
 ## Best Practices
 

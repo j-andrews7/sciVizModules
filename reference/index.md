@@ -179,6 +179,32 @@ count matrix.
 - [`mutationalProfileApp()`](https://j-andrews7.github.io/sciVizModules/reference/mutationalProfileApp.md)
   : Create a standalone Shiny app for the mutationalProfile module
 
+## Gene fusions
+
+One fusion at a time from a table of fusion calls: ProteinPaint’s
+gene-fusion view of one sample’s call above the fusion’s read support in
+every sample carrying it. The ProteinPaint view is not a plotly figure:
+it is drawn by ProteinPaint’s own client, loaded from the ProteinPaint
+server, and exports through the SVG button on its toolbar.
+
+- [`fusion_text()`](https://j-andrews7.github.io/sciVizModules/reference/fusion_text.md)
+  : Build ProteinPaint gene fusion text
+- [`fusionView()`](https://j-andrews7.github.io/sciVizModules/reference/fusionView.md)
+  : ProteinPaint gene fusion view
+- [`proteinpaintFusionOutput()`](https://j-andrews7.github.io/sciVizModules/reference/proteinpaintFusion-shiny.md)
+  [`renderProteinpaintFusion()`](https://j-andrews7.github.io/sciVizModules/reference/proteinpaintFusion-shiny.md)
+  : Shiny bindings for the ProteinPaint fusion widget
+- [`fusionReadSupport()`](https://j-andrews7.github.io/sciVizModules/reference/fusionReadSupport.md)
+  : Read support for a gene fusion across samples
+- [`fusionViewInputsUI()`](https://j-andrews7.github.io/sciVizModules/reference/fusionViewInputsUI.md)
+  : Input UI components for the fusionView module
+- [`fusionViewOutputUI()`](https://j-andrews7.github.io/sciVizModules/reference/fusionViewOutputUI.md)
+  : Output UI components for the fusionView module
+- [`fusionViewServer()`](https://j-andrews7.github.io/sciVizModules/reference/fusionViewServer.md)
+  : Server logic for the fusionView module
+- [`fusionViewApp()`](https://j-andrews7.github.io/sciVizModules/reference/fusionViewApp.md)
+  : Create a standalone Shiny app for the fusionView module
+
 ## Survival analysis
 
 Kaplan-Meier curves with confidence bands, censor marks and risk table.
@@ -564,6 +590,9 @@ This package sets no `LazyData`, so load them with
 
 - [`example_enrichment`](https://j-andrews7.github.io/sciVizModules/reference/example_enrichment.md)
   : Example functional enrichment results (simulated)
+
+- [`example_fusions`](https://j-andrews7.github.io/sciVizModules/reference/example_fusions.md)
+  : Example gene fusion calls (synthetic)
 
 - [`example_gsea`](https://j-andrews7.github.io/sciVizModules/reference/example_gsea.md)
   : Example GSEA input (fgsea example data)

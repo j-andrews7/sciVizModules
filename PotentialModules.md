@@ -45,10 +45,9 @@ robust-z or B-score per plate, outlined controls, Z’ per plate,
 row/column means for edge effects; simulated `example_plate`). Also
 implemented (2026-10-08): `oncoPlot`, `mafSummary` and
 `mutationLollipop` (#1-3; native plotly from a maftools `MAF` object or
-a MAF data frame through a shared
-[`.maf_table()`](https://j-andrews7.github.io/sciVizModules/reference/INTERNAL_maf_table.md),
-with gene, sample, Ti/Tv and oncoplot-matrix summaries tested equal to
-maftools’; `mafSummary` is a native six-panel dashboard rather than a
+a MAF data frame through a shared `.maf_table()`, with gene, sample,
+Ti/Tv and oncoplot-matrix summaries tested equal to maftools’;
+`mafSummary` is a native six-panel dashboard rather than a
 `plotthis_BarPlot` wrapper, since that base does not refresh its y range
 when its data changes; examples use the TCGA LAML cohort maftools
 ships), `mutationalProfile` (#4; wraps `plotthis_BarPlot`, reads

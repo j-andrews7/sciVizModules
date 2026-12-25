@@ -2,8 +2,16 @@ pandoc: 3.8.3
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
+  clinical: clinical.html
+  enrichment: enrichment.html
+  genomics: genomics.html
+  mutations: mutations.html
+  pharmacology: pharmacology.html
   quick-start: quick-start.html
-last_built: 2026-11-07T17:49Z
+  rnaseq: rnaseq.html
+  single-cell: single-cell.html
+  structural-biology: structural-biology.html
+last_built: 2026-12-25T07:58Z
 urls:
   reference: https://j-andrews7.github.io/sciVizModules/reference
   article: https://j-andrews7.github.io/sciVizModules/articles
