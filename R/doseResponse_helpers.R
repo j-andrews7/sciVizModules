@@ -7,6 +7,7 @@
 #' All detection routes through [.detect_column()] (see `enrichment_helpers.R`).
 #'
 #' @name defaults_helpers
+#' @rdname INTERNAL_defaults_helpers
 #' @keywords internal
 NULL
 
