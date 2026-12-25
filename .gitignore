@@ -57,5 +57,8 @@ rsconnect/
 # Stray base-graphics device output
 Rplots.pdf
 
+# Internal docs
+INTERNAL_*
+
 # Installed skills and such for VizModules
 .claude/
