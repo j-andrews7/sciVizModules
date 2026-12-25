@@ -1,0 +1,3 @@
+# The ProteinPaint client itself is not bundled: proteinpaintFusion.js loads
+# <host>/bin/proteinpaint.js at render time, once per host and page.
+dependencies: []
