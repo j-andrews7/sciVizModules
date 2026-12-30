@@ -8,7 +8,7 @@
 #' figure.
 #'
 #' The tabs sit in navbar menus by field (Expression, Enrichment, Single-cell,
-#' PCA, Genomics, Mutations, Clinical, Pharmacology, Structure), and an
+#' PCA, Genomics, Mutations, Microbiology, Clinical, Pharmacology, Structure), and an
 #' **Overview** page lists every module as a card that opens
 #' its tab. Each tab carries the module's full set of controls, a link to its
 #' reference documentation, and beneath the plot either a filterable data

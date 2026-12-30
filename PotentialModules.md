@@ -16,6 +16,9 @@ Also implemented: `rocCurve` (#79; native; curves, AUCs and Youden cut-offs comp
 Also implemented: `pkConcentrationTime` (#83; native; per-subject or mean +/- SD profiles, linear or log, with terminal fits; NCA parameters computed in-package and tested equal to PKNCA's on `Theoph`).
 Also implemented: `plateHeatmap` (#89; native; plates in physical layout from any 6- to 1536-well format, raw, percent-of-control, percent-inhibition, z, robust-z or B-score per plate, outlined controls, Z' per plate, row/column means for edge effects; simulated `example_plate`).
 Also implemented (2026-10-08): `oncoPlot`, `mafSummary` and `mutationLollipop` (#1-3; native plotly from a maftools `MAF` object or a MAF data frame through a shared `.maf_table()`, with gene, sample, Ti/Tv and oncoplot-matrix summaries tested equal to maftools'; `mafSummary` is a native six-panel dashboard rather than a `plotthis_BarPlot` wrapper, since that base does not refresh its y range when its data changes; examples use the TCGA LAML cohort maftools ships), `mutationalProfile` (#4; wraps `plotthis_BarPlot`, reads MutationalPatterns, maftools and SigProfiler layouts, registered with the Figure Builder; simulated `example_sbs96`), `samplePCA` (#16; with `sample_pca()`, tested equal to `PCAtools::pca()`; MDS not included), `sampleDistanceHeatmap` and `deHeatmap` (#18, #19; examples use the airway package), and `dittoDotPlot` and `dittoHeatmap` (#35, #36). The three heatmaps wrap `ComplexHeatmap_Heatmap` through shared helpers in `R/heatmap_wrapper_helpers.R`.
+Also implemented (2026-12-25): `taxaAbundanceBar`, `alphaDiversity`, `betaOrdination` and `rarefactionCurves` (#60-62, #64; one reader, `.mb_input()`, for phyloseq, (Tree)SummarizedExperiment, Kraken reports and plain lists, needing neither phyloseq nor mia; indices, rarefaction, distances and PERMANOVA computed in-package and tested equal to vegan's; UniFrac needs the tree and is not offered), `taxonomySunburst` (#66, with `read_kraken_report()`) and `amrGenePresence` (#67, with `read_amr()`; the heatmap without the per-class bars). GlobalPatterns from phyloseq is the example for the first four; the Kraken and AMRFinderPlus examples are simulated.
+Also implemented (2026-12-25): `pValueHistogram` (#20; native, since the bins have to start at 0 and carry the Storey null-proportion line; one panel per contrast), `countDistributions` (#21; library sizes, boxes, densities and RLE before and after DESeq2, edgeR or stored size factors, computed in-package and tested equal to theirs), `meanVariance` (#22; the DESeq2 dispersion, edgeR BCV and quasi-likelihood, limma voom and `plotSA()`, and vsn mean-SD plots, picked from the class of the object), `geneConceptNetwork` and `enrichmentMap` (#27, #28; native networks sharing one layout and drawing helper, from any over-representation table; igraph lays them out, so enrichplot is needed only by the tests) and `gsvaHeatmap` (#30; ranks the sets by an F test between groups, with an optional blocking factor). `example_ora` and `example_gsva` are computed from the airway results.
+Also implemented (2026-12-25): `scQC` (#37; native, so a violin per sample can carry that sample's own cut-off; the cut-offs are tested equal to `scuttle::isOutlier()`, and it reads scuttle, scrapper, Seurat and scanpy column names) and `spatialSpotPlot` (#42; a scatter wrapper with the image as a layout layer; cell outlines are not drawn). Four modules that were not on this list cover the other outputs of the usual single-cell workflow: `barcodeRankPlot` (#91; `emptyDrops()` results), `clusterSilhouette` (#92), `annotationHeatmap` (#93; SingleR scores) and `pseudotimeExpression` (#94; slingshot and tradeSeq). Their knees, widths and curves are tested equal to DropletUtils, bluster, cluster, `lm()` and tradeSeq.
 Their rows are marked **Done**.
 
 **How candidates were chosen.** Popular packages with a standard input structure (a MAF
@@ -86,29 +89,29 @@ in `sci_figure_builder_registry()`; **N** for S4 inputs (MAF, SE, phyloseq, ...)
 | 17 | `pcaPlot` | Scores biplot (+ loading vectors), scree with elbow/Horn markers, loadings, pairs, PC-metadata correlations | PCAtools | PCAtools `pca` object | VM base: `dittoViz_scatterPlot`, `plotthis_BarPlot`, `ComplexHeatmap_Heatmap`; native pairs grid | Bioc #247 | PCAtools | N | Done |
 | 18 | `sampleDistanceHeatmap` | Sample distance or correlation heatmap | DESeq2, stats | SE | VM base: `ComplexHeatmap_Heatmap` | Bioc #41 | none | N | Done |
 | 19 | `deHeatmap` | Top DE genes, z-scored, annotated | DESeq2, edgeR, limma | SE + DE results | VM base: `ComplexHeatmap_Heatmap` | Bioc #17-24 | none | N | Done |
-| 20 | `pValueHistogram` | DE p-value histogram (diagnostic) | any DE tool | DE results df | VM base: `plotthis_Histogram` | n/a | none | Y | 2 |
-| 21 | `countDistributions` | Library sizes, log-CPM boxes/densities, before/after normalisation | edgeR, DESeq2 | SE / DGEList | VM base: `plotthis_BoxPlot`, `plotthis_DensityPlot` | Bioc #24 | none | N | 2 |
-| 22 | `meanVariance` | Mean-SD / dispersion / voom trend | vsn, DESeq2, limma | SE / DESeqDataSet | VM base: `dittoViz_scatterPlot` | vsn Bioc #91 | none | N | 3 |
+| 20 | `pValueHistogram` | DE p-value histogram (diagnostic) | any DE tool | DE results df | VM base: `plotthis_Histogram` | n/a | none | Y | Done |
+| 21 | `countDistributions` | Library sizes, log-CPM boxes/densities, before/after normalisation | edgeR, DESeq2 | SE / DGEList | VM base: `plotthis_BoxPlot`, `plotthis_DensityPlot` | Bioc #24 | none | N | Done |
+| 22 | `meanVariance` | Mean-SD / dispersion / voom trend | vsn, DESeq2, limma | SE / DESeqDataSet | VM base: `dittoViz_scatterPlot` | vsn Bioc #91 | none | N | Done |
 | 23 | `wgcnaModuleTrait` | Module-trait correlations, eigengenes, module dendrogram | WGCNA | `blockwiseModules()` result + trait df | VM base: `ComplexHeatmap_Heatmap`; native dendrogram | 32.8k/mo | WGCNA | N | 2 |
 | 24 | `expressionTrajectories` | Time-course expression clusters | Mfuzz, DEGreport, TCseq | SE + cluster assignments | VM base: `linePlot` | Mfuzz Bioc #215 | none | N | 2 |
 | 25 | `rmatsSplicing` | Splicing dPSI volcano, event-type counts, PSI by group | rMATS (non-R), maser (reference) | rMATS `*.MATS.JC.txt` | VM base: `volcanoPlot`, `plotthis_BarPlot`, `dittoViz_yPlot` | rmats-turbo GitHub 312 stars; maser Bioc #727 | none (reader) | Y | 2 |
 | 26 | `gseaEnrichmentPlot` | GSEA running enrichment score, hits, ranked metric | fgsea, clusterProfiler | fgsea result + ranks, `gseaResult` | Native | fgsea Bioc #27 | fgsea | N | Done |
-| 27 | `geneConceptNetwork` | Gene-concept network (cnetplot) | enrichplot / ggtangle | `enrichResult` | Native | enrichplot Bioc #26 | enrichplot | N | 2 |
-| 28 | `enrichmentMap` | Term similarity network (emapplot) | enrichplot | `enrichResult` | Native | Bioc #26 | enrichplot | N | 2 |
+| 27 | `geneConceptNetwork` | Gene-concept network (cnetplot) | enrichplot / ggtangle | `enrichResult` | Native | enrichplot Bioc #26 | enrichplot | N | Done |
+| 28 | `enrichmentMap` | Term similarity network (emapplot) | enrichplot | `enrichResult` | Native | Bioc #26 | enrichplot | N | Done |
 | 29 | `gseaRidge` | Fold-change distributions of core genes per term | enrichplot, fgsea | `gseaResult` | VM base: `dittoViz_yPlot` (ridge) | Bioc #26 | none | N | 2 |
-| 30 | `gsvaHeatmap` | Per-sample pathway scores | GSVA | SE / matrix | VM base: `ComplexHeatmap_Heatmap` | Bioc #69 | GSVA | N | 2 |
+| 30 | `gsvaHeatmap` | Per-sample pathway scores | GSVA | SE / matrix | VM base: `ComplexHeatmap_Heatmap` | Bioc #69 | GSVA | N | Done |
 | 31 | `setOverlapUpset` | UpSet of gene-set or DE-list overlaps | UpSetR, ComplexUpset | named list / df | Native | UpSetR 27k/mo | none | Y | 3 (upstream?) |
 | 32 | `crisprScreenRank` | Gene rank vs LFC/score with labelled hits | MAGeCK (non-R), MAGeCKFlute | MAGeCK `gene_summary.txt` | VM base: `dittoViz_scatterPlot` | MAGeCK: de facto screen tool | none (reader) | Y | Done |
 | 33 | `crisprBetaScatter` | MLE beta scores, treatment vs control, nine-square view | MAGeCK MLE, MAGeCKFlute | MAGeCK MLE `gene_summary.txt` | VM base: `dittoViz_scatterPlot` | as above | none (reader) | Y | 2 |
 | 34 | `screenQC` | sgRNA count distributions, Gini index, zero-count guides, mapping rate | MAGeCK count | `countsummary.txt`, `count.txt` | VM base: `plotthis_BarPlot`, `plotthis_DensityPlot` | as above | none (reader) | Y | 2 |
 | 35 | `dittoDotPlot` | Marker dot plot (expression x percent) | dittoSeq | SCE / SE / Seurat | ggplotly | Bioc #240 | none (Imports) | N | Done |
 | 36 | `dittoHeatmap` | Expression heatmap with cell/sample annotations | dittoSeq | SCE / SE | VM base: `ComplexHeatmap_Heatmap` | Bioc #240 | none (Imports) | N | Done |
-| 37 | `scQC` | Per-cell QC metrics with MAD outlier thresholds | scuttle, scater | SCE | VM base: `dittoViz_yPlot`, `dittoViz_scatterPlot` | scuttle Bioc #66 | scuttle | N | 1 |
+| 37 | `scQC` | Per-cell QC metrics with MAD outlier thresholds | scuttle, scater | SCE | VM base: `dittoViz_yPlot`, `dittoViz_scatterPlot` | scuttle Bioc #66 | scuttle | N | Done |
 | 38 | `dittoScatterHex` | Binned scatter of two features | dittoSeq | SCE / SE | ggplotly | Bioc #240 | none (Imports) | N | 2 |
 | 39 | `dittoPlotVarsAcrossGroups` | Gene-set scores across groups | dittoSeq | SCE / SE | ggplotly | Bioc #240 | none (Imports) | N | 2 |
 | 40 | `clonotypePlots` | Clonal homeostasis / quant / diversity | scRepertoire | contig list / SCE | VM base: `plotthis_BarPlot`, `dittoViz_yPlot` | Bioc #299 | scRepertoire | N | 2 |
 | 41 | `daNeighbourhood` | Differential-abundance beeswarm | miloR | Milo / results df | VM base: `dittoViz_yPlot` | Bioc #235 | miloR | Y | 3 |
-| 42 | `spatialSpotPlot` | Spots/cells on tissue coordinates, optional H&E underlay | SpatialExperiment, ggspavis | SpatialExperiment | VM base: `dittoViz_scatterPlot` (+ native image layer) | Bioc #80 | SpatialExperiment | N | 2 |
+| 42 | `spatialSpotPlot` | Spots/cells on tissue coordinates, optional H&E underlay | SpatialExperiment, ggspavis | SpatialExperiment | VM base: `dittoViz_scatterPlot` (+ native image layer) | Bioc #80 | SpatialExperiment | N | Done |
 | 43 | `spatialDeconvolution` | Per-spot cell-type proportions on tissue; composition by domain | spacexr (RCTD), SPOTlight, cell2location (Python) | SpatialExperiment + proportions | VM base: `spatialSpotPlot`, `plotthis_BarPlot` | spacexr Bioc #583, SPOTlight #442 | none | N | 2 |
 | 44 | `spatialNeighborhood` | Cell-type neighbourhood enrichment / interaction z-scores | imcRtools, squidpy (Python) | `testInteractions()` df / AnnData | VM base: `ComplexHeatmap_Heatmap` | imcRtools Bioc #582; squidpy GitHub 599 stars | imcRtools | Y | 2 |
 | 45 | `spatialSVG` | Spatially variable gene ranking linked to the spot plot | nnSVG, Voyager, squidpy | SpatialExperiment `rowData` | VM base: `dittoViz_scatterPlot` | nnSVG Bioc #1006 | none | N | 3 |
@@ -126,14 +129,14 @@ in `sci_figure_builder_registry()`; **N** for S4 inputs (MAF, SE, phyloseq, ...)
 | 57 | `massSpectrum` | MS/MS spectrum with labelled peaks; mirror for library matches | Spectra | `Spectra` | Native | Bioc #132 | Spectra | N | 2 |
 | 58 | `chromatogram` | TIC / BPC / extracted-ion chromatograms per sample | xcms, Spectra, MsExperiment | `MsExperiment` / chromatogram df | VM base: `linePlot` | xcms Bioc #161 | xcms or Spectra | Y | 2 |
 | 59 | `multivariateScores` | PLS-DA / OPLS-DA score plots | ropls, mixOmics | model object | VM base: `dittoViz_scatterPlot` | ropls Bioc #182 | ropls | N | 3 |
-| 60 | `taxaAbundanceBar` | Stacked relative abundance, top-N taxa + Other | phyloseq, mia | phyloseq / TreeSE | VM base: `plotthis_BarPlot` | phyloseq Bioc #87 | phyloseq or mia | N | 1 |
-| 61 | `alphaDiversity` | Richness/Shannon by group, with stats | phyloseq, mia, vegan | phyloseq / TreeSE | VM base: `dittoViz_yPlot` (Stats tab) | vegan 146k/mo | vegan | N | 1 |
-| 62 | `betaOrdination` | PCoA / NMDS on Bray-Curtis etc. | vegan, mia, phyloseq | phyloseq / TreeSE | VM base: `dittoViz_scatterPlot` | vegan 146k/mo | vegan | N | 1 |
+| 60 | `taxaAbundanceBar` | Stacked relative abundance, top-N taxa + Other | phyloseq, mia | phyloseq / TreeSE | VM base: `plotthis_BarPlot` | phyloseq Bioc #87 | phyloseq or mia | N | Done |
+| 61 | `alphaDiversity` | Richness/Shannon by group, with stats | phyloseq, mia, vegan | phyloseq / TreeSE | VM base: `dittoViz_yPlot` (Stats tab) | vegan 146k/mo | vegan | N | Done |
+| 62 | `betaOrdination` | PCoA / NMDS on Bray-Curtis etc. | vegan, mia, phyloseq | phyloseq / TreeSE | VM base: `dittoViz_scatterPlot` | vegan 146k/mo | vegan | N | Done |
 | 63 | `phyloTree` | Phylogenetic tree with tip annotations | ape, treeio, ggtree (reference) | `phylo` / `treedata` | Native | ggtree Bioc #20 | ape | N | 2 |
-| 64 | `rarefactionCurves` | Richness vs sequencing depth per sample | vegan, iNEXT | counts / phyloseq / TreeSE | VM base: `linePlot` | vegan 146k/mo | vegan | N | 1 |
+| 64 | `rarefactionCurves` | Richness vs sequencing depth per sample | vegan, iNEXT | counts / phyloseq / TreeSE | VM base: `linePlot` | vegan 146k/mo | vegan | N | Done |
 | 65 | `differentialAbundance` | Taxon log-fold changes with CIs | ANCOMBC, Maaslin2 | results df | VM base via `forestPlot` | ANCOMBC Bioc #178, Maaslin2 #266 | none | Y | 2 |
-| 66 | `taxonomySunburst` | Krona-style taxonomic composition | Kraken2 / Bracken (non-R), Krona (reference) | Kraken2 report | Native (plotly sunburst / icicle) | Kraken2 GitHub 939 stars, Krona 502 | none (reader) | Y | 1 |
-| 67 | `amrGenePresence` | AMR genes and drug classes per isolate | AMRFinderPlus, ABRicate, RGI (non-R) | tool TSV | VM base: `ComplexHeatmap_Heatmap`, `plotthis_BarPlot` | ncbi/amr 389, abricate 514, rgi 434 GitHub stars | none (reader) | Y | 1 |
+| 66 | `taxonomySunburst` | Krona-style taxonomic composition | Kraken2 / Bracken (non-R), Krona (reference) | Kraken2 report | Native (plotly sunburst / icicle) | Kraken2 GitHub 939 stars, Krona 502 | none (reader) | Y | Done |
+| 67 | `amrGenePresence` | AMR genes and drug classes per isolate | AMRFinderPlus, ABRicate, RGI (non-R) | tool TSV | VM base: `ComplexHeatmap_Heatmap`, `plotthis_BarPlot` | ncbi/amr 389, abricate 514, rgi 434 GitHub stars | none (reader) | Y | Done |
 | 68 | `antibiogram` | % susceptible per organism x antibiotic; S/I/R proportions | AMR | AST df | VM base: `ComplexHeatmap_Heatmap`, `plotthis_BarPlot` | 1.7k/mo | AMR | Y | 2 |
 | 69 | `pangenomePresence` | Core/accessory partition, gene frequency, presence matrix | Panaroo, Roary (non-R) | `gene_presence_absence.Rtab` | VM base: `piePlot`, `plotthis_Histogram`, `ComplexHeatmap_Heatmap` | Panaroo 375, Roary 380 GitHub stars | none (reader) | Y | 2 |
 | 70 | `alphafoldConfidence` | Per-residue pLDDT and PAE heatmap | AlphaFold, ColabFold (non-R) | PAE / scores JSON + PDB/mmCIF | VM base: `linePlot`; native PAE heatmap | AlphaFold GitHub 14.9k stars, ColabFold 2.9k | jsonlite | N | Done |
@@ -157,6 +160,10 @@ in `sci_figure_builder_registry()`; **N** for S4 inputs (MAF, SE, phyloseq, ...)
 | 88 | `qpcrAnalysis` | Amplification and melt curves; delta-delta-Ct fold change | qpcR, pcr; instrument exports | Ct / fluorescence tables | VM base: `linePlot`, `plotthis_BarPlot` | qpcR 1.2k/mo | none | Y | 2 |
 | 89 | `plateHeatmap` | 96/384/1536-well plate map with Z'-factor and edge effects | platetools (reference), CellProfiler (non-R) | df with well IDs | Native (plotly heatmap) | CellProfiler GitHub 1.1k stars | none | Y | Done |
 | 90 | `epiCurve` | Incidence over time by group | incidence2 | case linelist df | VM base: `plotthis_BarPlot` | incidence 1.9k/mo | incidence2 | Y | 2 |
+| 91 | `barcodeRankPlot` | Barcode rank ("knee") plot with called cells | DropletUtils | `emptyDrops()` df / raw counts | Native | n/a | DropletUtils (tests) | Y | Done |
+| 92 | `clusterSilhouette` | Silhouette width of each cell per cluster | bluster, cluster | SCE / Seurat / widths | Native | n/a | bluster, cluster (tests) | N | Done |
+| 93 | `annotationHeatmap` | Reference scores per cell and label | SingleR | SingleR `DataFrame` | VM base: `ComplexHeatmap_Heatmap` | n/a | none | N | Done |
+| 94 | `pseudotimeExpression` | Expression along lineages, curves or heatmap | slingshot, tradeSeq | SCE with pseudotimes or a `fitGAM()` model | Native | n/a | tradeSeq (tests) | N | Done |
 
 "Reference" in the Source column means the package is the conventional tool, but the module
 would not depend on it.
@@ -251,7 +258,7 @@ base graphics, but the plots are plain scatters. Example data: qqman's `gwasResu
 
 ## Bulk expression (RNA-seq, arrays)
 
-The package already ships DE *results* (`airway_deseq2`, `airway_edger`, `airway_voom`);
+The package already ships DE *results* (`airway_deseq2`);
 these modules need the counts too. The `airway` data package's `SummarizedExperiment` is
 the natural example. Gene-by-group expression is already covered: `dittoPlot` accepts a
 `SummarizedExperiment` (see Extensions).
@@ -300,14 +307,14 @@ the natural example. Gene-by-group expression is already covered: `dittoPlot` ac
     table) across samples, with condition annotations. `ComplexHeatmap_Heatmap`; the module's
     job is the gene selection and scaling.
 
-20. **`pValueHistogram`** - raw p-value histogram per contrast, the check for a well-calibrated
+20. **`pValueHistogram`** - **Done.** raw p-value histogram per contrast, the check for a well-calibrated
     test. `plotthis_Histogram`. Cheap; uses the DE-results data frames the package already
     ships.
 
-21. **`countDistributions`** - library sizes, per-sample log-CPM box/density plots, and
+21. **`countDistributions`** - **Done.** library sizes, per-sample log-CPM box/density plots, and
     before/after normalisation side by side. plotthis box, density and bar modules.
 
-22. **`meanVariance`** - `vsn::meanSdPlot`, the DESeq2 dispersion plot, or the voom
+22. **`meanVariance`** - **Done.** `vsn::meanSdPlot`, the DESeq2 dispersion plot, or the voom
     mean-variance trend as a scatter with a fitted line. `dittoViz_scatterPlot`. Mostly of
     interest to analysts debugging normalisation.
 
@@ -344,11 +351,11 @@ igraph). Build those natively from the underlying data.
     clusterProfiler's `gseaResult` the running score can be recomputed from `geneList` and the
     core genes. Example data: fgsea's `examplePathways` / `exampleRanks`.
 
-27. **`geneConceptNetwork`** - cnetplot: terms and genes as a bipartite network, gene nodes
+27. **`geneConceptNetwork`** - **Done.** cnetplot: terms and genes as a bipartite network, gene nodes
     coloured by fold change. Native plotly network: igraph layout, edges as line segments,
     nodes as markers with hover.
 
-28. **`enrichmentMap`** - emapplot: terms as nodes, edges weighted by gene overlap
+28. **`enrichmentMap`** - **Done.** emapplot: terms as nodes, edges weighted by gene overlap
     (`pairwise_termsim()`), clusters of related terms. Shares the network-drawing helper with
     `geneConceptNetwork`, so build them together.
 
@@ -357,7 +364,7 @@ igraph). Build those natively from the underlying data.
     `dittoViz_yPlot` already draws ridges natively, so build on that with a long table of
     term x gene x fold change.
 
-30. **`gsvaHeatmap`** - GSVA/ssGSEA scores (pathway x sample) as an annotated heatmap.
+30. **`gsvaHeatmap`** - **Done.** GSVA/ssGSEA scores (pathway x sample) as an annotated heatmap.
     `ComplexHeatmap_Heatmap`; GSVA returns a matrix or SE.
 
 31. **`setOverlapUpset`** - UpSet of overlaps between gene lists (DE contrasts, enriched-term
@@ -398,10 +405,9 @@ download rank (#2182) undersells MAGeCK's reach. One reader serves all three mod
     (checked), which `ComplexHeatmap_Heatmap` can render with the cell/sample metadata as
     annotation tracks. No new dependencies.
 
-37. **`scQC`** - per-cell library size, detected features and mitochondrial %, with
-    MAD-based outlier thresholds drawn as reference lines (`scuttle::perCellQCMetrics()`,
-    `isOutlier()`). Violin/jitter by sample via `dittoViz_yPlot`, plus
-    detected-vs-library-size scatters. Example data: the package's `example_sce`.
+37. **`scQC`** - **Done.** per-cell library size, detected features and mitochondrial %, with
+    MAD-based cut-offs per sample (`scuttle::isOutlier()`), as violins or as a scatter of two
+    metrics. Example data: simulated `example_cell_qc`.
 
 38. **`dittoScatterHex`** - binned two-feature scatter; the companion to `dittoDimHex`.
     ggplotly wrap.
@@ -417,9 +423,24 @@ download rank (#2182) undersells MAGeCK's reach. One reader serves all three mod
 41. **`daNeighbourhood`** - miloR's differential-abundance beeswarm (log fold change per
     neighbourhood, by cell type). `dittoViz_yPlot` jitter on the results table.
 
+Added while building the single-cell set, to cover the steps between the tools above:
+
+91. **`barcodeRankPlot`** - **Done.** total count against rank for every droplet barcode, with
+    the knee, the inflection and the cells `DropletUtils::emptyDrops()` called.
+
+92. **`clusterSilhouette`** - **Done.** silhouette widths per cluster, approximate (as
+    `bluster::approxSilhouette()`) or exact, as a profile or a violin per cluster.
+
+93. **`annotationHeatmap`** - **Done.** SingleR's score of each cell for each reference label,
+    with the margin of the call and the pruned cells as annotation tracks.
+
+94. **`pseudotimeExpression`** - **Done.** genes along slingshot (or any other) lineages: a
+    spline with its confidence band, or the curves of a tradeSeq model in the object, per gene
+    or as a heatmap.
+
 ## Spatial
 
-42. **`spatialSpotPlot`** - spots/cells at `spatialCoords()` coloured by gene or cluster, with
+42. **`spatialSpotPlot`** - **Done.** spots/cells at `spatialCoords()` coloured by gene or cluster, with
     the tissue image underneath. The points are a `dittoViz_scatterPlot` (y reversed); the
     image (`imgRaster()`) needs a native `layout.images` layer, since ggspavis'
     raster-based `plotVisium()` will not go through `ggplotly()` cleanly. SpatialExperiment
@@ -528,16 +549,16 @@ phyloseq (Bioc #87) and mia's `TreeSummarizedExperiment` (Bioc #177, the newer s
 both well-defined structures, and all three core microbiome plots map directly onto VizModules
 bases. Example data: `GlobalPatterns`, shipped by both phyloseq and mia.
 
-60. **`taxaAbundanceBar`** - stacked relative abundance per sample at a chosen rank, top-N taxa
+60. **`taxaAbundanceBar`** - **Done.** stacked relative abundance per sample at a chosen rank, top-N taxa
     plus "Other" (`mia::agglomerateByRank()`, `getTop()`; `phyloseq::tax_glom()`).
     `plotthis_BarPlot`. The single most common microbiome figure. Bracken abundance tables and HUMAnN pathway
     tables (both non-R) are the same feature x sample shape and reuse it via readers.
 
-61. **`alphaDiversity`** - richness / Shannon / Simpson by group (`mia::addAlpha()`,
+61. **`alphaDiversity`** - **Done.** richness / Shannon / Simpson by group (`mia::addAlpha()`,
     `phyloseq::estimate_richness()`, `vegan::diversity()`). `dittoViz_yPlot`, whose Stats tab
     gives the pairwise tests reviewers ask for.
 
-62. **`betaOrdination`** - PCoA/NMDS on Bray-Curtis/UniFrac/Jaccard (`vegan::vegdist()`,
+62. **`betaOrdination`** - **Done.** PCoA/NMDS on Bray-Curtis/UniFrac/Jaccard (`vegan::vegdist()`,
     `metaMDS()`, `mia::runMDS()`), with group colouring and optional PERMANOVA in the title.
     `dittoViz_scatterPlot`.
 
@@ -547,7 +568,7 @@ bases. Example data: `GlobalPatterns`, shipped by both phyloseq and mia.
     ([ggtree#682](https://github.com/YuLab-SMU/ggtree/issues/682)). Compute the layout
     (ape / treeio node coordinates) and draw the segments natively.
 
-64. **`rarefactionCurves`** - observed richness against sequencing depth per sample, the
+64. **`rarefactionCurves`** - **Done.** observed richness against sequencing depth per sample, the
     check that sampling was deep enough. `vegan::rarecurve()` is base graphics and iNEXT's
     `ggiNEXT()` is ggplot (checked), but both compute a table first (`rarecurve(tidy =
     TRUE)`, iNEXT's `iNextEst`), so this is `linePlot` with a depth line.
@@ -561,7 +582,7 @@ bases. Example data: `GlobalPatterns`, shipped by both phyloseq and mia.
 Pathogen and isolate genomics runs on command-line tools with stable tabular outputs, and is
 a gap the R plotting ecosystem barely covers. Readers make these first-class.
 
-66. **`taxonomySunburst`** - Krona-style interactive taxonomy from Kraken2 reports (GitHub
+66. **`taxonomySunburst`** - **Done.** Krona-style interactive taxonomy from Kraken2 reports (GitHub
     939 stars; Bracken re-estimates on the same format). The report is a fixed-column TSV
     (percent, clade reads, direct reads, rank code, taxid, indented name; checked in the
     Kraken2 manual), with an 8-column variant when `--report-minimizer-data` is used, so
@@ -569,7 +590,7 @@ a gap the R plotting ecosystem barely covers. Readers make these first-class.
     table, the same trace type `goFanPlot` uses. Comparing samples falls to
     `taxaAbundanceBar`.
 
-67. **`amrGenePresence`** - antimicrobial-resistance genes per isolate from AMRFinderPlus
+67. **`amrGenePresence`** - **Done.** antimicrobial-resistance genes per isolate from AMRFinderPlus
     (NCBI), ABRicate or RGI (CARD). An isolate x gene presence heatmap annotated by drug
     class (`ComplexHeatmap_Heatmap`), plus counts per class (`plotthis_BarPlot`).
     AMRFinderPlus 4 renamed `Gene symbol` to `Element symbol` (checked in its README), so

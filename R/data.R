@@ -1,9 +1,12 @@
 #' Example DESeq2 results from airway dataset
 #'
 #' A dataset containing differential expression results from comparing treated vs untreated
-#' samples in the airway dataset using DESeq2.
+#' samples in the airway dataset using DESeq2. To keep the package small it holds only the
+#' genes DESeq2 tested, those with an adjusted p-value, with numbers rounded to four
+#' significant digits. `vignette("rnaseq")` shows how to make it, and the edgeR and
+#' limma-voom results of the same contrast.
 #'
-#' @format A data frame with 63677 rows and 7 columns:
+#' @format A data frame with 18585 rows and 8 columns:
 #' \describe{
 #'   \item{baseMean}{Mean of normalized counts for all samples}
 #'   \item{log2FoldChange}{Log2 fold change between treated and untreated conditions}
@@ -25,61 +28,6 @@
 #' @author Jacob Martin
 #' @keywords datasets
 "airway_deseq2"
-
-#' Example edgeR results from airway dataset
-#'
-#' A dataset containing differential expression results from comparing treated vs untreated
-#' samples in the airway dataset using edgeR (quasi-likelihood).
-#'
-#' @format A data frame with columns:
-#' \describe{
-#'   \item{logFC}{Log2 fold change between treated and untreated conditions}
-#'   \item{logCPM}{Log2 counts per million}
-#'   \item{F}{Quasi-likelihood F statistic}
-#'   \item{PValue}{Quasi-likelihood F-test p-value}
-#'   \item{FDR}{Benjamini-Hochberg adjusted p-value}
-#'   \item{ensembl}{Ensembl gene ID}
-#'   \item{symbol}{Gene symbol}
-#' }
-#'
-#' @source Generated from the `airway` Bioconductor package using edgeR.
-#' The contrast compares dexamethasone treatment ("trt") vs untreated ("untrt").
-#'
-#' @examples
-#' data(airway_edger)
-#' head(airway_edger)
-#'
-#' @author Jacob Martin
-#' @keywords datasets
-"airway_edger"
-
-#' Example limma-voom results from airway dataset
-#'
-#' A dataset containing differential expression results from comparing treated vs untreated
-#' samples in the airway dataset using limma-voom.
-#'
-#' @format A data frame with columns:
-#' \describe{
-#'   \item{logFC}{Log2 fold change between treated and untreated conditions}
-#'   \item{AveExpr}{Average log2 expression}
-#'   \item{t}{Moderated t statistic}
-#'   \item{P.Value}{Moderated t-test p-value}
-#'   \item{adj.P.Val}{Benjamini-Hochberg adjusted p-value}
-#'   \item{B}{Log-odds of differential expression}
-#'   \item{ensembl}{Ensembl gene ID}
-#'   \item{symbol}{Gene symbol}
-#' }
-#'
-#' @source Generated from the `airway` Bioconductor package using limma.
-#' The contrast compares dexamethasone treatment ("trt") vs untreated ("untrt").
-#'
-#' @examples
-#' data(airway_voom)
-#' head(airway_voom)
-#'
-#' @author Jacob Martin
-#' @keywords datasets
-"airway_voom"
 
 #' Example survival dataset (NCCTG lung cancer)
 #'
@@ -176,6 +124,77 @@
 #' @keywords datasets
 "example_enrichment"
 
+#' Example over-representation analysis with gene lists
+#'
+#' GO biological processes over-represented among the genes that dexamethasone
+#' raises and lowers in the airway experiment, tested with clusterProfiler from
+#' [airway_deseq2] (adjusted p-value below 0.01 and an absolute log2 fold change
+#' above 1, against all tested genes). Each term lists its genes, which
+#' [enrichmentMap()] and [geneConceptNetwork()] need.
+#'
+#' @format A data frame, as `as.data.frame()` gives it for a
+#'   `clusterProfiler::compareCluster()` result:
+#' \describe{
+#'   \item{Cluster}{`"Induced"` or `"Repressed"` by dexamethasone}
+#'   \item{ID, Description}{GO identifier and name}
+#'   \item{GeneRatio, BgRatio}{Genes in the term among those tested, and among
+#'     the background, as "count/total" strings}
+#'   \item{RichFactor}{Share of the term's genes that are among those tested}
+#'   \item{FoldEnrichment, oddsRatio}{GeneRatio over BgRatio, and the odds ratio
+#'     of the same two-by-two table}
+#'   \item{zScore}{Standard deviations of `Count` from its hypergeometric mean}
+#'   \item{pvalue, p.adjust, qvalue}{Raw and adjusted p-values}
+#'   \item{geneID}{The term's genes among those tested, as symbols separated by
+#'     slashes}
+#'   \item{Count}{Their number}
+#' }
+#'
+#' @source `data-raw/generate_example_ora.R`, from [airway_deseq2] with
+#'   clusterProfiler and org.Hs.eg.db. It keeps the 40 most significant terms
+#'   per direction, of 15 to 300 genes.
+#'
+#' @references Himes BE et al. (2014). RNA-Seq transcriptome profiling identifies
+#' CRISPLD2 as a glucocorticoid responsive gene that modulates cytokine function
+#' in airway smooth muscle cells. *PLOS ONE* 9, e99625.
+#'
+#' @examples
+#' library(sciVizModules)
+#' data(example_ora)
+#' head(example_ora[c("Cluster", "Description", "p.adjust", "geneID")])
+#'
+#' @author Jared Andrews
+#' @keywords datasets
+"example_ora"
+
+#' Example gene set scores (GSVA)
+#'
+#' GSVA scores of 60 GO biological processes in the eight samples of the airway
+#' experiment, for [gsvaHeatmapServer()]. Thirty are those limma finds most
+#' changed by dexamethasone and thirty are spread evenly over the rest, so the
+#' sets are not a random sample of GO, and the share that differs says nothing
+#' about the experiment.
+#'
+#' @format A `SummarizedExperiment` with 60 gene sets and 8 samples: assay `es`
+#'   holds the scores, `colData` the cell line (`cell`) and treatment (`dex`),
+#'   and `rowData` the GO identifier (`GO`) and number of measured genes
+#'   (`genes`).
+#'
+#' @source `data-raw/generate_example_gsva.R`, from the airway package's counts
+#'   with GSVA, edgeR, limma and org.Hs.eg.db.
+#'
+#' @references Himes BE et al. (2014). RNA-Seq transcriptome profiling identifies
+#' CRISPLD2 as a glucocorticoid responsive gene that modulates cytokine function
+#' in airway smooth muscle cells. *PLOS ONE* 9, e99625.
+#'
+#' @examples
+#' library(sciVizModules)
+#' data(example_gsva)
+#' example_gsva
+#'
+#' @author Jared Andrews
+#' @keywords datasets
+"example_gsva"
+
 #' Example Michaelis-Menten enzyme-kinetics observations (simulated)
 #'
 #' A small, self-contained set of enzyme-kinetics observations (substrate
@@ -258,6 +277,8 @@
 #' samples. It carries everything the [cnSegmentPlot()] module needs from a
 #' single object: platform `cytoBand` information for centromere placement, a
 #' gene-level annotation for labeling, and per-bin gene overlaps for hover text.
+#' To keep the package small, the transcript models sesame puts in `genomeInfo$txns`
+#' are left out and the bin signals are rounded to four decimal places.
 #'
 #' @format A list of class `"CNSegment"` with elements:
 #' \describe{
@@ -268,7 +289,7 @@
 #'     `seqinfo`, plus `signal` (per-bin log2 signal ratio) and `genes` (a
 #'     `CharacterList` of gene symbols overlapping the bin) metadata columns}
 #'   \item{bin.signals}{A named numeric vector of per-bin log2 signal ratios}
-#'   \item{genomeInfo}{A list with `seqLength`, `gapInfo`, `cytoBand` (a data
+#'   \item{genomeInfo}{A list with `seqLength`, `gapInfo`, `cenInfo`, `cytoBand` (a data
 #'     frame with `chrom`, `chromStart`, `chromEnd`, `name`, and `gieStain`
 #'     columns), and `genes` (a gene-level `GRanges` with a `gene_name` column)
 #'     elements}
@@ -559,3 +580,144 @@
 #' @author Jared Andrews
 #' @keywords datasets
 "example_fusions"
+
+
+#' Per-cell quality metrics of four simulated samples
+#'
+#' The metrics `scuttle::perCellQCMetrics()` computes, for [scQC()]. Each sample is
+#' a mix of intact cells, damaged cells (few counts, many of them mitochondrial)
+#' and near-empty droplets. `Donor 3` is a poor sample, and `Donor 4` was sequenced
+#' more deeply, so one cut-off does not suit them all.
+#'
+#' @format A data frame with 2,340 cells in rows, named by barcode, and 5 columns:
+#' \describe{
+#'   \item{sample}{Sample.}
+#'   \item{sum}{Total count of the cell.}
+#'   \item{detected}{Genes with a count.}
+#'   \item{subsets_Mito_sum, subsets_Mito_percent}{Mitochondrial counts, and
+#'     their percentage of the total.}
+#' }
+#'
+#' @source Simulated by `data-raw/generate_example_cell_qc.R`.
+#'
+#' @examples
+#' library(sciVizModules)
+#' data(example_cell_qc)
+#' head(example_cell_qc)
+#'
+#' @author Jared Andrews
+#' @keywords datasets
+"example_cell_qc"
+
+
+#' Barcodes of two simulated droplet runs
+#'
+#' The total count of every barcode with the calls of `DropletUtils::emptyDrops()`,
+#' for [barcodeRankPlot()]. The second run has fewer cells and more ambient RNA.
+#'
+#' @format A data frame with 17,950 barcodes in rows and 4 columns:
+#' \describe{
+#'   \item{sample}{Run.}
+#'   \item{Total}{Total count of the barcode.}
+#'   \item{PValue}{p-value against the ambient profile. Missing for barcodes with
+#'     100 counts or fewer, which are not tested.}
+#'   \item{FDR}{False discovery rate.}
+#' }
+#'
+#' @source Counts simulated and called with DropletUtils by
+#'   `data-raw/generate_example_droplets.R`.
+#'
+#' @examples
+#' library(sciVizModules)
+#' data(example_droplets)
+#' table(example_droplets$sample, example_droplets$FDR <= 0.001, useNA = "ifany")
+#'
+#' @author Jared Andrews
+#' @keywords datasets
+"example_droplets"
+
+
+#' A SingleR annotation of simulated blood cells
+#'
+#' `SingleR::SingleR()`'s result for 420 cells of ten types in four lineages, for
+#' [annotationHeatmapServer()]. A few cells mix two types, as doublets do.
+#'
+#' @format A `DataFrame` with 420 cells in rows and 6 columns:
+#' \describe{
+#'   \item{scores}{A matrix of the cells' scores for each of the ten labels.}
+#'   \item{labels}{The label given.}
+#'   \item{delta.next}{Its margin over the next label.}
+#'   \item{pruned.labels}{The label, or missing where SingleR pruned it.}
+#'   \item{cluster, sample}{Cell metadata, added to SingleR's result.}
+#' }
+#'
+#' @source Cells and reference simulated, and annotated with SingleR, by
+#'   `data-raw/generate_example_singler.R`.
+#'
+#' @examples
+#' library(sciVizModules)
+#' data(example_singler)
+#' table(example_singler$labels, example_singler$cluster)
+#'
+#' @author Jared Andrews
+#' @keywords datasets
+"example_singler"
+
+
+#' Simulated cells along two lineages
+#'
+#' 500 cells that share a path and then part into lineages A and B, ordered by
+#' `slingshot::slingshot()`, for [pseudotimeExpression()].
+#'
+#' @format A `SingleCellExperiment` with 12 genes and 500 cells:
+#' \describe{
+#'   \item{genes}{Named after their pattern: `Early`, `Transient`, `Late`,
+#'     `LineageA`, `LineageB` and `Constant`, two of each.}
+#'   \item{assays}{`counts` and `logcounts`.}
+#'   \item{cell metadata}{`cluster`, `sample`, and `slingPseudotime_1` and
+#'     `slingPseudotime_2`, which are missing for cells outside the lineage.}
+#'   \item{reduced dimensions}{`PCA`, two components of all 200 simulated genes.}
+#' }
+#'
+#' @source Simulated and ordered by `data-raw/generate_example_trajectory.R`.
+#'
+#' @examples
+#' library(sciVizModules)
+#' data(example_trajectory)
+#' example_trajectory
+#'
+#' @author Jared Andrews
+#' @keywords datasets
+"example_trajectory"
+
+
+#' Simulated Visium spots of a mouse brain section
+#'
+#' The Visium spots that lie on the tissue of the brain section whose image
+#' SpatialExperiment ships, for [spatialSpotPlotServer()]. The regions were
+#' outlined by hand on the image, and the counts of the ten genes simulated from
+#' them, so neither says anything about a real brain. The image is not part of the
+#' data; [spatialSpotPlotApp()] adds it when SpatialExperiment is installed.
+#'
+#' @format A `SingleCellExperiment` with 10 genes and 2,671 spots:
+#' \describe{
+#'   \item{genes}{One per region (`Cortex1`, ...), `GradientX`, `GradientY`,
+#'     `Patchy` and `Constant`.}
+#'   \item{assays}{`counts` and `logcounts`.}
+#'   \item{cell metadata}{`sample_id`, the spot's `array_row` and `array_col`,
+#'     `region`, and `total` count.}
+#'   \item{reduced dimensions}{`spatial`, the spots' positions in the pixels of
+#'     the full-resolution image, where converted AnnData objects have them.}
+#' }
+#'
+#' @source Simulated by `data-raw/generate_example_spatial.R`, on the positions and
+#'   image of the 10x Genomics Visium mouse brain section in SpatialExperiment.
+#'
+#' @examples
+#' library(sciVizModules)
+#' data(example_spatial)
+#' example_spatial
+#'
+#' @author Jared Andrews
+#' @keywords datasets
+"example_spatial"

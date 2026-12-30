@@ -23,6 +23,7 @@ articles:
   - single-cell
   - genomics
   - mutations
+  - microbiology
   - clinical
   - pharmacology
   - structural-biology
@@ -32,7 +33,8 @@ reference:
   desc: >
     Volcano and MA plots over a differential-expression results table. Both
     wrap the VizModules scatter plot module, adding threshold controls and an
-    auto-generated Up/Down/n.s. grouping.
+    auto-generated Up/Down/n.s. grouping. The p-value histogram checks the raw
+    p-values behind them.
   contents:
   - volcanoPlotInputsUI
   - volcanoPlotOutputUI
@@ -42,15 +44,31 @@ reference:
   - maPlotOutputUI
   - maPlotServer
   - maPlotApp
+  - pValueHistogram
+  - pValueHistogramInputsUI
+  - pValueHistogramOutputUI
+  - pValueHistogramServer
+  - pValueHistogramApp
 
 - title: Bulk expression
   desc: >
-    Sample-level views of a bulk RNA-seq (or array) experiment held in a
-    `SummarizedExperiment`: the sample PCA (feeding the PCAtools biplot), the
-    sample-distance heatmap, and the heatmap of the top differentially
-    expressed genes. The two heatmaps wrap VizModules' ComplexHeatmap module,
+    Views of a bulk RNA-seq (or array) experiment held in a
+    `SummarizedExperiment`: count distributions before and after
+    normalisation, the mean-variance trend of a fitted DESeq2, edgeR or limma
+    model, the sample PCA (feeding the PCAtools biplot), the sample-distance
+    heatmap, and the heatmap of the top differentially expressed genes. The two heatmaps wrap VizModules' ComplexHeatmap module,
     so they are InteractiveComplexHeatmap widgets rather than plotly figures.
   contents:
+  - countDistributions
+  - countDistributionsInputsUI
+  - countDistributionsOutputUI
+  - countDistributionsServer
+  - countDistributionsApp
+  - mean_variance
+  - meanVarianceInputsUI
+  - meanVarianceOutputUI
+  - meanVarianceServer
+  - meanVarianceApp
   - sample_pca
   - samplePCAInputsUI
   - samplePCAOutputUI
@@ -67,8 +85,10 @@ reference:
 
 - title: Functional enrichment
   desc: >
-    Dot plot and GO sunburst ("fan") plot over over-representation or GSEA
-    results, and the GSEA running enrichment score plot.
+    Dot plot, GO sunburst ("fan") plot, enrichment map and gene-concept network
+    over over-representation or GSEA results, the GSEA running enrichment score
+    plot, and the heatmap of per-sample gene set scores (GSVA), which wraps
+    VizModules' ComplexHeatmap module and so is not a plotly figure.
   contents:
   - enrichmentDotPlotInputsUI
   - enrichmentDotPlotOutputUI
@@ -84,6 +104,20 @@ reference:
   - gseaEnrichmentPlotOutputUI
   - gseaEnrichmentPlotServer
   - gseaEnrichmentPlotApp
+  - enrichmentMap
+  - enrichmentMapInputsUI
+  - enrichmentMapOutputUI
+  - enrichmentMapServer
+  - enrichmentMapApp
+  - geneConceptNetwork
+  - geneConceptNetworkInputsUI
+  - geneConceptNetworkOutputUI
+  - geneConceptNetworkServer
+  - geneConceptNetworkApp
+  - gsvaHeatmapInputsUI
+  - gsvaHeatmapOutputUI
+  - gsvaHeatmapServer
+  - gsvaHeatmapApp
 
 - title: Genetics (GWAS)
   desc: >
@@ -154,6 +188,45 @@ reference:
   - fusionViewOutputUI
   - fusionViewServer
   - fusionViewApp
+
+- title: Microbiome and microbiology
+  desc: >
+    Composition, diversity, ordination and rarefaction of a microbiome
+    experiment held in a `phyloseq` or `TreeSummarizedExperiment` object, the
+    taxonomy of a Kraken 2 report, and the resistance genes AMRFinderPlus,
+    ABRicate or RGI find in each isolate. `amrGenePresence` wraps VizModules'
+    ComplexHeatmap module, so it is not a plotly figure.
+  contents:
+  - taxaAbundanceBarInputsUI
+  - taxaAbundanceBarOutputUI
+  - taxaAbundanceBarServer
+  - taxaAbundanceBarApp
+  - alpha_diversity
+  - alphaDiversityInputsUI
+  - alphaDiversityOutputUI
+  - alphaDiversityServer
+  - alphaDiversityApp
+  - beta_ordination
+  - betaOrdinationInputsUI
+  - betaOrdinationOutputUI
+  - betaOrdinationServer
+  - betaOrdinationApp
+  - rarefactionCurves
+  - rarefactionCurvesInputsUI
+  - rarefactionCurvesOutputUI
+  - rarefactionCurvesServer
+  - rarefactionCurvesApp
+  - read_kraken_report
+  - taxonomySunburst
+  - taxonomySunburstInputsUI
+  - taxonomySunburstOutputUI
+  - taxonomySunburstServer
+  - taxonomySunburstApp
+  - read_amr
+  - amrGenePresenceInputsUI
+  - amrGenePresenceOutputUI
+  - amrGenePresenceServer
+  - amrGenePresenceApp
 
 - title: Survival analysis
   desc: Kaplan-Meier curves with confidence bands, censor marks and risk table.
@@ -340,6 +413,44 @@ reference:
   - dittoFreqPlotServer
   - dittoFreqPlotApp
 
+- title: Single-cell workflows and spatial
+  desc: >
+    The steps around a single-cell analysis: empty droplets and damaged cells,
+    the separation of clusters, automated cell type annotation, trajectories, and
+    spots or cells in the tissue. `scQC` and `barcodeRankPlot` take a data frame,
+    and the others the objects of the usual Bioconductor packages.
+    `annotationHeatmap` wraps VizModules' ComplexHeatmap module, so it is an
+    InteractiveComplexHeatmap widget rather than a plotly figure.
+  contents:
+  - scQC
+  - scQCInputsUI
+  - scQCOutputUI
+  - scQCServer
+  - scQCApp
+  - barcodeRankPlot
+  - barcodeRankPlotInputsUI
+  - barcodeRankPlotOutputUI
+  - barcodeRankPlotServer
+  - barcodeRankPlotApp
+  - clusterSilhouette
+  - clusterSilhouetteInputsUI
+  - clusterSilhouetteOutputUI
+  - clusterSilhouetteServer
+  - clusterSilhouetteApp
+  - pseudotimeExpression
+  - pseudotimeExpressionInputsUI
+  - pseudotimeExpressionOutputUI
+  - pseudotimeExpressionServer
+  - pseudotimeExpressionApp
+  - annotationHeatmapInputsUI
+  - annotationHeatmapOutputUI
+  - annotationHeatmapServer
+  - annotationHeatmapApp
+  - spatialSpotPlotInputsUI
+  - spatialSpotPlotOutputUI
+  - spatialSpotPlotServer
+  - spatialSpotPlotApp
+
 - title: Module Gallery & Figure Builder
   desc: >
     Every module in one app, each on example data with its main features
@@ -356,13 +467,15 @@ reference:
     This package sets no `LazyData`, so load them with `data()`.
   contents:
   - airway_deseq2
-  - airway_edger
-  - airway_voom
   - dose_response
   - example_biomarkers
+  - example_cell_qc
   - example_cn_segment
+  - example_droplets
   - example_methylation
   - example_enrichment
+  - example_ora
+  - example_gsva
   - example_fusions
   - example_gsea
   - example_gwas
@@ -370,6 +483,9 @@ reference:
   - example_plate
   - example_sbs96
   - example_sce
+  - example_singler
+  - example_spatial
+  - example_trajectory
   - mm_kinetics
   - mm_kinetics_line
   - mm_kinetics_fit

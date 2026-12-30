@@ -147,6 +147,9 @@ test_that("every menu has a module, and the gallery groups have no strays", {
     if (is.list(data) && !is.null(data$object)) {
         data <- data$object
     }
+    if (methods::is(data, "phyloseq")) {
+        return(c(names(.mb_input(data)$samples), .mb_alpha_indices))
+    }
     if (methods::is(data, "SummarizedExperiment")) {
         return(c(names(SummarizedExperiment::colData(data)), rownames(data), .ditto_cell_id))
     }

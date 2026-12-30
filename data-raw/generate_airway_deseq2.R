@@ -1,12 +1,16 @@
+# DESeq2 results for the airway experiment, dexamethasone against untreated.
+#
+# To keep the file small, only the genes DESeq2 tested are kept (those its
+# independent filtering or outlier check left without an adjusted p-value are
+# dropped), and the numbers are rounded to four significant digits.
+# vignette("rnaseq") makes the edgeR and limma-voom tables of the same contrast.
+
 library(airway)
 library(DESeq2)
-library(edgeR)
-library(limma)
 
 data("airway")
 airway$dex <- relevel(airway$dex, ref = "untrt")
 
-# DESeq2 analysis
 dds <- DESeqDataSet(airway, design = ~dex)
 dds <- DESeq(dds)
 res <- results(dds, contrast = c("dex", "trt", "untrt"))
@@ -15,32 +19,8 @@ airway_deseq2 <- as.data.frame(res)
 airway_deseq2$ensembl <- row.names(airway_deseq2)
 airway_deseq2$symbol <- rowData(dds)$symbol
 
+airway_deseq2 <- airway_deseq2[!is.na(airway_deseq2$padj), ]
+numbers <- vapply(airway_deseq2, is.numeric, logical(1))
+airway_deseq2[numbers] <- lapply(airway_deseq2[numbers], signif, 4)
+
 save(airway_deseq2, file = "data/airway_deseq2.rda", compress = "xz")
-
-# edgeR analysis
-group <- airway$dex
-dge <- DGEList(counts = assay(airway), group = group)
-keep <- filterByExpr(dge, group = group)
-dge <- dge[keep, , keep.lib.sizes = FALSE]
-dge <- calcNormFactors(dge)
-
-design <- model.matrix(~group)
-dge <- estimateDisp(dge, design)
-fit_ql <- glmQLFit(dge, design)
-qlf <- glmQLFTest(fit_ql, coef = 2)
-
-airway_edger <- topTags(qlf, n = Inf)$table
-airway_edger$ensembl <- row.names(airway_edger)
-airway_edger$symbol <- rowData(airway)$symbol[match(airway_edger$ensembl, row.names(airway))]
-
-save(airway_edger, file = "data/airway_edger.rda", compress = "xz")
-
-# limma-voom analysis
-v <- voom(dge, design, plot = FALSE)
-fit <- lmFit(v, design)
-fit <- eBayes(fit, trend = TRUE)
-airway_voom <- topTable(fit, coef = 2, number = Inf)
-airway_voom$ensembl <- row.names(airway_voom)
-airway_voom$symbol <- rowData(airway)$symbol[match(airway_voom$ensembl, row.names(airway))]
-
-save(airway_voom, file = "data/airway_voom.rda", compress = "xz")

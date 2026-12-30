@@ -68,6 +68,33 @@
 }
 
 
+#' Style a module figure that has no x and y axes
+#'
+#' The counterpart of [.sci_finalize_plotly()] for sunbursts and networks: the
+#' title, the export options and, where the module has a Legend tab, the legend.
+#' The Axes and Lines controls do not apply, and neither do plotly's drawing
+#' tools, which need cartesian axes.
+#'
+#' @inheritParams .sci_finalize_plotly
+#' @return The styled `plotly` figure.
+#'
+#' @import plotly
+#' @author Jared Andrews
+#' @rdname INTERNAL_sci_finalize_noaxes
+#' @keywords internal
+.sci_finalize_noaxes <- function(fig, input, isolate_fn) {
+    fig <- apply_title_layout(fig, input, isolate_fn)
+    config_list <- add_plot_config(
+        download.format = isolate_fn(input$download.format), include.modebar.buttons = FALSE, facet.by = NULL
+    )
+    fig <- do.call(config, c(list(p = fig), config_list))
+    if (!is.null(isolate_fn(input$legend.show))) {
+        fig <- apply_legend_inputs(fig, input, isolate_fn, position = c(1.02, "left"))
+    }
+    fig
+}
+
+
 #' Box each panel of a figure stacked with shared axes
 #'
 #' `subplot()` with `shareX` or `shareY` gives each column (or row) one axis,

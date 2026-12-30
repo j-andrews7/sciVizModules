@@ -33,9 +33,12 @@ Imports:
     DT,
     GenomicRanges,
     ggplot2,
+    graphics,
+    grDevices,
     htmlwidgets,
     IRanges,
     jsonlite,
+    Matrix,
     methods,
     NGLVieweR,
     plotly,
@@ -48,6 +51,7 @@ Imports:
     shinyjs,
     shinyWidgets,
     SingleCellExperiment,
+    splines,
     stats,
     SummarizedExperiment,
     survival
@@ -55,29 +59,44 @@ Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Suggests:
     airway,
+    bluster,
     circlize,
+    cluster,
     ComplexHeatmap,
     DelayedArray,
     DESeq2,
+    DOSE,
     drc,
+    DropletUtils,
     edgeR,
+    enrichplot,
     fgsea,
     ggplot.multistats,
     GOfan,
     hexbin,
     htmltools,
+    igraph,
     InteractiveComplexHeatmap,
     knitr,
+    limma,
     maftools,
     org.Hs.eg.db,
     PCAtools,
+    phyloseq,
     PKNCA,
     pROC,
+    qvalue,
     rmarkdown,
+    scuttle,
     sesame,
     sesameData,
+    SpatialExperiment,
     survminer,
-    testthat (>= 3.0.0)
+    testthat (>= 3.0.0),
+    tradeSeq,
+    TreeSummarizedExperiment,
+    vegan,
+    vsn
 Remotes:
     j-andrews7/VizModules@devel
 VignetteBuilder: knitr
@@ -88,4 +107,4 @@ Config/roxygen2/version: 8.1.0
 biocViews: Visualization, ShinyApps, GUI, DifferentialExpression,
     GeneExpression, SingleCell, GeneSetEnrichment, Pathways, GO, Survival,
     SomaticMutation, PrincipalComponent, Clustering, DNAMethylation,
-    MethylationArray
+    MethylationArray, Microbiome, Metagenomics

@@ -22,6 +22,7 @@
     cases <- .all_pipeline_cases()
     # dittoSeq draws its hexes with hexbin, a Suggests.
     if (!requireNamespace("hexbin", quietly = TRUE)) cases$hex <- NULL
+    if (!requireNamespace("igraph", quietly = TRUE)) cases$cnet <- cases$emap <- NULL
     cases
 }
 
@@ -29,6 +30,9 @@
     data("example_cn_segment", package = "sciVizModules", envir = environment())
     data("example_fusions", package = "sciVizModules", envir = environment())
     data("example_methylation", package = "sciVizModules", envir = environment())
+    data("example_ora", package = "sciVizModules", envir = environment())
+    data("example_sce", package = "sciVizModules", envir = environment())
+    data("example_trajectory", package = "sciVizModules", envir = environment())
     data("mm_kinetics", package = "sciVizModules", envir = environment())
     data("mm_kinetics_line", package = "sciVizModules", envir = environment())
     data("survival_lung", package = "sciVizModules", envir = environment())
@@ -144,6 +148,111 @@
             structural = list(show.values = FALSE),
             reactive_change = groups("junction_reads", "spanning_frags")
         ),
+        rarefaction = list(
+            server = rarefactionCurvesServer, data = small_microbiome(), builder = "rarefactionCurves",
+            package = "sciVizModules", base = "base_plot", generate = "generate_plot",
+            inputs = c(list(
+                auto.update = TRUE, color.by = "group", rank = "Feature", max.depth = NA, n.points = 10,
+                show.depth = TRUE, line.width = 2, download.format = "png"
+            ), test_axes_inputs(), test_legend_inputs()),
+            structural = list(n.points = 12), reactive_change = groups("A", "B")
+        ),
+        taxonomy = list(
+            server = taxonomySunburstServer, data = .kraken_example(), builder = "taxonomySunburst",
+            package = "sciVizModules", base = "base_plot", generate = "generate_plot",
+            inputs = list(
+                auto.update = TRUE, sample = "After", type = "sunburst", min.percent = 1, max.depth = NA,
+                color.rank = "P", main.ranks = TRUE, unclassified = TRUE, download.format = "png",
+                title.font.size = 20
+            ),
+            structural = list(min.percent = 2),
+            reactive_change = groups("Bacillota", "Pseudomonadota", "Bacteroidota", "Chordata"), no_axes = TRUE
+        ),
+        pvalhist = list(
+            server = pValueHistogramServer, data = data.frame(pvalue = seq(0, 1, length.out = 50)),
+            builder = "pValueHistogram", package = "sciVizModules", base = "base_plot", generate = "generate_plot",
+            inputs = c(list(
+                auto.update = TRUE, p.col = "pvalue", split.by = "", bins = 10, show.null = TRUE, lambda = 0.5,
+                alpha = 0.05, ncol = 2, fill = "#7BA0C4", null.color = "#B2182B", download.format = "png"
+            ), test_axes_inputs()),
+            structural = list(bins = 20)
+        ),
+        countdist = list(
+            server = countDistributionsServer, data = small_counts(), builder = "countDistributions",
+            package = "sciVizModules", base = "base_plot", generate = "generate_plot",
+            inputs = c(list(
+                auto.update = TRUE, view = "box", normalize = "ratio", compare = TRUE, assay = "counts",
+                color.by = "arm", order.by.group = TRUE, min.count = 10, ncol = 2, download.format = "png"
+            ), test_axes_inputs(), test_legend_inputs()),
+            structural = list(view = "rle"), reactive_change = groups("a", "b")
+        ),
+        scqc = list(
+            server = scQCServer, builder = "scQC", package = "sciVizModules", base = "base_plot",
+            generate = "generate_plot",
+            data = data.frame(sum = 2^seq(8, 12, length.out = 40), detected = 2^seq(6, 10, length.out = 40),
+                donor = rep(c("a", "b"), 20)),
+            inputs = c(list(
+                auto.update = TRUE, metrics = c("sum", "detected"), sample.by = "donor", view = "violin", nmads = 3,
+                flag.high = FALSE, min.counts = NA, min.features = NA, max.percent = NA, points = "flagged", ncol = NA,
+                flag.color = "#D7191C", cutoff.color = "#333333", download.format = "png"
+            ), test_axes_inputs(), test_legend_inputs()),
+            structural = list(view = "scatter"), reactive_change = groups("a", "b")
+        ),
+        barcoderank = list(
+            server = barcodeRankPlotServer, builder = "barcodeRankPlot", package = "sciVizModules", base = "base_plot",
+            generate = "generate_plot",
+            data = data.frame(Total = round(10^seq(4, 0, length.out = 400)), FDR = seq(0, 1, length.out = 400),
+                sample = "run"),
+            inputs = c(list(
+                auto.update = TRUE, total.by = "Total", sample.by = "sample", call.by = "FDR", fdr = 0.01, lower = 100,
+                show.knee = TRUE, show.inflection = TRUE, download.format = "png"
+            ), test_axes_inputs(), test_legend_inputs()),
+            structural = list(fdr = 0.2), reactive_change = groups("run")
+        ),
+        silhouette = list(
+            server = clusterSilhouetteServer, data = example_sce, builder = "clusterSilhouette",
+            package = "sciVizModules", base = "base_plot", generate = "generate_plot",
+            inputs = c(list(
+                auto.update = TRUE, clusters = "celltype", reduction = "PCA", n.dims = NA, method = "approximate",
+                view = "profile", points = "negative", show.mean = TRUE, download.format = "png"
+            ), test_axes_inputs(), test_legend_inputs()),
+            structural = list(view = "distribution"), reactive_change = celltypes
+        ),
+        pseudotime = list(
+            server = pseudotimeExpressionServer, data = example_trajectory, builder = "pseudotimeExpression",
+            package = "sciVizModules", base = "base_plot", generate = "generate_plot",
+            inputs = c(list(
+                auto.update = TRUE, genes = "Early1", pseudotime = c("slingPseudotime_1", "slingPseudotime_2"),
+                view = "curves", smoother = "spline", df = 4, assay = "logcounts", color.by = "", ncol = 3,
+                show.points = TRUE, show.band = TRUE, level = 0.95, point.size = 4, line.width = 3,
+                low.color = "#0000FF", mid.color = "#FFFFFF", high.color = "#FF0000", download.format = "png"
+            ), test_axes_inputs(), test_legend_inputs()),
+            structural = list(df = 3), reactive_change = groups("Lineage 1", "Lineage 2", "Shared")
+        ),
+        cnet = list(
+            server = geneConceptNetworkServer, data = example_ora, builder = "geneConceptNetwork",
+            package = "sciVizModules", base = "base_plot", generate = "generate_plot",
+            inputs = c(list(
+                auto.update = TRUE, terms = character(0), n.terms = 2, label.genes = "auto", label.terms = TRUE,
+                layout = "kk", low.color = "#0000FF", mid.color = "#FFFFFF", high.color = "#FF0000",
+                fold.limit = NA, gene.color = "#B0B0B0", gene.size = 11, label.size = 10, download.format = "png",
+                title.font.size = 20
+            ), test_legend_inputs()),
+            structural = list(layout = "circle"),
+            reactive_change = groups("axon guidance", "neuron projection guidance"),
+            no_axes = TRUE
+        ),
+        emap = list(
+            server = enrichmentMapServer, data = example_ora, builder = "enrichmentMap",
+            package = "sciVizModules", base = "base_plot", generate = "generate_plot",
+            inputs = c(list(
+                auto.update = TRUE, n.terms = 5, similarity = "jaccard", min.similarity = 0.2, color.by = "group",
+                label = "all", layout = "kk", low.color = "#0000FF", mid.color = "#FFFFFF", high.color = "#FF0000",
+                edge.color = "#B8B8B8", node.size = 40, label.size = 11, download.format = "png",
+                title.font.size = 20
+            ), test_legend_inputs()),
+            structural = list(label = "none"), reactive_change = groups("Induced", "Repressed"), no_axes = TRUE
+        ),
         gofan = list(
             server = goFanPlotServer, data = data.frame(id = c("GO:1", "GO:2"), p = c(0.1, 0.2)),
             builder = "goFanPlot", package = "sciVizModules",
@@ -232,6 +341,25 @@ test_that("a structural change redraws the plot once, and going back is cached",
             styled()
             expect_equal(draws(), n + 1, info = nm)
         })
+    }
+})
+
+# The filter table feeding these modules in the gallery and in createModuleApp()
+# turns every text column into a factor.
+test_that("a data-frame module draws the same figure from the filter table's factors", {
+    cases <- Filter(function(case) is.data.frame(case$data), .pipeline_cases())
+    expect_gt(length(cases), 5)
+    for (nm in names(cases)) {
+        case <- cases[[nm]]
+        case$data[] <- lapply(case$data, function(x) if (is.factor(x)) as.character(x) else x)
+        if (!any(vapply(case$data, is.character, logical(1)))) next
+        figures <- lapply(c(text = FALSE, factors = TRUE), function(as_factors) {
+            if (as_factors) case$data[] <- lapply(case$data, function(x) if (is.character(x)) factor(x) else x)
+            fig <- NULL
+            .with_pipeline(case, fig <<- plotly::plotly_build(styled()))
+            fig$x$data
+        })
+        expect_equal(figures$factors, figures$text, info = nm)
     }
 })
 

@@ -3,16 +3,49 @@
 S3method(print,alphafold_confidence)
 S3method(print,methylationCohort)
 S3method(print,sci_structure)
+export(alphaDiversityApp)
+export(alphaDiversityInputsUI)
+export(alphaDiversityOutputUI)
+export(alphaDiversityServer)
+export(alpha_diversity)
 export(alphafoldConfidence)
 export(alphafoldConfidenceApp)
 export(alphafoldConfidenceInputsUI)
 export(alphafoldConfidenceOutputUI)
 export(alphafoldConfidenceServer)
+export(amrGenePresenceApp)
+export(amrGenePresenceInputsUI)
+export(amrGenePresenceOutputUI)
+export(amrGenePresenceServer)
+export(annotationHeatmapApp)
+export(annotationHeatmapInputsUI)
+export(annotationHeatmapOutputUI)
+export(annotationHeatmapServer)
+export(barcodeRankPlot)
+export(barcodeRankPlotApp)
+export(barcodeRankPlotInputsUI)
+export(barcodeRankPlotOutputUI)
+export(barcodeRankPlotServer)
+export(betaOrdinationApp)
+export(betaOrdinationInputsUI)
+export(betaOrdinationOutputUI)
+export(betaOrdinationServer)
+export(beta_ordination)
+export(clusterSilhouette)
+export(clusterSilhouetteApp)
+export(clusterSilhouetteInputsUI)
+export(clusterSilhouetteOutputUI)
+export(clusterSilhouetteServer)
 export(cnSegmentPlot)
 export(cnSegmentPlotApp)
 export(cnSegmentPlotInputsUI)
 export(cnSegmentPlotOutputUI)
 export(cnSegmentPlotServer)
+export(countDistributions)
+export(countDistributionsApp)
+export(countDistributionsInputsUI)
+export(countDistributionsOutputUI)
+export(countDistributionsServer)
 export(crisprScreenRankApp)
 export(crisprScreenRankInputsUI)
 export(crisprScreenRankOutputUI)
@@ -65,6 +98,11 @@ export(enrichmentDotPlotApp)
 export(enrichmentDotPlotInputsUI)
 export(enrichmentDotPlotOutputUI)
 export(enrichmentDotPlotServer)
+export(enrichmentMap)
+export(enrichmentMapApp)
+export(enrichmentMapInputsUI)
+export(enrichmentMapOutputUI)
+export(enrichmentMapServer)
 export(forestPlot)
 export(forestPlotApp)
 export(forestPlotInputsUI)
@@ -77,6 +115,11 @@ export(fusionViewInputsUI)
 export(fusionViewOutputUI)
 export(fusionViewServer)
 export(fusion_text)
+export(geneConceptNetwork)
+export(geneConceptNetworkApp)
+export(geneConceptNetworkInputsUI)
+export(geneConceptNetworkOutputUI)
+export(geneConceptNetworkServer)
 export(goFanPlot)
 export(goFanPlotApp)
 export(goFanPlotInputsUI)
@@ -87,6 +130,10 @@ export(gseaEnrichmentPlotApp)
 export(gseaEnrichmentPlotInputsUI)
 export(gseaEnrichmentPlotOutputUI)
 export(gseaEnrichmentPlotServer)
+export(gsvaHeatmapApp)
+export(gsvaHeatmapInputsUI)
+export(gsvaHeatmapOutputUI)
+export(gsvaHeatmapServer)
 export(gwasQQPlotApp)
 export(gwasQQPlotInputsUI)
 export(gwasQQPlotOutputUI)
@@ -109,6 +156,11 @@ export(mdTrajectoryMetricsApp)
 export(mdTrajectoryMetricsInputsUI)
 export(mdTrajectoryMetricsOutputUI)
 export(mdTrajectoryMetricsServer)
+export(meanVarianceApp)
+export(meanVarianceInputsUI)
+export(meanVarianceOutputUI)
+export(meanVarianceServer)
+export(mean_variance)
 export(methylationCohort)
 export(methylationTrack)
 export(methylationTrackApp)
@@ -134,6 +186,11 @@ export(oncoPlotApp)
 export(oncoPlotInputsUI)
 export(oncoPlotOutputUI)
 export(oncoPlotServer)
+export(pValueHistogram)
+export(pValueHistogramApp)
+export(pValueHistogramInputsUI)
+export(pValueHistogramOutputUI)
+export(pValueHistogramServer)
 export(pcaBiplotApp)
 export(pcaBiplotInputsUI)
 export(pcaBiplotOutputUI)
@@ -169,7 +226,19 @@ export(plateHeatmapInputsUI)
 export(plateHeatmapOutputUI)
 export(plateHeatmapServer)
 export(proteinpaintFusionOutput)
+export(pseudotimeExpression)
+export(pseudotimeExpressionApp)
+export(pseudotimeExpressionInputsUI)
+export(pseudotimeExpressionOutputUI)
+export(pseudotimeExpressionServer)
+export(rarefactionCurves)
+export(rarefactionCurvesApp)
+export(rarefactionCurvesInputsUI)
+export(rarefactionCurvesOutputUI)
+export(rarefactionCurvesServer)
 export(read_alphafold)
+export(read_amr)
+export(read_kraken_report)
 export(read_mageck)
 export(read_structure)
 export(read_xvg)
@@ -188,9 +257,18 @@ export(samplePCAInputsUI)
 export(samplePCAOutputUI)
 export(samplePCAServer)
 export(sample_pca)
+export(scQC)
+export(scQCApp)
+export(scQCInputsUI)
+export(scQCOutputUI)
+export(scQCServer)
 export(sciFigureBuilderApp)
 export(sciModuleGalleryApp)
 export(sci_figure_builder_registry)
+export(spatialSpotPlotApp)
+export(spatialSpotPlotInputsUI)
+export(spatialSpotPlotOutputUI)
+export(spatialSpotPlotServer)
 export(structureViewer)
 export(structureViewerApp)
 export(structureViewerInputsUI)
@@ -201,6 +279,15 @@ export(survivalCurveApp)
 export(survivalCurveInputsUI)
 export(survivalCurveOutputUI)
 export(survivalCurveServer)
+export(taxaAbundanceBarApp)
+export(taxaAbundanceBarInputsUI)
+export(taxaAbundanceBarOutputUI)
+export(taxaAbundanceBarServer)
+export(taxonomySunburst)
+export(taxonomySunburstApp)
+export(taxonomySunburstInputsUI)
+export(taxonomySunburstOutputUI)
+export(taxonomySunburstServer)
 export(volcanoPlotApp)
 export(volcanoPlotInputsUI)
 export(volcanoPlotOutputUI)
@@ -234,6 +321,7 @@ importFrom(IRanges,
   reduce,
   resize
 )
+importFrom(Matrix,colSums)
 importFrom(NGLVieweR,
   NGLVieweR,
   NGLVieweROutput,
@@ -274,6 +362,9 @@ importFrom(VizModules,
   dittoViz_scatterPlotInputsUI,
   dittoViz_scatterPlotOutputUI,
   dittoViz_scatterPlotServer,
+  dittoViz_yPlotInputsUI,
+  dittoViz_yPlotOutputUI,
+  dittoViz_yPlotServer,
   figureBuilderApp,
   plotthis_BarPlotInputsUI,
   plotthis_BarPlotServer,
@@ -316,16 +407,33 @@ importFrom(ggplot2,
   xlab,
   ylab
 )
+importFrom(grDevices,
+  col2rgb,
+  dev.off,
+  jpeg,
+  png,
+  rgb
+)
+importFrom(graphics,
+  par,
+  plot.new,
+  plot.window,
+  rasterImage
+)
 importFrom(htmlwidgets,
   createWidget,
   shinyRenderWidget,
   shinyWidgetOutput,
   sizingPolicy
 )
-importFrom(jsonlite,fromJSON)
+importFrom(jsonlite,
+  base64_enc,
+  fromJSON
+)
 importFrom(methods,
   is,
-  slot
+  slot,
+  slotNames
 )
 importFrom(plotly,
   add_annotations,
@@ -343,10 +451,12 @@ importFrom(shinyWidgets,
 )
 importFrom(shinyjqui,jqui_resizable)
 importFrom(shinyjs,useShinyjs)
+importFrom(splines,ns)
 importFrom(stats,
   as.dist,
   as.formula,
   binomial,
+  cmdscale,
   coef,
   complete.cases,
   confint,
@@ -357,8 +467,12 @@ importFrom(stats,
   glm,
   hclust,
   lm,
+  mad,
+  median,
+  model.matrix,
   p.adjust,
   p.adjust.methods,
+  pf,
   prcomp,
   sd,
   setNames

@@ -14,7 +14,7 @@ A list of class \code{"CNSegment"} with elements:
 \code{seqinfo}, plus \code{signal} (per-bin log2 signal ratio) and \code{genes} (a
 \code{CharacterList} of gene symbols overlapping the bin) metadata columns}
 \item{bin.signals}{A named numeric vector of per-bin log2 signal ratios}
-\item{genomeInfo}{A list with \code{seqLength}, \code{gapInfo}, \code{cytoBand} (a data
+\item{genomeInfo}{A list with \code{seqLength}, \code{gapInfo}, \code{cenInfo}, \code{cytoBand} (a data
 frame with \code{chrom}, \code{chromStart}, \code{chromEnd}, \code{name}, and \code{gieStain}
 columns), and \code{genes} (a gene-level \code{GRanges} with a \code{gene_name} column)
 elements}
@@ -34,6 +34,8 @@ from sesameData's \code{EPIC.1.SigDF} example and \code{EPIC.5.SigDF.normal} ref
 samples. It carries everything the \code{\link[=cnSegmentPlot]{cnSegmentPlot()}} module needs from a
 single object: platform \code{cytoBand} information for centromere placement, a
 gene-level annotation for labeling, and per-bin gene overlaps for hover text.
+To keep the package small, the transcript models sesame puts in \code{genomeInfo$txns}
+are left out and the bin signals are rounded to four decimal places.
 }
 \examples{
 library(sciVizModules)

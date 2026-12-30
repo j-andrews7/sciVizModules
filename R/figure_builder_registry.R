@@ -55,8 +55,7 @@ sci_figure_builder_registry <- function() {
 #' Datasets seeding the sciVizModules Figure Builder
 #'
 #' The example datasets the modules in [sci_figure_builder_registry()] are
-#' written for, plus the airway edgeR and limma-voom results as alternatives to
-#' the DESeq2 ones. Loaded on demand rather than referenced by name, since this
+#' written for. Loaded on demand rather than referenced by name, since this
 #' package sets no `LazyData`.
 #'
 #' @return A named list of data frames.
@@ -65,10 +64,7 @@ sci_figure_builder_registry <- function() {
 #' @rdname INTERNAL_sci_figure_builder_data
 #' @keywords internal
 .sci_figure_builder_data <- function() {
-    keys <- unique(c(
-        vapply(sci_figure_builder_registry(), function(entry) entry$dataset, character(1)),
-        "airway_edger", "airway_voom"
-    ))
+    keys <- unique(vapply(sci_figure_builder_registry(), function(entry) entry$dataset, character(1)))
     stats::setNames(lapply(keys, .sci_example_dataset), keys)
 }
 
