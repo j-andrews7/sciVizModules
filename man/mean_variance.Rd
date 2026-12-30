@@ -72,7 +72,8 @@ standard deviation no longer depends on the mean.
 \examples{
 set.seed(1)
 mu <- 2^runif(500, 2, 12)
-counts <- matrix(rnbinom(3000, mu = mu, size = 5), 500, dimnames = list(paste0("gene", 1:500), NULL))
+counts <- matrix(rnbinom(3000, mu = mu, size = 5), 500)
+rownames(counts) <- paste0("gene", 1:500)
 mv <- mean_variance(counts, transform = "log2")
 head(mv)
 head(attr(mv, "trend"))

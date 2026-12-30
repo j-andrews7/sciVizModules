@@ -59,7 +59,9 @@
 #'         fusionViewInputsUI("fusion", example_fusions)
 #'     )
 #'     server <- function(input, output, session) {
-#'         output$calls <- DT::renderDT(example_fusions, selection = list(mode = "single", selected = 1))
+#'         output$calls <- DT::renderDT(
+#'             example_fusions, selection = list(mode = "single", selected = 1)
+#'         )
 #'         # Defaults are read once when the server starts, so never req() in them.
 #'         picked <- reactive(example_fusions[input$calls_rows_selected[1] %||% 1, ])
 #'         fusionViewServer("fusion", reactive(example_fusions), defaults = list(
