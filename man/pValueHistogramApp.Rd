@@ -34,9 +34,8 @@ table, and the plot with its settings.
 }
 \details{
 When \code{data_list} is not provided (or \code{NULL}), the app launches with the
-bundled \code{airway_edger} results, on the settings the module gallery
-(\code{\link[=sciModuleGalleryApp]{sciModuleGalleryApp()}}) opens this module on. The DESeq2 and limma results of
-the same experiment can be selected too.
+bundled \code{airway_deseq2} results, on the settings the module gallery
+(\code{\link[=sciModuleGalleryApp]{sciModuleGalleryApp()}}) opens this module on.
 }
 \examples{
 library(sciVizModules)

@@ -16,6 +16,7 @@ knitr::opts_chunk$set(
 # only, which keeps the installed vignettes small.
 on_site <- identical(Sys.getenv("IN_PKGDOWN"), "true")
 has_airway <- requireNamespace("airway", quietly = TRUE)
+has_edger <- has_airway && requireNamespace("edgeR", quietly = TRUE) && requireNamespace("limma", quietly = TRUE)
 has_heatmap <- all(vapply(
     c("ComplexHeatmap", "InteractiveComplexHeatmap", "circlize"),
     requireNamespace, logical(1), quietly = TRUE
@@ -59,16 +60,38 @@ res$ensembl <- rownames(res)
 res$symbol <- rowData(dds)$symbol
 ```
 
-Its output ships with the package as `airway_deseq2`, with edgeR and limma-voom
-results for the same contrast beside it:
+Its output ships with the package as `airway_deseq2`, cut down to the genes DESeq2 gave
+an adjusted p-value and rounded to four significant digits:
 
 ```{r results}
 library(sciVizModules)
 data(airway_deseq2)
-data(airway_edger)
-data(airway_voom)
 
 head(airway_deseq2, 3)
+```
+
+edgeR and limma-voom test the same contrast in a few seconds:
+
+```{r edger-limma, eval = has_edger, message = FALSE}
+library(edgeR)
+data("airway", package = "airway")
+airway$dex <- relevel(airway$dex, ref = "untrt")
+symbols <- setNames(SummarizedExperiment::rowData(airway)$symbol, rownames(airway))
+
+y <- DGEList(SummarizedExperiment::assay(airway), group = airway$dex)
+y <- normLibSizes(y[filterByExpr(y), , keep.lib.sizes = FALSE])
+design <- model.matrix(~ airway$dex)
+
+fit <- glmQLFit(estimateDisp(y, design), design)
+airway_edger <- topTags(glmQLFTest(fit), n = Inf)$table
+airway_edger$symbol <- symbols[rownames(airway_edger)]
+
+voom_fit <- eBayes(lmFit(voom(y, design), design))
+airway_voom <- topTable(voom_fit, coef = 2, number = Inf)
+airway_voom$symbol <- symbols[rownames(airway_voom)]
+
+head(airway_edger, 3)
+head(airway_voom, 3)
 ```
 
 Convert the results to a plain data frame first (`as.data.frame()`), and add a
@@ -91,7 +114,7 @@ raw p-values should be level with a peak near zero. The dashed line is the level
 unaffected genes alone would give, from the share of p-values above 0.5:
 
 ```{r p-values, eval = on_site}
-pValueHistogram(airway_edger, bins = 40)
+pValueHistogram(airway_deseq2, bins = 40)
 ```
 
 A hump in the middle or a slope towards one means the test's variance is off, often from
@@ -99,13 +122,16 @@ a batch or pairing the design leaves out, and the adjusted p-values are then wro
 the raw p-values (`pvalue`, `PValue`, `P.Value`), since adjusted ones are not uniform.
 
 DESeq2 keeps genes with very few counts in its table, and their p-values pile up in spikes
-in the upper half. Leave them out before judging the shape:
+in the upper half. `airway_deseq2` leaves most of them out. In a table of your own, drop them before
+judging the shape, for example with `subset(res, baseMean > 10)`. Each table passed to the app
+can be picked from a menu:
 
 ```{r p-value-app}
 if (interactive()) {
     pValueHistogramApp(list(
+        DESeq2 = airway_deseq2,
         edgeR = airway_edger,
-        DESeq2 = subset(airway_deseq2, baseMean > 10)
+        limma = airway_voom
     ))
 }
 ```
@@ -114,7 +140,7 @@ The number of tests, the p-values below 0.05 and how many of those to expect by 
 in the source data download, and are attached to the figure:
 
 ```{r p-value-table}
-attr(pValueHistogram(airway_edger), "table")
+attr(pValueHistogram(airway_deseq2), "table")
 ```
 
 ### Volcano and MA plots
@@ -349,7 +375,7 @@ ui <- fluidPage(
             samplePCAOutputUI("pca")
         ),
         module_tab("P-values",
-            pValueHistogramInputsUI("pvalues", airway_edger),
+            pValueHistogramInputsUI("pvalues", airway_deseq2),
             pValueHistogramOutputUI("pvalues")
         ),
         module_tab("Volcano",
@@ -366,7 +392,7 @@ ui <- fluidPage(
 server <- function(input, output, session) {
     countDistributionsServer("counts", reactive(airway), defaults = count_defaults)
     samplePCAServer("pca", reactive(airway), defaults = pca_defaults)
-    pValueHistogramServer("pvalues", reactive(airway_edger))
+    pValueHistogramServer("pvalues", reactive(airway_deseq2))
     volcanoPlotServer("volcano", reactive(airway_deseq2), defaults = de_defaults)
     deHeatmapServer("heatmap", reactive(airway_bundle), defaults = heatmap_defaults)
 }

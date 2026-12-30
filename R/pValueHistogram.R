@@ -52,8 +52,8 @@
 #' @export
 #' @author Jared Andrews
 #' @examples
-#' data(airway_edger)
-#' fig <- pValueHistogram(airway_edger)
+#' data(airway_deseq2)
+#' fig <- pValueHistogram(airway_deseq2)
 #' fig
 #' attr(fig, "table")
 pValueHistogram <- function(data, p.col = NULL, split.by = NULL, bins = 20, show.null = TRUE, lambda = 0.5,

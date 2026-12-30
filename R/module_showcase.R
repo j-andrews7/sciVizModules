@@ -29,8 +29,6 @@
 
     list(
         airway_deseq2 = bundled("airway_deseq2"),
-        airway_edger = bundled("airway_edger"),
-        airway_voom = bundled("airway_voom"),
         example_enrichment = bundled("example_enrichment"),
         example_ora = bundled("example_ora"),
         ora_fold_changes = entry(.ora_example, label = "airway (GO enrichment)"),
@@ -251,9 +249,9 @@
         pvalhist = entry(
             "pValueHistogram", "P-value Histogram", "P-values", "Expression",
             "The raw p-values of a differential test, with the level expected of the genes it does not affect.",
-            "airway_edger", "df",
-            defaults = list(p.col = "PValue", bins = 40, show.null = TRUE),
-            app_datasets = c("airway_deseq2", "airway_voom"), figure_builder = TRUE
+            "airway_deseq2", "df",
+            defaults = list(p.col = "pvalue", bins = 40, show.null = TRUE),
+            figure_builder = TRUE
         ),
         countdist = entry(
             "countDistributions", "Count Distributions", "Count Distributions", "Expression",

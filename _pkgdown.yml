@@ -467,8 +467,6 @@ reference:
     This package sets no `LazyData`, so load them with `data()`.
   contents:
   - airway_deseq2
-  - airway_edger
-  - airway_voom
   - dose_response
   - example_biomarkers
   - example_cell_qc

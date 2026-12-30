@@ -258,7 +258,7 @@ base graphics, but the plots are plain scatters. Example data: qqman's `gwasResu
 
 ## Bulk expression (RNA-seq, arrays)
 
-The package already ships DE *results* (`airway_deseq2`, `airway_edger`, `airway_voom`);
+The package already ships DE *results* (`airway_deseq2`);
 these modules need the counts too. The `airway` data package's `SummarizedExperiment` is
 the natural example. Gene-by-group expression is already covered: `dittoPlot` accepts a
 `SummarizedExperiment` (see Extensions).

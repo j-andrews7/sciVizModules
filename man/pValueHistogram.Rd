@@ -77,8 +77,8 @@ Use the raw p-values. Adjusted ones are not uniform under the null, so their
 histogram says nothing.
 }
 \examples{
-data(airway_edger)
-fig <- pValueHistogram(airway_edger)
+data(airway_deseq2)
+fig <- pValueHistogram(airway_deseq2)
 fig
 attr(fig, "table")
 }

@@ -1,9 +1,12 @@
 #' Example DESeq2 results from airway dataset
 #'
 #' A dataset containing differential expression results from comparing treated vs untreated
-#' samples in the airway dataset using DESeq2.
+#' samples in the airway dataset using DESeq2. To keep the package small it holds only the
+#' genes DESeq2 tested, those with an adjusted p-value, with numbers rounded to four
+#' significant digits. `vignette("rnaseq")` shows how to make it, and the edgeR and
+#' limma-voom results of the same contrast.
 #'
-#' @format A data frame with 63677 rows and 7 columns:
+#' @format A data frame with 18585 rows and 8 columns:
 #' \describe{
 #'   \item{baseMean}{Mean of normalized counts for all samples}
 #'   \item{log2FoldChange}{Log2 fold change between treated and untreated conditions}
@@ -25,61 +28,6 @@
 #' @author Jacob Martin
 #' @keywords datasets
 "airway_deseq2"
-
-#' Example edgeR results from airway dataset
-#'
-#' A dataset containing differential expression results from comparing treated vs untreated
-#' samples in the airway dataset using edgeR (quasi-likelihood).
-#'
-#' @format A data frame with columns:
-#' \describe{
-#'   \item{logFC}{Log2 fold change between treated and untreated conditions}
-#'   \item{logCPM}{Log2 counts per million}
-#'   \item{F}{Quasi-likelihood F statistic}
-#'   \item{PValue}{Quasi-likelihood F-test p-value}
-#'   \item{FDR}{Benjamini-Hochberg adjusted p-value}
-#'   \item{ensembl}{Ensembl gene ID}
-#'   \item{symbol}{Gene symbol}
-#' }
-#'
-#' @source Generated from the `airway` Bioconductor package using edgeR.
-#' The contrast compares dexamethasone treatment ("trt") vs untreated ("untrt").
-#'
-#' @examples
-#' data(airway_edger)
-#' head(airway_edger)
-#'
-#' @author Jacob Martin
-#' @keywords datasets
-"airway_edger"
-
-#' Example limma-voom results from airway dataset
-#'
-#' A dataset containing differential expression results from comparing treated vs untreated
-#' samples in the airway dataset using limma-voom.
-#'
-#' @format A data frame with columns:
-#' \describe{
-#'   \item{logFC}{Log2 fold change between treated and untreated conditions}
-#'   \item{AveExpr}{Average log2 expression}
-#'   \item{t}{Moderated t statistic}
-#'   \item{P.Value}{Moderated t-test p-value}
-#'   \item{adj.P.Val}{Benjamini-Hochberg adjusted p-value}
-#'   \item{B}{Log-odds of differential expression}
-#'   \item{ensembl}{Ensembl gene ID}
-#'   \item{symbol}{Gene symbol}
-#' }
-#'
-#' @source Generated from the `airway` Bioconductor package using limma.
-#' The contrast compares dexamethasone treatment ("trt") vs untreated ("untrt").
-#'
-#' @examples
-#' data(airway_voom)
-#' head(airway_voom)
-#'
-#' @author Jacob Martin
-#' @keywords datasets
-"airway_voom"
 
 #' Example survival dataset (NCCTG lung cancer)
 #'
@@ -329,6 +277,8 @@
 #' samples. It carries everything the [cnSegmentPlot()] module needs from a
 #' single object: platform `cytoBand` information for centromere placement, a
 #' gene-level annotation for labeling, and per-bin gene overlaps for hover text.
+#' To keep the package small, the transcript models sesame puts in `genomeInfo$txns`
+#' are left out and the bin signals are rounded to four decimal places.
 #'
 #' @format A list of class `"CNSegment"` with elements:
 #' \describe{
@@ -339,7 +289,7 @@
 #'     `seqinfo`, plus `signal` (per-bin log2 signal ratio) and `genes` (a
 #'     `CharacterList` of gene symbols overlapping the bin) metadata columns}
 #'   \item{bin.signals}{A named numeric vector of per-bin log2 signal ratios}
-#'   \item{genomeInfo}{A list with `seqLength`, `gapInfo`, `cytoBand` (a data
+#'   \item{genomeInfo}{A list with `seqLength`, `gapInfo`, `cenInfo`, `cytoBand` (a data
 #'     frame with `chrom`, `chromStart`, `chromEnd`, `name`, and `gieStain`
 #'     columns), and `genes` (a gene-level `GRanges` with a `gene_name` column)
 #'     elements}

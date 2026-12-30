@@ -60,8 +60,8 @@ test_that("a split draws a titled panel per value, in the factor's order", {
 })
 
 test_that("the raw p-value is found, never the adjusted one, and other columns are refused", {
-    data("airway_edger", package = "sciVizModules", envir = environment())
-    expect_equal(.raw_p_col(airway_edger), "PValue")
+    expect_equal(.raw_p_col(edger_table()), "PValue")
+    expect_equal(.raw_p_col(limma_table()), "P.Value")
     expect_null(.raw_p_col(data.frame(padj = 0.1, FDR = 0.2)))
     expect_error(pValueHistogram(data.frame(padj = 0.1)), "No raw p-value")
     expect_error(pValueHistogram(data.frame(p = c(0.1, 3))), "between 0 and 1")

@@ -13,17 +13,22 @@
 #   * `bin.coords$genes` is a `CharacterList` of the gene symbols overlapping
 #     each bin (rendered one-per-line in the module hover text) and
 #     `bin.coords$signal` holds the per-bin log2 signal ratio.
+#
+# To keep the file small, the platform's transcript models (`genomeInfo$txns`,
+# most of the object's size and not used by the module) are dropped and the
+# signals are rounded.
 
 library(GenomicRanges)
 library(sesame)
 library(sesameData)
-library(usethis)
 
 set.seed(42)
 
 sdf <- sesameDataGet("EPIC.1.SigDF")
 sdfs.normal <- sesameDataGet("EPIC.5.SigDF.normal")
 example_cn_segment <- cnSegmentation(sdf, sdfs.normal)
+example_cn_segment$genomeInfo$txns <- NULL
+example_cn_segment$bin.signals <- round(example_cn_segment$bin.signals, 4)
 
 # cnSegmentation() attaches the platform `genomeInfo`, which already carries the
 # `cytoBand` data frame used for centromere placement. Gene annotations are
@@ -31,7 +36,7 @@ example_cn_segment <- cnSegmentation(sdf, sdfs.normal)
 
 # Controlled gene annotation used for labels and per-bin gene overlaps.
 genes <- sesameData_getTxnGRanges("hg38", merge2gene = TRUE)
-genes <- genes[genes$gene_type == "protein_coding",]
+genes <- genes[genes$gene_type == "protein_coding", ]
 example_cn_segment$genomeInfo$genes <- genes
 
 # Per-bin log2 signal ratio.
@@ -48,4 +53,4 @@ bin.coords$genes <- sort(unique(genes.by.bin))
 
 example_cn_segment$bin.coords <- bin.coords
 
-usethis::use_data(example_cn_segment, overwrite = TRUE)
+save(example_cn_segment, file = "data/example_cn_segment.rda", compress = "xz")

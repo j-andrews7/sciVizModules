@@ -2,7 +2,8 @@
 # (volcano_helpers.R and maPlot_helpers.R).
 #
 # These exercise the pure default-computation and colour helpers that back the
-# differential-expression modules, using the bundled airway datasets.
+# differential-expression modules, using the bundled airway results and
+# tables laid out as edgeR and limma write them.
 
 test_that(".volcano_defaults detects DESeq2 effect-size and significance columns", {
     data(airway_deseq2, package = "sciVizModules")
@@ -16,8 +17,8 @@ test_that(".volcano_defaults detects DESeq2 effect-size and significance columns
 })
 
 test_that("the volcano and MA defaults find each tool's adjusted p-value", {
-    data(list = c("airway_deseq2", "airway_edger", "airway_voom"), package = "sciVizModules", envir = environment())
-    tools <- list(padj = airway_deseq2, FDR = airway_edger, adj.P.Val = airway_voom)
+    data(airway_deseq2, package = "sciVizModules")
+    tools <- list(padj = airway_deseq2, FDR = edger_table(), adj.P.Val = limma_table())
     for (column in names(tools)) {
         expect_identical(.volcano_defaults(tools[[column]])$y.by, column)
         expect_identical(.ma_defaults(tools[[column]])$sig.by, column)
@@ -79,8 +80,7 @@ test_that(".ma_defaults detects abundance, effect-size, and significance columns
 })
 
 test_that(".ma_defaults uses identity x-axis for pre-logged abundance (edgeR)", {
-    data(airway_edger, package = "sciVizModules")
-    d <- .ma_defaults(airway_edger)
+    d <- .ma_defaults(edger_table())
     expect_identical(d$x.by, "logCPM")
     expect_identical(d$x.adj.fxn, "identity")
 })

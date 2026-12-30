@@ -5,7 +5,7 @@
 \alias{airway_deseq2}
 \title{Example DESeq2 results from airway dataset}
 \format{
-A data frame with 63677 rows and 7 columns:
+A data frame with 18585 rows and 8 columns:
 \describe{
 \item{baseMean}{Mean of normalized counts for all samples}
 \item{log2FoldChange}{Log2 fold change between treated and untreated conditions}
@@ -26,7 +26,10 @@ data(airway_deseq2)
 }
 \description{
 A dataset containing differential expression results from comparing treated vs untreated
-samples in the airway dataset using DESeq2.
+samples in the airway dataset using DESeq2. To keep the package small it holds only the
+genes DESeq2 tested, those with an adjusted p-value, with numbers rounded to four
+significant digits. \code{vignette("rnaseq")} shows how to make it, and the edgeR and
+limma-voom results of the same contrast.
 }
 \examples{
 data(airway_deseq2)

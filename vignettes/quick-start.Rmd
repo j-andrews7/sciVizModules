@@ -298,11 +298,11 @@ example dataset you can inspect (e.g. `head(airway_deseq2)`).
 |---|---|---|---|---|
 | Volcano plot | `volcanoPlotServer()` | `data.frame` | Effect-size column (e.g. `log2FoldChange`) and a significance column (e.g. `padj`) | `airway_deseq2` |
 | MA plot | `maPlotServer()` | `data.frame` | Mean-abundance column (`baseMean` / `logCPM` / `AveExpr`) and an effect-size column (`log2FoldChange` / `logFC`) | `airway_deseq2` |
-| P-value histogram | `pValueHistogramServer()` | `data.frame` | A column of raw p-values, and optionally a column naming the contrast | `airway_edger` |
+| P-value histogram | `pValueHistogramServer()` | `data.frame` | A column of raw p-values, and optionally a column naming the contrast | `airway_deseq2` |
 
-Column names differ between DE tools (`airway_deseq2`, `airway_edger`,
-`airway_voom` are all bundled). The modules auto-detect common conventions, and
-you can override the mapping via `defaults` (e.g.
+Column names differ between DE tools. The modules auto-detect those of DESeq2,
+edgeR and limma (`vignette("rnaseq")` makes a table with each), and you can
+override the mapping via `defaults` (e.g.
 `defaults = list(x.by = "logFC", y.by = "logCPM")`).
 
 ```{r de-format}

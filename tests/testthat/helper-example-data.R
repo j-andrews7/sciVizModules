@@ -42,3 +42,18 @@ small_counts <- function() {
         colData = S4Vectors::DataFrame(arm = rep(c("a", "b"), 3), row.names = colnames(counts))
     )
 }
+
+# Differential expression tables with the columns of edgeR's topTags()$table and
+# limma's topTable().
+edger_table <- function() {
+    data.frame(
+        logFC = c(4.6, -2.1, 0.1), logCPM = c(5.5, 3.2, 1.4), F = c(485, 96, 0.2), PValue = c(5e-9, 1e-6, 0.7),
+        FDR = c(7e-5, 1e-3, 0.8), symbol = c("SPARCL1", "VCAM1", "TNMD")
+    )
+}
+limma_table <- function() {
+    data.frame(
+        logFC = c(4.6, -2.1, 0.1), AveExpr = c(4.2, 3.2, 1.4), t = c(18.6, -9.8, 0.4), P.Value = c(2e-8, 1e-6, 0.7),
+        adj.P.Val = c(2e-4, 1e-3, 0.8), B = c(9.2, 5.1, -6), symbol = c("SPARCL1", "VCAM1", "TNMD")
+    )
+}

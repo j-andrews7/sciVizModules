@@ -5,9 +5,8 @@
 #' table, and the plot with its settings.
 #'
 #' When `data_list` is not provided (or `NULL`), the app launches with the
-#' bundled `airway_edger` results, on the settings the module gallery
-#' ([sciModuleGalleryApp()]) opens this module on. The DESeq2 and limma results of
-#' the same experiment can be selected too.
+#' bundled `airway_deseq2` results, on the settings the module gallery
+#' ([sciModuleGalleryApp()]) opens this module on.
 #'
 #' @param data_list An optional named list of data frames of test results.
 #' @inheritParams volcanoPlotApp
