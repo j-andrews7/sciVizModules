@@ -1,18 +1,23 @@
 # Functional Enrichment Results
 
-This guide covers the output of the two common kinds of enrichment
-analysis: over-representation tests on a list of genes, and gene set
-enrichment analysis (GSEA) on a ranked list.
+This guide covers the output of the common kinds of enrichment analysis:
+over-representation tests on a list of genes, gene set enrichment
+analysis (GSEA) on a ranked list, and methods such as GSVA that score
+each gene set in each sample.
 
 | Module | Takes | Shows |
 |----|----|----|
 | `enrichmentDotPlot` | clusterProfiler-style table | Terms by gene cluster, sized and coloured by the test’s results |
 | `goFanPlot` | table of GO terms | Enriched terms in their place in the GO hierarchy |
+| `enrichmentMap` | table with each term’s genes | Terms joined where they share genes, in clusters |
+| `geneConceptNetwork` | the same, with fold changes if you have them | The genes behind a few terms |
 | `gseaEnrichmentPlot` | fgsea results or a clusterProfiler `gseaResult` | Running enrichment scores along the ranked list |
+| `gsvaHeatmap` | gene set scores per sample | The sets that vary, or differ between groups, most |
 
 The figures below are drawn in the [online
 version](https://j-andrews7.github.io/sciVizModules/articles/enrichment.html)
-of this vignette. The dot plot runs only in a Shiny app.
+of this vignette. The dot plot and the GSVA heatmap run only in a Shiny
+app.
 
 ## Over-representation results
 
@@ -109,6 +114,91 @@ if (interactive()) {
 For another organism, install its annotation package and pass its name
 as `org`, for example `"org.Mm.eg.db"` for mouse.
 
+### Enrichment map
+
+The terms at the top of an enrichment table are often the same genes
+under several names.
+[`enrichmentMap()`](https://j-andrews7.github.io/sciVizModules/reference/enrichmentMap.md)
+joins terms whose gene lists are similar, so that a long table becomes a
+few clusters, each named by its most significant term. It needs the
+igraph package and a column with each term’s genes, which
+`compareCluster()`, `enrichGO()` and the like write as `geneID`.
+`example_ora` is the analysis above, with symbols and stricter cut-offs:
+
+``` r
+
+data(example_ora)
+example_ora[1:3, c("Cluster", "Description", "p.adjust", "geneID")]
+#>   Cluster                          Description    p.adjust
+#> 1 Induced    extracellular matrix organization 0.002274268
+#> 2 Induced extracellular structure organization 0.002274268
+#> 3 Induced                    endocrine process 0.002274268
+#>                                                                                                                 geneID
+#> 1 COL4A4/COL7A1/PPARG/GPM6B/RGCC/NID1/LAMA2/COL11A1/COL4A1/MMP15/ADAMTS1/MMP7/CFLAR/ANGPTL7/AXIN2/COL4A3/ADAMTS5/PAPLN
+#> 2 COL4A4/COL7A1/PPARG/GPM6B/RGCC/NID1/LAMA2/COL11A1/COL4A1/MMP15/ADAMTS1/MMP7/CFLAR/ANGPTL7/AXIN2/COL4A3/ADAMTS5/PAPLN
+#> 3                                                        CORIN/PPARG/RAB11FIP1/ANPEP/CYP19A1/LEP/INHBB/C1QTNF1/RASL10B
+```
+
+``` r
+
+enrichmentMap(example_ora, n.terms = 40, min.similarity = 0.25)
+```
+
+The clusters depend on `min.similarity`, so try a few values before
+reading much into them. `color.by = "p"` colours the terms by
+significance, and `"group"` by gene list. The terms with their clusters,
+and the links with the number of shared genes, are attached to the
+figure:
+
+``` r
+
+fig <- enrichmentMap(example_ora, n.terms = 40, min.similarity = 0.25)
+head(attr(fig, "links"), 3)
+#>                       term.1                     term.2 shared.genes similarity
+#> 1              axon guidance neuron projection guidance           17       1.00
+#> 2              axon guidance               axonogenesis           17       0.85
+#> 3 neuron projection guidance               axonogenesis           17       0.85
+```
+
+The module reads the gene lists of other tools too, whether they are
+separated by slashes, commas, semicolons or spaces: `leadingEdge` from
+fgsea, `intersection` from g:Profiler, `Genes` from Enrichr and DAVID,
+and `Lead_genes` from GSEApy.
+
+### Gene-concept network
+
+[`geneConceptNetwork()`](https://j-andrews7.github.io/sciVizModules/reference/geneConceptNetwork.md)
+shows which genes stand behind a few terms, and which they share. Give
+it fold changes named the way the terms list their genes, and it colours
+the genes by them:
+
+``` r
+
+data(airway_deseq2)
+fold_changes <- setNames(airway_deseq2$log2FoldChange, airway_deseq2$symbol)
+```
+
+``` r
+
+geneConceptNetwork(example_ora, fold_changes,
+    terms = c("extracellular matrix organization", "muscle adaptation", "sprouting angiogenesis"),
+    fold.limit = 3
+)
+```
+
+In an app, the two go in one list. A clusterProfiler `gseaResult`
+carries its own ranked list and needs no fold changes:
+
+``` r
+
+airway_ora <- list(enrichment = example_ora, fold.changes = fold_changes)
+
+if (interactive()) {
+    enrichmentMapApp(list(GO = example_ora))
+    geneConceptNetworkApp(list(GO = airway_ora), defaults = list(n.terms = 5))
+}
+```
+
 ## GSEA results
 
 The running-score plot needs the ranked statistics and the gene sets as
@@ -180,13 +270,66 @@ names(attr(fig, "table"))
 if (interactive()) gseaEnrichmentPlotApp(list(fgsea = example_gsea))
 ```
 
-## One app for both
+## Gene set scores per sample
+
+GSVA and similar methods (ssGSEA, singscore, decoupleR) give every gene
+set a score in every sample. Here GSVA scores GO terms from log2 counts
+per million:
+
+``` r
+
+library(GSVA)
+data("airway", package = "airway")
+logcpm <- edgeR::cpm(edgeR::normLibSizes(edgeR::DGEList(SummarizedExperiment::assay(airway))), log = TRUE)
+scores <- gsva(gsvaParam(logcpm, gene_sets)) # gene_sets: a named list of gene vectors
+```
+
+The result is a matrix, or a `SummarizedExperiment` when that is what
+went in. Pass a matrix with its sample table as
+`list(scores = scores, samples = sample_table)`. `example_gsva` holds
+the scores of 60 GO terms:
+
+``` r
+
+data(example_gsva)
+example_gsva
+#> class: SummarizedExperiment 
+#> dim: 60 8 
+#> metadata(0):
+#> assays(1): es
+#> rownames(60): protein localization to ciliary transition zone
+#>   endoplasmic reticulum calcium ion homeostasis ... positive regulation
+#>   of non-canonical NF-kappaB signal transduction unsaturated fatty acid
+#>   metabolic process
+#> rowData names(2): GO genes
+#> colnames(8): SRR1039508 SRR1039509 ... SRR1039520 SRR1039521
+#> colData names(2): cell dex
+```
+
+`gsvaHeatmap` shows the sets that vary most, or, with `gs.group`, those
+that differ most between groups of samples. `gs.block` takes out
+differences between donors or batches, here the cell line each pair of
+samples came from:
+
+``` r
+
+gsva_defaults <- list(gs.group = "dex", gs.block = "cell", gs.top.n = 30)
+
+if (interactive()) gsvaHeatmapApp(list(GO = example_gsva), defaults = gsva_defaults)
+```
+
+The test is an ordinary F test per set, there to pick what to draw. For
+p-values to report, fit the scores with limma, whose shared variance
+estimate matters with few samples.
+
+## One app for all three
 
 Each module has its own `id`, and `*InputsUI()` and `*Server()` share
 one `defaults` list:
 
 ``` r
 
+map_defaults <- list(n.terms = 40, min.similarity = 0.25)
 module_tab <- function(title, inputs, output) {
     tabPanel(title, sidebarLayout(sidebarPanel(inputs), mainPanel(output)))
 }
@@ -199,16 +342,26 @@ ui <- fluidPage(
             enrichmentDotPlotInputsUI("dots", example_enrichment, defaults = dot_defaults),
             enrichmentDotPlotOutputUI("dots")
         ),
+        module_tab("Enrichment map",
+            enrichmentMapInputsUI("map", example_ora, defaults = map_defaults),
+            enrichmentMapOutputUI("map")
+        ),
         module_tab("GSEA",
             gseaEnrichmentPlotInputsUI("gsea", example_gsea),
             gseaEnrichmentPlotOutputUI("gsea")
+        ),
+        module_tab("GSVA",
+            gsvaHeatmapInputsUI("gsva", example_gsva, defaults = gsva_defaults),
+            gsvaHeatmapOutputUI("gsva")
         )
     )
 )
 
 server <- function(input, output, session) {
     enrichmentDotPlotServer("dots", reactive(example_enrichment), defaults = dot_defaults)
+    enrichmentMapServer("map", reactive(example_ora), defaults = map_defaults)
     gseaEnrichmentPlotServer("gsea", reactive(example_gsea))
+    gsvaHeatmapServer("gsva", reactive(example_gsva), defaults = gsva_defaults)
 }
 
 if (interactive()) shinyApp(ui, server)

@@ -189,343 +189,343 @@ data(example_methylation)
 methylationTrackInputsUI("track", example_methylation)
 #> <h3>Methylation Track Settings</h3>
 #> <div class="tabbable vizmodules-input-tabs">
-#>   <ul class="nav nav-tabs shiny-tab-input" id="track-methylationTrackTabsetPanel" data-tabsetid="4034">
+#>   <ul class="nav nav-tabs shiny-tab-input" id="track-methylationTrackTabsetPanel" data-tabsetid="7765">
 #>     <li class="active">
-#>       <a href="#tab-4034-1" data-toggle="tab" data-bs-toggle="tab" data-value="Data">Data</a>
+#>       <a href="#tab-7765-1" data-toggle="tab" data-bs-toggle="tab" data-value="Data">Data</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-4034-2" data-toggle="tab" data-bs-toggle="tab" data-value="Samples">Samples</a>
+#>       <a href="#tab-7765-2" data-toggle="tab" data-bs-toggle="tab" data-value="Samples">Samples</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-4034-3" data-toggle="tab" data-bs-toggle="tab" data-value="Tracks">Tracks</a>
+#>       <a href="#tab-7765-3" data-toggle="tab" data-bs-toggle="tab" data-value="Tracks">Tracks</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-4034-4" data-toggle="tab" data-bs-toggle="tab" data-value="Aesthetics">Aesthetics</a>
+#>       <a href="#tab-7765-4" data-toggle="tab" data-bs-toggle="tab" data-value="Aesthetics">Aesthetics</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-4034-5" data-toggle="tab" data-bs-toggle="tab" data-value="Legend">Legend</a>
+#>       <a href="#tab-7765-5" data-toggle="tab" data-bs-toggle="tab" data-value="Legend">Legend</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-4034-6" data-toggle="tab" data-bs-toggle="tab" data-value="Axes">Axes</a>
+#>       <a href="#tab-7765-6" data-toggle="tab" data-bs-toggle="tab" data-value="Axes">Axes</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-4034-7" data-toggle="tab" data-bs-toggle="tab" data-value="Plotly">Plotly</a>
+#>       <a href="#tab-7765-7" data-toggle="tab" data-bs-toggle="tab" data-value="Plotly">Plotly</a>
 #>     </li>
 #>   </ul>
-#>   <div class="tab-content" data-tabsetid="4034">
-#>     <div class="tab-pane active" data-value="Data" id="tab-4034-1">
+#>   <div class="tab-content" data-tabsetid="7765">
+#>     <div class="tab-pane active" data-value="Data" id="tab-7765-1">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify3527889">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify1464257">
 #>             <label class="control-label" id="track-locate.by-label" for="track-locate.by">Look Up</label>
 #>             <div id="track-locate.by" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="track-locate.by">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["Gene","Region","Probes"],"value":["gene","region","probes"]}},"config":{"multiple":false,"search":false,"selectedValue":"gene","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify3527889', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'What to plot: a gene, a region, or the region around some probes.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify1464257', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'What to plot: a gene, a region, or the region around some probes.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify7531261">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify9791964">
 #>             <label class="control-label" id="track-gene-label" for="track-gene">Gene</label>
 #>             <div id="track-gene" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="track-gene">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["(none)","AC060780.1","AC060780.2","AC135721.1","AC135721.2","ADA","AL109840.2","AL121917.1","AL121917.2","AL132655.1","AL132655.4","AL132655.5","AL132655.6","AL132655.7","AL139352.1","ATP1B2","BRCA1","BRCA1P1","DNMT1","EPM2AIP1","GNAS","GNAS-AS1","LINC01260","LRRFIP2","MIR4322","MLH1","NBR1","NBR2","PKIG","RPL21P4","RPL29P11","S1PR2","TP53","WRAP53"],"value":["","AC060780.1","AC060780.2","AC135721.1","AC135721.2","ADA","AL109840.2","AL121917.1","AL121917.2","AL132655.1","AL132655.4","AL132655.5","AL132655.6","AL132655.7","AL139352.1","ATP1B2","BRCA1","BRCA1P1","DNMT1","EPM2AIP1","GNAS","GNAS-AS1","LINC01260","LRRFIP2","MIR4322","MLH1","NBR1","NBR2","PKIG","RPL21P4","RPL29P11","S1PR2","TP53","WRAP53"]}},"config":{"multiple":false,"search":true,"selectedValue":"","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify7531261', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'All of the gene&#39;s transcripts are spanned, plus the bases set below.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9791964', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'All of the gene&#39;s transcripts are spanned, plus the bases set below.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify9081510">
+#>           <div class="form-group shiny-input-container" id="tipify5763324">
 #>             <label class="control-label" id="track-region-label" for="track-region">Region</label>
 #>             <input id="track-region" type="text" class="shiny-input-text form-control" value="" placeholder="chr19:10260000-10380000" data-update-on="change"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9081510', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'A chromosome, start and end.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify5763324', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'A chromosome, start and end.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="shiny-input-textarea form-group shiny-input-container" id="tipify4353852">
+#>           <div class="shiny-input-textarea form-group shiny-input-container" id="tipify8677287">
 #>             <label class="control-label" id="track-probes-label" for="track-probes">Probes</label>
 #>             <textarea id="track-probes" class="form-control" placeholder="cg02382400, cg03738669" rows="2" data-update-on="change"></textarea>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify4353852', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Probe IDs on one chromosome, on any of the arrays. The plot covers the region around them.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify8677287', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Probe IDs on one chromosome, on any of the arrays. The plot covers the region around them.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify2202472">
+#>           <div class="form-group shiny-input-container" id="tipify8463385">
 #>             <label class="control-label" id="track-upstream-label" for="track-upstream">Upstream (bp)</label>
 #>             <input id="track-upstream" type="number" class="shiny-input-number form-control" value="2000" data-update-on="change" min="0" step="500"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify2202472', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Bases added before a gene, following its strand, or before the probes.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify8463385', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Bases added before a gene, following its strand, or before the probes.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify371823">
+#>           <div class="form-group shiny-input-container" id="tipify1017687">
 #>             <label class="control-label" id="track-downstream-label" for="track-downstream">Downstream (bp)</label>
 #>             <input id="track-downstream" type="number" class="shiny-input-number form-control" value="2000" data-update-on="change" min="0" step="500"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify371823', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Bases added after a gene, following its strand, or after the probes.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify1017687', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Bases added after a gene, following its strand, or after the probes.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify6980541">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify797721">
 #>             <label class="control-label" id="track-cpg.scope-label" for="track-cpg.scope">CpGs</label>
 #>             <div id="track-cpg.scope" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="track-cpg.scope">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["All, on any array","Shared by all arrays"],"value":["all","shared"]}},"config":{"multiple":false,"search":false,"selectedValue":"all","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify6980541', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Every CpG on any plotted array, or only those on all of them. Nothing is imputed.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify797721', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Every CpG on any plotted array, or only those on all of them. Nothing is imputed.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify1498340">
+#>           <div class="form-group shiny-input-container" id="tipify4087118">
 #>             <label class="control-label" id="track-max.cpgs-label" for="track-max.cpgs">Max CpGs</label>
 #>             <input id="track-max.cpgs" type="number" class="shiny-input-number form-control" value="1000" data-update-on="change" min="1" step="100"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify1498340', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'The most CpGs to draw. Larger regions ask to be shrunk.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify4087118', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'The most CpGs to draw. Larger regions ask to be shrunk.'})}, 500)});</script>
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Samples" id="tab-4034-2">
+#>     <div class="tab-pane" data-value="Samples" id="tab-7765-2">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify5424376">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify2647395">
 #>             <label class="control-label" id="track-filter.col-label" for="track-filter.col">Filter By</label>
 #>             <div id="track-filter.col" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="track-filter.col">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["(none)","platform","cell.type","category"],"value":["","platform","cell.type","category"]}},"config":{"multiple":false,"search":false,"selectedValue":"","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify5424376', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'A sample information column to choose samples on.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify2647395', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'A sample information column to choose samples on.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify7967723">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify9771090">
 #>             <label class="control-label" id="track-filter.levels-label" for="track-filter.levels">Keep Levels</label>
 #>             <div id="track-filter.levels" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="close">
 #>               <script type="application/json" data-for="track-filter.levels">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":[],"value":[]}},"config":{"multiple":true,"search":false,"selectedValue":[],"hideClearButton":false,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":true,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":false,"disableOptionGroupCheckbox":false,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify7967723', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'The levels of that column to keep. None selected keeps every sample.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9771090', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'The levels of that column to keep. None selected keeps every sample.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify7196246">
+#>           <div class="form-group shiny-input-container" id="tipify5546985">
 #>             <label class="control-label" id="track-sample.filter-label" for="track-sample.filter">Sample Filter</label>
 #>             <input id="track-sample.filter" type="text" class="shiny-input-text form-control" value="" placeholder="age &gt; 40" data-update-on="change"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify7196246', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'A condition on the sample information columns, applied as well as Filter By.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify5546985', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'A condition on the sample information columns, applied as well as Filter By.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
 #>           <div id="track-sample.status" class="shiny-text-output"></div>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify7281896">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify1971350">
 #>             <label class="control-label" id="track-group.by-label" for="track-group.by">Group By</label>
 #>             <div id="track-group.by" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="track-group.by">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["(none)","platform","cell.type","category"],"value":["","platform","cell.type","category"]}},"config":{"multiple":false,"search":false,"selectedValue":"platform","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify7281896', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Gather samples into groups, set apart by a gap. Clustering then runs within each group.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify1971350', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Gather samples into groups, set apart by a gap. Clustering then runs within each group.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify478162">
+#>           <div class="form-group shiny-input-container" id="tipify8198224">
 #>             <label class="control-label" id="track-group.gap-label" for="track-group.gap">Group Gap</label>
 #>             <input id="track-group.gap" type="number" class="shiny-input-number form-control" value="1" data-update-on="change" min="0" step="1"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify478162', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Blank rows between groups.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify8198224', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Blank rows between groups.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-material-switch-input" id="tipify4513757">
+#>           <div class="form-group shiny-input-container sw-material-switch-input" id="tipify256935">
 #>             <div class="material-switch">
 #>               <label for="track-cluster.samples" style="padding-right: 10px;">Cluster Samples</label>
 #>               <input id="track-cluster.samples" type="checkbox"/>
 #>               <label class="switch label-success bg-success" for="track-cluster.samples"></label>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify4513757', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Hierarchical clustering on the CpGs measured in all of the samples being clustered.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify256935', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Hierarchical clustering on the CpGs measured in all of the samples being clustered.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify7942699">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify1920424">
 #>             <label class="control-label" id="track-dist.method-label" for="track-dist.method">Distance</label>
 #>             <div id="track-dist.method" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="track-dist.method">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["Euclidean","Manhattan","1 - Pearson","1 - Spearman"],"value":["euclidean","manhattan","pearson","spearman"]}},"config":{"multiple":false,"search":false,"selectedValue":"euclidean","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify7942699', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'How samples are compared.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify1920424', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'How samples are compared.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify8246223">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify2999932">
 #>             <label class="control-label" id="track-hclust.method-label" for="track-hclust.method">Linkage</label>
 #>             <div id="track-hclust.method" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="track-hclust.method">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["Ward (ward.D2)","Average","Complete","Single","McQuitty"],"value":["ward.D2","average","complete","single","mcquitty"]}},"config":{"multiple":false,"search":false,"selectedValue":"ward.D2","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify8246223', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'How clusters are joined.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify2999932', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'How clusters are joined.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-material-switch-input" id="tipify2090516">
+#>           <div class="form-group shiny-input-container sw-material-switch-input" id="tipify613938">
 #>             <div class="material-switch">
 #>               <label for="track-show.dendrogram" style="padding-right: 10px;">Dendrogram</label>
 #>               <input id="track-show.dendrogram" type="checkbox" checked="checked"/>
 #>               <label class="switch label-success bg-success" for="track-show.dendrogram"></label>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify2090516', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Draw the clustering beside the heatmap.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify613938', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Draw the clustering beside the heatmap.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify1682066">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify1293598">
 #>             <label class="control-label" id="track-anno.left-label" for="track-anno.left">Left Annotations</label>
 #>             <div id="track-anno.left" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="close">
 #>               <script type="application/json" data-for="track-anno.left">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["platform","cell.type","category","global.beta"],"value":["platform","cell.type","category","global.beta"]}},"config":{"multiple":true,"search":false,"selectedValue":[],"hideClearButton":false,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":true,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":false,"disableOptionGroupCheckbox":false,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify1682066', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Sample information to draw as strips left of the heatmap.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify1293598', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Sample information to draw as strips left of the heatmap.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify9802742">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify5188559">
 #>             <label class="control-label" id="track-anno.right-label" for="track-anno.right">Right Annotations</label>
 #>             <div id="track-anno.right" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="close">
 #>               <script type="application/json" data-for="track-anno.right">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["platform","cell.type","category","global.beta"],"value":["platform","cell.type","category","global.beta"]}},"config":{"multiple":true,"search":false,"selectedValue":[],"hideClearButton":false,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":true,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":false,"disableOptionGroupCheckbox":false,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9802742', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Sample information to draw as strips right of the heatmap.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify5188559', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Sample information to draw as strips right of the heatmap.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
 #>           <div id="track-palette.selection" class="shiny-html-output"></div>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify6006700">
+#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify456551">
 #>             <label class="control-label" for="track-anno.low">Numeric Low</label>
 #>             <input id="track-anno.low" type="text" class="form-control shiny-colour-input" data-init-value="#DEEBF7" data-show-colour="both" data-palette="square"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify6006700', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Lowest colour of a numeric strip.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify456551', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Lowest colour of a numeric strip.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify1516763">
+#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify3333452">
 #>             <label class="control-label" for="track-anno.high">Numeric High</label>
 #>             <input id="track-anno.high" type="text" class="form-control shiny-colour-input" data-init-value="#08306B" data-show-colour="both" data-palette="square"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify1516763', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Highest colour of a numeric strip.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify3333452', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Highest colour of a numeric strip.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-material-switch-input" id="tipify2927387">
+#>           <div class="form-group shiny-input-container sw-material-switch-input" id="tipify2756981">
 #>             <div class="material-switch">
 #>               <label for="track-show.sample.names" style="padding-right: 10px;">Sample Names</label>
 #>               <input id="track-show.sample.names" type="checkbox" checked="checked"/>
 #>               <label class="switch label-success bg-success" for="track-show.sample.names"></label>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify2927387', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Label the samples.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify2756981', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Label the samples.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify4480606">
+#>           <div class="form-group shiny-input-container" id="tipify1876783">
 #>             <label class="control-label" id="track-sample.font.size-label" for="track-sample.font.size">Sample Font Size</label>
 #>             <input id="track-sample.font.size" type="number" class="shiny-input-number form-control" value="10" data-update-on="change" min="1" step="1"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify4480606', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Size of the sample labels.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify1876783', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Size of the sample labels.'})}, 500)});</script>
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Tracks" id="tab-4034-3">
+#>     <div class="tab-pane" data-value="Tracks" id="tab-7765-3">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify8239078">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify1475044">
 #>             <label class="control-label" id="track-txn.view-label" for="track-txn.view">Transcripts</label>
 #>             <div id="track-txn.view" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="track-txn.view">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["Full","Collapsed"],"value":["full","collapsed"]}},"config":{"multiple":false,"search":false,"selectedValue":"full","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify8239078', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'A row per transcript, or a row per gene with its transcripts overlaid, as in IGV.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify1475044', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'A row per transcript, or a row per gene with its transcripts overlaid, as in IGV.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify9694043">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify9801000">
 #>             <label class="control-label" id="track-txn.types-label" for="track-txn.types">Transcript Types</label>
 #>             <div id="track-txn.types" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="close">
 #>               <script type="application/json" data-for="track-txn.types">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["lncRNA","miRNA","misc_RNA","non_stop_decay","nonsense_mediated_decay","processed_pseudogene","processed_transcript","protein_coding","retained_intron","transcribed_processed_pseudogene","transcribed_unprocessed_pseudogene","unprocessed_pseudogene"],"value":["lncRNA","miRNA","misc_RNA","non_stop_decay","nonsense_mediated_decay","processed_pseudogene","processed_transcript","protein_coding","retained_intron","transcribed_processed_pseudogene","transcribed_unprocessed_pseudogene","unprocessed_pseudogene"]}},"config":{"multiple":true,"search":true,"selectedValue":"protein_coding","hideClearButton":false,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":true,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":false,"disableOptionGroupCheckbox":false,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9694043', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'The transcript types to draw. None selected draws them all.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9801000', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'The transcript types to draw. None selected draws them all.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-material-switch-input" id="tipify2954092">
+#>           <div class="form-group shiny-input-container sw-material-switch-input" id="tipify3633268">
 #>             <div class="material-switch">
 #>               <label for="track-txn.labels" style="padding-right: 10px;">Transcript Labels</label>
 #>               <input id="track-txn.labels" type="checkbox" checked="checked"/>
 #>               <label class="switch label-success bg-success" for="track-txn.labels"></label>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify2954092', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Name each transcript or gene.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify3633268', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Name each transcript or gene.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify2326898">
+#>           <div class="form-group shiny-input-container" id="tipify5102697">
 #>             <label class="control-label" id="track-txn.font.size-label" for="track-txn.font.size">Label Font Size</label>
 #>             <input id="track-txn.font.size" type="number" class="shiny-input-number form-control" value="8" data-update-on="change" min="1" step="1"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify2326898', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Size of those names.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify5102697', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Size of those names.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify3254811">
+#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify6290594">
 #>             <label class="control-label" for="track-exon.color">Exon Color</label>
 #>             <input id="track-exon.color" type="text" class="form-control shiny-colour-input" data-init-value="#1A1A1A" data-show-colour="both" data-palette="square"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify3254811', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Colour of the exons.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify6290594', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Colour of the exons.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify1003722">
+#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify9426677">
 #>             <label class="control-label" for="track-cds.color">CDS Color</label>
 #>             <input id="track-cds.color" type="text" class="form-control shiny-colour-input" data-init-value="#D7191C" data-show-colour="both" data-palette="square"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify1003722', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Colour of the coding sequence.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9426677', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Colour of the coding sequence.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify3302254">
+#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify3817647">
 #>             <label class="control-label" for="track-intron.color">Intron Color</label>
 #>             <input id="track-intron.color" type="text" class="form-control shiny-colour-input" data-init-value="#444444" data-show-colour="both" data-palette="square"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify3302254', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Colour of the transcript lines, arrowheads and labels.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify3817647', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Colour of the transcript lines, arrowheads and labels.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-material-switch-input" id="tipify1925987">
+#>           <div class="form-group shiny-input-container sw-material-switch-input" id="tipify8236393">
 #>             <div class="material-switch">
 #>               <label for="track-show.cytoband" style="padding-right: 10px;">Ideogram</label>
 #>               <input id="track-show.cytoband" type="checkbox" checked="checked"/>
 #>               <label class="switch label-success bg-success" for="track-show.cytoband"></label>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify1925987', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Show where the region sits on its chromosome.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify8236393', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Show where the region sits on its chromosome.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-material-switch-input" id="tipify2688737">
+#>           <div class="form-group shiny-input-container sw-material-switch-input" id="tipify9416574">
 #>             <div class="material-switch">
 #>               <label for="track-show.map.lines" style="padding-right: 10px;">Map Lines</label>
 #>               <input id="track-show.map.lines" type="checkbox" checked="checked"/>
 #>               <label class="switch label-success bg-success" for="track-show.map.lines"></label>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify2688737', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Link each CpG&#39;s position to its heatmap column.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9416574', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Link each CpG&#39;s position to its heatmap column.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-material-switch-input" id="tipify8835293">
+#>           <div class="form-group shiny-input-container sw-material-switch-input" id="tipify4649293">
 #>             <div class="material-switch">
 #>               <label for="track-show.coverage" style="padding-right: 10px;">Array Coverage</label>
 #>               <input id="track-show.coverage" type="checkbox" checked="checked"/>
 #>               <label class="switch label-success bg-success" for="track-show.coverage"></label>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify8835293', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Mark which array has which CpG.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify4649293', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Mark which array has which CpG.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify6706231">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify6268658">
 #>             <label class="control-label" id="track-cpg.tracks-label" for="track-cpg.tracks">CpG Annotations</label>
 #>             <div id="track-cpg.tracks" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="close">
 #>               <script type="application/json" data-for="track-cpg.tracks">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":[],"value":[]}},"config":{"multiple":true,"search":false,"selectedValue":[],"hideClearButton":false,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":true,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":false,"disableOptionGroupCheckbox":false,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify6706231', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'rowData columns to draw as strips under the heatmap.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify6268658', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'rowData columns to draw as strips under the heatmap.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify743211">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify2566751">
 #>             <label class="control-label" id="track-cpg.labels-label" for="track-cpg.labels">CpG Labels</label>
 #>             <div id="track-cpg.labels" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="track-cpg.labels">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["None","Probe ID","Position"],"value":["none","probe","locus"]}},"config":{"multiple":false,"search":false,"selectedValue":"none","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify743211', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Label the heatmap&#39;s columns.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify2566751', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Label the heatmap&#39;s columns.'})}, 500)});</script>
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Aesthetics" id="tab-4034-4">
+#>     <div class="tab-pane" data-value="Aesthetics" id="tab-7765-4">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="multi-color-picker shiny-input-container form-group is-compact " id="track-colorscale.colors" data-palettes="{&quot;RdYlBu&quot;:[&quot;#2C7BB6&quot;,&quot;#ABD9E9&quot;,&quot;#FFFFBF&quot;,&quot;#FDAE61&quot;,&quot;#D7191C&quot;],&quot;Jet&quot;:[&quot;#0000FF&quot;,&quot;#00FFFF&quot;,&quot;#80FF80&quot;,&quot;#FFFF00&quot;,&quot;#FF0000&quot;],&quot;Blue-White-Red&quot;:[&quot;#2166AC&quot;,&quot;#92C5DE&quot;,&quot;#F7F7F7&quot;,&quot;#F4A582&quot;,&quot;#B2182B&quot;],&quot;Viridis&quot;:[&quot;#440154&quot;,&quot;#3B528B&quot;,&quot;#21908C&quot;,&quot;#5DC863&quot;,&quot;#FDE725&quot;],&quot;Magma&quot;:[&quot;#000004&quot;,&quot;#51127C&quot;,&quot;#B63679&quot;,&quot;#FB8861&quot;,&quot;#FCFDBF&quot;],&quot;Cividis&quot;:[&quot;#00224E&quot;,&quot;#434E6C&quot;,&quot;#7D7C78&quot;,&quot;#BCAF6F&quot;,&quot;#FEE838&quot;]}" data-initial="{&quot;Lowest&quot;:&quot;#2C7BB6&quot;,&quot;Low&quot;:&quot;#ABD9E9&quot;,&quot;Middle&quot;:&quot;#FFFFBF&quot;,&quot;High&quot;:&quot;#FDAE61&quot;,&quot;Highest&quot;:&quot;#D7191C&quot;}" data-groups="[&quot;Lowest&quot;,&quot;Low&quot;,&quot;Middle&quot;,&quot;High&quot;,&quot;Highest&quot;]" data-default-palette="RdYlBu" data-compact="true">
@@ -577,104 +577,104 @@ methylationTrackInputsUI("track", example_methylation)
 #>           </div>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-material-switch-input" id="tipify6853092">
+#>           <div class="form-group shiny-input-container sw-material-switch-input" id="tipify3654581">
 #>             <div class="material-switch">
 #>               <label for="track-colorscale.reverse" style="padding-right: 10px;">Reverse Colors</label>
 #>               <input id="track-colorscale.reverse" type="checkbox"/>
 #>               <label class="switch label-success bg-success" for="track-colorscale.reverse"></label>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify6853092', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Run the colors from the highest value to the lowest.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify3654581', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Run the colors from the highest value to the lowest.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify6008156">
+#>           <div class="form-group shiny-input-container" id="tipify883088">
 #>             <label class="control-label" id="track-colorscale.min-label" for="track-colorscale.min">Scale Min</label>
 #>             <input id="track-colorscale.min" type="number" class="shiny-input-number form-control" value="0" data-update-on="change"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify6008156', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Value at the lowest color. Empty for the minimum of the data.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify883088', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Value at the lowest color. Empty for the minimum of the data.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify7061405">
+#>           <div class="form-group shiny-input-container" id="tipify5812565">
 #>             <label class="control-label" id="track-colorscale.mid-label" for="track-colorscale.mid">Scale Mid</label>
 #>             <input id="track-colorscale.mid" type="number" class="shiny-input-number form-control" value="NA" data-update-on="change"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify7061405', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Value at the middle color. Empty for the center of the limits.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify5812565', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Value at the middle color. Empty for the center of the limits.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify4681660">
+#>           <div class="form-group shiny-input-container" id="tipify6158673">
 #>             <label class="control-label" id="track-colorscale.max-label" for="track-colorscale.max">Scale Max</label>
 #>             <input id="track-colorscale.max" type="number" class="shiny-input-number form-control" value="1" data-update-on="change"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify4681660', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Value at the highest color. Empty for the maximum of the data.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify6158673', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Value at the highest color. Empty for the maximum of the data.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify109880">
+#>           <div class="form-group shiny-input-container" id="tipify2858386">
 #>             <label class="control-label" id="track-colorbar.title-label" for="track-colorbar.title">Colorbar Title</label>
 #>             <input id="track-colorbar.title" type="text" class="shiny-input-text form-control" value="Beta value" data-update-on="change"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify109880', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Title of the colorbar.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify2858386', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Title of the colorbar.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify7832957">
+#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify8107838">
 #>             <label class="control-label" for="track-absent.color">Not On Array</label>
 #>             <input id="track-absent.color" type="text" class="form-control shiny-colour-input" data-init-value="#BDBDBD" data-show-colour="both" data-palette="square"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify7832957', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Colour of a cell whose array lacks the CpG.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify8107838', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Colour of a cell whose array lacks the CpG.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify6218533">
+#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify9781278">
 #>             <label class="control-label" for="track-na.color">No Value</label>
 #>             <input id="track-na.color" type="text" class="form-control shiny-colour-input" data-init-value="#FFFFFF" data-show-colour="both" data-palette="square"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify6218533', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Colour of a cell with no value on an array that has the CpG, such as a masked probe.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9781278', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Colour of a cell with no value on an array that has the CpG, such as a masked probe.'})}, 500)});</script>
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Legend" id="tab-4034-5">
+#>     <div class="tab-pane" data-value="Legend" id="tab-7765-5">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-material-switch-input" id="tipify8660587">
+#>           <div class="form-group shiny-input-container sw-material-switch-input" id="tipify9804867">
 #>             <div class="material-switch">
 #>               <label for="track-legend.show" style="padding-right: 10px;">Show Legend</label>
 #>               <input id="track-legend.show" type="checkbox" checked="checked"/>
 #>               <label class="switch label-success bg-success" for="track-legend.show"></label>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify8660587', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Show the legend. Turning it off also hides colorbars and any point size legend.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9804867', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Show the legend. Turning it off also hides colorbars and any point size legend.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify9198523">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify8039107">
 #>             <label class="control-label" id="track-legend.font.family-label" for="track-legend.font.family">Legend Font</label>
 #>             <div id="track-legend.font.family" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="track-legend.font.family">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["Arial","Balto","Courier New","Droid Sans","Droid Serif","Droid Sans Mono","Gravitas One","Old Standard TT","Open Sans","Overpass","PT Sans Narrow","Raleway","Times New Roman","Verdana","sans-serif","serif","monospace"],"value":["Arial","Balto","Courier New","Droid Sans","Droid Serif","Droid Sans Mono","Gravitas One","Old Standard TT","Open Sans","Overpass","PT Sans Narrow","Raleway","Times New Roman","Verdana","sans-serif","serif","monospace"]}},"config":{"multiple":false,"search":true,"selectedValue":"Arial","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9198523', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Font family of the legend title and entry labels.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify8039107', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Font family of the legend title and entry labels.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify3253989">
+#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify9924243">
 #>             <label class="control-label" for="track-legend.font.color">Legend Font Color</label>
 #>             <input id="track-legend.font.color" type="text" class="form-control shiny-colour-input" data-init-value="#000000" data-show-colour="both" data-palette="square"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify3253989', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Font color of the legend title and entry labels.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9924243', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Font color of the legend title and entry labels.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify9157620">
+#>           <div class="form-group shiny-input-container" id="tipify6820306">
 #>             <label class="control-label" id="track-legend.title.size-label" for="track-legend.title.size">Legend Title Size</label>
 #>             <input id="track-legend.title.size" type="number" class="shiny-input-number form-control" value="14" data-update-on="change" min="0" step="1"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9157620', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Font size of the legend title.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify6820306', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Font size of the legend title.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify805449">
+#>           <div class="form-group shiny-input-container" id="tipify9454421">
 #>             <label class="control-label" id="track-legend.text.size-label" for="track-legend.text.size">Legend Text Size</label>
 #>             <input id="track-legend.text.size" type="number" class="shiny-input-number form-control" value="12" data-update-on="change" min="0" step="1"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify805449', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Font size of the legend entry labels.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9454421', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Font size of the legend entry labels.'})}, 500)});</script>
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Axes" id="tab-4034-6">
+#>     <div class="tab-pane" data-value="Axes" id="tab-7765-6">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;">
@@ -851,7 +851,7 @@ methylationTrackInputsUI("track", example_methylation)
 #>           </div>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify8555176">
+#>           <div class="form-group shiny-input-container" id="tipify5907856">
 #>             <div class="checkbox">
 #>               <label>
 #>                 <input id="track-axis.scientific" type="checkbox" class="shiny-input-checkbox"/>
@@ -859,21 +859,21 @@ methylationTrackInputsUI("track", example_methylation)
 #>               </label>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify8555176', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Write numeric tick labels as powers of ten. Off, they are never in scientific notation.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify5907856', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Write numeric tick labels as powers of ten. Off, they are never in scientific notation.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify3050290">
+#>           <div class="form-group shiny-input-container" id="tipify744218">
 #>             <label class="control-label" id="track-axis.padding.x-label" for="track-axis.padding.x">X Axis Padding</label>
 #>             <input id="track-axis.padding.x" type="number" class="shiny-input-number form-control" value="NA" data-update-on="change" min="0" step="0.01"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify3050290', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Space between the data and the edges of the plot area along X, as a fraction of the data&#39;s extent at each end. 0 fills the plot area. Leave blank for the default.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify744218', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Space between the data and the edges of the plot area along X, as a fraction of the data&#39;s extent at each end. 0 fills the plot area. Leave blank for the default.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify7363630">
+#>           <div class="form-group shiny-input-container" id="tipify4536412">
 #>             <label class="control-label" id="track-axis.padding.y-label" for="track-axis.padding.y">Y Axis Padding</label>
 #>             <input id="track-axis.padding.y" type="number" class="shiny-input-number form-control" value="NA" data-update-on="change" min="0" step="0.01"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify7363630', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Space between the data and the edges of the plot area along Y, as a fraction of the data&#39;s extent at each end. 0 fills the plot area. Leave blank for the default.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify4536412', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Space between the data and the edges of the plot area along Y, as a fraction of the data&#39;s extent at each end. 0 fills the plot area. Leave blank for the default.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container">
@@ -897,7 +897,7 @@ methylationTrackInputsUI("track", example_methylation)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Plotly" id="tab-4034-7">
+#>     <div class="tab-pane" data-value="Plotly" id="tab-7765-7">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;">
@@ -908,69 +908,69 @@ methylationTrackInputsUI("track", example_methylation)
 #>           </div>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify9409625">
+#>           <div class="form-group shiny-input-container" id="tipify3438399">
 #>             <label class="control-label" id="track-margin.t-label" for="track-margin.t">Margin Top</label>
 #>             <input id="track-margin.t" type="number" class="shiny-input-number form-control" value="40" data-update-on="change" min="0" step="5"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9409625', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Minimum top margin of the plot in pixels; it grows to fit the plot title'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify3438399', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Minimum top margin of the plot in pixels; it grows to fit the plot title'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify8610232">
+#>           <div class="form-group shiny-input-container" id="tipify5700143">
 #>             <label class="control-label" id="track-margin.b-label" for="track-margin.b">Margin Bottom</label>
 #>             <input id="track-margin.b" type="number" class="shiny-input-number form-control" value="30" data-update-on="change" min="0" step="5"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify8610232', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Minimum bottom margin of the plot in pixels; it grows to fit the X axis title and tick labels'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify5700143', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Minimum bottom margin of the plot in pixels; it grows to fit the X axis title and tick labels'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify3641701">
+#>           <div class="form-group shiny-input-container" id="tipify3931992">
 #>             <label class="control-label" id="track-margin.l-label" for="track-margin.l">Margin Left</label>
 #>             <input id="track-margin.l" type="number" class="shiny-input-number form-control" value="30" data-update-on="change" min="0" step="5"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify3641701', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Minimum left margin of the plot in pixels; it grows to fit the Y axis title and tick labels'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify3931992', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Minimum left margin of the plot in pixels; it grows to fit the Y axis title and tick labels'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify9125234">
+#>           <div class="form-group shiny-input-container" id="tipify2124421">
 #>             <label class="control-label" id="track-margin.r-label" for="track-margin.r">Margin Right</label>
 #>             <input id="track-margin.r" type="number" class="shiny-input-number form-control" value="30" data-update-on="change" min="0" step="5"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9125234', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Minimum right margin of the plot in pixels; it grows to fit the size legend'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify2124421', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Minimum right margin of the plot in pixels; it grows to fit the size legend'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify7529222">
+#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify9984385">
 #>             <label class="control-label" for="track-shape.fill">Shape Fill</label>
 #>             <input id="track-shape.fill" type="text" class="form-control shiny-colour-input" data-init-value="rgba(0, 0, 0, 0)" data-show-colour="both" data-palette="square" data-allow-alpha="true"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify7529222', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Interior fill color for shapes drawn on the plot using Plotly&#39;s drawing tools'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9984385', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Interior fill color for shapes drawn on the plot using Plotly&#39;s drawing tools'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify6414824">
+#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify9380809">
 #>             <label class="control-label" for="track-shape.line.color">Shape Line Color</label>
 #>             <input id="track-shape.line.color" type="text" class="form-control shiny-colour-input" data-init-value="black" data-show-colour="both" data-palette="square" data-allow-alpha="true"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify6414824', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Outline color for shapes drawn on the plot using Plotly&#39;s drawing tools'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9380809', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Outline color for shapes drawn on the plot using Plotly&#39;s drawing tools'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify7954503">
+#>           <div class="form-group shiny-input-container" id="tipify2476752">
 #>             <label class="control-label" id="track-shape.line.width-label" for="track-shape.line.width">Shape Line Width</label>
 #>             <input id="track-shape.line.width" type="number" class="shiny-input-number form-control" value="4" data-update-on="change" min="0" step="0.25"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify7954503', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Outline width for shapes drawn on the plot using Plotly&#39;s drawing tools'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify2476752', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Outline width for shapes drawn on the plot using Plotly&#39;s drawing tools'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify9849717">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify9455301">
 #>             <label class="control-label" id="track-shape.linetype-label" for="track-shape.linetype">Shape Linetype</label>
 #>             <div id="track-shape.linetype" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="track-shape.linetype">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["solid","dot","dash","longdash","dashdot","longdashdot"],"value":["solid","dot","dash","longdash","dashdot","longdashdot"]}},"config":{"multiple":false,"search":false,"selectedValue":"solid","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9849717', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Line dash style for shapes drawn on the plot using Plotly&#39;s drawing tools'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9455301', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Line dash style for shapes drawn on the plot using Plotly&#39;s drawing tools'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify6223692">
+#>           <div class="form-group shiny-input-container" id="tipify4578843">
 #>             <label class="control-label" id="track-shape.opacity-label" for="track-shape.opacity">Shape Opacity</label>
 #>             <input id="track-shape.opacity" type="number" class="shiny-input-number form-control" value="1" data-update-on="change" min="0" max="1" step="0.01"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify6223692', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Opacity of shapes drawn on the plot, where 0 is fully transparent and 1 is fully opaque'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify4578843', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Opacity of shapes drawn on the plot, where 0 is fully transparent and 1 is fully opaque'})}, 500)});</script>
 #>         </div>
 #>       </div>
 #>     </div>

@@ -26,6 +26,7 @@
     <li><a class="dropdown-item" href="../articles/single-cell.html">Single-cell RNA-seq Results</a></li>
     <li><a class="dropdown-item" href="../articles/genomics.html">GWAS, CRISPR Screens and Methylation Arrays</a></li>
     <li><a class="dropdown-item" href="../articles/mutations.html">Somatic Mutations and Gene Fusions</a></li>
+    <li><a class="dropdown-item" href="../articles/microbiology.html">Microbiome Profiles, Metagenomes and Resistance Genes</a></li>
     <li><a class="dropdown-item" href="../articles/clinical.html">Survival, Risk Models and Biomarkers</a></li>
     <li><a class="dropdown-item" href="../articles/pharmacology.html">Pharmacology and Plate Assays</a></li>
     <li><a class="dropdown-item" href="../articles/structural-biology.html">Structural Biology Results</a></li>
@@ -48,7 +49,7 @@
     <div class="section level2">
       <h2 id="differential-expression">Differential expression<a class="anchor" aria-label="anchor" href="#differential-expression"></a></h2>
 
-      <div class="section-desc"><p>Volcano and MA plots over a differential-expression results table. Both wrap the VizModules scatter plot module, adding threshold controls and an auto-generated Up/Down/n.s. grouping.</p></div>
+      <div class="section-desc"><p>Volcano and MA plots over a differential-expression results table. Both wrap the VizModules scatter plot module, adding threshold controls and an auto-generated Up/Down/n.s. grouping. The p-value histogram checks the raw p-values behind them.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -110,10 +111,45 @@
 
         </dt>
         <dd>Create a standalone Shiny app for the maPlot module</dd>
+
+        <dt>
+
+          <code><a href="pValueHistogram.html">pValueHistogram()</a></code>
+
+        </dt>
+        <dd>P-value histogram</dd>
+
+        <dt>
+
+          <code><a href="pValueHistogramInputsUI.html">pValueHistogramInputsUI()</a></code>
+
+        </dt>
+        <dd>Input UI components for the pValueHistogram module</dd>
+
+        <dt>
+
+          <code><a href="pValueHistogramOutputUI.html">pValueHistogramOutputUI()</a></code>
+
+        </dt>
+        <dd>Output UI components for the pValueHistogram module</dd>
+
+        <dt>
+
+          <code><a href="pValueHistogramServer.html">pValueHistogramServer()</a></code>
+
+        </dt>
+        <dd>Server logic for the pValueHistogram module</dd>
+
+        <dt>
+
+          <code><a href="pValueHistogramApp.html">pValueHistogramApp()</a></code>
+
+        </dt>
+        <dd>Create a standalone Shiny app for the pValueHistogram module</dd>
       </dl></div><div class="section level2">
       <h2 id="bulk-expression">Bulk expression<a class="anchor" aria-label="anchor" href="#bulk-expression"></a></h2>
 
-      <div class="section-desc"><p>Sample-level views of a bulk RNA-seq (or array) experiment held in a <code>SummarizedExperiment</code>: the sample PCA (feeding the PCAtools biplot), the sample-distance heatmap, and the heatmap of the top differentially expressed genes. The two heatmaps wrap VizModules’ ComplexHeatmap module, so they are InteractiveComplexHeatmap widgets rather than plotly figures.</p></div>
+      <div class="section-desc"><p>Views of a bulk RNA-seq (or array) experiment held in a <code>SummarizedExperiment</code>: count distributions before and after normalisation, the mean-variance trend of a fitted DESeq2, edgeR or limma model, the sample PCA (feeding the PCAtools biplot), the sample-distance heatmap, and the heatmap of the top differentially expressed genes. The two heatmaps wrap VizModules’ ComplexHeatmap module, so they are InteractiveComplexHeatmap widgets rather than plotly figures.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -121,6 +157,76 @@
 
 
       <dl><dt>
+
+          <code><a href="countDistributions.html">countDistributions()</a></code>
+
+        </dt>
+        <dd>Count distributions before and after normalisation</dd>
+
+        <dt>
+
+          <code><a href="countDistributionsInputsUI.html">countDistributionsInputsUI()</a></code>
+
+        </dt>
+        <dd>Input UI components for the countDistributions module</dd>
+
+        <dt>
+
+          <code><a href="countDistributionsOutputUI.html">countDistributionsOutputUI()</a></code>
+
+        </dt>
+        <dd>Output UI components for the countDistributions module</dd>
+
+        <dt>
+
+          <code><a href="countDistributionsServer.html">countDistributionsServer()</a></code>
+
+        </dt>
+        <dd>Server logic for the countDistributions module</dd>
+
+        <dt>
+
+          <code><a href="countDistributionsApp.html">countDistributionsApp()</a></code>
+
+        </dt>
+        <dd>Create a standalone Shiny app for the countDistributions module</dd>
+
+        <dt>
+
+          <code><a href="mean_variance.html">mean_variance()</a></code>
+
+        </dt>
+        <dd>Mean-variance estimates of a fitted RNA-seq model</dd>
+
+        <dt>
+
+          <code><a href="meanVarianceInputsUI.html">meanVarianceInputsUI()</a></code>
+
+        </dt>
+        <dd>Input UI components for the meanVariance module</dd>
+
+        <dt>
+
+          <code><a href="meanVarianceOutputUI.html">meanVarianceOutputUI()</a></code>
+
+        </dt>
+        <dd>Output UI components for the meanVariance module</dd>
+
+        <dt>
+
+          <code><a href="meanVarianceServer.html">meanVarianceServer()</a></code>
+
+        </dt>
+        <dd>Server logic for the meanVariance module</dd>
+
+        <dt>
+
+          <code><a href="meanVarianceApp.html">meanVarianceApp()</a></code>
+
+        </dt>
+        <dd>Create a standalone Shiny app for the meanVariance module</dd>
+
+        <dt>
 
           <code><a href="sample_pca.html">sample_pca()</a></code>
 
@@ -213,7 +319,7 @@
       </dl></div><div class="section level2">
       <h2 id="functional-enrichment">Functional enrichment<a class="anchor" aria-label="anchor" href="#functional-enrichment"></a></h2>
 
-      <div class="section-desc"><p>Dot plot and GO sunburst (“fan”) plot over over-representation or GSEA results, and the GSEA running enrichment score plot.</p></div>
+      <div class="section-desc"><p>Dot plot, GO sunburst (“fan”) plot, enrichment map and gene-concept network over over-representation or GSEA results, the GSEA running enrichment score plot, and the heatmap of per-sample gene set scores (GSVA), which wraps VizModules’ ComplexHeatmap module and so is not a plotly figure.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -317,6 +423,104 @@
 
         </dt>
         <dd>Create a standalone Shiny app for the gseaEnrichmentPlot module</dd>
+
+        <dt>
+
+          <code><a href="enrichmentMap.html">enrichmentMap()</a></code>
+
+        </dt>
+        <dd>Enrichment map</dd>
+
+        <dt>
+
+          <code><a href="enrichmentMapInputsUI.html">enrichmentMapInputsUI()</a></code>
+
+        </dt>
+        <dd>Input UI components for the enrichmentMap module</dd>
+
+        <dt>
+
+          <code><a href="enrichmentMapOutputUI.html">enrichmentMapOutputUI()</a></code>
+
+        </dt>
+        <dd>Output UI components for the enrichmentMap module</dd>
+
+        <dt>
+
+          <code><a href="enrichmentMapServer.html">enrichmentMapServer()</a></code>
+
+        </dt>
+        <dd>Server logic for the enrichmentMap module</dd>
+
+        <dt>
+
+          <code><a href="enrichmentMapApp.html">enrichmentMapApp()</a></code>
+
+        </dt>
+        <dd>Create a standalone Shiny app for the enrichmentMap module</dd>
+
+        <dt>
+
+          <code><a href="geneConceptNetwork.html">geneConceptNetwork()</a></code>
+
+        </dt>
+        <dd>Gene-concept network</dd>
+
+        <dt>
+
+          <code><a href="geneConceptNetworkInputsUI.html">geneConceptNetworkInputsUI()</a></code>
+
+        </dt>
+        <dd>Input UI components for the geneConceptNetwork module</dd>
+
+        <dt>
+
+          <code><a href="geneConceptNetworkOutputUI.html">geneConceptNetworkOutputUI()</a></code>
+
+        </dt>
+        <dd>Output UI components for the geneConceptNetwork module</dd>
+
+        <dt>
+
+          <code><a href="geneConceptNetworkServer.html">geneConceptNetworkServer()</a></code>
+
+        </dt>
+        <dd>Server logic for the geneConceptNetwork module</dd>
+
+        <dt>
+
+          <code><a href="geneConceptNetworkApp.html">geneConceptNetworkApp()</a></code>
+
+        </dt>
+        <dd>Create a standalone Shiny app for the geneConceptNetwork module</dd>
+
+        <dt>
+
+          <code><a href="gsvaHeatmapInputsUI.html">gsvaHeatmapInputsUI()</a></code>
+
+        </dt>
+        <dd>Input UI components for the gsvaHeatmap module</dd>
+
+        <dt>
+
+          <code><a href="gsvaHeatmapOutputUI.html">gsvaHeatmapOutputUI()</a></code>
+
+        </dt>
+        <dd>Output UI components for the gsvaHeatmap module</dd>
+
+        <dt>
+
+          <code><a href="gsvaHeatmapServer.html">gsvaHeatmapServer()</a></code>
+
+        </dt>
+        <dd>Server logic for the gsvaHeatmap module</dd>
+
+        <dt>
+
+          <code><a href="gsvaHeatmapApp.html">gsvaHeatmapApp()</a></code>
+
+        </dt>
+        <dd>Create a standalone Shiny app for the gsvaHeatmap module</dd>
       </dl></div><div class="section level2">
       <h2 id="genetics-gwas-">Genetics (GWAS)<a class="anchor" aria-label="anchor" href="#genetics-gwas-"></a></h2>
 
@@ -633,6 +837,225 @@
 
         </dt>
         <dd>Create a standalone Shiny app for the fusionView module</dd>
+      </dl></div><div class="section level2">
+      <h2 id="microbiome-and-microbiology">Microbiome and microbiology<a class="anchor" aria-label="anchor" href="#microbiome-and-microbiology"></a></h2>
+
+      <div class="section-desc"><p>Composition, diversity, ordination and rarefaction of a microbiome experiment held in a <code>phyloseq</code> or <code>TreeSummarizedExperiment</code> object, the taxonomy of a Kraken 2 report, and the resistance genes AMRFinderPlus, ABRicate or RGI find in each isolate. <code>amrGenePresence</code> wraps VizModules’ ComplexHeatmap module, so it is not a plotly figure.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="taxaAbundanceBarInputsUI.html">taxaAbundanceBarInputsUI()</a></code>
+
+        </dt>
+        <dd>Input UI components for the taxaAbundanceBar module</dd>
+
+        <dt>
+
+          <code><a href="taxaAbundanceBarOutputUI.html">taxaAbundanceBarOutputUI()</a></code>
+
+        </dt>
+        <dd>Output UI components for the taxaAbundanceBar module</dd>
+
+        <dt>
+
+          <code><a href="taxaAbundanceBarServer.html">taxaAbundanceBarServer()</a></code>
+
+        </dt>
+        <dd>Server logic for the taxaAbundanceBar module</dd>
+
+        <dt>
+
+          <code><a href="taxaAbundanceBarApp.html">taxaAbundanceBarApp()</a></code>
+
+        </dt>
+        <dd>Create a standalone Shiny app for the taxaAbundanceBar module</dd>
+
+        <dt>
+
+          <code><a href="alpha_diversity.html">alpha_diversity()</a></code>
+
+        </dt>
+        <dd>Alpha diversity of each sample</dd>
+
+        <dt>
+
+          <code><a href="alphaDiversityInputsUI.html">alphaDiversityInputsUI()</a></code>
+
+        </dt>
+        <dd>Input UI components for the alphaDiversity module</dd>
+
+        <dt>
+
+          <code><a href="alphaDiversityOutputUI.html">alphaDiversityOutputUI()</a></code>
+
+        </dt>
+        <dd>Output UI components for the alphaDiversity module</dd>
+
+        <dt>
+
+          <code><a href="alphaDiversityServer.html">alphaDiversityServer()</a></code>
+
+        </dt>
+        <dd>Server logic for the alphaDiversity module</dd>
+
+        <dt>
+
+          <code><a href="alphaDiversityApp.html">alphaDiversityApp()</a></code>
+
+        </dt>
+        <dd>Create a standalone Shiny app for the alphaDiversity module</dd>
+
+        <dt>
+
+          <code><a href="beta_ordination.html">beta_ordination()</a></code>
+
+        </dt>
+        <dd>Ordinate the samples of a microbiome experiment</dd>
+
+        <dt>
+
+          <code><a href="betaOrdinationInputsUI.html">betaOrdinationInputsUI()</a></code>
+
+        </dt>
+        <dd>Input UI components for the betaOrdination module</dd>
+
+        <dt>
+
+          <code><a href="betaOrdinationOutputUI.html">betaOrdinationOutputUI()</a></code>
+
+        </dt>
+        <dd>Output UI components for the betaOrdination module</dd>
+
+        <dt>
+
+          <code><a href="betaOrdinationServer.html">betaOrdinationServer()</a></code>
+
+        </dt>
+        <dd>Server logic for the betaOrdination module</dd>
+
+        <dt>
+
+          <code><a href="betaOrdinationApp.html">betaOrdinationApp()</a></code>
+
+        </dt>
+        <dd>Create a standalone Shiny app for the betaOrdination module</dd>
+
+        <dt>
+
+          <code><a href="rarefactionCurves.html">rarefactionCurves()</a></code>
+
+        </dt>
+        <dd>Rarefaction curves</dd>
+
+        <dt>
+
+          <code><a href="rarefactionCurvesInputsUI.html">rarefactionCurvesInputsUI()</a></code>
+
+        </dt>
+        <dd>Input UI components for the rarefactionCurves module</dd>
+
+        <dt>
+
+          <code><a href="rarefactionCurvesOutputUI.html">rarefactionCurvesOutputUI()</a></code>
+
+        </dt>
+        <dd>Output UI components for the rarefactionCurves module</dd>
+
+        <dt>
+
+          <code><a href="rarefactionCurvesServer.html">rarefactionCurvesServer()</a></code>
+
+        </dt>
+        <dd>Server logic for the rarefactionCurves module</dd>
+
+        <dt>
+
+          <code><a href="rarefactionCurvesApp.html">rarefactionCurvesApp()</a></code>
+
+        </dt>
+        <dd>Create a standalone Shiny app for the rarefactionCurves module</dd>
+
+        <dt>
+
+          <code><a href="read_kraken_report.html">read_kraken_report()</a></code>
+
+        </dt>
+        <dd>Read Kraken 2 or Bracken reports</dd>
+
+        <dt>
+
+          <code><a href="taxonomySunburst.html">taxonomySunburst()</a></code>
+
+        </dt>
+        <dd>Taxonomic composition of a Kraken 2 report</dd>
+
+        <dt>
+
+          <code><a href="taxonomySunburstInputsUI.html">taxonomySunburstInputsUI()</a></code>
+
+        </dt>
+        <dd>Input UI components for the taxonomySunburst module</dd>
+
+        <dt>
+
+          <code><a href="taxonomySunburstOutputUI.html">taxonomySunburstOutputUI()</a></code>
+
+        </dt>
+        <dd>Output UI components for the taxonomySunburst module</dd>
+
+        <dt>
+
+          <code><a href="taxonomySunburstServer.html">taxonomySunburstServer()</a></code>
+
+        </dt>
+        <dd>Server logic for the taxonomySunburst module</dd>
+
+        <dt>
+
+          <code><a href="taxonomySunburstApp.html">taxonomySunburstApp()</a></code>
+
+        </dt>
+        <dd>Create a standalone Shiny app for the taxonomySunburst module</dd>
+
+        <dt>
+
+          <code><a href="read_amr.html">read_amr()</a></code>
+
+        </dt>
+        <dd>Read antimicrobial-resistance gene reports</dd>
+
+        <dt>
+
+          <code><a href="amrGenePresenceInputsUI.html">amrGenePresenceInputsUI()</a></code>
+
+        </dt>
+        <dd>Input UI components for the amrGenePresence module</dd>
+
+        <dt>
+
+          <code><a href="amrGenePresenceOutputUI.html">amrGenePresenceOutputUI()</a></code>
+
+        </dt>
+        <dd>Output UI components for the amrGenePresence module</dd>
+
+        <dt>
+
+          <code><a href="amrGenePresenceServer.html">amrGenePresenceServer()</a></code>
+
+        </dt>
+        <dd>Server logic for the amrGenePresence module</dd>
+
+        <dt>
+
+          <code><a href="amrGenePresenceApp.html">amrGenePresenceApp()</a></code>
+
+        </dt>
+        <dd>Create a standalone Shiny app for the amrGenePresence module</dd>
       </dl></div><div class="section level2">
       <h2 id="survival-analysis">Survival analysis<a class="anchor" aria-label="anchor" href="#survival-analysis"></a></h2>
 
@@ -1576,6 +1999,211 @@
         </dt>
         <dd>Create a standalone Shiny app for the dittoFreqPlot module</dd>
       </dl></div><div class="section level2">
+      <h2 id="single-cell-workflows-and-spatial">Single-cell workflows and spatial<a class="anchor" aria-label="anchor" href="#single-cell-workflows-and-spatial"></a></h2>
+
+      <div class="section-desc"><p>The steps around a single-cell analysis: empty droplets and damaged cells, the separation of clusters, automated cell type annotation, trajectories, and spots or cells in the tissue. <code>scQC</code> and <code>barcodeRankPlot</code> take a data frame, and the others the objects of the usual Bioconductor packages. <code>annotationHeatmap</code> wraps VizModules’ ComplexHeatmap module, so it is an InteractiveComplexHeatmap widget rather than a plotly figure.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="scQC.html">scQC()</a></code>
+
+        </dt>
+        <dd>Per-cell quality control</dd>
+
+        <dt>
+
+          <code><a href="scQCInputsUI.html">scQCInputsUI()</a></code>
+
+        </dt>
+        <dd>Input UI components for the scQC module</dd>
+
+        <dt>
+
+          <code><a href="scQCOutputUI.html">scQCOutputUI()</a></code>
+
+        </dt>
+        <dd>Output UI components for the scQC module</dd>
+
+        <dt>
+
+          <code><a href="scQCServer.html">scQCServer()</a></code>
+
+        </dt>
+        <dd>Server logic for the scQC module</dd>
+
+        <dt>
+
+          <code><a href="scQCApp.html">scQCApp()</a></code>
+
+        </dt>
+        <dd>Create a standalone Shiny app for the scQC module</dd>
+
+        <dt>
+
+          <code><a href="barcodeRankPlot.html">barcodeRankPlot()</a></code>
+
+        </dt>
+        <dd>Barcode rank plot</dd>
+
+        <dt>
+
+          <code><a href="barcodeRankPlotInputsUI.html">barcodeRankPlotInputsUI()</a></code>
+
+        </dt>
+        <dd>Input UI components for the barcodeRankPlot module</dd>
+
+        <dt>
+
+          <code><a href="barcodeRankPlotOutputUI.html">barcodeRankPlotOutputUI()</a></code>
+
+        </dt>
+        <dd>Output UI components for the barcodeRankPlot module</dd>
+
+        <dt>
+
+          <code><a href="barcodeRankPlotServer.html">barcodeRankPlotServer()</a></code>
+
+        </dt>
+        <dd>Server logic for the barcodeRankPlot module</dd>
+
+        <dt>
+
+          <code><a href="barcodeRankPlotApp.html">barcodeRankPlotApp()</a></code>
+
+        </dt>
+        <dd>Create a standalone Shiny app for the barcodeRankPlot module</dd>
+
+        <dt>
+
+          <code><a href="clusterSilhouette.html">clusterSilhouette()</a></code>
+
+        </dt>
+        <dd>Cluster silhouettes</dd>
+
+        <dt>
+
+          <code><a href="clusterSilhouetteInputsUI.html">clusterSilhouetteInputsUI()</a></code>
+
+        </dt>
+        <dd>Input UI components for the clusterSilhouette module</dd>
+
+        <dt>
+
+          <code><a href="clusterSilhouetteOutputUI.html">clusterSilhouetteOutputUI()</a></code>
+
+        </dt>
+        <dd>Output UI components for the clusterSilhouette module</dd>
+
+        <dt>
+
+          <code><a href="clusterSilhouetteServer.html">clusterSilhouetteServer()</a></code>
+
+        </dt>
+        <dd>Server logic for the clusterSilhouette module</dd>
+
+        <dt>
+
+          <code><a href="clusterSilhouetteApp.html">clusterSilhouetteApp()</a></code>
+
+        </dt>
+        <dd>Create a standalone Shiny app for the clusterSilhouette module</dd>
+
+        <dt>
+
+          <code><a href="pseudotimeExpression.html">pseudotimeExpression()</a></code>
+
+        </dt>
+        <dd>Gene expression along pseudotime</dd>
+
+        <dt>
+
+          <code><a href="pseudotimeExpressionInputsUI.html">pseudotimeExpressionInputsUI()</a></code>
+
+        </dt>
+        <dd>Input UI components for the pseudotimeExpression module</dd>
+
+        <dt>
+
+          <code><a href="pseudotimeExpressionOutputUI.html">pseudotimeExpressionOutputUI()</a></code>
+
+        </dt>
+        <dd>Output UI components for the pseudotimeExpression module</dd>
+
+        <dt>
+
+          <code><a href="pseudotimeExpressionServer.html">pseudotimeExpressionServer()</a></code>
+
+        </dt>
+        <dd>Server logic for the pseudotimeExpression module</dd>
+
+        <dt>
+
+          <code><a href="pseudotimeExpressionApp.html">pseudotimeExpressionApp()</a></code>
+
+        </dt>
+        <dd>Create a standalone Shiny app for the pseudotimeExpression module</dd>
+
+        <dt>
+
+          <code><a href="annotationHeatmapInputsUI.html">annotationHeatmapInputsUI()</a></code>
+
+        </dt>
+        <dd>Input UI components for the annotationHeatmap module</dd>
+
+        <dt>
+
+          <code><a href="annotationHeatmapOutputUI.html">annotationHeatmapOutputUI()</a></code>
+
+        </dt>
+        <dd>Output UI components for the annotationHeatmap module</dd>
+
+        <dt>
+
+          <code><a href="annotationHeatmapServer.html">annotationHeatmapServer()</a></code>
+
+        </dt>
+        <dd>Server logic for the annotationHeatmap module</dd>
+
+        <dt>
+
+          <code><a href="annotationHeatmapApp.html">annotationHeatmapApp()</a></code>
+
+        </dt>
+        <dd>Create a standalone Shiny app for the annotationHeatmap module</dd>
+
+        <dt>
+
+          <code><a href="spatialSpotPlotInputsUI.html">spatialSpotPlotInputsUI()</a></code>
+
+        </dt>
+        <dd>Input UI components for the spatialSpotPlot module</dd>
+
+        <dt>
+
+          <code><a href="spatialSpotPlotOutputUI.html">spatialSpotPlotOutputUI()</a></code>
+
+        </dt>
+        <dd>Output UI components for the spatialSpotPlot module</dd>
+
+        <dt>
+
+          <code><a href="spatialSpotPlotServer.html">spatialSpotPlotServer()</a></code>
+
+        </dt>
+        <dd>Server logic for the spatialSpotPlot module</dd>
+
+        <dt>
+
+          <code><a href="spatialSpotPlotApp.html">spatialSpotPlotApp()</a></code>
+
+        </dt>
+        <dd>Create a standalone Shiny app for the spatialSpotPlot module</dd>
+      </dl></div><div class="section level2">
       <h2 id="module-gallery-figure-builder">Module Gallery &amp; Figure Builder<a class="anchor" aria-label="anchor" href="#module-gallery-figure-builder"></a></h2>
 
       <div class="section-desc"><p>Every module in one app, each on example data with its main features switched on, and the VizModules Figure Builder for arranging several of these modules into one multi-panel figure.</p></div>
@@ -1624,20 +2252,6 @@
 
         <dt>
 
-          <code><a href="airway_edger.html">airway_edger</a></code>
-
-        </dt>
-        <dd>Example edgeR results from airway dataset</dd>
-
-        <dt>
-
-          <code><a href="airway_voom.html">airway_voom</a></code>
-
-        </dt>
-        <dd>Example limma-voom results from airway dataset</dd>
-
-        <dt>
-
           <code><a href="dose_response.html">dose_response</a></code>
 
         </dt>
@@ -1652,10 +2266,24 @@
 
         <dt>
 
+          <code><a href="example_cell_qc.html">example_cell_qc</a></code>
+
+        </dt>
+        <dd>Per-cell quality metrics of four simulated samples</dd>
+
+        <dt>
+
           <code><a href="example_cn_segment.html">example_cn_segment</a></code>
 
         </dt>
         <dd>Example copy number segmentation results from sesame</dd>
+
+        <dt>
+
+          <code><a href="example_droplets.html">example_droplets</a></code>
+
+        </dt>
+        <dd>Barcodes of two simulated droplet runs</dd>
 
         <dt>
 
@@ -1670,6 +2298,20 @@
 
         </dt>
         <dd>Example functional enrichment results (simulated)</dd>
+
+        <dt>
+
+          <code><a href="example_ora.html">example_ora</a></code>
+
+        </dt>
+        <dd>Example over-representation analysis with gene lists</dd>
+
+        <dt>
+
+          <code><a href="example_gsva.html">example_gsva</a></code>
+
+        </dt>
+        <dd>Example gene set scores (GSVA)</dd>
 
         <dt>
 
@@ -1719,6 +2361,27 @@
 
         </dt>
         <dd>Example single-cell RNA-seq dataset (simulated)</dd>
+
+        <dt>
+
+          <code><a href="example_singler.html">example_singler</a></code>
+
+        </dt>
+        <dd>A SingleR annotation of simulated blood cells</dd>
+
+        <dt>
+
+          <code><a href="example_spatial.html">example_spatial</a></code>
+
+        </dt>
+        <dd>Simulated Visium spots of a mouse brain section</dd>
+
+        <dt>
+
+          <code><a href="example_trajectory.html">example_trajectory</a></code>
+
+        </dt>
+        <dd>Simulated cells along two lineages</dd>
 
         <dt>
 

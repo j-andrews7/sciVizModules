@@ -60,6 +60,7 @@ Jared Andrews
 ``` r
 registry <- sci_figure_builder_registry()
 names(registry)
-#> [1] "volcano"    "ma"         "enrichment" "gofan"      "mutational"
-#> [6] "survival"   "dose"      
+#>  [1] "volcano"     "ma"          "pvalhist"    "enrichment"  "gofan"      
+#>  [6] "emap"        "scqc"        "barcoderank" "mutational"  "taxonomy"   
+#> [11] "survival"    "dose"       
 ```

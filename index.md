@@ -60,19 +60,24 @@ that show it:
 
 - [Bulk
   RNA-seq](https://j-andrews7.github.io/sciVizModules/articles/rnaseq.html):
-  DESeq2, edgeR and limma results, counts and PCA
+  DESeq2, edgeR and limma results, their diagnostics, counts and PCA
 - [Functional
   enrichment](https://j-andrews7.github.io/sciVizModules/articles/enrichment.html):
-  clusterProfiler and fgsea results
+  clusterProfiler, fgsea and GSVA results
 - [Single-cell
   RNA-seq](https://j-andrews7.github.io/sciVizModules/articles/single-cell.html):
-  `SingleCellExperiment` and Seurat objects
+  droplet and cell quality, `SingleCellExperiment` and Seurat objects,
+  SingleR labels, slingshot lineages and spatial data
 - [GWAS, CRISPR screens and methylation
   arrays](https://j-andrews7.github.io/sciVizModules/articles/genomics.html):
   summary statistics, MAGeCK and SeSAMe output
 - [Somatic mutations and gene
   fusions](https://j-andrews7.github.io/sciVizModules/articles/mutations.html):
   MAF files, substitution counts and fusion calls
+- [Microbiome, metagenomes and resistance
+  genes](https://j-andrews7.github.io/sciVizModules/articles/microbiology.html):
+  phyloseq and TreeSummarizedExperiment objects, Kraken 2 reports,
+  AMRFinderPlus tables
 - [Survival, risk models and
   biomarkers](https://j-andrews7.github.io/sciVizModules/articles/clinical.html):
   patient-level tables
@@ -170,6 +175,15 @@ it in action.
 - **`gseaEnrichmentPlot`** — the GSEA running enrichment score for one
   or more gene sets, with hit ticks and the ranked statistic, from fgsea
   output or a clusterProfiler `gseaResult`.
+- **`geneConceptNetwork`** — the genes behind each enriched term as a
+  network (a cnetplot), coloured by fold change, from a clusterProfiler
+  result or any table with a gene list per term.
+- **`enrichmentMap`** — enriched terms joined where they share genes (an
+  emapplot), so groups of related terms show as clusters.
+- **`gsvaHeatmap`** — per-sample gene set scores from
+  [GSVA](https://bioconductor.org/packages/GSVA/) or a similar tool, for
+  the sets that differ most between groups. It is an
+  InteractiveComplexHeatmap widget and not a plotly figure.
 - **`crisprScreenRank`** — gene rank plot of a pooled CRISPR screen from
   a MAGeCK RRA or MLE gene summary
   ([`read_mageck()`](https://j-andrews7.github.io/sciVizModules/reference/read_mageck.md)),
@@ -232,6 +246,37 @@ cohort maftools ships (so need maftools).
   spectrum of each sample, from a MutationalPatterns, maftools or
   SigProfiler count matrix (wraps `VizModules::plotthis_BarPlot`).
 
+### Microbiome and microbiology
+
+The first four take a `phyloseq` or `TreeSummarizedExperiment` object, a
+table of Kraken 2 reports or a plain count matrix with its taxonomy, and
+open on the GlobalPatterns data
+[phyloseq](https://bioconductor.org/packages/phyloseq/) ships. Their
+statistics are computed in the package and match
+[vegan](https://cran.r-project.org/package=vegan)’s.
+
+- **`taxaAbundanceBar`** — each sample’s composition at a chosen rank,
+  with the most abundant taxa by name and the rest pooled (wraps
+  `VizModules::plotthis_BarPlot`).
+- **`alphaDiversity`** — richness, diversity and evenness by group, with
+  rarefied richness at a common depth and group tests (wraps
+  `VizModules::dittoViz_yPlot`).
+- **`betaOrdination`** — PCoA or NMDS of the samples on Bray-Curtis,
+  Jaccard, Aitchison or Hellinger distances, with a PERMANOVA of the
+  groups (wraps `VizModules::dittoViz_scatterPlot`; NMDS needs vegan).
+- **`rarefactionCurves`** — expected richness against sequencing depth
+  per sample.
+- **`taxonomySunburst`** — where a metagenome’s reads fall in the
+  taxonomy, from Kraken 2 or Bracken reports
+  ([`read_kraken_report()`](https://j-andrews7.github.io/sciVizModules/reference/read_kraken_report.md)),
+  as a zoomable sunburst, icicle or treemap.
+- **`amrGenePresence`** — resistance genes per isolate from
+  AMRFinderPlus, ABRicate or RGI
+  ([`read_amr()`](https://j-andrews7.github.io/sciVizModules/reference/read_amr.md)),
+  split by drug class, with isolate annotations. Like the heatmaps
+  below, it is an InteractiveComplexHeatmap widget and not a plotly
+  figure.
+
 ### Bulk expression
 
 Sample-level views of a bulk experiment in a `SummarizedExperiment`,
@@ -248,9 +293,21 @@ need airway.
   between samples, clustered, with `colData` annotations.
 - **`deHeatmap`** — per-gene z-scores of the top differentially
   expressed genes from a results table, split into up and down.
+- **`countDistributions`** — library sizes, per-sample boxes or
+  densities, and relative log expression, before and after
+  normalisation.
 
-The two heatmaps, like `dittoHeatmap` below, wrap VizModules’
-`ComplexHeatmap_Heatmap` module: they are
+Two more check the test itself:
+
+- **`meanVariance`** — the mean-variance diagnostic of the fit it is
+  given: DESeq2’s dispersion plot, edgeR’s BCV and quasi-likelihood
+  plots, limma’s voom trend or `plotSA()`, or a mean-SD plot of
+  transformed values (wraps `VizModules::dittoViz_scatterPlot`).
+- **`pValueHistogram`** — the raw p-values of each contrast against the
+  level expected of true nulls, with the estimated share of them.
+
+`sampleDistanceHeatmap` and `deHeatmap`, like `dittoHeatmap` below, wrap
+VizModules’ `ComplexHeatmap_Heatmap` module: they are
 [InteractiveComplexHeatmap](https://bioconductor.org/packages/InteractiveComplexHeatmap/)
 widgets (hover, click, brush a sub-heatmap) rather than plotly figures,
 and need ComplexHeatmap, InteractiveComplexHeatmap and circlize.
@@ -317,6 +374,33 @@ dataset is used as the default in every `*App()`.
   data through VizModules’ `ComplexHeatmap_Heatmap`; an
   InteractiveComplexHeatmap widget, not plotly).
 
+### Single-cell workflows and spatial
+
+These cover the steps around the plots above, and take what the tool at
+each step returns:
+
+- **`barcodeRankPlot`** — the total count of every droplet barcode
+  against its rank, with the knee, the inflection and the cells called
+  by [DropletUtils](https://bioconductor.org/packages/DropletUtils/)’
+  `emptyDrops()`.
+- **`scQC`** — library size, detected genes and mitochondrial share per
+  sample, with the cells that lie too many median absolute deviations
+  from their sample’s median marked.
+- **`clusterSilhouette`** — how well each cell sits in its cluster, from
+  the silhouette widths in an embedding.
+- **`annotationHeatmap`** — the scores behind
+  [SingleR](https://bioconductor.org/packages/SingleR/)’s cell type
+  labels, with the margin of each call and the pruned cells. It is an
+  InteractiveComplexHeatmap widget and not a plotly figure.
+- **`pseudotimeExpression`** — genes along the lineages of
+  [slingshot](https://bioconductor.org/packages/slingshot/) or another
+  tool, with splines or the curves of a
+  [tradeSeq](https://bioconductor.org/packages/tradeSeq/) model, or as a
+  heatmap.
+- **`spatialSpotPlot`** — spots or cells of a `SpatialExperiment` where
+  they lie in the tissue, over its image, coloured by a gene or
+  annotation (wraps `VizModules::dittoViz_scatterPlot`).
+
 ### Example
 
 ``` r
@@ -356,12 +440,13 @@ returns the registry itself, so you can combine it with your own modules
 (or with the VizModules ones) and pass the result to
 [`VizModules::figureBuilderApp()`](https://j-andrews7.github.io/VizModules/reference/figureBuilderApp.html).
 
-The single-cell modules, the bulk expression modules, `cnSegmentPlot`,
+The single-cell modules other than `scQC` and `barcodeRankPlot`, the
+bulk expression modules, the microbiome modules, `cnSegmentPlot`,
 `michaelisMenten`, the PCAtools modules and `alphafoldConfidence` are
 not registered: the builder’s dataset catalogue holds data frames, and
 those take a `SingleCellExperiment`, a `SummarizedExperiment`, a
-`CNSegment` object, a bundle carrying a model fit, a PCAtools `pca`
-object and a
+`phyloseq`, a `CNSegment` object, a bundle carrying a model fit, a
+PCAtools `pca` object and a
 [`read_alphafold()`](https://j-andrews7.github.io/sciVizModules/reference/read_alphafold.md)
 result respectively. `structureViewer` is a 3D widget rather than a
 plotly figure, and `fusionView` pairs a plotly figure with the

@@ -1,7 +1,12 @@
 # Example DESeq2 results from airway dataset
 
 A dataset containing differential expression results from comparing
-treated vs untreated samples in the airway dataset using DESeq2.
+treated vs untreated samples in the airway dataset using DESeq2. To keep
+the package small it holds only the genes DESeq2 tested, those with an
+adjusted p-value, with numbers rounded to four significant digits.
+[`vignette("rnaseq")`](https://j-andrews7.github.io/sciVizModules/articles/rnaseq.md)
+shows how to make it, and the edgeR and limma-voom results of the same
+contrast.
 
 ## Usage
 
@@ -11,7 +16,7 @@ data(airway_deseq2)
 
 ## Format
 
-A data frame with 63677 rows and 7 columns:
+A data frame with 18585 rows and 8 columns:
 
 - baseMean:
 
@@ -60,18 +65,18 @@ Jacob Martin
 ``` r
 data(airway_deseq2)
 head(airway_deseq2)
-#>                    baseMean log2FoldChange     lfcSE       stat     pvalue
-#> ENSG00000000003 708.6021697    -0.37884667 0.1731411 -2.1880804 0.02866375
-#> ENSG00000000005   0.0000000             NA        NA         NA         NA
-#> ENSG00000000419 520.2979006     0.20376048 0.1005987  2.0254789 0.04281822
-#> ENSG00000000457 237.1630368     0.03404294 0.1262790  0.2695852 0.78747941
-#> ENSG00000000460  57.9326331    -0.11717811 0.3012365 -0.3889904 0.69728327
-#> ENSG00000000938   0.3180984    -1.72456894 3.4936334 -0.4936319 0.62156615
-#>                      padj         ensembl   symbol
-#> ENSG00000000003 0.1393085 ENSG00000000003   TSPAN6
-#> ENSG00000000005        NA ENSG00000000005     TNMD
-#> ENSG00000000419 0.1833587 ENSG00000000419     DPM1
-#> ENSG00000000457 0.9305689 ENSG00000000457    SCYL3
-#> ENSG00000000460 0.8954426 ENSG00000000460 C1orf112
-#> ENSG00000000938        NA ENSG00000000938      FGR
+#>                 baseMean log2FoldChange  lfcSE    stat  pvalue   padj
+#> ENSG00000000003   708.60       -0.37880 0.1731 -2.1880 0.02866 0.1393
+#> ENSG00000000419   520.30        0.20380 0.1006  2.0250 0.04282 0.1834
+#> ENSG00000000457   237.20        0.03404 0.1263  0.2696 0.78750 0.9306
+#> ENSG00000000460    57.93       -0.11720 0.3012 -0.3890 0.69730 0.8954
+#> ENSG00000000971  5817.00        0.44100 0.2589  1.7030 0.08856 0.2993
+#> ENSG00000001036  1282.00       -0.24190 0.1197 -2.0220 0.04317 0.1843
+#>                         ensembl   symbol
+#> ENSG00000000003 ENSG00000000003   TSPAN6
+#> ENSG00000000419 ENSG00000000419     DPM1
+#> ENSG00000000457 ENSG00000000457    SCYL3
+#> ENSG00000000460 ENSG00000000460 C1orf112
+#> ENSG00000000971 ENSG00000000971      CFH
+#> ENSG00000001036 ENSG00000001036    FUCA2
 ```

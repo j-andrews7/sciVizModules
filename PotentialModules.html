@@ -26,6 +26,7 @@
     <li><a class="dropdown-item" href="articles/single-cell.html">Single-cell RNA-seq Results</a></li>
     <li><a class="dropdown-item" href="articles/genomics.html">GWAS, CRISPR Screens and Methylation Arrays</a></li>
     <li><a class="dropdown-item" href="articles/mutations.html">Somatic Mutations and Gene Fusions</a></li>
+    <li><a class="dropdown-item" href="articles/microbiology.html">Microbiome Profiles, Metagenomes and Resistance Genes</a></li>
     <li><a class="dropdown-item" href="articles/clinical.html">Survival, Risk Models and Biomarkers</a></li>
     <li><a class="dropdown-item" href="articles/pharmacology.html">Pharmacology and Plate Assays</a></li>
     <li><a class="dropdown-item" href="articles/structural-biology.html">Structural Biology Results</a></li>
@@ -49,7 +50,7 @@
 <div id="potential-modules-for-scivizmodules" class="section level1">
 
 <p>A researched registry of candidate modules, compiled 2026-10-01. Omics first, then microbiology, structural biology, clinical, bench and physical-science plots. Everything here is a candidate, not a commitment.</p>
-<p><strong>Implemented</strong> (2026-10-01): <code>pcaPlot</code> (#17, as five modules: <code>pcaBiplot</code>, <code>pcaScreePlot</code>, <code>pcaLoadingsPlot</code>, <code>pcaPairsPlot</code>, <code>pcaEigencorPlot</code>), <code>alphafoldConfidence</code> (#70, with <code><a href="reference/read_alphafold.html">read_alphafold()</a></code>) and <code>forestPlot</code> (#78, fitting Cox / logistic / linear models from raw data). Also implemented: <code>manhattanPlot</code> and <code>gwasQQPlot</code> (#11, #12; wrappers on the VizModules scatter module using its <code>fig.fn</code> hook for chromosome ticks, significance lines, the QQ band and lambda GC; simulated <code>example_gwas</code>). Also implemented: <code>gseaEnrichmentPlot</code> (#22; native, from an fgsea bundle or a clusterProfiler <code>gseaResult</code>; running score computed in-package and tested equal to fgsea’s; <code>example_gsea</code> from fgsea’s MIT-licensed example data). Also implemented: <code>crisprScreenRank</code> (#29, with <code><a href="reference/read_mageck.html">read_mageck()</a></code>, which also reads <code>mageck mle</code> summaries ready for <code>crisprBetaScatter</code>; simulated MAGeCK example, since no MAGeCK output carries a licence to redistribute). Also implemented: <code>structureViewer</code> (#71, with <code><a href="reference/read_structure.html">read_structure()</a></code>; the package’s one non-plotly widget, built on NGLVieweR, restyling in place through its proxy, colouring by AlphaFold pLDDT bands, B-factor, chain, rainbow, secondary structure or hydrophobicity; <code>ramachandranPlot</code> and <code>contactMap</code> could reuse <code><a href="reference/read_structure.html">read_structure()</a></code>). Also implemented: <code>mdTrajectoryMetrics</code> (#74, with <code><a href="reference/read_xvg.html">read_xvg()</a></code> for GROMACS output; replicas and metrics combine with <code><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind()</a></code>; running-mean smoothing and ps/ns, nm/Angstrom conversion; simulated example files). Also implemented: <code>rocCurve</code> (#79; native; curves, AUCs and Youden cut-offs computed in-package and tested equal to pROC’s, DeLong CI via pROC when installed; simulated <code>example_biomarkers</code>). Also implemented: <code>pkConcentrationTime</code> (#83; native; per-subject or mean +/- SD profiles, linear or log, with terminal fits; NCA parameters computed in-package and tested equal to PKNCA’s on <code>Theoph</code>). Also implemented: <code>plateHeatmap</code> (#89; native; plates in physical layout from any 6- to 1536-well format, raw, percent-of-control, percent-inhibition, z, robust-z or B-score per plate, outlined controls, Z’ per plate, row/column means for edge effects; simulated <code>example_plate</code>). Also implemented (2026-10-08): <code>oncoPlot</code>, <code>mafSummary</code> and <code>mutationLollipop</code> (#1-3; native plotly from a maftools <code>MAF</code> object or a MAF data frame through a shared <code>.maf_table()</code>, with gene, sample, Ti/Tv and oncoplot-matrix summaries tested equal to maftools’; <code>mafSummary</code> is a native six-panel dashboard rather than a <code>plotthis_BarPlot</code> wrapper, since that base does not refresh its y range when its data changes; examples use the TCGA LAML cohort maftools ships), <code>mutationalProfile</code> (#4; wraps <code>plotthis_BarPlot</code>, reads MutationalPatterns, maftools and SigProfiler layouts, registered with the Figure Builder; simulated <code>example_sbs96</code>), <code>samplePCA</code> (#16; with <code><a href="reference/sample_pca.html">sample_pca()</a></code>, tested equal to <code><a href="https://rdrr.io/pkg/PCAtools/man/pca.html" class="external-link">PCAtools::pca()</a></code>; MDS not included), <code>sampleDistanceHeatmap</code> and <code>deHeatmap</code> (#18, #19; examples use the airway package), and <code>dittoDotPlot</code> and <code>dittoHeatmap</code> (#35, #36). The three heatmaps wrap <code>ComplexHeatmap_Heatmap</code> through shared helpers in <code>R/heatmap_wrapper_helpers.R</code>. Their rows are marked <strong>Done</strong>.</p>
+<p><strong>Implemented</strong> (2026-10-01): <code>pcaPlot</code> (#17, as five modules: <code>pcaBiplot</code>, <code>pcaScreePlot</code>, <code>pcaLoadingsPlot</code>, <code>pcaPairsPlot</code>, <code>pcaEigencorPlot</code>), <code>alphafoldConfidence</code> (#70, with <code><a href="reference/read_alphafold.html">read_alphafold()</a></code>) and <code>forestPlot</code> (#78, fitting Cox / logistic / linear models from raw data). Also implemented: <code>manhattanPlot</code> and <code>gwasQQPlot</code> (#11, #12; wrappers on the VizModules scatter module using its <code>fig.fn</code> hook for chromosome ticks, significance lines, the QQ band and lambda GC; simulated <code>example_gwas</code>). Also implemented: <code>gseaEnrichmentPlot</code> (#22; native, from an fgsea bundle or a clusterProfiler <code>gseaResult</code>; running score computed in-package and tested equal to fgsea’s; <code>example_gsea</code> from fgsea’s MIT-licensed example data). Also implemented: <code>crisprScreenRank</code> (#29, with <code><a href="reference/read_mageck.html">read_mageck()</a></code>, which also reads <code>mageck mle</code> summaries ready for <code>crisprBetaScatter</code>; simulated MAGeCK example, since no MAGeCK output carries a licence to redistribute). Also implemented: <code>structureViewer</code> (#71, with <code><a href="reference/read_structure.html">read_structure()</a></code>; the package’s one non-plotly widget, built on NGLVieweR, restyling in place through its proxy, colouring by AlphaFold pLDDT bands, B-factor, chain, rainbow, secondary structure or hydrophobicity; <code>ramachandranPlot</code> and <code>contactMap</code> could reuse <code><a href="reference/read_structure.html">read_structure()</a></code>). Also implemented: <code>mdTrajectoryMetrics</code> (#74, with <code><a href="reference/read_xvg.html">read_xvg()</a></code> for GROMACS output; replicas and metrics combine with <code><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind()</a></code>; running-mean smoothing and ps/ns, nm/Angstrom conversion; simulated example files). Also implemented: <code>rocCurve</code> (#79; native; curves, AUCs and Youden cut-offs computed in-package and tested equal to pROC’s, DeLong CI via pROC when installed; simulated <code>example_biomarkers</code>). Also implemented: <code>pkConcentrationTime</code> (#83; native; per-subject or mean +/- SD profiles, linear or log, with terminal fits; NCA parameters computed in-package and tested equal to PKNCA’s on <code>Theoph</code>). Also implemented: <code>plateHeatmap</code> (#89; native; plates in physical layout from any 6- to 1536-well format, raw, percent-of-control, percent-inhibition, z, robust-z or B-score per plate, outlined controls, Z’ per plate, row/column means for edge effects; simulated <code>example_plate</code>). Also implemented (2026-10-08): <code>oncoPlot</code>, <code>mafSummary</code> and <code>mutationLollipop</code> (#1-3; native plotly from a maftools <code>MAF</code> object or a MAF data frame through a shared <code>.maf_table()</code>, with gene, sample, Ti/Tv and oncoplot-matrix summaries tested equal to maftools’; <code>mafSummary</code> is a native six-panel dashboard rather than a <code>plotthis_BarPlot</code> wrapper, since that base does not refresh its y range when its data changes; examples use the TCGA LAML cohort maftools ships), <code>mutationalProfile</code> (#4; wraps <code>plotthis_BarPlot</code>, reads MutationalPatterns, maftools and SigProfiler layouts, registered with the Figure Builder; simulated <code>example_sbs96</code>), <code>samplePCA</code> (#16; with <code><a href="reference/sample_pca.html">sample_pca()</a></code>, tested equal to <code><a href="https://rdrr.io/pkg/PCAtools/man/pca.html" class="external-link">PCAtools::pca()</a></code>; MDS not included), <code>sampleDistanceHeatmap</code> and <code>deHeatmap</code> (#18, #19; examples use the airway package), and <code>dittoDotPlot</code> and <code>dittoHeatmap</code> (#35, #36). The three heatmaps wrap <code>ComplexHeatmap_Heatmap</code> through shared helpers in <code>R/heatmap_wrapper_helpers.R</code>. Also implemented (2026-12-25): <code>taxaAbundanceBar</code>, <code>alphaDiversity</code>, <code>betaOrdination</code> and <code>rarefactionCurves</code> (#60-62, #64; one reader, <code>.mb_input()</code>, for phyloseq, (Tree)SummarizedExperiment, Kraken reports and plain lists, needing neither phyloseq nor mia; indices, rarefaction, distances and PERMANOVA computed in-package and tested equal to vegan’s; UniFrac needs the tree and is not offered), <code>taxonomySunburst</code> (#66, with <code><a href="reference/read_kraken_report.html">read_kraken_report()</a></code>) and <code>amrGenePresence</code> (#67, with <code><a href="reference/read_amr.html">read_amr()</a></code>; the heatmap without the per-class bars). GlobalPatterns from phyloseq is the example for the first four; the Kraken and AMRFinderPlus examples are simulated. Also implemented (2026-12-25): <code>pValueHistogram</code> (#20; native, since the bins have to start at 0 and carry the Storey null-proportion line; one panel per contrast), <code>countDistributions</code> (#21; library sizes, boxes, densities and RLE before and after DESeq2, edgeR or stored size factors, computed in-package and tested equal to theirs), <code>meanVariance</code> (#22; the DESeq2 dispersion, edgeR BCV and quasi-likelihood, limma voom and <code>plotSA()</code>, and vsn mean-SD plots, picked from the class of the object), <code>geneConceptNetwork</code> and <code>enrichmentMap</code> (#27, #28; native networks sharing one layout and drawing helper, from any over-representation table; igraph lays them out, so enrichplot is needed only by the tests) and <code>gsvaHeatmap</code> (#30; ranks the sets by an F test between groups, with an optional blocking factor). <code>example_ora</code> and <code>example_gsva</code> are computed from the airway results. Also implemented (2026-12-25): <code>scQC</code> (#37; native, so a violin per sample can carry that sample’s own cut-off; the cut-offs are tested equal to <code><a href="https://rdrr.io/pkg/scuttle/man/isOutlier.html" class="external-link">scuttle::isOutlier()</a></code>, and it reads scuttle, scrapper, Seurat and scanpy column names) and <code>spatialSpotPlot</code> (#42; a scatter wrapper with the image as a layout layer; cell outlines are not drawn). Four modules that were not on this list cover the other outputs of the usual single-cell workflow: <code>barcodeRankPlot</code> (#91; <code>emptyDrops()</code> results), <code>clusterSilhouette</code> (#92), <code>annotationHeatmap</code> (#93; SingleR scores) and <code>pseudotimeExpression</code> (#94; slingshot and tradeSeq). Their knees, widths and curves are tested equal to DropletUtils, bluster, cluster, <code><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm()</a></code> and tradeSeq. Their rows are marked <strong>Done</strong>.</p>
 <p><strong>How candidates were chosen.</strong> Popular packages with a standard input structure (a MAF object, a <code>SummarizedExperiment</code>, a <code>phyloseq</code>, GWAS summary statistics, a tidy model table) rank above bespoke formats. Popularity comes from the Bioconductor download score (distinct IPs over the last 12 months, ranked across ~3,100 packages) and CRAN downloads for September 2026 (cranlogs). Command-line and Python tools (MAGeCK, Kraken2, AlphaFold, GROMACS, …) are in scope where their outputs are common, stable files; their popularity is GitHub stars, and each comes with a small reader (see <a href="#readers-for-non-r-tool-outputs">Readers for non-R tool outputs</a>). Each plotting function’s graphics system (ggplot vs base/grid) was checked in the package source, because that decides the build path.</p>
 <p>Not listed: anything already shipped (<code>cnSegmentPlot</code>, the seven dittoSeq modules, <code>doseResponse</code>, <code>enrichmentDotPlot</code>, <code>goFanPlot</code>, <code>maPlot</code>, <code>michaelisMenten</code>, <code>survivalCurve</code>, <code>volcanoPlot</code>). Ideas that only extend one of those are under <a href="#extensions-to-existing-modules">Extensions to existing modules</a>.</p>
 <div class="section level2">
@@ -300,7 +301,7 @@
 <td>n/a</td>
 <td>none</td>
 <td>Y</td>
-<td>2</td>
+<td>Done</td>
 </tr><tr><td>21</td>
 <td><code>countDistributions</code></td>
 <td>Library sizes, log-CPM boxes/densities, before/after normalisation</td>
@@ -311,7 +312,7 @@
 <td>Bioc #24</td>
 <td>none</td>
 <td>N</td>
-<td>2</td>
+<td>Done</td>
 </tr><tr><td>22</td>
 <td><code>meanVariance</code></td>
 <td>Mean-SD / dispersion / voom trend</td>
@@ -322,7 +323,7 @@
 <td>vsn Bioc #91</td>
 <td>none</td>
 <td>N</td>
-<td>3</td>
+<td>Done</td>
 </tr><tr><td>23</td>
 <td><code>wgcnaModuleTrait</code></td>
 <td>Module-trait correlations, eigengenes, module dendrogram</td>
@@ -377,7 +378,7 @@
 <td>enrichplot Bioc #26</td>
 <td>enrichplot</td>
 <td>N</td>
-<td>2</td>
+<td>Done</td>
 </tr><tr><td>28</td>
 <td><code>enrichmentMap</code></td>
 <td>Term similarity network (emapplot)</td>
@@ -387,7 +388,7 @@
 <td>Bioc #26</td>
 <td>enrichplot</td>
 <td>N</td>
-<td>2</td>
+<td>Done</td>
 </tr><tr><td>29</td>
 <td><code>gseaRidge</code></td>
 <td>Fold-change distributions of core genes per term</td>
@@ -408,7 +409,7 @@
 <td>Bioc #69</td>
 <td>GSVA</td>
 <td>N</td>
-<td>2</td>
+<td>Done</td>
 </tr><tr><td>31</td>
 <td><code>setOverlapUpset</code></td>
 <td>UpSet of gene-set or DE-list overlaps</td>
@@ -487,7 +488,7 @@
 <td>scuttle Bioc #66</td>
 <td>scuttle</td>
 <td>N</td>
-<td>1</td>
+<td>Done</td>
 </tr><tr><td>38</td>
 <td><code>dittoScatterHex</code></td>
 <td>Binned scatter of two features</td>
@@ -539,7 +540,7 @@
 <td>Bioc #80</td>
 <td>SpatialExperiment</td>
 <td>N</td>
-<td>2</td>
+<td>Done</td>
 </tr><tr><td>43</td>
 <td><code>spatialDeconvolution</code></td>
 <td>Per-spot cell-type proportions on tissue; composition by domain</td>
@@ -742,7 +743,7 @@
 <td>phyloseq Bioc #87</td>
 <td>phyloseq or mia</td>
 <td>N</td>
-<td>1</td>
+<td>Done</td>
 </tr><tr><td>61</td>
 <td><code>alphaDiversity</code></td>
 <td>Richness/Shannon by group, with stats</td>
@@ -752,7 +753,7 @@
 <td>vegan 146k/mo</td>
 <td>vegan</td>
 <td>N</td>
-<td>1</td>
+<td>Done</td>
 </tr><tr><td>62</td>
 <td><code>betaOrdination</code></td>
 <td>PCoA / NMDS on Bray-Curtis etc.</td>
@@ -763,7 +764,7 @@
 <td>vegan 146k/mo</td>
 <td>vegan</td>
 <td>N</td>
-<td>1</td>
+<td>Done</td>
 </tr><tr><td>63</td>
 <td><code>phyloTree</code></td>
 <td>Phylogenetic tree with tip annotations</td>
@@ -786,7 +787,7 @@
 <td>vegan 146k/mo</td>
 <td>vegan</td>
 <td>N</td>
-<td>1</td>
+<td>Done</td>
 </tr><tr><td>65</td>
 <td><code>differentialAbundance</code></td>
 <td>Taxon log-fold changes with CIs</td>
@@ -807,7 +808,7 @@
 <td>Kraken2 GitHub 939 stars, Krona 502</td>
 <td>none (reader)</td>
 <td>Y</td>
-<td>1</td>
+<td>Done</td>
 </tr><tr><td>67</td>
 <td><code>amrGenePresence</code></td>
 <td>AMR genes and drug classes per isolate</td>
@@ -818,7 +819,7 @@
 <td>ncbi/amr 389, abricate 514, rgi 434 GitHub stars</td>
 <td>none (reader)</td>
 <td>Y</td>
-<td>1</td>
+<td>Done</td>
 </tr><tr><td>68</td>
 <td><code>antibiogram</code></td>
 <td>% susceptible per organism x antibiotic; S/I/R proportions</td>
@@ -1066,6 +1067,49 @@
 <td>incidence2</td>
 <td>Y</td>
 <td>2</td>
+</tr><tr><td>91</td>
+<td><code>barcodeRankPlot</code></td>
+<td>Barcode rank (“knee”) plot with called cells</td>
+<td>DropletUtils</td>
+<td>
+<code>emptyDrops()</code> df / raw counts</td>
+<td>Native</td>
+<td>n/a</td>
+<td>DropletUtils (tests)</td>
+<td>Y</td>
+<td>Done</td>
+</tr><tr><td>92</td>
+<td><code>clusterSilhouette</code></td>
+<td>Silhouette width of each cell per cluster</td>
+<td>bluster, cluster</td>
+<td>SCE / Seurat / widths</td>
+<td>Native</td>
+<td>n/a</td>
+<td>bluster, cluster (tests)</td>
+<td>N</td>
+<td>Done</td>
+</tr><tr><td>93</td>
+<td><code>annotationHeatmap</code></td>
+<td>Reference scores per cell and label</td>
+<td>SingleR</td>
+<td>SingleR <code>DataFrame</code>
+</td>
+<td>VM base: <code>ComplexHeatmap_Heatmap</code>
+</td>
+<td>n/a</td>
+<td>none</td>
+<td>N</td>
+<td>Done</td>
+</tr><tr><td>94</td>
+<td><code>pseudotimeExpression</code></td>
+<td>Expression along lineages, curves or heatmap</td>
+<td>slingshot, tradeSeq</td>
+<td>SCE with pseudotimes or a <code>fitGAM()</code> model</td>
+<td>Native</td>
+<td>n/a</td>
+<td>tradeSeq (tests)</td>
+<td>N</td>
+<td>Done</td>
 </tr></tbody></table><p>“Reference” in the Source column means the package is the conventional tool, but the module would not depend on it.</p>
 </div>
 <div class="section level2">
@@ -1093,7 +1137,7 @@
 </ol></div>
 <div class="section level2">
 <h2 id="bulk-expression-rna-seq-arrays">Bulk expression (RNA-seq, arrays)<a class="anchor" aria-label="anchor" href="#bulk-expression-rna-seq-arrays"></a></h2>
-<p>The package already ships DE <em>results</em> (<code>airway_deseq2</code>, <code>airway_edger</code>, <code>airway_voom</code>); these modules need the counts too. The <code>airway</code> data package’s <code>SummarizedExperiment</code> is the natural example. Gene-by-group expression is already covered: <code>dittoPlot</code> accepts a <code>SummarizedExperiment</code> (see Extensions).</p>
+<p>The package already ships DE <em>results</em> (<code>airway_deseq2</code>); these modules need the counts too. The <code>airway</code> data package’s <code>SummarizedExperiment</code> is the natural example. Gene-by-group expression is already covered: <code>dittoPlot</code> accepts a <code>SummarizedExperiment</code> (see Extensions).</p>
 <ol start="16" style="list-style-type: decimal"><li><p><strong><code>samplePCA</code></strong> - <strong>Done.</strong> the first plot of every bulk analysis, as a thin front-end to <code>pcaPlot</code>. It takes a <code>SummarizedExperiment</code> / <code>DESeqDataSet</code> / <code>DGEList</code>, applies a variance-stabilising or log-CPM transform, keeps the most variable genes, and builds a PCAtools-shaped <code>pca</code> object (<code><a href="https://rdrr.io/pkg/PCAtools/man/pca.html" class="external-link">PCAtools::pca()</a></code> when installed, otherwise <code><a href="https://rdrr.io/r/stats/prcomp.html" class="external-link">prcomp()</a></code> packed into the same list) with <code>colData</code> as its metadata. An MDS option (<code><a href="https://rdrr.io/pkg/limma/man/plotMDS.html" class="external-link">limma::plotMDS()</a></code> coordinates) feeds the scores view only.</p></li>
 <li>
 <p><strong><code>pcaPlot</code></strong> - <strong>Done.</strong> plots any PCAtools <code>pca</code> object, so any omics matrix with sample metadata works, not just what is stored on a <code>SingleCellExperiment</code>. It overlaps <code>dittoDimPlot</code> on the scores view, but adds the scree, loadings and PC-metadata views that a reduction stored in an SCE does not carry. The object is a plain S3 list (<code>rotated</code> scores, <code>loadings</code>, <code>variance</code> in %, <code>sdev</code>, <code>metadata</code>, <code>xvars</code>, <code>yvars</code>, <code>components</code>; checked in <code>pca()</code>), so the module needs no PCAtools code to read it. PCAtools stays a Suggests, used for the component-selection helpers and the examples. Views:</p>
@@ -1112,21 +1156,21 @@
 </li>
 <li><p><strong><code>sampleDistanceHeatmap</code></strong> - <strong>Done.</strong> Euclidean or correlation distances between samples, with <code>colData</code> annotations; the standard DESeq2-vignette QC. <code>ComplexHeatmap_Heatmap</code> fed a distance matrix as a data frame.</p></li>
 <li><p><strong><code>deHeatmap</code></strong> - <strong>Done.</strong> z-scored expression of the top-N DE genes (by padj/LFC from a results table) across samples, with condition annotations. <code>ComplexHeatmap_Heatmap</code>; the module’s job is the gene selection and scaling.</p></li>
-<li><p><strong><code>pValueHistogram</code></strong> - raw p-value histogram per contrast, the check for a well-calibrated test. <code>plotthis_Histogram</code>. Cheap; uses the DE-results data frames the package already ships.</p></li>
-<li><p><strong><code>countDistributions</code></strong> - library sizes, per-sample log-CPM box/density plots, and before/after normalisation side by side. plotthis box, density and bar modules.</p></li>
-<li><p><strong><code>meanVariance</code></strong> - <code>vsn::meanSdPlot</code>, the DESeq2 dispersion plot, or the voom mean-variance trend as a scatter with a fitted line. <code>dittoViz_scatterPlot</code>. Mostly of interest to analysts debugging normalisation.</p></li>
+<li><p><strong><code>pValueHistogram</code></strong> - <strong>Done.</strong> raw p-value histogram per contrast, the check for a well-calibrated test. <code>plotthis_Histogram</code>. Cheap; uses the DE-results data frames the package already ships.</p></li>
+<li><p><strong><code>countDistributions</code></strong> - <strong>Done.</strong> library sizes, per-sample log-CPM box/density plots, and before/after normalisation side by side. plotthis box, density and bar modules.</p></li>
+<li><p><strong><code>meanVariance</code></strong> - <strong>Done.</strong> <code><a href="https://huber-group-embl.github.io/vsn/reference/meanSdPlot.html" class="external-link">vsn::meanSdPlot</a></code>, the DESeq2 dispersion plot, or the voom mean-variance trend as a scatter with a fitted line. <code>dittoViz_scatterPlot</code>. Mostly of interest to analysts debugging normalisation.</p></li>
 <li><p><strong><code>wgcnaModuleTrait</code></strong> - WGCNA (32.8k CRAN downloads a month) is the standard co-expression network tool, and its signature figure is the module-trait heatmap: correlation of each module eigengene with each trait, with p-values in the cells. <code>labeledHeatmap()</code> is base graphics (checked), so compute <code>cor(MEs, traits)</code> and render it with <code>ComplexHeatmap_Heatmap</code>. Further views: eigengene expression by group (<code>dittoViz_yPlot</code>), and the gene dendrogram with module colour bars (native, from the <code>hclust</code> object).</p></li>
 <li><p><strong><code>expressionTrajectories</code></strong> - time-course or dose-series clusters: one panel per cluster, each gene a faint line with the cluster mean on top (Mfuzz soft clusters, DEGreport <code>degPatterns()</code>, TCseq). <code>linePlot</code> with <code>group.by = gene</code>, <code>facet.by = cluster</code>, on z-scored expression.</p></li>
 <li><p><strong><code>rmatsSplicing</code></strong> - rMATS is the most used differential-splicing tool; it writes one table per event type (<code>SE</code>, <code>RI</code>, <code>MXE</code>, <code>A5SS</code>, <code>A3SS</code>, <code>*.MATS.JC.txt</code>). Views: dPSI against FDR through <code>volcanoPlot</code> with <code>defaults</code>; event counts by type and direction (<code>plotthis_BarPlot</code>); and per-event PSI by group from the comma-separated <code>IncLevel1</code> / <code>IncLevel2</code> columns (<code>dittoViz_yPlot</code>). Sashimi plots (read coverage with junction arcs) are a natural native follow-on but need BAMs, so they are left out.</p></li>
 </ol></div>
 <div class="section level2">
 <h2 id="enrichment">Enrichment<a class="anchor" aria-label="anchor" href="#enrichment"></a></h2>
-<p>The enrichplot / clusterProfiler / DOSE family (Bioc #26, #29, #31) and fgsea (#27) dominate. enrichplot’s plots are ggplot but rarely <code>ggplotly()</code>-friendly: <code>gseaplot2()</code> stacks its panels with <code>aplot::gglist()</code>, and <code>cnetplot()</code> / <code>emapplot()</code> are graph layouts (<code>ggtangle</code>, igraph). Build those natively from the underlying data.</p>
+<p>The enrichplot / clusterProfiler / DOSE family (Bioc #26, #29, #31) and fgsea (#27) dominate. enrichplot’s plots are ggplot but rarely <code>ggplotly()</code>-friendly: <code>gseaplot2()</code> stacks its panels with <code><a href="https://rdrr.io/pkg/aplot/man/gglist.html" class="external-link">aplot::gglist()</a></code>, and <code>cnetplot()</code> / <code>emapplot()</code> are graph layouts (<code>ggtangle</code>, igraph). Build those natively from the underlying data.</p>
 <ol start="26" style="list-style-type: decimal"><li><p><strong><code>gseaEnrichmentPlot</code></strong> - <strong>Done.</strong> running enrichment score, hit ticks and ranked metric for one or more gene sets: the canonical GSEA figure. fgsea exports <code>plotEnrichmentData()</code>, which returns the curve and ticks, so a native three-row subplot draws it directly. For clusterProfiler’s <code>gseaResult</code> the running score can be recomputed from <code>geneList</code> and the core genes. Example data: fgsea’s <code>examplePathways</code> / <code>exampleRanks</code>.</p></li>
-<li><p><strong><code>geneConceptNetwork</code></strong> - cnetplot: terms and genes as a bipartite network, gene nodes coloured by fold change. Native plotly network: igraph layout, edges as line segments, nodes as markers with hover.</p></li>
-<li><p><strong><code>enrichmentMap</code></strong> - emapplot: terms as nodes, edges weighted by gene overlap (<code>pairwise_termsim()</code>), clusters of related terms. Shares the network-drawing helper with <code>geneConceptNetwork</code>, so build them together.</p></li>
+<li><p><strong><code>geneConceptNetwork</code></strong> - <strong>Done.</strong> cnetplot: terms and genes as a bipartite network, gene nodes coloured by fold change. Native plotly network: igraph layout, edges as line segments, nodes as markers with hover.</p></li>
+<li><p><strong><code>enrichmentMap</code></strong> - <strong>Done.</strong> emapplot: terms as nodes, edges weighted by gene overlap (<code>pairwise_termsim()</code>), clusters of related terms. Shares the network-drawing helper with <code>geneConceptNetwork</code>, so build them together.</p></li>
 <li><p><strong><code>gseaRidge</code></strong> - per-term distribution of the core genes’ fold changes (enrichplot <code>ridgeplot()</code>). enrichplot uses ggridges, which <code>ggplotly()</code> does not translate, but <code>dittoViz_yPlot</code> already draws ridges natively, so build on that with a long table of term x gene x fold change.</p></li>
-<li><p><strong><code>gsvaHeatmap</code></strong> - GSVA/ssGSEA scores (pathway x sample) as an annotated heatmap. <code>ComplexHeatmap_Heatmap</code>; GSVA returns a matrix or SE.</p></li>
+<li><p><strong><code>gsvaHeatmap</code></strong> - <strong>Done.</strong> GSVA/ssGSEA scores (pathway x sample) as an annotated heatmap. <code>ComplexHeatmap_Heatmap</code>; GSVA returns a matrix or SE.</p></li>
 <li><p><strong><code>setOverlapUpset</code></strong> - UpSet of overlaps between gene lists (DE contrasts, enriched-term genes). Native bars plus a dot-matrix subplot. Generic, so a VizModules candidate (<strong>upstream?</strong>); Venn diagrams deliberately omitted in favour of UpSet.</p></li>
 </ol></div>
 <div class="section level2">
@@ -1140,15 +1184,20 @@
 <h2 id="single-cell-beyond-the-shipped-dittoseq-modules">Single-cell (beyond the shipped dittoSeq modules)<a class="anchor" aria-label="anchor" href="#single-cell-beyond-the-shipped-dittoseq-modules"></a></h2>
 <ol start="35" style="list-style-type: decimal"><li><p><strong><code>dittoDotPlot</code></strong> - <strong>Done.</strong> expression (colour) x percent expressing (size) per gene per group, the standard marker figure. <code><a href="https://rdrr.io/pkg/dittoSeq/man/dittoDotPlot.html" class="external-link">dittoSeq::dittoDotPlot()</a></code> returns a ggplot (checked), so it fits the existing dittoSeq wrapper pattern exactly, with no new dependencies. The cheapest high-value module on this list.</p></li>
 <li><p><strong><code>dittoHeatmap</code></strong> - <strong>Done.</strong> <code>dittoHeatmap(data.out = TRUE)</code> returns the matrix and annotations (checked), which <code>ComplexHeatmap_Heatmap</code> can render with the cell/sample metadata as annotation tracks. No new dependencies.</p></li>
-<li><p><strong><code>scQC</code></strong> - per-cell library size, detected features and mitochondrial %, with MAD-based outlier thresholds drawn as reference lines (<code>scuttle::perCellQCMetrics()</code>, <code>isOutlier()</code>). Violin/jitter by sample via <code>dittoViz_yPlot</code>, plus detected-vs-library-size scatters. Example data: the package’s <code>example_sce</code>.</p></li>
+<li><p><strong><code>scQC</code></strong> - <strong>Done.</strong> per-cell library size, detected features and mitochondrial %, with MAD-based cut-offs per sample (<code><a href="https://rdrr.io/pkg/scuttle/man/isOutlier.html" class="external-link">scuttle::isOutlier()</a></code>), as violins or as a scatter of two metrics. Example data: simulated <code>example_cell_qc</code>.</p></li>
 <li><p><strong><code>dittoScatterHex</code></strong> - binned two-feature scatter; the companion to <code>dittoDimHex</code>. ggplotly wrap.</p></li>
 <li><p><strong><code>dittoPlotVarsAcrossGroups</code></strong> - module/gene-set scores summarised across groups. ggplotly wrap.</p></li>
 <li><p><strong><code>clonotypePlots</code></strong> - immune-repertoire summaries (<code>clonalHomeostasis()</code>, <code>clonalQuant()</code>, <code>clonalDiversity()</code>). scRepertoire’s functions return ggplots but can also return their tables (<code>export.table</code>), so build on plotthis bars and <code>dittoViz_yPlot</code> rather than <code>ggplotly()</code>. Example data: scRepertoire’s <code>contig_list</code>.</p></li>
 <li><p><strong><code>daNeighbourhood</code></strong> - miloR’s differential-abundance beeswarm (log fold change per neighbourhood, by cell type). <code>dittoViz_yPlot</code> jitter on the results table.</p></li>
+</ol><p>Added while building the single-cell set, to cover the steps between the tools above:</p>
+<ol start="91" style="list-style-type: decimal"><li><p><strong><code>barcodeRankPlot</code></strong> - <strong>Done.</strong> total count against rank for every droplet barcode, with the knee, the inflection and the cells <code><a href="https://rdrr.io/pkg/DropletUtils/man/emptyDrops.html" class="external-link">DropletUtils::emptyDrops()</a></code> called.</p></li>
+<li><p><strong><code>clusterSilhouette</code></strong> - <strong>Done.</strong> silhouette widths per cluster, approximate (as <code><a href="https://rdrr.io/pkg/bluster/man/approxSilhouette.html" class="external-link">bluster::approxSilhouette()</a></code>) or exact, as a profile or a violin per cluster.</p></li>
+<li><p><strong><code>annotationHeatmap</code></strong> - <strong>Done.</strong> SingleR’s score of each cell for each reference label, with the margin of the call and the pruned cells as annotation tracks.</p></li>
+<li><p><strong><code>pseudotimeExpression</code></strong> - <strong>Done.</strong> genes along slingshot (or any other) lineages: a spline with its confidence band, or the curves of a tradeSeq model in the object, per gene or as a heatmap.</p></li>
 </ol></div>
 <div class="section level2">
 <h2 id="spatial">Spatial<a class="anchor" aria-label="anchor" href="#spatial"></a></h2>
-<ol start="42" style="list-style-type: decimal"><li><p><strong><code>spatialSpotPlot</code></strong> - spots/cells at <code>spatialCoords()</code> coloured by gene or cluster, with the tissue image underneath. The points are a <code>dittoViz_scatterPlot</code> (y reversed); the image (<code>imgRaster()</code>) needs a native <code>layout.images</code> layer, since ggspavis’ raster-based <code>plotVisium()</code> will not go through <code>ggplotly()</code> cleanly. SpatialExperiment is Bioc #80 and growing; its <code>inst/extdata</code> has a small Visium example. Imaging-based platforms (Xenium, CosMx, MERFISH) and imaging mass cytometry (cytomapper, Bioc #408) give single cells rather than spots: the same scatter with cell centroids, plus segmentation polygons as an optional native layer. Python results (scanpy, squidpy) arrive as AnnData and convert with zellkonverter (Bioc #137).</p></li>
+<ol start="42" style="list-style-type: decimal"><li><p><strong><code>spatialSpotPlot</code></strong> - <strong>Done.</strong> spots/cells at <code>spatialCoords()</code> coloured by gene or cluster, with the tissue image underneath. The points are a <code>dittoViz_scatterPlot</code> (y reversed); the image (<code>imgRaster()</code>) needs a native <code>layout.images</code> layer, since ggspavis’ raster-based <code>plotVisium()</code> will not go through <code>ggplotly()</code> cleanly. SpatialExperiment is Bioc #80 and growing; its <code>inst/extdata</code> has a small Visium example. Imaging-based platforms (Xenium, CosMx, MERFISH) and imaging mass cytometry (cytomapper, Bioc #408) give single cells rather than spots: the same scatter with cell centroids, plus segmentation polygons as an optional native layer. Python results (scanpy, squidpy) arrive as AnnData and convert with zellkonverter (Bioc #137).</p></li>
 <li><p><strong><code>spatialDeconvolution</code></strong> - per-spot cell-type proportions from RCTD (spacexr, now Bioc #583), SPOTlight (Bioc #442) or cell2location (Python, via AnnData). A selected cell type’s proportion as the colour scale on <code>spatialSpotPlot</code>, the dominant type as a discrete colour, and mean composition per spatial domain as stacked <code>plotthis_BarPlot</code>. Per-spot scatter-pies (SPOTlight’s <code>plotSpatialScatterpie()</code>) have no plotly equivalent and would be a costly native extra.</p></li>
 <li><p><strong><code>spatialNeighborhood</code></strong> - which cell types sit next to which more than chance: imcRtools <code>testInteractions()</code> returns a tidy per-pair table (exported, checked), and squidpy’s <code>nhood_enrichment</code> z-scores arrive through AnnData. A cell-type x cell-type <code>ComplexHeatmap_Heatmap</code> with significance markers.</p></li>
 <li><p><strong><code>spatialSVG</code></strong> - spatially variable genes ranked by nnSVG / Moran’s I (Voyager, squidpy <code>spatial_autocorr</code>), as a rank scatter whose selection drives <code>spatialSpotPlot</code>. Cheap once <code>spatialSpotPlot</code> exists, but niche.</p></li>
@@ -1180,18 +1229,18 @@
 <div class="section level2">
 <h2 id="microbiome">Microbiome<a class="anchor" aria-label="anchor" href="#microbiome"></a></h2>
 <p>phyloseq (Bioc #87) and mia’s <code>TreeSummarizedExperiment</code> (Bioc #177, the newer standard) are both well-defined structures, and all three core microbiome plots map directly onto VizModules bases. Example data: <code>GlobalPatterns</code>, shipped by both phyloseq and mia.</p>
-<ol start="60" style="list-style-type: decimal"><li><p><strong><code>taxaAbundanceBar</code></strong> - stacked relative abundance per sample at a chosen rank, top-N taxa plus “Other” (<code>mia::agglomerateByRank()</code>, <code>getTop()</code>; <code>phyloseq::tax_glom()</code>). <code>plotthis_BarPlot</code>. The single most common microbiome figure. Bracken abundance tables and HUMAnN pathway tables (both non-R) are the same feature x sample shape and reuse it via readers.</p></li>
-<li><p><strong><code>alphaDiversity</code></strong> - richness / Shannon / Simpson by group (<code>mia::addAlpha()</code>, <code>phyloseq::estimate_richness()</code>, <code>vegan::diversity()</code>). <code>dittoViz_yPlot</code>, whose Stats tab gives the pairwise tests reviewers ask for.</p></li>
-<li><p><strong><code>betaOrdination</code></strong> - PCoA/NMDS on Bray-Curtis/UniFrac/Jaccard (<code>vegan::vegdist()</code>, <code>metaMDS()</code>, <code>mia::runMDS()</code>), with group colouring and optional PERMANOVA in the title. <code>dittoViz_scatterPlot</code>.</p></li>
+<ol start="60" style="list-style-type: decimal"><li><p><strong><code>taxaAbundanceBar</code></strong> - <strong>Done.</strong> stacked relative abundance per sample at a chosen rank, top-N taxa plus “Other” (<code>mia::agglomerateByRank()</code>, <code>getTop()</code>; <code><a href="https://rdrr.io/pkg/phyloseq/man/tax_glom.html" class="external-link">phyloseq::tax_glom()</a></code>). <code>plotthis_BarPlot</code>. The single most common microbiome figure. Bracken abundance tables and HUMAnN pathway tables (both non-R) are the same feature x sample shape and reuse it via readers.</p></li>
+<li><p><strong><code>alphaDiversity</code></strong> - <strong>Done.</strong> richness / Shannon / Simpson by group (<code>mia::addAlpha()</code>, <code><a href="https://rdrr.io/pkg/phyloseq/man/estimate_richness.html" class="external-link">phyloseq::estimate_richness()</a></code>, <code><a href="https://vegandevs.github.io/vegan/reference/diversity.html" class="external-link">vegan::diversity()</a></code>). <code>dittoViz_yPlot</code>, whose Stats tab gives the pairwise tests reviewers ask for.</p></li>
+<li><p><strong><code>betaOrdination</code></strong> - <strong>Done.</strong> PCoA/NMDS on Bray-Curtis/UniFrac/Jaccard (<code><a href="https://vegandevs.github.io/vegan/reference/vegdist.html" class="external-link">vegan::vegdist()</a></code>, <code>metaMDS()</code>, <code>mia::runMDS()</code>), with group colouring and optional PERMANOVA in the title. <code>dittoViz_scatterPlot</code>.</p></li>
 <li><p><strong><code>phyloTree</code></strong> - phylogenetic tree (rectangular/circular) with tip colours and annotation strips. ggtree (Bioc #20) is the standard, but since v4 its branches use a ggiraph geom that <code>ggplotly()</code> renders blank (<a href="https://github.com/YuLab-SMU/ggtree/issues/682" class="external-link">ggtree#682</a>). Compute the layout (ape / treeio node coordinates) and draw the segments natively.</p></li>
-<li><p><strong><code>rarefactionCurves</code></strong> - observed richness against sequencing depth per sample, the check that sampling was deep enough. <code>vegan::rarecurve()</code> is base graphics and iNEXT’s <code>ggiNEXT()</code> is ggplot (checked), but both compute a table first (<code>rarecurve(tidy = TRUE)</code>, iNEXT’s <code>iNextEst</code>), so this is <code>linePlot</code> with a depth line.</p></li>
+<li><p><strong><code>rarefactionCurves</code></strong> - <strong>Done.</strong> observed richness against sequencing depth per sample, the check that sampling was deep enough. <code><a href="https://vegandevs.github.io/vegan/reference/rarefy.html" class="external-link">vegan::rarecurve()</a></code> is base graphics and iNEXT’s <code>ggiNEXT()</code> is ggplot (checked), but both compute a table first (<code>rarecurve(tidy = TRUE)</code>, iNEXT’s <code>iNextEst</code>), so this is <code>linePlot</code> with a depth line.</p></li>
 <li><p><strong><code>differentialAbundance</code></strong> - ANCOM-BC (Bioc #178) and MaAsLin2 (#266) results as log-fold changes with CIs per taxon, sorted, coloured by significance. Structurally a forest plot, so build it as a thin wrapper on <code>forestPlot</code>.</p></li>
 </ol></div>
 <div class="section level2">
 <h2 id="microbiology-isolates-and-pathogens">Microbiology: isolates and pathogens<a class="anchor" aria-label="anchor" href="#microbiology-isolates-and-pathogens"></a></h2>
 <p>Pathogen and isolate genomics runs on command-line tools with stable tabular outputs, and is a gap the R plotting ecosystem barely covers. Readers make these first-class.</p>
-<ol start="66" style="list-style-type: decimal"><li><p><strong><code>taxonomySunburst</code></strong> - Krona-style interactive taxonomy from Kraken2 reports (GitHub 939 stars; Bracken re-estimates on the same format). The report is a fixed-column TSV (percent, clade reads, direct reads, rank code, taxid, indented name; checked in the Kraken2 manual), with an 8-column variant when <code>--report-minimizer-data</code> is used, so the reader handles both. Native plotly <code>sunburst</code> / <code>icicle</code> from the parent-child table, the same trace type <code>goFanPlot</code> uses. Comparing samples falls to <code>taxaAbundanceBar</code>.</p></li>
-<li><p><strong><code>amrGenePresence</code></strong> - antimicrobial-resistance genes per isolate from AMRFinderPlus (NCBI), ABRicate or RGI (CARD). An isolate x gene presence heatmap annotated by drug class (<code>ComplexHeatmap_Heatmap</code>), plus counts per class (<code>plotthis_BarPlot</code>). AMRFinderPlus 4 renamed <code>Gene symbol</code> to <code>Element symbol</code> (checked in its README), so the reader accepts both.</p></li>
+<ol start="66" style="list-style-type: decimal"><li><p><strong><code>taxonomySunburst</code></strong> - <strong>Done.</strong> Krona-style interactive taxonomy from Kraken2 reports (GitHub 939 stars; Bracken re-estimates on the same format). The report is a fixed-column TSV (percent, clade reads, direct reads, rank code, taxid, indented name; checked in the Kraken2 manual), with an 8-column variant when <code>--report-minimizer-data</code> is used, so the reader handles both. Native plotly <code>sunburst</code> / <code>icicle</code> from the parent-child table, the same trace type <code>goFanPlot</code> uses. Comparing samples falls to <code>taxaAbundanceBar</code>.</p></li>
+<li><p><strong><code>amrGenePresence</code></strong> - <strong>Done.</strong> antimicrobial-resistance genes per isolate from AMRFinderPlus (NCBI), ABRicate or RGI (CARD). An isolate x gene presence heatmap annotated by drug class (<code>ComplexHeatmap_Heatmap</code>), plus counts per class (<code>plotthis_BarPlot</code>). AMRFinderPlus 4 renamed <code>Gene symbol</code> to <code>Element symbol</code> (checked in its README), so the reader accepts both.</p></li>
 <li><p><strong><code>antibiogram</code></strong> - phenotypic susceptibility: % susceptible per organism x antibiotic, the clinical microbiology lab’s standard summary, and S/I/R proportions per drug. The AMR package (CRAN) interprets MIC and disk values with EUCAST/CLSI breakpoints (<code>as.sir()</code>) and builds the table (<code>antibiogram()</code>, exported, checked). Heatmap via <code>ComplexHeatmap_Heatmap</code>, proportions via <code>plotthis_BarPlot</code>.</p></li>
 <li><p><strong><code>pangenomePresence</code></strong> - Panaroo / Roary write <code>gene_presence_absence.Rtab</code>, a binary gene x isolate matrix. Core / soft-core / shell / cloud partition (<code>piePlot</code>), gene frequency histogram (<code>plotthis_Histogram</code>), and the presence matrix ordered by a tree or clustering (<code>ComplexHeatmap_Heatmap</code>). Matrices run to tens of thousands of genes, so the matrix view filters to accessory genes.</p></li>
 </ol></div>
@@ -1245,13 +1294,13 @@
 <td>
 <code>crisprScreenRank</code>, <code>crisprBetaScatter</code>, <code>screenQC</code>
 </td>
-</tr><tr><td><code>read_kraken_report()</code></td>
+</tr><tr><td><code><a href="reference/read_kraken_report.html">read_kraken_report()</a></code></td>
 <td>Kraken2 / Bracken</td>
 <td>report (6- and 8-column)</td>
 <td>
 <code>taxonomySunburst</code>, <code>taxaAbundanceBar</code>
 </td>
-</tr><tr><td><code>read_amr()</code></td>
+</tr><tr><td><code><a href="reference/read_amr.html">read_amr()</a></code></td>
 <td>AMRFinderPlus, ABRicate, RGI</td>
 <td>per-isolate TSV</td>
 <td><code>amrGenePresence</code></td>
@@ -1364,7 +1413,7 @@
 </li>
 <li>maftools source and example data: <a href="https://github.com/PoisonAlien/maftools" class="external-link uri">https://github.com/PoisonAlien/maftools</a> (R/, inst/extdata); <code>tcgaCompare()</code> value: <a href="https://rdrr.io/bioc/maftools/man/tcgaCompare.html" class="external-link uri">https://rdrr.io/bioc/maftools/man/tcgaCompare.html</a>
 </li>
-<li>enrichplot (<code>gseaplot2()</code> via <code>aplot::gglist</code>, <code>cnetplot</code> via ggtangle): <a href="https://github.com/YuLab-SMU/enrichplot" class="external-link uri">https://github.com/YuLab-SMU/enrichplot</a>
+<li>enrichplot (<code>gseaplot2()</code> via <code><a href="https://rdrr.io/pkg/aplot/man/gglist.html" class="external-link">aplot::gglist</a></code>, <code>cnetplot</code> via ggtangle): <a href="https://github.com/YuLab-SMU/enrichplot" class="external-link uri">https://github.com/YuLab-SMU/enrichplot</a>
 </li>
 <li>fgsea <code>plotEnrichmentData()</code>: <a href="https://github.com/ctlab/fgsea/blob/master/R/plot.R" class="external-link uri">https://github.com/ctlab/fgsea/blob/master/R/plot.R</a>
 </li>

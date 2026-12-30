@@ -40,6 +40,7 @@
     <li><a class="dropdown-item" href="../articles/single-cell.html">Single-cell RNA-seq Results</a></li>
     <li><a class="dropdown-item" href="../articles/genomics.html">GWAS, CRISPR Screens and Methylation Arrays</a></li>
     <li><a class="dropdown-item" href="../articles/mutations.html">Somatic Mutations and Gene Fusions</a></li>
+    <li><a class="dropdown-item" href="../articles/microbiology.html">Microbiome Profiles, Metagenomes and Resistance Genes</a></li>
     <li><a class="dropdown-item" href="../articles/clinical.html">Survival, Risk Models and Biomarkers</a></li>
     <li><a class="dropdown-item" href="../articles/pharmacology.html">Pharmacology and Plate Assays</a></li>
     <li><a class="dropdown-item" href="../articles/structural-biology.html">Structural Biology Results</a></li>
@@ -126,15 +127,16 @@ output of a particular analysis, see the guide for it:</p>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td>DESeq2, edgeR or limma results, and bulk counts</td>
+<td>DESeq2, edgeR or limma results and fits, and bulk counts</td>
 <td><code><a href="../articles/rnaseq.html">vignette("rnaseq")</a></code></td>
 </tr>
 <tr class="even">
-<td>clusterProfiler or fgsea results</td>
+<td>clusterProfiler, fgsea or GSVA results</td>
 <td><code><a href="../articles/enrichment.html">vignette("enrichment")</a></code></td>
 </tr>
 <tr class="odd">
-<td>A processed <code>SingleCellExperiment</code> or Seurat object</td>
+<td>Droplet counts, a <code>SingleCellExperiment</code> or Seurat
+object, or spatial data</td>
 <td><code><a href="../articles/single-cell.html">vignette("single-cell")</a></code></td>
 </tr>
 <tr class="even">
@@ -147,14 +149,19 @@ arrays</td>
 <td><code><a href="../articles/mutations.html">vignette("mutations")</a></code></td>
 </tr>
 <tr class="even">
+<td>A phyloseq or TreeSummarizedExperiment object, Kraken 2 reports or
+resistance genes</td>
+<td><code><a href="../articles/microbiology.html">vignette("microbiology")</a></code></td>
+</tr>
+<tr class="odd">
 <td>Survival, clinical and biomarker data</td>
 <td><code><a href="../articles/clinical.html">vignette("clinical")</a></code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Dose-response, enzyme kinetics, PK or plate assay data</td>
 <td><code><a href="../articles/pharmacology.html">vignette("pharmacology")</a></code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>AlphaFold or ColabFold output, structures or GROMACS
 <code>.xvg</code> files</td>
 <td><code><a href="../articles/structural-biology.html">vignette("structural-biology")</a></code></td>
@@ -210,10 +217,10 @@ conventions specific to this package on top of those.</p>
 <span><span class="fu"><a href="../reference/sciModuleGalleryApp.html">sciModuleGalleryApp</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p>Every module has its own tab, grouped into menus by field
 (Expression, Enrichment, Single-cell, PCA, Genomics, Mutations,
-Clinical, Pharmacology, Structure). Each opens on an example dataset
-with the module’s main features switched on: labelled genes on the
-volcano and MA plots, lead variants on the Manhattan and QQ plots, a
-risk table and median survival on the Kaplan-Meier curves, an
+Microbiology, Clinical, Pharmacology, Structure). Each opens on an
+example dataset with the module’s main features switched on: labelled
+genes on the volcano and MA plots, lead variants on the Manhattan and QQ
+plots, a risk table and median survival on the Kaplan-Meier curves, an
 untreated-to-treated trajectory on the sample PCA, terminal elimination
 fits on the PK profiles, and so on. Every control can still be changed
 from the tab’s sidebar, a <strong>Docs</strong> link opens the module’s
@@ -291,9 +298,17 @@ and showcase settings as its gallery tab:</p>
 <span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="fu"><a href="../reference/mdTrajectoryMetricsApp.html">mdTrajectoryMetricsApp</a></span><span class="op">(</span><span class="op">)</span> <span class="co"># simulated GROMACS RMSD, Rg and RMSF</span></span>
 <span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="fu"><a href="../reference/oncoPlotApp.html">oncoPlotApp</a></span><span class="op">(</span><span class="op">)</span>        <span class="co"># somatic mutations, maftools' TCGA LAML</span></span>
 <span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="fu"><a href="../reference/mutationalProfileApp.html">mutationalProfileApp</a></span><span class="op">(</span><span class="op">)</span> <span class="co"># simulated SBS96 spectra, example_sbs96</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="fu"><a href="../reference/betaOrdinationApp.html">betaOrdinationApp</a></span><span class="op">(</span><span class="op">)</span>  <span class="co"># microbiome ordination, phyloseq's GlobalPatterns</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="fu"><a href="../reference/taxonomySunburstApp.html">taxonomySunburstApp</a></span><span class="op">(</span><span class="op">)</span> <span class="co"># simulated Kraken 2 reports</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="fu"><a href="../reference/amrGenePresenceApp.html">amrGenePresenceApp</a></span><span class="op">(</span><span class="op">)</span> <span class="co"># simulated AMRFinderPlus results</span></span>
 <span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="fu"><a href="../reference/samplePCAApp.html">samplePCAApp</a></span><span class="op">(</span><span class="op">)</span>       <span class="co"># bulk RNA-seq counts, the airway package</span></span>
 <span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="fu"><a href="../reference/deHeatmapApp.html">deHeatmapApp</a></span><span class="op">(</span><span class="op">)</span>       <span class="co"># airway with its DESeq2 results (airway_deseq2)</span></span>
-<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="fu"><a href="../reference/dittoDotPlotApp.html">dittoDotPlotApp</a></span><span class="op">(</span><span class="op">)</span>    <span class="co"># marker dot plot, example_sce</span></span></code></pre></div>
+<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="fu"><a href="../reference/meanVarianceApp.html">meanVarianceApp</a></span><span class="op">(</span><span class="op">)</span>    <span class="co"># airway fitted with DESeq2</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="fu"><a href="../reference/enrichmentMapApp.html">enrichmentMapApp</a></span><span class="op">(</span><span class="op">)</span>   <span class="co"># GO terms of the airway results, example_ora</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="fu"><a href="../reference/dittoDotPlotApp.html">dittoDotPlotApp</a></span><span class="op">(</span><span class="op">)</span>    <span class="co"># marker dot plot, example_sce</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="fu"><a href="../reference/scQCApp.html">scQCApp</a></span><span class="op">(</span><span class="op">)</span>            <span class="co"># simulated cell quality metrics, example_cell_qc</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="fu"><a href="../reference/pseudotimeExpressionApp.html">pseudotimeExpressionApp</a></span><span class="op">(</span><span class="op">)</span> <span class="co"># two slingshot lineages, example_trajectory</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="fu"><a href="../reference/spatialSpotPlotApp.html">spatialSpotPlotApp</a></span><span class="op">(</span><span class="op">)</span> <span class="co"># Visium spots, example_spatial</span></span></code></pre></div>
 <p>Every <code>*App()</code> also takes <code>defaults</code>,
 <code>hide.inputs</code> and <code>hide.tabs</code>. With the example
 data, a key you set in <code>defaults</code> replaces its showcase value
@@ -414,12 +429,20 @@ significance column (e.g. <code>padj</code>)</td>
 (<code>log2FoldChange</code> / <code>logFC</code>)</td>
 <td><code>airway_deseq2</code></td>
 </tr>
+<tr class="odd">
+<td>P-value histogram</td>
+<td><code><a href="../reference/pValueHistogramServer.html">pValueHistogramServer()</a></code></td>
+<td><code>data.frame</code></td>
+<td>A column of raw p-values, and optionally a column naming the
+contrast</td>
+<td><code>airway_deseq2</code></td>
+</tr>
 </tbody>
 </table>
-<p>Column names differ between DE tools (<code>airway_deseq2</code>,
-<code>airway_edger</code>, <code>airway_voom</code> are all bundled).
-The modules auto-detect common conventions, and you can override the
-mapping via <code>defaults</code> (e.g.
+<p>Column names differ between DE tools. The modules auto-detect those
+of DESeq2, edgeR and limma (<code><a href="../articles/rnaseq.html">vignette("rnaseq")</a></code> makes a
+table with each), and you can override the mapping via
+<code>defaults</code> (e.g.
 <code>defaults = list(x.by = "logFC", y.by = "logCPM")</code>).</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">airway_deseq2</span><span class="op">)</span></span>
@@ -463,6 +486,34 @@ ontology (BP/CC/MF), and a numeric <code>fill</code> column
 (e.g. <code>qvalue</code>)</td>
 <td><code>example_enrichment</code></td>
 </tr>
+<tr class="odd">
+<td>Gene-concept network</td>
+<td><code><a href="../reference/geneConceptNetworkServer.html">geneConceptNetworkServer()</a></code></td>
+<td>
+<code>data.frame</code>, <code>enrichResult</code>,
+<code>compareClusterResult</code>, <code>gseaResult</code> or
+bundle</td>
+<td>An enrichment table with the genes of each term in one column
+(<code>geneID</code> or <code>core_enrichment</code>), or
+<code>list(enrichment = &lt;that&gt;, fold.changes = &lt;named numeric&gt;)</code>
+</td>
+<td><code>example_ora</code></td>
+</tr>
+<tr class="even">
+<td>Enrichment map</td>
+<td><code><a href="../reference/enrichmentMapServer.html">enrichmentMapServer()</a></code></td>
+<td><code>data.frame</code></td>
+<td>An enrichment table with the genes of each term in one column</td>
+<td><code>example_ora</code></td>
+</tr>
+<tr class="odd">
+<td>Gene set scores</td>
+<td><code><a href="../reference/gsvaHeatmapServer.html">gsvaHeatmapServer()</a></code></td>
+<td>
+<code>SummarizedExperiment</code> or matrix</td>
+<td>Gene sets by samples, as <code>GSVA::gsva()</code> returns them</td>
+<td><code>example_gsva</code></td>
+</tr>
 </tbody>
 </table>
 <p>For the dot plot, dot size encodes the parsed <code>GeneRatio</code>
@@ -470,6 +521,83 @@ and color encodes .</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">example_enrichment</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Cluster, ONTOLOGY, ID, Description, GeneRatio, BgRatio, pvalue, p.adjust, qvalue, Count</span></span></code></pre></div>
+</div>
+<div class="section level3">
+<h3 id="microbiome-and-microbiology">Microbiome and microbiology<a class="anchor" aria-label="anchor" href="#microbiome-and-microbiology"></a>
+</h3>
+<table class="table">
+<colgroup>
+<col width="20%">
+<col width="20%">
+<col width="20%">
+<col width="20%">
+<col width="20%">
+</colgroup>
+<thead><tr class="header">
+<th>Module</th>
+<th>Server function</th>
+<th>Data type</th>
+<th>Expected data</th>
+<th>Example data</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Taxa abundance</td>
+<td><code><a href="../reference/taxaAbundanceBarServer.html">taxaAbundanceBarServer()</a></code></td>
+<td>
+<code>phyloseq</code>, <code>TreeSummarizedExperiment</code>,
+<code>list</code>
+</td>
+<td>Counts, and a taxonomy to sum them by; or a list with
+<code>counts</code> (features by samples), <code>taxonomy</code> and
+<code>samples</code>
+</td>
+<td>phyloseq’s <code>GlobalPatterns</code>
+</td>
+</tr>
+<tr class="even">
+<td>Alpha diversity</td>
+<td><code><a href="../reference/alphaDiversityServer.html">alphaDiversityServer()</a></code></td>
+<td>as above</td>
+<td>Untransformed counts and sample metadata to group by</td>
+<td>phyloseq’s <code>GlobalPatterns</code>
+</td>
+</tr>
+<tr class="odd">
+<td>Ordination</td>
+<td><code><a href="../reference/betaOrdinationServer.html">betaOrdinationServer()</a></code></td>
+<td>as above</td>
+<td>Counts or relative abundances of four or more samples</td>
+<td>phyloseq’s <code>GlobalPatterns</code>
+</td>
+</tr>
+<tr class="even">
+<td>Rarefaction curves</td>
+<td><code><a href="../reference/rarefactionCurvesServer.html">rarefactionCurvesServer()</a></code></td>
+<td>as above</td>
+<td>Untransformed counts</td>
+<td>phyloseq’s <code>GlobalPatterns</code>
+</td>
+</tr>
+<tr class="odd">
+<td>Taxonomy</td>
+<td><code><a href="../reference/taxonomySunburstServer.html">taxonomySunburstServer()</a></code></td>
+<td><code>data.frame</code></td>
+<td>Kraken 2 or Bracken reports read with
+<code><a href="../reference/read_kraken_report.html">read_kraken_report()</a></code> (the four modules above take this
+table too)</td>
+<td><code>extdata/example_kraken_*.txt.gz</code></td>
+</tr>
+<tr class="even">
+<td>AMR genes</td>
+<td><code><a href="../reference/amrGenePresenceServer.html">amrGenePresenceServer()</a></code></td>
+<td><code>data.frame</code></td>
+<td>AMRFinderPlus, ABRicate or RGI tables read with
+<code><a href="../reference/read_amr.html">read_amr()</a></code>, with any per-isolate columns merged in</td>
+<td><code>extdata/example_amrfinder.tsv.gz</code></td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="section level3">
 <h3 id="survival-analysis">Survival analysis<a class="anchor" aria-label="anchor" href="#survival-analysis"></a>
@@ -1081,6 +1209,28 @@ the results</td>
 <code>airway</code> with <code>airway_deseq2</code>
 </td>
 </tr>
+<tr class="even">
+<td>Count distributions</td>
+<td><code><a href="../reference/countDistributionsServer.html">countDistributionsServer()</a></code></td>
+<td>
+<code>SummarizedExperiment</code>, <code>DGEList</code> or
+matrix</td>
+<td>Untransformed counts</td>
+<td>
+<code>airway</code> (airway package)</td>
+</tr>
+<tr class="odd">
+<td>Mean-variance trend</td>
+<td><code><a href="../reference/meanVarianceServer.html">meanVarianceServer()</a></code></td>
+<td>
+<code>DESeqDataSet</code>, <code>DGEList</code>,
+<code>DGEGLM</code>, <code>EList</code>, <code>MArrayLM</code>,
+<code>SummarizedExperiment</code> or matrix</td>
+<td>A fit with its dispersions or variances, or a matrix of transformed
+values</td>
+<td>
+<code>airway</code> fitted with DESeq2</td>
+</tr>
 </tbody>
 </table>
 <p>Their <code>*App()</code> functions take a named list of experiments
@@ -1357,6 +1507,94 @@ ridge)</td>
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="va">example_sce</span><span class="op">)</span></span>
 <span><span class="va">example_sce</span></span></code></pre></div>
 </div>
+<div class="section level3">
+<h3 id="single-cell-workflows-and-spatial">Single-cell workflows and spatial<a class="anchor" aria-label="anchor" href="#single-cell-workflows-and-spatial"></a>
+</h3>
+<table class="table">
+<colgroup>
+<col width="20%">
+<col width="20%">
+<col width="20%">
+<col width="20%">
+<col width="20%">
+</colgroup>
+<thead><tr class="header">
+<th>Module</th>
+<th>Server function</th>
+<th>Data type</th>
+<th>Expected data</th>
+<th>Example data</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Barcode ranks</td>
+<td><code><a href="../reference/barcodeRankPlotServer.html">barcodeRankPlotServer()</a></code></td>
+<td>
+<code>data.frame</code>, matrix or
+<code>SingleCellExperiment</code>
+</td>
+<td>
+<code><a href="https://rdrr.io/pkg/DropletUtils/man/emptyDrops.html" class="external-link">DropletUtils::emptyDrops()</a></code> results, another table with
+a total count per barcode, or unfiltered counts</td>
+<td><code>example_droplets</code></td>
+</tr>
+<tr class="even">
+<td>Cell quality</td>
+<td><code><a href="../reference/scQCServer.html">scQCServer()</a></code></td>
+<td>
+<code>data.frame</code>, <code>SingleCellExperiment</code> or
+<code>Seurat</code>
+</td>
+<td>One row per cell with its library size, detected genes and
+mitochondrial share, and optionally a sample column</td>
+<td><code>example_cell_qc</code></td>
+</tr>
+<tr class="odd">
+<td>Silhouettes</td>
+<td><code><a href="../reference/clusterSilhouetteServer.html">clusterSilhouetteServer()</a></code></td>
+<td>
+<code>SingleCellExperiment</code>, <code>Seurat</code>, or
+silhouette widths</td>
+<td>An embedding and a metadata column of clusters</td>
+<td><code>example_sce</code></td>
+</tr>
+<tr class="even">
+<td>Annotation scores</td>
+<td><code><a href="../reference/annotationHeatmapServer.html">annotationHeatmapServer()</a></code></td>
+<td>
+<code>SingleR</code> result or <code>list</code>
+</td>
+<td>Scores of cells by labels, with the labels given</td>
+<td><code>example_singler</code></td>
+</tr>
+<tr class="odd">
+<td>Pseudotime</td>
+<td><code><a href="../reference/pseudotimeExpressionServer.html">pseudotimeExpressionServer()</a></code></td>
+<td>
+<code>SingleCellExperiment</code> or <code>Seurat</code>
+</td>
+<td>A metadata column of pseudotimes per lineage, or a
+<code><a href="https://rdrr.io/pkg/tradeSeq/man/fitGAM.html" class="external-link">tradeSeq::fitGAM()</a></code> result</td>
+<td><code>example_trajectory</code></td>
+</tr>
+<tr class="even">
+<td>Spatial plot</td>
+<td><code><a href="../reference/spatialSpotPlotServer.html">spatialSpotPlotServer()</a></code></td>
+<td>
+<code>SpatialExperiment</code>, <code>SingleCellExperiment</code> or
+<code>Seurat</code>
+</td>
+<td>Positions in <code>spatialCoords()</code>, a reduced dimension
+called <code>spatial</code>, or metadata columns</td>
+<td><code>example_spatial</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="va">example_trajectory</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu">SummarizedExperiment</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html" class="external-link">colData</a></span><span class="op">(</span><span class="va">example_trajectory</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span></span>
+<span><span class="co">#&gt; slingPseudotime_1 and slingPseudotime_2, missing outside each lineage, ...</span></span></code></pre></div>
+</div>
 </div>
 <div class="section level2">
 <h2 id="multi-panel-figures">Multi-panel figures<a class="anchor" aria-label="anchor" href="#multi-panel-figures"></a>
@@ -1364,14 +1602,14 @@ ridge)</td>
 <p>The data-frame modules are registered with the VizModules Figure
 Builder, so several panels can be dragged, sized and exported as one
 figure. It is also the last tab of the module gallery:</p>
-<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/sciFigureBuilderApp.html">sciFigureBuilderApp</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p><code><a href="../reference/sci_figure_builder_registry.html">sci_figure_builder_registry()</a></code> returns the registry
 itself, in the shape <code><a href="https://j-andrews7.github.io/VizModules/reference/figureBuilderServer.html" class="external-link">VizModules::figureBuilderServer()</a></code>
 documents, so you can extend it with your own modules. Its entries come
 from the same registry as the gallery, so a panel opens on its gallery
 tab’s settings when its example dataset is the one picked:</p>
-<div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">registry</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sci_figure_builder_registry.html">sci_figure_builder_registry</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">registry</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">registry</span><span class="op">$</span><span class="va">volcano</span>, max.level <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
@@ -1380,14 +1618,17 @@ Figure Builder in your own app, and
 <code>vizmodules-custom-module</code> covers building a module to
 register in it.</p>
 <p><code>mutationalProfile</code> is registered alongside the
-differential-expression, enrichment, dose-response and survival modules.
-The dittoSeq modules, the bulk expression modules,
-<code>cnSegmentPlot</code>, <code>methylationTrack</code>,
-<code>michaelisMenten</code>, the PCAtools modules,
-<code>gseaEnrichmentPlot</code> and <code>alphafoldConfidence</code> are
-not: the builder’s dataset catalogue holds data frames, and those take
-other objects. <code>structureViewer</code> is a 3D widget rather than a
-plotly figure. <code>forestPlot</code>, the GWAS modules,
+differential-expression, enrichment, dose-response and survival modules,
+<code>scQC</code> and <code>barcodeRankPlot</code>. The other
+single-cell modules, the bulk expression modules,
+<code>meanVariance</code>, <code>gsvaHeatmap</code>,
+<code>geneConceptNetwork</code>, <code>cnSegmentPlot</code>,
+<code>methylationTrack</code>, <code>michaelisMenten</code>, the
+PCAtools modules, <code>gseaEnrichmentPlot</code> and
+<code>alphafoldConfidence</code> are not: the builder’s dataset
+catalogue holds data frames, and those take other objects.
+<code>structureViewer</code> is a 3D widget rather than a plotly figure.
+<code>forestPlot</code>, the GWAS modules,
 <code>crisprScreenRank</code>, the MAF modules (<code>oncoPlot</code>,
 <code>mafSummary</code>, <code>mutationLollipop</code>),
 <code>rocCurve</code>, <code>pkConcentrationTime</code>,

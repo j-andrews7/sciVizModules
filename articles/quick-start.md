@@ -47,11 +47,12 @@ output of a particular analysis, see the guide for it:
 
 | Starting from | Vignette |
 |----|----|
-| DESeq2, edgeR or limma results, and bulk counts | [`vignette("rnaseq")`](https://j-andrews7.github.io/sciVizModules/articles/rnaseq.md) |
-| clusterProfiler or fgsea results | [`vignette("enrichment")`](https://j-andrews7.github.io/sciVizModules/articles/enrichment.md) |
-| A processed `SingleCellExperiment` or Seurat object | [`vignette("single-cell")`](https://j-andrews7.github.io/sciVizModules/articles/single-cell.md) |
+| DESeq2, edgeR or limma results and fits, and bulk counts | [`vignette("rnaseq")`](https://j-andrews7.github.io/sciVizModules/articles/rnaseq.md) |
+| clusterProfiler, fgsea or GSVA results | [`vignette("enrichment")`](https://j-andrews7.github.io/sciVizModules/articles/enrichment.md) |
+| Droplet counts, a `SingleCellExperiment` or Seurat object, or spatial data | [`vignette("single-cell")`](https://j-andrews7.github.io/sciVizModules/articles/single-cell.md) |
 | GWAS summary statistics, MAGeCK output, copy number or methylation arrays | [`vignette("genomics")`](https://j-andrews7.github.io/sciVizModules/articles/genomics.md) |
 | A MAF, substitution counts or fusion calls | [`vignette("mutations")`](https://j-andrews7.github.io/sciVizModules/articles/mutations.md) |
+| A phyloseq or TreeSummarizedExperiment object, Kraken 2 reports or resistance genes | [`vignette("microbiology")`](https://j-andrews7.github.io/sciVizModules/articles/microbiology.md) |
 | Survival, clinical and biomarker data | [`vignette("clinical")`](https://j-andrews7.github.io/sciVizModules/articles/clinical.md) |
 | Dose-response, enzyme kinetics, PK or plate assay data | [`vignette("pharmacology")`](https://j-andrews7.github.io/sciVizModules/articles/pharmacology.md) |
 | AlphaFold or ColabFold output, structures or GROMACS `.xvg` files | [`vignette("structural-biology")`](https://j-andrews7.github.io/sciVizModules/articles/structural-biology.md) |
@@ -105,18 +106,19 @@ sciModuleGalleryApp()
 ```
 
 Every module has its own tab, grouped into menus by field (Expression,
-Enrichment, Single-cell, PCA, Genomics, Mutations, Clinical,
-Pharmacology, Structure). Each opens on an example dataset with the
-module’s main features switched on: labelled genes on the volcano and MA
-plots, lead variants on the Manhattan and QQ plots, a risk table and
-median survival on the Kaplan-Meier curves, an untreated-to-treated
-trajectory on the sample PCA, terminal elimination fits on the PK
-profiles, and so on. Every control can still be changed from the tab’s
-sidebar, a **Docs** link opens the module’s reference page, and beneath
-the plot sits either a filterable table of the data feeding it or a
-read-only preview of the object it is bound to. The **Overview** page
-lists the modules as cards, and the **Figure Builder** tab composes
-several of them into one figure (see “Multi-panel figures” below).
+Enrichment, Single-cell, PCA, Genomics, Mutations, Microbiology,
+Clinical, Pharmacology, Structure). Each opens on an example dataset
+with the module’s main features switched on: labelled genes on the
+volcano and MA plots, lead variants on the Manhattan and QQ plots, a
+risk table and median survival on the Kaplan-Meier curves, an
+untreated-to-treated trajectory on the sample PCA, terminal elimination
+fits on the PK profiles, and so on. Every control can still be changed
+from the tab’s sidebar, a **Docs** link opens the module’s reference
+page, and beneath the plot sits either a filterable table of the data
+feeding it or a read-only preview of the object it is bound to. The
+**Overview** page lists the modules as cards, and the **Figure Builder**
+tab composes several of them into one figure (see “Multi-panel figures”
+below).
 
 A module’s server starts the first time its tab is opened, so the
 gallery launches quickly, and modules whose optional packages are not
@@ -192,9 +194,17 @@ if (interactive()) structureViewerApp() # 3D AlphaFold model of p53
 if (interactive()) mdTrajectoryMetricsApp() # simulated GROMACS RMSD, Rg and RMSF
 if (interactive()) oncoPlotApp()        # somatic mutations, maftools' TCGA LAML
 if (interactive()) mutationalProfileApp() # simulated SBS96 spectra, example_sbs96
+if (interactive()) betaOrdinationApp()  # microbiome ordination, phyloseq's GlobalPatterns
+if (interactive()) taxonomySunburstApp() # simulated Kraken 2 reports
+if (interactive()) amrGenePresenceApp() # simulated AMRFinderPlus results
 if (interactive()) samplePCAApp()       # bulk RNA-seq counts, the airway package
 if (interactive()) deHeatmapApp()       # airway with its DESeq2 results (airway_deseq2)
+if (interactive()) meanVarianceApp()    # airway fitted with DESeq2
+if (interactive()) enrichmentMapApp()   # GO terms of the airway results, example_ora
 if (interactive()) dittoDotPlotApp()    # marker dot plot, example_sce
+if (interactive()) scQCApp()            # simulated cell quality metrics, example_cell_qc
+if (interactive()) pseudotimeExpressionApp() # two slingshot lineages, example_trajectory
+if (interactive()) spatialSpotPlotApp() # Visium spots, example_spatial
 ```
 
 Every `*App()` also takes `defaults`, `hide.inputs` and `hide.tabs`.
@@ -303,11 +313,13 @@ module below has a bundled example dataset you can inspect
 |----|----|----|----|----|
 | Volcano plot | [`volcanoPlotServer()`](https://j-andrews7.github.io/sciVizModules/reference/volcanoPlotServer.md) | `data.frame` | Effect-size column (e.g. `log2FoldChange`) and a significance column (e.g. `padj`) | `airway_deseq2` |
 | MA plot | [`maPlotServer()`](https://j-andrews7.github.io/sciVizModules/reference/maPlotServer.md) | `data.frame` | Mean-abundance column (`baseMean` / `logCPM` / `AveExpr`) and an effect-size column (`log2FoldChange` / `logFC`) | `airway_deseq2` |
+| P-value histogram | [`pValueHistogramServer()`](https://j-andrews7.github.io/sciVizModules/reference/pValueHistogramServer.md) | `data.frame` | A column of raw p-values, and optionally a column naming the contrast | `airway_deseq2` |
 
-Column names differ between DE tools (`airway_deseq2`, `airway_edger`,
-`airway_voom` are all bundled). The modules auto-detect common
-conventions, and you can override the mapping via `defaults` (e.g.
-`defaults = list(x.by = "logFC", y.by = "logCPM")`).
+Column names differ between DE tools. The modules auto-detect those of
+DESeq2, edgeR and limma
+([`vignette("rnaseq")`](https://j-andrews7.github.io/sciVizModules/articles/rnaseq.md)
+makes a table with each), and you can override the mapping via
+`defaults` (e.g. `defaults = list(x.by = "logFC", y.by = "logCPM")`).
 
 ``` r
 
@@ -321,6 +333,9 @@ head(airway_deseq2)
 |----|----|----|----|----|
 | Enrichment dot plot | [`enrichmentDotPlotServer()`](https://j-andrews7.github.io/sciVizModules/reference/enrichmentDotPlotServer.md) | `data.frame` | `clusterProfiler`-style table: a grouping column, a `Description` term column, a `"count/total"` `GeneRatio` string, and a p-value column | `example_enrichment` |
 | GO fan (sunburst) plot | [`goFanPlotServer()`](https://j-andrews7.github.io/sciVizModules/reference/goFanPlotServer.md) | `data.frame` | GO enrichment results with a GO-ID column (auto-detected), an ontology (BP/CC/MF), and a numeric `fill` column (e.g. `qvalue`) | `example_enrichment` |
+| Gene-concept network | [`geneConceptNetworkServer()`](https://j-andrews7.github.io/sciVizModules/reference/geneConceptNetworkServer.md) | `data.frame`, `enrichResult`, `compareClusterResult`, `gseaResult` or bundle | An enrichment table with the genes of each term in one column (`geneID` or `core_enrichment`), or `list(enrichment = <that>, fold.changes = <named numeric>)` | `example_ora` |
+| Enrichment map | [`enrichmentMapServer()`](https://j-andrews7.github.io/sciVizModules/reference/enrichmentMapServer.md) | `data.frame` | An enrichment table with the genes of each term in one column | `example_ora` |
+| Gene set scores | [`gsvaHeatmapServer()`](https://j-andrews7.github.io/sciVizModules/reference/gsvaHeatmapServer.md) | `SummarizedExperiment` or matrix | Gene sets by samples, as `GSVA::gsva()` returns them | `example_gsva` |
 
 For the dot plot, dot size encodes the parsed `GeneRatio` and color
 encodes .
@@ -330,6 +345,17 @@ encodes .
 head(example_enrichment)
 #> Cluster, ONTOLOGY, ID, Description, GeneRatio, BgRatio, pvalue, p.adjust, qvalue, Count
 ```
+
+### Microbiome and microbiology
+
+| Module | Server function | Data type | Expected data | Example data |
+|----|----|----|----|----|
+| Taxa abundance | [`taxaAbundanceBarServer()`](https://j-andrews7.github.io/sciVizModules/reference/taxaAbundanceBarServer.md) | `phyloseq`, `TreeSummarizedExperiment`, `list` | Counts, and a taxonomy to sum them by; or a list with `counts` (features by samples), `taxonomy` and `samples` | phyloseq’s `GlobalPatterns` |
+| Alpha diversity | [`alphaDiversityServer()`](https://j-andrews7.github.io/sciVizModules/reference/alphaDiversityServer.md) | as above | Untransformed counts and sample metadata to group by | phyloseq’s `GlobalPatterns` |
+| Ordination | [`betaOrdinationServer()`](https://j-andrews7.github.io/sciVizModules/reference/betaOrdinationServer.md) | as above | Counts or relative abundances of four or more samples | phyloseq’s `GlobalPatterns` |
+| Rarefaction curves | [`rarefactionCurvesServer()`](https://j-andrews7.github.io/sciVizModules/reference/rarefactionCurvesServer.md) | as above | Untransformed counts | phyloseq’s `GlobalPatterns` |
+| Taxonomy | [`taxonomySunburstServer()`](https://j-andrews7.github.io/sciVizModules/reference/taxonomySunburstServer.md) | `data.frame` | Kraken 2 or Bracken reports read with [`read_kraken_report()`](https://j-andrews7.github.io/sciVizModules/reference/read_kraken_report.md) (the four modules above take this table too) | `extdata/example_kraken_*.txt.gz` |
+| AMR genes | [`amrGenePresenceServer()`](https://j-andrews7.github.io/sciVizModules/reference/amrGenePresenceServer.md) | `data.frame` | AMRFinderPlus, ABRicate or RGI tables read with [`read_amr()`](https://j-andrews7.github.io/sciVizModules/reference/read_amr.md), with any per-isolate columns merged in | `extdata/example_amrfinder.tsv.gz` |
 
 ### Survival analysis
 
@@ -608,6 +634,8 @@ oncoPlot(laml, top.n = 15, clinical.tracks = "FAB_classification")
 | Sample PCA | [`samplePCAServer()`](https://j-andrews7.github.io/sciVizModules/reference/samplePCAServer.md) | `SummarizedExperiment` | Counts (or any assay) with sample metadata in `colData` | `airway` (airway package) |
 | Sample distances | [`sampleDistanceHeatmapServer()`](https://j-andrews7.github.io/sciVizModules/reference/sampleDistanceHeatmapServer.md) | `SummarizedExperiment` | As above | `airway` (airway package) |
 | DE heatmap | [`deHeatmapServer()`](https://j-andrews7.github.io/sciVizModules/reference/deHeatmapServer.md) | bundle | `list(object = <SummarizedExperiment>, results = <DE results table>)`, or a `SummarizedExperiment` whose `rowData` holds the results | `airway` with `airway_deseq2` |
+| Count distributions | [`countDistributionsServer()`](https://j-andrews7.github.io/sciVizModules/reference/countDistributionsServer.md) | `SummarizedExperiment`, `DGEList` or matrix | Untransformed counts | `airway` (airway package) |
+| Mean-variance trend | [`meanVarianceServer()`](https://j-andrews7.github.io/sciVizModules/reference/meanVarianceServer.md) | `DESeqDataSet`, `DGEList`, `DGEGLM`, `EList`, `MArrayLM`, `SummarizedExperiment` or matrix | A fit with its dispersions or variances, or a matrix of transformed values | `airway` fitted with DESeq2 |
 
 Their `*App()` functions take a named list of experiments (or, for the
 DE heatmap, of bundles). The counts are transformed in the module:
@@ -725,6 +753,24 @@ data(example_sce)
 example_sce
 ```
 
+### Single-cell workflows and spatial
+
+| Module | Server function | Data type | Expected data | Example data |
+|----|----|----|----|----|
+| Barcode ranks | [`barcodeRankPlotServer()`](https://j-andrews7.github.io/sciVizModules/reference/barcodeRankPlotServer.md) | `data.frame`, matrix or `SingleCellExperiment` | [`DropletUtils::emptyDrops()`](https://rdrr.io/pkg/DropletUtils/man/emptyDrops.html) results, another table with a total count per barcode, or unfiltered counts | `example_droplets` |
+| Cell quality | [`scQCServer()`](https://j-andrews7.github.io/sciVizModules/reference/scQCServer.md) | `data.frame`, `SingleCellExperiment` or `Seurat` | One row per cell with its library size, detected genes and mitochondrial share, and optionally a sample column | `example_cell_qc` |
+| Silhouettes | [`clusterSilhouetteServer()`](https://j-andrews7.github.io/sciVizModules/reference/clusterSilhouetteServer.md) | `SingleCellExperiment`, `Seurat`, or silhouette widths | An embedding and a metadata column of clusters | `example_sce` |
+| Annotation scores | [`annotationHeatmapServer()`](https://j-andrews7.github.io/sciVizModules/reference/annotationHeatmapServer.md) | `SingleR` result or `list` | Scores of cells by labels, with the labels given | `example_singler` |
+| Pseudotime | [`pseudotimeExpressionServer()`](https://j-andrews7.github.io/sciVizModules/reference/pseudotimeExpressionServer.md) | `SingleCellExperiment` or `Seurat` | A metadata column of pseudotimes per lineage, or a [`tradeSeq::fitGAM()`](https://rdrr.io/pkg/tradeSeq/man/fitGAM.html) result | `example_trajectory` |
+| Spatial plot | [`spatialSpotPlotServer()`](https://j-andrews7.github.io/sciVizModules/reference/spatialSpotPlotServer.md) | `SpatialExperiment`, `SingleCellExperiment` or `Seurat` | Positions in `spatialCoords()`, a reduced dimension called `spatial`, or metadata columns | `example_spatial` |
+
+``` r
+
+data(example_trajectory)
+head(SummarizedExperiment::colData(example_trajectory), 3)
+#> slingPseudotime_1 and slingPseudotime_2, missing outside each lineage, ...
+```
+
 ## Multi-panel figures
 
 The data-frame modules are registered with the VizModules Figure
@@ -755,15 +801,17 @@ your own app, and `vizmodules-custom-module` covers building a module to
 register in it.
 
 `mutationalProfile` is registered alongside the differential-expression,
-enrichment, dose-response and survival modules. The dittoSeq modules,
-the bulk expression modules, `cnSegmentPlot`, `methylationTrack`,
-`michaelisMenten`, the PCAtools modules, `gseaEnrichmentPlot` and
-`alphafoldConfidence` are not: the builder’s dataset catalogue holds
-data frames, and those take other objects. `structureViewer` is a 3D
-widget rather than a plotly figure. `forestPlot`, the GWAS modules,
-`crisprScreenRank`, the MAF modules (`oncoPlot`, `mafSummary`,
-`mutationLollipop`), `rocCurve`, `pkConcentrationTime`, `plateHeatmap`
-and `mdTrajectoryMetrics` are not registered yet.
+enrichment, dose-response and survival modules, `scQC` and
+`barcodeRankPlot`. The other single-cell modules, the bulk expression
+modules, `meanVariance`, `gsvaHeatmap`, `geneConceptNetwork`,
+`cnSegmentPlot`, `methylationTrack`, `michaelisMenten`, the PCAtools
+modules, `gseaEnrichmentPlot` and `alphafoldConfidence` are not: the
+builder’s dataset catalogue holds data frames, and those take other
+objects. `structureViewer` is a 3D widget rather than a plotly figure.
+`forestPlot`, the GWAS modules, `crisprScreenRank`, the MAF modules
+(`oncoPlot`, `mafSummary`, `mutationLollipop`), `rocCurve`,
+`pkConcentrationTime`, `plateHeatmap` and `mdTrajectoryMetrics` are not
+registered yet.
 
 ## Export the source data
 

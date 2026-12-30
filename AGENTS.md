@@ -32,10 +32,18 @@ keep R CMD check clean and follow Bioconductor packaging conventions.
   `DESCRIPTION` sets no `LazyData`, so package code reaches them through
   `.sci_example_data()`, never by bare name. Save them with
   [`save()`](https://rdrr.io/r/base/save.html), since
-  `usethis::use_data()` turns `LazyData` on. Do not ship data a
-  dependency already ships: read it from that package with a small
-  internal loader (`.maf_example()` reads maftools’ TCGA LAML MAF,
-  `.se_example()` the airway package’s counts), guard examples with
+  `usethis::use_data()` turns `LazyData` on. Bioconductor rejects a
+  source package over 5 MB, so keep a dataset to the rows and columns
+  its module uses, round its numbers
+  ([`signif()`](https://rdrr.io/r/base/Round.html)), save it with
+  `compress = "xz"` and aim for well under 500 KB; when a tool makes the
+  data in seconds, show the code in the vignette instead (as `rnaseq`
+  does for the edgeR and limma tables). Do not ship data a dependency
+  already ships: read it from that package with a small internal loader
+  (`.maf_example()` reads maftools’ TCGA LAML MAF, `.se_example()` the
+  airway package’s counts, `.dds_example()` a DESeq2 fit of them,
+  `.mb_example()` phyloseq’s GlobalPatterns, `.sp_example()`
+  SpatialExperiment’s Visium image), guard examples with
   [`requireNamespace()`](https://rdrr.io/r/base/ns-load.html), and in
   tests use the skipping helpers in
   `tests/testthat/helper-example-data.R`
@@ -43,9 +51,9 @@ keep R CMD check clean and follow Bioconductor packaging conventions.
 - **vignettes/** - `quick-start.Rmd` (every chunk `eval = FALSE`), and
   an analysis vignette per field that goes from the usual tools’ output
   to its modules: `rnaseq` (Expression and PCA), `enrichment`,
-  `single-cell`, `genomics`, `mutations`, `clinical`, `pharmacology` and
-  `structural-biology`. Every module is in one of them (see “Analysis
-  Vignettes”)
+  `single-cell`, `genomics`, `mutations`, `microbiology`, `clinical`,
+  `pharmacology` and `structural-biology`. Every module is in one of
+  them (see “Analysis Vignettes”)
 - **tests/testthat/** - testthat tests, plus `testthat.R` to run the
   suite
 - **inst/apps/module-gallery/** - a thin `app.R` deploying
@@ -73,47 +81,62 @@ keep R CMD check clean and follow Bioconductor packaging conventions.
 `pcaLoadingsPlot`, `pcaPairsPlot`, `pcaScreePlot`,
 `pkConcentrationTime`, `plateHeatmap`, `rocCurve`,
 `sampleDistanceHeatmap`, `samplePCA`, `structureViewer`,
-`survivalCurve`, `volcanoPlot`.
+`survivalCurve`, `volcanoPlot`, `alphaDiversity`, `amrGenePresence`,
+`betaOrdination`, `rarefactionCurves`, `taxaAbundanceBar`,
+`taxonomySunburst`, `countDistributions`, `enrichmentMap`,
+`geneConceptNetwork`, `gsvaHeatmap`, `meanVariance`, `pValueHistogram`,
+`annotationHeatmap`, `barcodeRankPlot`, `clusterSilhouette`,
+`pseudotimeExpression`, `scQC`, `spatialSpotPlot`.
 
 The modules that build their own plotly figure (the PCAtools family
 except `pcaBiplot`, `alphafoldConfidence`, `gseaEnrichmentPlot`, the MAF
 modules `oncoPlot`, `mafSummary` and `mutationLollipop`,
 `methylationTrack`, and the data-frame modules `rocCurve`,
 `pkConcentrationTime`, `plateHeatmap`, `mdTrajectoryMetrics`,
-`survivalCurve` and `fusionView`‘s read-support plot; `forestPlot` has a
-hand-written server in the same two steps) share their server, input
-layout and app scaffolding through `.sci_plot_server()`,
-`.sci_plot_inputs_ui()` and `.sci_object_app()` in `R/module_helpers.R`;
-a new module of that kind should too. Every module that builds its own
-plotly figure, whether through `.sci_plot_server()` or by hand, works in
-two steps, so a styling change never redraws the plot and reaches the
-browser as a layout-only update: a draw function of `isolate_fn` handed
-to `cached_structure()`, then a `generate_*` reactive that styles the
-cached figure (tests read `generate_*` by name). `.sci_plot_server()`
-takes an optional `style` for anything of a module’s own in that second
-step. It renders through `.sci_render_plotly()`, which ends in
-`finalize_manual_edits()`, wired with `setup_manual_edits()` and
-`reset_manual_edits()` in Reset. Three rules keep the cache honest, and
-breaking one draws a stale plot rather than failing: read every input as
-the literal `isolate_fn(input$key)`, name every other reactive the draw
-function reads in `extra` (`.sci_plot_server()` does this for everything
-in `state`, so a reactive `build` reads goes in `state`, as
-`mutationLollipop`’s `domains` does; one that only derives from `data`
-needs no entry), and give it no side effects, returning anything else
-the module needs in its list. Inputs that style the figure go after the
-cache, in `generate_*`, unless they feed the ggplot theme, as the ditto
-modules’ axis lines do. `tests/testthat/test-render-pipeline.R` holds
-every module to this, so a new one adds a case there.
-`.sci_finalize_plotly()` (`R/plotly_helpers.R`) is that styling step:
-`apply_uniform_styling()` plus the panel handling below. It styles every
-axis, so a panel whose axes must keep their own settings (the risk
-table’s gridlines) names them in `attr(fig, "fixed.axes")`; and since
-plotly draws a shared axis’s lines on one panel only, it boxes each
-panel of a `subplot()` with shared axes through
-`.sci_shared_panel_borders()`. A panel that needs gridlines or borders
-of its own, independent of its neighbours, gets an x axis of its own
-matched to theirs (`matches = "x"`, as `survivalCurve`‘s risk table
-does). A data-frame module passes `validate = .sci_require_df` and uses
+`survivalCurve`, `fusionView`‘s read-support plot, `rarefactionCurves`,
+`taxonomySunburst`, `pValueHistogram`, `countDistributions`,
+`enrichmentMap`, `geneConceptNetwork`, `scQC` and `barcodeRankPlot`,
+with `clusterSilhouette` and `pseudotimeExpression`, which take a
+single-cell object; `forestPlot` has a hand-written server in the same
+two steps) share their server, input layout and app scaffolding through
+`.sci_plot_server()`, `.sci_plot_inputs_ui()` and `.sci_object_app()` in
+`R/module_helpers.R`; a new module of that kind should too. Every module
+that builds its own plotly figure, whether through `.sci_plot_server()`
+or by hand, works in two steps, so a styling change never redraws the
+plot and reaches the browser as a layout-only update: a draw function of
+`isolate_fn` handed to `cached_structure()`, then a `generate_*`
+reactive that styles the cached figure (tests read `generate_*` by
+name). `.sci_plot_server()` takes an optional `style` for anything of a
+module’s own in that second step. It renders through
+`.sci_render_plotly()`, which ends in `finalize_manual_edits()`, wired
+with `setup_manual_edits()` and `reset_manual_edits()` in Reset. Three
+rules keep the cache honest, and breaking one draws a stale plot rather
+than failing: read every input as the literal `isolate_fn(input$key)`,
+name every other reactive the draw function reads in `extra`
+(`.sci_plot_server()` does this for everything in `state`, so a reactive
+`build` reads goes in `state`, as `mutationLollipop`’s `domains` does;
+one that only derives from `data` needs no entry), and give it no side
+effects, returning anything else the module needs in its list. Inputs
+that style the figure go after the cache, in `generate_*`, unless they
+feed the ggplot theme, as the ditto modules’ axis lines do.
+`tests/testthat/test-render-pipeline.R` holds every module to this, so a
+new one adds a case there. `.sci_finalize_plotly()`
+(`R/plotly_helpers.R`) is that styling step: `apply_uniform_styling()`
+plus the panel handling below. It styles every axis, so a panel whose
+axes must keep their own settings (the risk table’s gridlines) names
+them in `attr(fig, "fixed.axes")`; and since plotly draws a shared
+axis’s lines on one panel only, it boxes each panel of a `subplot()`
+with shared axes through `.sci_shared_panel_borders()`. A panel that
+needs gridlines or borders of its own, independent of its neighbours,
+gets an x axis of its own matched to theirs (`matches = "x"`, as
+`survivalCurve`‘s risk table does). A figure of several titled panels is
+put together with `.sci_panel_grid()` (`R/pValueHistogram.R`), which
+keeps the panels equal in size, and with `outer.titles = TRUE` titles
+only the outer axes of panels that share them. A figure without x and y
+axes (`taxonomySunburst`, the two networks) passes `cartesian = FALSE`
+to `.sci_plot_server()` and `.sci_plot_inputs_ui()`, which drops the
+Axes and Lines tabs and styles through `.sci_finalize_noaxes()`. A
+data-frame module passes `validate = .sci_require_df` and uses
 `createModuleApp()` for its app; a group-colour picker goes through
 `setup_group_colors()` plus `.sci_palette_picker_ui()`. A categorical
 colour, shape or group select takes its choices from
@@ -148,12 +171,14 @@ non-significant results, and come with interpretation notes in the
 function’s Details and the vignette. Readers for non-R tool outputs are
 exported `read_*()` functions
 ([`read_alphafold()`](https://j-andrews7.github.io/sciVizModules/reference/read_alphafold.md),
+[`read_amr()`](https://j-andrews7.github.io/sciVizModules/reference/read_amr.md),
+[`read_kraken_report()`](https://j-andrews7.github.io/sciVizModules/reference/read_kraken_report.md),
 [`read_mageck()`](https://j-andrews7.github.io/sciVizModules/reference/read_mageck.md),
 [`read_structure()`](https://j-andrews7.github.io/sciVizModules/reference/read_structure.md),
 [`read_xvg()`](https://j-andrews7.github.io/sciVizModules/reference/read_xvg.md)).
 Where a reference package computes the same quantity (pROC, PKNCA,
-fgsea, survminer), compute it in-package and test it equal to that
-package under `skip_if_not_installed()`, keeping the reference in
+fgsea, survminer, vegan), compute it in-package and test it equal to
+that package under `skip_if_not_installed()`, keeping the reference in
 Suggests.
 
 The Annotations tab of `dittoDimPlot`, `dittoScatterPlot` and
@@ -218,7 +243,8 @@ default, as `manhattanPlot`, `gwasQQPlot`, `crisprScreenRank` and
 `doseResponse` do.
 
 The heatmap modules (`dittoHeatmap`, `sampleDistanceHeatmap`,
-`deHeatmap`) wrap VizModules’ `ComplexHeatmap_Heatmap` (non-plotly,
+`deHeatmap`, `amrGenePresence`, `gsvaHeatmap`, `annotationHeatmap`) wrap
+VizModules’ `ComplexHeatmap_Heatmap` (non-plotly,
 InteractiveComplexHeatmap; ComplexHeatmap, InteractiveComplexHeatmap and
 circlize are Suggests) through `.heatmap_wrapper_server()` and friends
 in `R/heatmap_wrapper_helpers.R`; a new heatmap wrapper should too. The
@@ -237,7 +263,45 @@ grid cell with the annotation editor); and reactive defaults are
 rather than `req()`. The somatic-mutation modules read a maftools `MAF`
 object or a MAF data frame through `.maf_table()` (`R/maf_helpers.R`),
 whose summaries are tested equal to maftools’; maftools itself is needed
-only for protein domains.
+only for protein domains. The microbiome modules (`taxaAbundanceBar`,
+`alphaDiversity`, `betaOrdination`, `rarefactionCurves`) read their
+input through `.mb_input()` (`R/microbiome_helpers.R`), which turns a
+`phyloseq` (through its slots), a `(Tree)SummarizedExperiment`, a
+[`read_kraken_report()`](https://j-andrews7.github.io/sciVizModules/reference/read_kraken_report.md)
+table or a plain list into counts, taxonomy and samples, so phyloseq and
+mia are not needed to use them. Kraken’s direct reads per taxon are the
+counts, never its clade reads, which would count a read once per level.
+
+The enrichment networks (`geneConceptNetwork`, `enrichmentMap`) share
+their reader, layout and drawing in `R/enrichment_network_helpers.R`.
+igraph computes the layout and the clusters; the nodes and edges are
+plotly traces. Their clusters come and go with the similarity cut-off,
+so colours are kept in `.term_palette_state()`, which gives each new
+cluster a colour none on show has. `meanVariance` reads everything from
+the fitted object it is given
+([`mean_variance()`](https://j-andrews7.github.io/sciVizModules/reference/mean_variance.md)
+in `R/mean_variance.R` returns the points and trend as a table), and its
+views follow from the class of that object (`.mv_views()`), so a new
+kind of fit is a new entry there. Count input to the bulk modules goes
+through `.as_count_se()` (`R/countDistributions.R`).
+
+The single-cell workflow modules read whatever the tool at their step
+returns: `.qc_frame()` and `.qc_kind()` (`R/scQC.R`) take per-cell
+metrics under their scuttle, scrapper, Seurat or scanpy names,
+`.barcode_frame()` a table of droplets or raw counts, `.sil_input()` an
+object, a matrix or finished widths, `.sa_input()` a SingleR result,
+`.pt_input()` an object with pseudotimes or a tradeSeq model (rebuilt
+from what `fitGAM()` stores, so tradeSeq is not needed), and
+`.sp_input()` positions from `spatialCoords()`, a `spatial` reduced
+dimension or metadata columns. They share `.violin_outline()` (a violin
+as one closed line, so the browser never gets every cell),
+`.some_points()` (a stable subset of the points), `.cell_embedding()`
+and `.cell_expression()`, which cope with Seurat objects as well.
+`spatialSpotPlot` is the reference for a scatter wrapper whose colour
+column changes name: its frame carries only the chosen gene, `color.by`
+follows it through a reactive default, and the hidden `color.by` select
+gets the new name as a choice in the same flush, since a select sent a
+value it does not list reports a blank back.
 
 `methylationTrack` reads a
 [`methylationCohort()`](https://j-andrews7.github.io/sciVizModules/reference/methylationCohort.md)
@@ -285,12 +349,17 @@ which is derived from that registry, so they can be arranged into a
 multi-panel figure with
 [`sciFigureBuilderApp()`](https://j-andrews7.github.io/sciVizModules/reference/sciFigureBuilderApp.md).
 The dittoSeq modules (`SingleCellExperiment` input), the bulk expression
-modules `samplePCA`, `sampleDistanceHeatmap` and `deHeatmap`
-(`SummarizedExperiment`), `cnSegmentPlot` (`CNSegment`),
+modules `samplePCA`, `sampleDistanceHeatmap`, `deHeatmap`,
+`countDistributions` and `gsvaHeatmap` (`SummarizedExperiment`),
+`meanVariance` (a fitted object), `geneConceptNetwork` (a bundle
+carrying fold changes), `cnSegmentPlot` (`CNSegment`),
 `methylationTrack` (a
-[`methylationCohort()`](https://j-andrews7.github.io/sciVizModules/reference/methylationCohort.md))
-and `michaelisMenten` (a bundle carrying a model fit), the PCAtools
-modules (a `pca` object) and `alphafoldConfidence` (a
+[`methylationCohort()`](https://j-andrews7.github.io/sciVizModules/reference/methylationCohort.md)),
+the microbiome modules (`phyloseq`), `clusterSilhouette`,
+`annotationHeatmap`, `pseudotimeExpression` and `spatialSpotPlot`
+(single-cell objects and results) and `michaelisMenten` (a bundle
+carrying a model fit), the PCAtools modules (a `pca` object) and
+`alphafoldConfidence` (a
 [`read_alphafold()`](https://j-andrews7.github.io/sciVizModules/reference/read_alphafold.md)
 result) cannot be registered - the builder’s dataset catalogue holds
 data frames - and `structureViewer` is not a plotly figure, nor, as a
@@ -778,15 +847,18 @@ markdown enabled (`Roxygen: list(markdown = TRUE)`).
 **Depends**: R (\>= 4.6.0), shiny, VizModules (\>= 0.7.0)
 
 **Imports**: colourpicker, dittoSeq, DT, GenomicRanges, ggplot2,
-htmlwidgets, IRanges, jsonlite, methods, NGLVieweR, plotly, readxl,
-S4Vectors, scales, Seqinfo, shinyBS, shinyjqui, shinyjs, shinyWidgets,
-SingleCellExperiment, stats, SummarizedExperiment, survival
+graphics, grDevices, htmlwidgets, IRanges, jsonlite, Matrix, methods,
+NGLVieweR, plotly, readxl, S4Vectors, scales, Seqinfo, shinyBS,
+shinyjqui, shinyjs, shinyWidgets, SingleCellExperiment, splines, stats,
+SummarizedExperiment, survival
 
-**Suggests**: airway, circlize, ComplexHeatmap, DelayedArray, DESeq2,
-drc, edgeR, fgsea, ggplot.multistats, GOfan, hexbin, htmltools,
-InteractiveComplexHeatmap, knitr, maftools, org.Hs.eg.db, PCAtools,
-PKNCA, pROC, rmarkdown, sesame, sesameData, survminer, testthat (\>=
-3.0.0)
+**Suggests**: airway, bluster, circlize, cluster, ComplexHeatmap,
+DelayedArray, DESeq2, DOSE, drc, DropletUtils, edgeR, enrichplot, fgsea,
+ggplot.multistats, GOfan, hexbin, htmltools, igraph,
+InteractiveComplexHeatmap, knitr, limma, maftools, org.Hs.eg.db,
+PCAtools, phyloseq, PKNCA, pROC, qvalue, rmarkdown, scuttle, sesame,
+sesameData, SpatialExperiment, survminer, testthat (\>= 3.0.0),
+tradeSeq, TreeSummarizedExperiment, vegan, vsn
 
 Keep `Imports:` and `NAMESPACE` in step in **both** directions -
 `R CMD check` and `BiocCheck` flag an undeclared import and an unused
@@ -806,15 +878,22 @@ draws its hexes with, and `ggplot.multistats` for its Color By.
 plot’s elbow marker. `pROC` supplies the DeLong AUC interval in
 `rocCurve`; `pROC`, `PKNCA` and `fgsea` are otherwise test references
 for quantities computed in-package, as `survminer` is for
-`survivalCurve`’s pairwise log-rank tests. The heatmap modules
-(`dittoHeatmap`, `sampleDistanceHeatmap`, `deHeatmap`) need
+`survivalCurve`’s pairwise log-rank tests. The heatmap modules need
 `ComplexHeatmap`, `InteractiveComplexHeatmap` and `circlize`; `DESeq2`
 supplies the variance-stabilising transformation of the bulk modules;
 `maftools` supplies `mutationLollipop`’s protein domains and the example
 MAF (its TCGA LAML cohort, read by `.maf_example()`), and with `edgeR`
 is otherwise a test reference; `airway` supplies the bulk modules’
-example experiment (`.se_example()`). All are Suggests and must be
-reached through
+example experiment (`.se_example()`); `phyloseq` supplies the microbiome
+modules’ (`.mb_example()`, its GlobalPatterns), and `vegan` draws
+`betaOrdination`’s NMDS and is otherwise a test reference; `igraph` lays
+out the enrichment networks; `DESeq2`, `edgeR` and `limma` make the fits
+`meanVariance` reads, and with `enrichplot`, `DOSE`, `qvalue` and `vsn`
+are test references for it, the networks and `pValueHistogram`;
+`scuttle`, `DropletUtils`, `bluster`, `cluster` and `tradeSeq` are test
+references for the single-cell workflow modules, and `SpatialExperiment`
+supplies the tissue image under `example_spatial` (`.sp_example()`). All
+are Suggests and must be reached through
 [`requireNamespace()`](https://rdrr.io/r/base/ns-load.html) and guarded
 in examples and tests. `DelayedArray` is a test dependency, for
 [`methylationCohort()`](https://j-andrews7.github.io/sciVizModules/reference/methylationCohort.md)
@@ -838,6 +917,7 @@ on a delayed matrix.
 | [`shiny::testServer()`](https://rdrr.io/pkg/shiny/man/testServer.html) cannot drive a plotly output | Expected; assert on the server’s own reactives instead, or verify structurally with [`plotly::plotly_build()`](https://rdrr.io/pkg/plotly/man/plotly_build.html) |
 | `test-showcase.R` fails with “No analysis vignette covers: …” | A module was added without a place in a vignette. Add it to its field’s (see “Analysis Vignettes”) |
 | `test-showcase.R` fails with “No gallery showcase entry for: …” | A module was added without its gallery entry. Add one to `.sci_module_showcase()` and open its `*App()` on it (see “Adding a Module: Gallery, App and Figure Builder”) |
+| A data-frame module works in a script or a test but shows “non-character argument” or “‘nzchar()’ requires a character vector” in the gallery | The filter table turns every text column into a factor. Pass the table through `.factors_to_text()` (`R/input_helpers.R`) in its reader; `test-render-pipeline.R` runs each data-frame case both ways |
 | A showcase default “does nothing” | `get_default()` drops a value its control rejects and ignores a key no control reads; `test-showcase.R` reports both. Check the key against the module’s `*InputsUI()` docs |
 | `Shiny server has sent a progress message ... unexpected state` in the browser console | Comes from the VizModules scatter module under Shiny 1.14 and shows in its standalone apps too; not caused by the gallery |
 

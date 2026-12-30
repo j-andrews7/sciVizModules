@@ -181,233 +181,233 @@ data(example_fusions)
 fusionViewInputsUI("fusion", example_fusions)
 #> <h3>Fusion View Settings</h3>
 #> <div class="tabbable vizmodules-input-tabs">
-#>   <ul class="nav nav-tabs shiny-tab-input" id="fusion-fusionViewTabsetPanel" data-tabsetid="1517">
+#>   <ul class="nav nav-tabs shiny-tab-input" id="fusion-fusionViewTabsetPanel" data-tabsetid="9685">
 #>     <li class="active">
-#>       <a href="#tab-1517-1" data-toggle="tab" data-bs-toggle="tab" data-value="Data">Data</a>
+#>       <a href="#tab-9685-1" data-toggle="tab" data-bs-toggle="tab" data-value="Data">Data</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-1517-2" data-toggle="tab" data-bs-toggle="tab" data-value="Columns">Columns</a>
+#>       <a href="#tab-9685-2" data-toggle="tab" data-bs-toggle="tab" data-value="Columns">Columns</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-1517-3" data-toggle="tab" data-bs-toggle="tab" data-value="Aesthetics">Aesthetics</a>
+#>       <a href="#tab-9685-3" data-toggle="tab" data-bs-toggle="tab" data-value="Aesthetics">Aesthetics</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-1517-4" data-toggle="tab" data-bs-toggle="tab" data-value="Legend">Legend</a>
+#>       <a href="#tab-9685-4" data-toggle="tab" data-bs-toggle="tab" data-value="Legend">Legend</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-1517-5" data-toggle="tab" data-bs-toggle="tab" data-value="Axes">Axes</a>
+#>       <a href="#tab-9685-5" data-toggle="tab" data-bs-toggle="tab" data-value="Axes">Axes</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-1517-6" data-toggle="tab" data-bs-toggle="tab" data-value="Lines">Lines</a>
+#>       <a href="#tab-9685-6" data-toggle="tab" data-bs-toggle="tab" data-value="Lines">Lines</a>
 #>     </li>
 #>     <li>
-#>       <a href="#tab-1517-7" data-toggle="tab" data-bs-toggle="tab" data-value="Plotly">Plotly</a>
+#>       <a href="#tab-9685-7" data-toggle="tab" data-bs-toggle="tab" data-value="Plotly">Plotly</a>
 #>     </li>
 #>   </ul>
-#>   <div class="tab-content" data-tabsetid="1517">
-#>     <div class="tab-pane active" data-value="Data" id="tab-1517-1">
+#>   <div class="tab-content" data-tabsetid="9685">
+#>     <div class="tab-pane active" data-value="Data" id="tab-9685-1">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify8474799">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify3628605">
 #>             <label class="control-label" id="fusion-fusion-label" for="fusion-fusion">Fusion</label>
 #>             <div id="fusion-fusion" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="fusion-fusion">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["BCR::ABL1","EML4::ALK","TPM3::NTRK1"],"value":["BCR::ABL1","EML4::ALK","TPM3::NTRK1"]}},"config":{"multiple":false,"search":false,"selectedValue":"TPM3::NTRK1","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify8474799', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'The fusion to show.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify3628605', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'The fusion to show.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify6437387">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify1979593">
 #>             <label class="control-label" id="fusion-view.sample-label" for="fusion-view.sample">Sample</label>
 #>             <div id="fusion-view.sample" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="fusion-view.sample">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["Sample_01","Sample_04","Sample_07"],"value":["Sample_01","Sample_04","Sample_07"]}},"config":{"multiple":false,"search":false,"selectedValue":"Sample_01","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify6437387', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'The sample whose call the ProteinPaint view draws. Only samples with a drawable call (isoforms and breakpoints present) are offered.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify1979593', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'The sample whose call the ProteinPaint view draws. Only samples with a drawable call (isoforms and breakpoints present) are offered.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify2324572">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify7916553">
 #>             <label class="control-label" id="fusion-genome-label" for="fusion-genome">Genome</label>
 #>             <div id="fusion-genome" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="fusion-genome">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["hg38","hg19"],"value":["hg38","hg19"]}},"config":{"multiple":false,"search":false,"selectedValue":"hg38","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify2324572', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'ProteinPaint genome build of the breakpoints and isoforms.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify7916553', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'ProteinPaint genome build of the breakpoints and isoforms.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify9162295">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify5630526">
 #>             <label class="control-label" id="fusion-position.type-label" for="fusion-position.type">Position Type</label>
 #>             <div id="fusion-position.type" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="fusion-position.type">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["Genomic (chr:position)","Codon","RNA position"],"value":["genomic","codon","rna"]}},"config":{"multiple":false,"search":false,"selectedValue":"genomic","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9162295', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'What the breakpoints are: genomic positions (chr:position, 1-based), codons, or positions along the transcript.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify5630526', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'What the breakpoints are: genomic positions (chr:position, 1-based), codons, or positions along the transcript.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify4245976">
+#>           <div class="form-group shiny-input-container" id="tipify3407942">
 #>             <label class="control-label" id="fusion-host-label" for="fusion-host">ProteinPaint Server</label>
 #>             <input id="fusion-host" type="text" class="shiny-input-text form-control" value="https://proteinpaint.stjude.org" data-update-on="change"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify4245976', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'The ProteinPaint server the view is drawn from. It needs a network connection.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify3407942', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'The ProteinPaint server the view is drawn from. It needs a network connection.'})}, 500)});</script>
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Columns" id="tab-1517-2">
+#>     <div class="tab-pane" data-value="Columns" id="tab-9685-2">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify1929435">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify6116925">
 #>             <label class="control-label" id="fusion-fusion.col-label" for="fusion-fusion.col">Fusion Column</label>
 #>             <div id="fusion-fusion.col" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="fusion-fusion.col">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["sample","fusion","gene5","isoform5","breakpoint5","gene3","isoform3","breakpoint3","junction_reads","spanning_frags","FFPM"],"value":["sample","fusion","gene5","isoform5","breakpoint5","gene3","isoform3","breakpoint3","junction_reads","spanning_frags","FFPM"]}},"config":{"multiple":false,"search":true,"selectedValue":"fusion","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify1929435', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Column of fusion labels, e.g. TPM3::NTRK1.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify6116925', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Column of fusion labels, e.g. TPM3::NTRK1.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify7015503">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify4226146">
 #>             <label class="control-label" id="fusion-sample.col-label" for="fusion-sample.col">Sample Column</label>
 #>             <div id="fusion-sample.col" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="fusion-sample.col">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["sample","fusion","gene5","isoform5","breakpoint5","gene3","isoform3","breakpoint3","junction_reads","spanning_frags","FFPM"],"value":["sample","fusion","gene5","isoform5","breakpoint5","gene3","isoform3","breakpoint3","junction_reads","spanning_frags","FFPM"]}},"config":{"multiple":false,"search":true,"selectedValue":"sample","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify7015503', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Column of sample names.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify4226146', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Column of sample names.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify9925807">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify6827676">
 #>             <label class="control-label" id="fusion-text.col-label" for="fusion-text.col">ProteinPaint Text Column</label>
 #>             <div id="fusion-text.col" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="fusion-text.col">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["(none)","sample","fusion","gene5","isoform5","breakpoint5","gene3","isoform3","breakpoint3","junction_reads","spanning_frags","FFPM"],"value":["","sample","fusion","gene5","isoform5","breakpoint5","gene3","isoform3","breakpoint3","junction_reads","spanning_frags","FFPM"]}},"config":{"multiple":false,"search":true,"selectedValue":"","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9925807', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Optional column of prebuilt ProteinPaint text (gene5,isoform5,position5,gene3,isoform3,position3[,interstitial]). When set, it is used instead of the part columns below.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify6827676', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Optional column of prebuilt ProteinPaint text (gene5,isoform5,position5,gene3,isoform3,position3[,interstitial]). When set, it is used instead of the part columns below.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify7089125">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify4557427">
 #>             <label class="control-label" id="fusion-gene5.col-label" for="fusion-gene5.col">5' Gene Column</label>
 #>             <div id="fusion-gene5.col" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="fusion-gene5.col">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["(none)","sample","fusion","gene5","isoform5","breakpoint5","gene3","isoform3","breakpoint3","junction_reads","spanning_frags","FFPM"],"value":["","sample","fusion","gene5","isoform5","breakpoint5","gene3","isoform3","breakpoint3","junction_reads","spanning_frags","FFPM"]}},"config":{"multiple":false,"search":true,"selectedValue":"gene5","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify7089125', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'The 5&#39; (N-terminal) partner&#39;s gene symbol.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify4557427', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'The 5&#39; (N-terminal) partner&#39;s gene symbol.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify5174852">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify3322274">
 #>             <label class="control-label" id="fusion-isoform5.col-label" for="fusion-isoform5.col">5' Isoform Column</label>
 #>             <div id="fusion-isoform5.col" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="fusion-isoform5.col">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["(none)","sample","fusion","gene5","isoform5","breakpoint5","gene3","isoform3","breakpoint3","junction_reads","spanning_frags","FFPM"],"value":["","sample","fusion","gene5","isoform5","breakpoint5","gene3","isoform3","breakpoint3","junction_reads","spanning_frags","FFPM"]}},"config":{"multiple":false,"search":true,"selectedValue":"isoform5","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify5174852', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'The 5&#39; partner&#39;s transcript (Ensembl ENST or RefSeq NM_); versions are stripped.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify3322274', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'The 5&#39; partner&#39;s transcript (Ensembl ENST or RefSeq NM_); versions are stripped.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify7087320">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify2636678">
 #>             <label class="control-label" id="fusion-breakpoint5.col-label" for="fusion-breakpoint5.col">5' Breakpoint Column</label>
 #>             <div id="fusion-breakpoint5.col" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="fusion-breakpoint5.col">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["(none)","sample","fusion","gene5","isoform5","breakpoint5","gene3","isoform3","breakpoint3","junction_reads","spanning_frags","FFPM"],"value":["","sample","fusion","gene5","isoform5","breakpoint5","gene3","isoform3","breakpoint3","junction_reads","spanning_frags","FFPM"]}},"config":{"multiple":false,"search":true,"selectedValue":"breakpoint5","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify7087320', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'The 5&#39; partner&#39;s breakpoint, in the form the Position Type expects.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify2636678', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'The 5&#39; partner&#39;s breakpoint, in the form the Position Type expects.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify3751405">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify9279416">
 #>             <label class="control-label" id="fusion-gene3.col-label" for="fusion-gene3.col">3' Gene Column</label>
 #>             <div id="fusion-gene3.col" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="fusion-gene3.col">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["(none)","sample","fusion","gene5","isoform5","breakpoint5","gene3","isoform3","breakpoint3","junction_reads","spanning_frags","FFPM"],"value":["","sample","fusion","gene5","isoform5","breakpoint5","gene3","isoform3","breakpoint3","junction_reads","spanning_frags","FFPM"]}},"config":{"multiple":false,"search":true,"selectedValue":"gene3","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify3751405', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'The 3&#39; (C-terminal) partner&#39;s gene symbol.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9279416', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'The 3&#39; (C-terminal) partner&#39;s gene symbol.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify2547738">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify8949048">
 #>             <label class="control-label" id="fusion-isoform3.col-label" for="fusion-isoform3.col">3' Isoform Column</label>
 #>             <div id="fusion-isoform3.col" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="fusion-isoform3.col">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["(none)","sample","fusion","gene5","isoform5","breakpoint5","gene3","isoform3","breakpoint3","junction_reads","spanning_frags","FFPM"],"value":["","sample","fusion","gene5","isoform5","breakpoint5","gene3","isoform3","breakpoint3","junction_reads","spanning_frags","FFPM"]}},"config":{"multiple":false,"search":true,"selectedValue":"isoform3","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify2547738', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'The 3&#39; partner&#39;s transcript (Ensembl ENST or RefSeq NM_); versions are stripped.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify8949048', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'The 3&#39; partner&#39;s transcript (Ensembl ENST or RefSeq NM_); versions are stripped.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify9964129">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify673432">
 #>             <label class="control-label" id="fusion-breakpoint3.col-label" for="fusion-breakpoint3.col">3' Breakpoint Column</label>
 #>             <div id="fusion-breakpoint3.col" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="fusion-breakpoint3.col">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["(none)","sample","fusion","gene5","isoform5","breakpoint5","gene3","isoform3","breakpoint3","junction_reads","spanning_frags","FFPM"],"value":["","sample","fusion","gene5","isoform5","breakpoint5","gene3","isoform3","breakpoint3","junction_reads","spanning_frags","FFPM"]}},"config":{"multiple":false,"search":true,"selectedValue":"breakpoint3","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9964129', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'The 3&#39; partner&#39;s breakpoint, in the form the Position Type expects.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify673432', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'The 3&#39; partner&#39;s breakpoint, in the form the Position Type expects.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify5228954">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify9603111">
 #>             <label class="control-label" id="fusion-count.cols-label" for="fusion-count.cols">Read Support Columns</label>
 #>             <div id="fusion-count.cols" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="close">
 #>               <script type="application/json" data-for="fusion-count.cols">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["junction_reads","spanning_frags","FFPM"],"value":["junction_reads","spanning_frags","FFPM"]}},"config":{"multiple":true,"search":false,"selectedValue":["junction_reads","spanning_frags"],"hideClearButton":false,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":true,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":false,"disableOptionGroupCheckbox":false,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify5228954', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Numeric columns drawn as bars for each sample, e.g. junction reads and spanning fragments.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9603111', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Numeric columns drawn as bars for each sample, e.g. junction reads and spanning fragments.'})}, 500)});</script>
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Aesthetics" id="tab-1517-3">
+#>     <div class="tab-pane" data-value="Aesthetics" id="tab-9685-3">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div id="fusion-palette.selection" class="shiny-html-output"></div>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-material-switch-input" id="tipify7158094">
+#>           <div class="form-group shiny-input-container sw-material-switch-input" id="tipify6139631">
 #>             <div class="material-switch">
 #>               <label for="fusion-show.values" style="padding-right: 10px;">Bar Values</label>
 #>               <input id="fusion-show.values" type="checkbox" checked="checked"/>
 #>               <label class="switch label-success bg-success" for="fusion-show.values"></label>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify7158094', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Label each bar with its value.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify6139631', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Label each bar with its value.'})}, 500)});</script>
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Legend" id="tab-1517-4">
+#>     <div class="tab-pane" data-value="Legend" id="tab-9685-4">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-material-switch-input" id="tipify24925">
+#>           <div class="form-group shiny-input-container sw-material-switch-input" id="tipify2696701">
 #>             <div class="material-switch">
 #>               <label for="fusion-legend.show" style="padding-right: 10px;">Show Legend</label>
 #>               <input id="fusion-legend.show" type="checkbox" checked="checked"/>
 #>               <label class="switch label-success bg-success" for="fusion-legend.show"></label>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify24925', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Show the legend. Turning it off also hides colorbars and any point size legend.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify2696701', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Show the legend. Turning it off also hides colorbars and any point size legend.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify2929688">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify8127122">
 #>             <label class="control-label" id="fusion-legend.font.family-label" for="fusion-legend.font.family">Legend Font</label>
 #>             <div id="fusion-legend.font.family" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="fusion-legend.font.family">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["Arial","Balto","Courier New","Droid Sans","Droid Serif","Droid Sans Mono","Gravitas One","Old Standard TT","Open Sans","Overpass","PT Sans Narrow","Raleway","Times New Roman","Verdana","sans-serif","serif","monospace"],"value":["Arial","Balto","Courier New","Droid Sans","Droid Serif","Droid Sans Mono","Gravitas One","Old Standard TT","Open Sans","Overpass","PT Sans Narrow","Raleway","Times New Roman","Verdana","sans-serif","serif","monospace"]}},"config":{"multiple":false,"search":true,"selectedValue":"Arial","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify2929688', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Font family of the legend title and entry labels.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify8127122', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Font family of the legend title and entry labels.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify1808160">
+#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify1528664">
 #>             <label class="control-label" for="fusion-legend.font.color">Legend Font Color</label>
 #>             <input id="fusion-legend.font.color" type="text" class="form-control shiny-colour-input" data-init-value="#000000" data-show-colour="both" data-palette="square"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify1808160', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Font color of the legend title and entry labels.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify1528664', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Font color of the legend title and entry labels.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify4075939">
+#>           <div class="form-group shiny-input-container" id="tipify5068724">
 #>             <label class="control-label" id="fusion-legend.title.size-label" for="fusion-legend.title.size">Legend Title Size</label>
 #>             <input id="fusion-legend.title.size" type="number" class="shiny-input-number form-control" value="14" data-update-on="change" min="0" step="1"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify4075939', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Font size of the legend title.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify5068724', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Font size of the legend title.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify2169959">
+#>           <div class="form-group shiny-input-container" id="tipify6470638">
 #>             <label class="control-label" id="fusion-legend.text.size-label" for="fusion-legend.text.size">Legend Text Size</label>
 #>             <input id="fusion-legend.text.size" type="number" class="shiny-input-number form-control" value="12" data-update-on="change" min="0" step="1"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify2169959', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Font size of the legend entry labels.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify6470638', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Font size of the legend entry labels.'})}, 500)});</script>
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Axes" id="tab-1517-5">
+#>     <div class="tab-pane" data-value="Axes" id="tab-9685-5">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;">
@@ -584,7 +584,7 @@ fusionViewInputsUI("fusion", example_fusions)
 #>           </div>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify713427">
+#>           <div class="form-group shiny-input-container" id="tipify1601536">
 #>             <div class="checkbox">
 #>               <label>
 #>                 <input id="fusion-axis.scientific" type="checkbox" class="shiny-input-checkbox"/>
@@ -592,21 +592,21 @@ fusionViewInputsUI("fusion", example_fusions)
 #>               </label>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify713427', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Write numeric tick labels as powers of ten. Off, they are never in scientific notation.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify1601536', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Write numeric tick labels as powers of ten. Off, they are never in scientific notation.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify2533116">
+#>           <div class="form-group shiny-input-container" id="tipify6760043">
 #>             <label class="control-label" id="fusion-axis.padding.x-label" for="fusion-axis.padding.x">X Axis Padding</label>
 #>             <input id="fusion-axis.padding.x" type="number" class="shiny-input-number form-control" value="NA" data-update-on="change" min="0" step="0.01"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify2533116', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Space between the data and the edges of the plot area along X, as a fraction of the data&#39;s extent at each end. 0 fills the plot area. Leave blank for the default.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify6760043', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Space between the data and the edges of the plot area along X, as a fraction of the data&#39;s extent at each end. 0 fills the plot area. Leave blank for the default.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify6524795">
+#>           <div class="form-group shiny-input-container" id="tipify9103031">
 #>             <label class="control-label" id="fusion-axis.padding.y-label" for="fusion-axis.padding.y">Y Axis Padding</label>
 #>             <input id="fusion-axis.padding.y" type="number" class="shiny-input-number form-control" value="NA" data-update-on="change" min="0" step="0.01"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify6524795', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Space between the data and the edges of the plot area along Y, as a fraction of the data&#39;s extent at each end. 0 fills the plot area. Leave blank for the default.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9103031', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Space between the data and the edges of the plot area along Y, as a fraction of the data&#39;s extent at each end. 0 fills the plot area. Leave blank for the default.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container">
@@ -630,123 +630,123 @@ fusionViewInputsUI("fusion", example_fusions)
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Lines" id="tab-1517-6">
+#>     <div class="tab-pane" data-value="Lines" id="tab-9685-6">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify7344441">
+#>           <div class="form-group shiny-input-container" id="tipify2410859">
 #>             <label class="control-label" id="fusion-hline.intercepts-label" for="fusion-hline.intercepts">Y-intercepts</label>
 #>             <input id="fusion-hline.intercepts" type="text" class="shiny-input-text form-control" value="" placeholder="e.g. 2, -2" data-update-on="change"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify7344441', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'For categorical or factor axes, enter the index (position) of the category rather than its name. For example, if the axis categories are &#39;Audi&#39;, &#39;Mercedes&#39;, &#39;Bugatti&#39;, enter 2 to place a line at &#39;Mercedes&#39;.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify2410859', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'For categorical or factor axes, enter the index (position) of the category rather than its name. For example, if the axis categories are &#39;Audi&#39;, &#39;Mercedes&#39;, &#39;Bugatti&#39;, enter 2 to place a line at &#39;Mercedes&#39;.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify8175131">
+#>           <div class="form-group shiny-input-container" id="tipify7862460">
 #>             <label class="control-label" id="fusion-hline.colors-label" for="fusion-hline.colors">Y Colors</label>
 #>             <input id="fusion-hline.colors" type="text" class="shiny-input-text form-control" value="#000000" data-update-on="change"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify8175131', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Color(s) for horizontal reference lines, as comma-separated hex codes or color names'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify7862460', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Color(s) for horizontal reference lines, as comma-separated hex codes or color names'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify3059904">
+#>           <div class="form-group shiny-input-container" id="tipify7695563">
 #>             <label class="control-label" id="fusion-hline.widths-label" for="fusion-hline.widths">Y Widths</label>
 #>             <input id="fusion-hline.widths" type="text" class="shiny-input-text form-control" value="1" data-update-on="change"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify3059904', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Width(s) for horizontal reference lines in pixels, as comma-separated values'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify7695563', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Width(s) for horizontal reference lines in pixels, as comma-separated values'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify8852475">
+#>           <div class="form-group shiny-input-container" id="tipify9824796">
 #>             <label class="control-label" id="fusion-hline.linetypes-label" for="fusion-hline.linetypes">Y Line Types</label>
 #>             <input id="fusion-hline.linetypes" type="text" class="shiny-input-text form-control" value="dashed" placeholder="solid, dashed, dotted, ..." data-update-on="change"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify8852475', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Line style(s) for horizontal reference lines (solid, dashed, dotted, dotdash, longdash, twodash)'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9824796', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Line style(s) for horizontal reference lines (solid, dashed, dotted, dotdash, longdash, twodash)'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify6065588">
+#>           <div class="form-group shiny-input-container" id="tipify6586779">
 #>             <label class="control-label" id="fusion-hline.opacities-label" for="fusion-hline.opacities">Y Opacities (0-1)</label>
 #>             <input id="fusion-hline.opacities" type="text" class="shiny-input-text form-control" value="1" data-update-on="change"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify6065588', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Opacity of horizontal reference lines between 0 (transparent) and 1 (opaque), as comma-separated values'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify6586779', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Opacity of horizontal reference lines between 0 (transparent) and 1 (opaque), as comma-separated values'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify8810191">
+#>           <div class="form-group shiny-input-container" id="tipify4506984">
 #>             <label class="control-label" id="fusion-vline.intercepts-label" for="fusion-vline.intercepts">X-intercepts</label>
 #>             <input id="fusion-vline.intercepts" type="text" class="shiny-input-text form-control" value="" placeholder="e.g. 2, -2" data-update-on="change"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify8810191', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'For categorical or factor axes, enter the index (position) of the category rather than its name. For example, if the axis categories are &#39;Audi&#39;, &#39;Mercedes&#39;, &#39;Bugatti&#39;, enter 2 to place a line at &#39;Mercedes&#39;.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify4506984', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'For categorical or factor axes, enter the index (position) of the category rather than its name. For example, if the axis categories are &#39;Audi&#39;, &#39;Mercedes&#39;, &#39;Bugatti&#39;, enter 2 to place a line at &#39;Mercedes&#39;.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify6799206">
+#>           <div class="form-group shiny-input-container" id="tipify9724212">
 #>             <label class="control-label" id="fusion-vline.colors-label" for="fusion-vline.colors">X Colors</label>
 #>             <input id="fusion-vline.colors" type="text" class="shiny-input-text form-control" value="#000000" data-update-on="change"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify6799206', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Color(s) for vertical reference lines, as comma-separated hex codes or color names'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9724212', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Color(s) for vertical reference lines, as comma-separated hex codes or color names'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify1429437">
+#>           <div class="form-group shiny-input-container" id="tipify2217762">
 #>             <label class="control-label" id="fusion-vline.widths-label" for="fusion-vline.widths">X Widths</label>
 #>             <input id="fusion-vline.widths" type="text" class="shiny-input-text form-control" value="1" data-update-on="change"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify1429437', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Width(s) for vertical reference lines in pixels, as comma-separated values'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify2217762', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Width(s) for vertical reference lines in pixels, as comma-separated values'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify7654656">
+#>           <div class="form-group shiny-input-container" id="tipify9990105">
 #>             <label class="control-label" id="fusion-vline.linetypes-label" for="fusion-vline.linetypes">X Line Types</label>
 #>             <input id="fusion-vline.linetypes" type="text" class="shiny-input-text form-control" value="dashed" placeholder="solid, dashed, dotted, ..." data-update-on="change"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify7654656', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Line style(s) for vertical reference lines (solid, dashed, dotted, dotdash, longdash, twodash)'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9990105', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Line style(s) for vertical reference lines (solid, dashed, dotted, dotdash, longdash, twodash)'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify6269666">
+#>           <div class="form-group shiny-input-container" id="tipify6361143">
 #>             <label class="control-label" id="fusion-vline.opacities-label" for="fusion-vline.opacities">X Opacities (0-1)</label>
 #>             <input id="fusion-vline.opacities" type="text" class="shiny-input-text form-control" value="1" data-update-on="change"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify6269666', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Opacity of vertical reference lines between 0 (transparent) and 1 (opaque), as comma-separated values'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify6361143', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Opacity of vertical reference lines between 0 (transparent) and 1 (opaque), as comma-separated values'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify7303384">
+#>           <div class="form-group shiny-input-container" id="tipify4688684">
 #>             <label class="control-label" id="fusion-abline.slopes-label" for="fusion-abline.slopes">Ab Slopes</label>
 #>             <input id="fusion-abline.slopes" type="text" class="shiny-input-text form-control" value="" data-update-on="change"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify7303384', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Slope(s) of diagonal reference lines (rise/run), as comma-separated values'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify4688684', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Slope(s) of diagonal reference lines (rise/run), as comma-separated values'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify4237044">
+#>           <div class="form-group shiny-input-container" id="tipify3208167">
 #>             <label class="control-label" id="fusion-abline.intercepts-label" for="fusion-abline.intercepts">Ab Y-intercepts</label>
 #>             <input id="fusion-abline.intercepts" type="text" class="shiny-input-text form-control" value="" data-update-on="change"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify4237044', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'For categorical or factor axes, enter the index (position) of the category rather than its name. For example, if the axis categories are &#39;Audi&#39;, &#39;Mercedes&#39;, &#39;Bugatti&#39;, enter 2 to place a line at &#39;Mercedes&#39;.'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify3208167', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'For categorical or factor axes, enter the index (position) of the category rather than its name. For example, if the axis categories are &#39;Audi&#39;, &#39;Mercedes&#39;, &#39;Bugatti&#39;, enter 2 to place a line at &#39;Mercedes&#39;.'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify2683308">
+#>           <div class="form-group shiny-input-container" id="tipify5473103">
 #>             <label class="control-label" id="fusion-abline.colors-label" for="fusion-abline.colors">Ab Colors</label>
 #>             <input id="fusion-abline.colors" type="text" class="shiny-input-text form-control" value="#000000" data-update-on="change"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify2683308', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Color(s) for diagonal reference lines, as comma-separated hex codes or color names'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify5473103', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Color(s) for diagonal reference lines, as comma-separated hex codes or color names'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify7690480">
+#>           <div class="form-group shiny-input-container" id="tipify24537">
 #>             <label class="control-label" id="fusion-abline.widths-label" for="fusion-abline.widths">Ab Widths</label>
 #>             <input id="fusion-abline.widths" type="text" class="shiny-input-text form-control" value="1" data-update-on="change"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify7690480', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Width(s) for diagonal reference lines in pixels, as comma-separated values'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify24537', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Width(s) for diagonal reference lines in pixels, as comma-separated values'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify5873467">
+#>           <div class="form-group shiny-input-container" id="tipify5191188">
 #>             <label class="control-label" id="fusion-abline.linetypes-label" for="fusion-abline.linetypes">Ab Line Types</label>
 #>             <input id="fusion-abline.linetypes" type="text" class="shiny-input-text form-control" value="dashed" placeholder="solid, dashed, dotted, ..." data-update-on="change"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify5873467', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Line style(s) for diagonal reference lines (solid, dashed, dotted, dotdash, longdash, twodash)'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify5191188', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Line style(s) for diagonal reference lines (solid, dashed, dotted, dotdash, longdash, twodash)'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify8985677">
+#>           <div class="form-group shiny-input-container" id="tipify9119510">
 #>             <label class="control-label" id="fusion-abline.opacities-label" for="fusion-abline.opacities">Ab Opacities (0-1)</label>
 #>             <input id="fusion-abline.opacities" type="text" class="shiny-input-text form-control" value="1" data-update-on="change"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify8985677', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Opacity of diagonal reference lines between 0 (transparent) and 1 (opaque), as comma-separated values'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9119510', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Opacity of diagonal reference lines between 0 (transparent) and 1 (opaque), as comma-separated values'})}, 500)});</script>
 #>         </div>
 #>       </div>
 #>     </div>
-#>     <div class="tab-pane" data-value="Plotly" id="tab-1517-7">
+#>     <div class="tab-pane" data-value="Plotly" id="tab-9685-7">
 #>       <div class="vizmodules-input-grid" style="--viz-input-columns: 2;">
 #>         <div class="vizmodules-input-cell">
 #>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;">
@@ -757,69 +757,69 @@ fusionViewInputsUI("fusion", example_fusions)
 #>           </div>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify8703245">
+#>           <div class="form-group shiny-input-container" id="tipify1940429">
 #>             <label class="control-label" id="fusion-margin.t-label" for="fusion-margin.t">Margin Top</label>
 #>             <input id="fusion-margin.t" type="number" class="shiny-input-number form-control" value="40" data-update-on="change" min="0" step="5"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify8703245', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Minimum top margin of the plot in pixels; it grows to fit the plot title'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify1940429', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Minimum top margin of the plot in pixels; it grows to fit the plot title'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify3993062">
+#>           <div class="form-group shiny-input-container" id="tipify1504879">
 #>             <label class="control-label" id="fusion-margin.b-label" for="fusion-margin.b">Margin Bottom</label>
 #>             <input id="fusion-margin.b" type="number" class="shiny-input-number form-control" value="30" data-update-on="change" min="0" step="5"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify3993062', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Minimum bottom margin of the plot in pixels; it grows to fit the X axis title and tick labels'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify1504879', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Minimum bottom margin of the plot in pixels; it grows to fit the X axis title and tick labels'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify9651191">
+#>           <div class="form-group shiny-input-container" id="tipify5414877">
 #>             <label class="control-label" id="fusion-margin.l-label" for="fusion-margin.l">Margin Left</label>
 #>             <input id="fusion-margin.l" type="number" class="shiny-input-number form-control" value="30" data-update-on="change" min="0" step="5"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9651191', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Minimum left margin of the plot in pixels; it grows to fit the Y axis title and tick labels'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify5414877', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Minimum left margin of the plot in pixels; it grows to fit the Y axis title and tick labels'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify4959910">
+#>           <div class="form-group shiny-input-container" id="tipify163611">
 #>             <label class="control-label" id="fusion-margin.r-label" for="fusion-margin.r">Margin Right</label>
 #>             <input id="fusion-margin.r" type="number" class="shiny-input-number form-control" value="30" data-update-on="change" min="0" step="5"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify4959910', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Minimum right margin of the plot in pixels; it grows to fit the size legend'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify163611', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Minimum right margin of the plot in pixels; it grows to fit the size legend'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify4665975">
+#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify6514370">
 #>             <label class="control-label" for="fusion-shape.fill">Shape Fill</label>
 #>             <input id="fusion-shape.fill" type="text" class="form-control shiny-colour-input" data-init-value="rgba(0, 0, 0, 0)" data-show-colour="both" data-palette="square" data-allow-alpha="true"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify4665975', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Interior fill color for shapes drawn on the plot using Plotly&#39;s drawing tools'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify6514370', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Interior fill color for shapes drawn on the plot using Plotly&#39;s drawing tools'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify1077446">
+#>           <div class="form-group shiny-input-container" data-shiny-input-type="colour" id="tipify7114466">
 #>             <label class="control-label" for="fusion-shape.line.color">Shape Line Color</label>
 #>             <input id="fusion-shape.line.color" type="text" class="form-control shiny-colour-input" data-init-value="black" data-show-colour="both" data-palette="square" data-allow-alpha="true"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify1077446', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Outline color for shapes drawn on the plot using Plotly&#39;s drawing tools'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify7114466', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Outline color for shapes drawn on the plot using Plotly&#39;s drawing tools'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify9142980">
+#>           <div class="form-group shiny-input-container" id="tipify1387556">
 #>             <label class="control-label" id="fusion-shape.line.width-label" for="fusion-shape.line.width">Shape Line Width</label>
 #>             <input id="fusion-shape.line.width" type="number" class="shiny-input-number form-control" value="4" data-update-on="change" min="0" step="0.25"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify9142980', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Outline width for shapes drawn on the plot using Plotly&#39;s drawing tools'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify1387556', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Outline width for shapes drawn on the plot using Plotly&#39;s drawing tools'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify1438035">
+#>           <div class="form-group shiny-input-container sw-virtual-select-input" style="width:100%;" id="tipify7006511">
 #>             <label class="control-label" id="fusion-shape.linetype-label" for="fusion-shape.linetype">Shape Linetype</label>
 #>             <div id="fusion-shape.linetype" class="virtual-select" style="width:100%;max-width:none;display:block;" data-update="change">
 #>               <script type="application/json" data-for="fusion-shape.linetype">{"stateInput":false,"options":{"type":["transpose"],"choices":{"label":["solid","dot","dash","longdash","dashdot","longdashdot"],"value":["solid","dot","dash","longdash","dashdot","longdashdot"]}},"config":{"multiple":false,"search":false,"selectedValue":"solid","hideClearButton":true,"autoSelectFirstOption":false,"showSelectedOptionsFirst":false,"showValueAsTags":false,"optionsCount":10,"noOfDisplayValues":50,"allowNewOption":false,"disableSelectAll":true,"disableOptionGroupCheckbox":true,"disabled":false,"dropboxWrapper":"body","zIndex":1060}}</script>
 #>             </div>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify1438035', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Line dash style for shapes drawn on the plot using Plotly&#39;s drawing tools'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify7006511', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Line dash style for shapes drawn on the plot using Plotly&#39;s drawing tools'})}, 500)});</script>
 #>         </div>
 #>         <div class="vizmodules-input-cell">
-#>           <div class="form-group shiny-input-container" id="tipify2651872">
+#>           <div class="form-group shiny-input-container" id="tipify4224827">
 #>             <label class="control-label" id="fusion-shape.opacity-label" for="fusion-shape.opacity">Shape Opacity</label>
 #>             <input id="fusion-shape.opacity" type="number" class="shiny-input-number form-control" value="1" data-update-on="change" min="0" max="1" step="0.01"/>
 #>           </div>
-#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify2651872', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Opacity of shapes drawn on the plot, where 0 is fully transparent and 1 is fully opaque'})}, 500)});</script>
+#>           <script>$(document).ready(function() {setTimeout(function() {shinyBS.addTooltip('tipify4224827', 'tooltip', {'container': 'body', 'placement': 'top', 'trigger': 'hover', 'title': 'Opacity of shapes drawn on the plot, where 0 is fully transparent and 1 is fully opaque'})}, 500)});</script>
 #>         </div>
 #>       </div>
 #>     </div>

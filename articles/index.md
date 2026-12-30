@@ -20,6 +20,8 @@ Every module is covered by one of these.
   Arrays](https://j-andrews7.github.io/sciVizModules/articles/genomics.md):
 - [Somatic Mutations and Gene
   Fusions](https://j-andrews7.github.io/sciVizModules/articles/mutations.md):
+- [Microbiome Profiles, Metagenomes and Resistance
+  Genes](https://j-andrews7.github.io/sciVizModules/articles/microbiology.md):
 - [Survival, Risk Models and
   Biomarkers](https://j-andrews7.github.io/sciVizModules/articles/clinical.md):
 - [Pharmacology and Plate

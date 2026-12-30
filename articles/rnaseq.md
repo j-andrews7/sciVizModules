@@ -3,10 +3,14 @@
 This guide starts from the two objects a bulk RNA-seq analysis leaves
 you with, a table of differential expression results and a
 `SummarizedExperiment` of counts, and passes them to the expression and
-PCA modules.
+PCA modules. The fitted model, a third, shows whether the results can be
+trusted.
 
 | Module | Takes | Shows |
 |----|----|----|
+| `countDistributions` | counts | Log counts, relative log expression and library sizes, before and after normalisation |
+| `meanVariance` | fitted DESeq2, edgeR or limma object, or counts | Dispersions or variances against mean expression, with the fitted trend |
+| `pValueHistogram` | results table | Raw p-values, with the level expected of unaffected genes |
 | `volcanoPlot` | results table | Fold change against significance |
 | `maPlot` | results table | Fold change against mean expression |
 | `deHeatmap` | counts and results table | Top differentially expressed genes per sample |
@@ -35,25 +39,65 @@ res$ensembl <- rownames(res)
 res$symbol <- rowData(dds)$symbol
 ```
 
-Its output ships with the package as `airway_deseq2`, with edgeR and
-limma-voom results for the same contrast beside it:
+Its output ships with the package as `airway_deseq2`, cut down to the
+genes DESeq2 gave an adjusted p-value and rounded to four significant
+digits:
 
 ``` r
 
 library(sciVizModules)
 data(airway_deseq2)
-data(airway_edger)
-data(airway_voom)
 
 head(airway_deseq2, 3)
-#>                 baseMean log2FoldChange     lfcSE      stat     pvalue
-#> ENSG00000000003 708.6022     -0.3788467 0.1731411 -2.188080 0.02866375
-#> ENSG00000000005   0.0000             NA        NA        NA         NA
-#> ENSG00000000419 520.2979      0.2037605 0.1005987  2.025479 0.04281822
-#>                      padj         ensembl symbol
-#> ENSG00000000003 0.1393085 ENSG00000000003 TSPAN6
-#> ENSG00000000005        NA ENSG00000000005   TNMD
-#> ENSG00000000419 0.1833587 ENSG00000000419   DPM1
+#>                 baseMean log2FoldChange  lfcSE    stat  pvalue   padj
+#> ENSG00000000003    708.6       -0.37880 0.1731 -2.1880 0.02866 0.1393
+#> ENSG00000000419    520.3        0.20380 0.1006  2.0250 0.04282 0.1834
+#> ENSG00000000457    237.2        0.03404 0.1263  0.2696 0.78750 0.9306
+#>                         ensembl symbol
+#> ENSG00000000003 ENSG00000000003 TSPAN6
+#> ENSG00000000419 ENSG00000000419   DPM1
+#> ENSG00000000457 ENSG00000000457  SCYL3
+```
+
+edgeR and limma-voom test the same contrast in a few seconds:
+
+``` r
+
+library(edgeR)
+data("airway", package = "airway")
+airway$dex <- relevel(airway$dex, ref = "untrt")
+symbols <- setNames(SummarizedExperiment::rowData(airway)$symbol, rownames(airway))
+
+y <- DGEList(SummarizedExperiment::assay(airway), group = airway$dex)
+y <- normLibSizes(y[filterByExpr(y), , keep.lib.sizes = FALSE])
+design <- model.matrix(~ airway$dex)
+
+fit <- glmQLFit(estimateDisp(y, design), design)
+airway_edger <- topTags(glmQLFTest(fit), n = Inf)$table
+airway_edger$symbol <- symbols[rownames(airway_edger)]
+
+voom_fit <- eBayes(lmFit(voom(y, design), design))
+airway_voom <- topTable(voom_fit, coef = 2, number = Inf)
+airway_voom$symbol <- symbols[rownames(airway_voom)]
+
+head(airway_edger, 3)
+#>                    logFC   logCPM        F       PValue          FDR
+#> ENSG00000152583 4.592225 5.542697 485.5167 4.650242e-09 7.405976e-05
+#> ENSG00000250978 6.170713 1.408178 167.1807 5.173554e-08 2.045145e-04
+#> ENSG00000134686 1.378839 7.000894 278.3245 5.209517e-08 2.045145e-04
+#>                        symbol
+#> ENSG00000152583       SPARCL1
+#> ENSG00000250978 RP11-357D18.1
+#> ENSG00000134686          PHC2
+head(airway_voom, 3)
+#>                    logFC  AveExpr        t      P.Value    adj.P.Val        B
+#> ENSG00000152583 4.574855 4.167526 18.52760 2.194744e-08 0.0002044028 9.297282
+#> ENSG00000134686 1.381139 6.839533 16.89976 4.853259e-08 0.0002044028 9.209304
+#> ENSG00000125148 2.198075 7.024695 16.37615 6.362189e-08 0.0002044028 8.942174
+#>                  symbol
+#> ENSG00000152583 SPARCL1
+#> ENSG00000134686    PHC2
+#> ENSG00000125148    MT2A
 ```
 
 Convert the results to a plain data frame first
@@ -65,10 +109,55 @@ modules recognise the columns each tool writes:
 |----|----|----|----|
 | DESeq2, [`results()`](https://rdrr.io/pkg/DESeq2/man/results.html) | `log2FoldChange` | `baseMean` | `padj` |
 | edgeR, `topTags()$table` | `logFC` | `logCPM` | `FDR` |
-| limma, `topTable()` | `logFC` | `AveExpr` | `adj.P.Val` |
+| limma, [`topTable()`](https://rdrr.io/pkg/limma/man/toptable.html) | `logFC` | `AveExpr` | `adj.P.Val` |
 
 For any other column names, set `x.by` and `y.by` in `defaults` (and
 `sig.by`, the p-value column that groups the points, for the MA plot).
+
+### Are the p-values sound?
+
+Genes that treatment does not affect give p-values spread evenly from 0
+to 1, so the raw p-values should be level with a peak near zero. The
+dashed line is the level the unaffected genes alone would give, from the
+share of p-values above 0.5:
+
+``` r
+
+pValueHistogram(airway_deseq2, bins = 40)
+```
+
+A hump in the middle or a slope towards one means the test’s variance is
+off, often from a batch or pairing the design leaves out, and the
+adjusted p-values are then wrong too. Use the raw p-values (`pvalue`,
+`PValue`, `P.Value`), since adjusted ones are not uniform.
+
+DESeq2 keeps genes with very few counts in its table, and their p-values
+pile up in spikes in the upper half. `airway_deseq2` leaves most of them
+out. In a table of your own, drop them before judging the shape, for
+example with `subset(res, baseMean > 10)`. Each table passed to the app
+can be picked from a menu:
+
+``` r
+
+if (interactive()) {
+    pValueHistogramApp(list(
+        DESeq2 = airway_deseq2,
+        edgeR = airway_edger,
+        limma = airway_voom
+    ))
+}
+```
+
+The number of tests, the p-values below 0.05 and how many of those to
+expect by chance go in the source data download, and are attached to the
+figure:
+
+``` r
+
+attr(pValueHistogram(airway_deseq2), "table")
+#>   group tests missing below.alpha expected.below.alpha       pi0 alpha
+#> 1   all 18585       0        4545                666.6 0.7173527  0.05
+```
 
 ### Volcano and MA plots
 
@@ -129,6 +218,72 @@ The modules transform the counts themselves, with DESeq2’s
 variance-stabilising transformation when DESeq2 is installed and log2
 counts per million otherwise. If an assay is already transformed, choose
 it and set the transformation to `"none"`.
+
+### Does normalisation bring the samples in line?
+
+[`countDistributions()`](https://j-andrews7.github.io/sciVizModules/reference/countDistributions.md)
+shows each sample before and after dividing by its size factor. In the
+relative log expression view, each gene’s log count is compared with its
+median across samples, so every box should sit on zero after
+normalisation. A box that stays off zero, or is much taller than the
+rest, marks a sample to look into:
+
+``` r
+
+countDistributions(airway, view = "rle", color.by = "dex")
+```
+
+The size factors are DESeq2’s median of ratios by default. `normalize`
+also offers edgeR’s TMM factors and those the object carries, such as
+the `sizeFactor` of a `DESeqDataSet` or the `norm.factors` of a
+`DGEList`. A `DGEList` or a count matrix can be passed as it is.
+
+``` r
+
+if (interactive()) {
+    countDistributionsApp(
+        list(airway = airway),
+        defaults = list(view = "library", color.by = "dex")
+    )
+}
+```
+
+### Does the model describe the variance?
+
+DESeq2, edgeR and limma each estimate a variance per gene and pull it
+towards a trend over mean expression. `meanVariance` draws those
+estimates from the fitted object, and
+[`mean_variance()`](https://j-andrews7.github.io/sciVizModules/reference/mean_variance.md)
+returns them as a data frame:
+
+| Object | View |
+|----|----|
+| `DESeqDataSet` after [`DESeq()`](https://rdrr.io/pkg/DESeq2/man/DESeq.html) | gene-wise and final dispersions, and the fitted trend |
+| `DGEList` after [`estimateDisp()`](https://rdrr.io/pkg/edgeR/man/estimateDisp.html) | biological coefficient of variation |
+| `DGEGLM` from [`glmQLFit()`](https://rdrr.io/pkg/edgeR/man/glmQLFit.html) | quasi-likelihood dispersions before and after squeezing |
+| `EList` from `voom(..., save.plot = TRUE)` | voom’s mean-variance trend |
+| `MArrayLM` after [`eBayes()`](https://rdrr.io/pkg/limma/man/ebayes.html) | residual standard deviations and the prior |
+| any `SummarizedExperiment` or matrix | mean and standard deviation, to check a transformation |
+
+``` r
+
+meanVarianceApp(list(DESeq2 = dds))
+
+library(edgeR)
+y <- normLibSizes(DGEList(SummarizedExperiment::assay(airway)))
+y <- y[filterByExpr(y, group = airway$dex), , keep.lib.sizes = FALSE]
+design <- model.matrix(~ cell + dex, as.data.frame(SummarizedExperiment::colData(airway)))
+
+meanVarianceApp(list(
+    "edgeR fit" = glmQLFit(y, design),
+    voom = limma::voom(y, design, save.plot = TRUE)
+))
+```
+
+The final estimates should gather around the trend, and the trend should
+follow the middle of the points. DESeq2’s gene-wise dispersions bottom
+out at 1e-8 for genes with no more variance than Poisson counts.
+`mv.min.disp` raises that floor so they do not stretch the axis.
 
 ### Do the samples group as expected?
 
@@ -265,14 +420,23 @@ module_tab <- function(title, inputs, output) {
 }
 pca_defaults <- list(color.by = "dex", shape.by = "cell")
 heatmap_defaults <- list(de.top.n = 40)
+count_defaults <- list(view = "rle", color.by = "dex")
 
 ui <- fluidPage(
     shinyjs::useShinyjs(),
     titlePanel("Airway: dexamethasone response"),
     tabsetPanel(
+        module_tab("Counts",
+            countDistributionsInputsUI("counts", airway, defaults = count_defaults),
+            countDistributionsOutputUI("counts")
+        ),
         module_tab("Samples",
             samplePCAInputsUI("pca", airway, defaults = pca_defaults),
             samplePCAOutputUI("pca")
+        ),
+        module_tab("P-values",
+            pValueHistogramInputsUI("pvalues", airway_deseq2),
+            pValueHistogramOutputUI("pvalues")
         ),
         module_tab("Volcano",
             volcanoPlotInputsUI("volcano", airway_deseq2, defaults = de_defaults),
@@ -286,7 +450,9 @@ ui <- fluidPage(
 )
 
 server <- function(input, output, session) {
+    countDistributionsServer("counts", reactive(airway), defaults = count_defaults)
     samplePCAServer("pca", reactive(airway), defaults = pca_defaults)
+    pValueHistogramServer("pvalues", reactive(airway_deseq2))
     volcanoPlotServer("volcano", reactive(airway_deseq2), defaults = de_defaults)
     deHeatmapServer("heatmap", reactive(airway_bundle), defaults = heatmap_defaults)
 }

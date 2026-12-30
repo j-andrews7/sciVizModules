@@ -4,7 +4,8 @@
 
 Volcano and MA plots over a differential-expression results table. Both
 wrap the VizModules scatter plot module, adding threshold controls and
-an auto-generated Up/Down/n.s. grouping.
+an auto-generated Up/Down/n.s. grouping. The p-value histogram checks
+the raw p-values behind them.
 
 - [`volcanoPlotInputsUI()`](https://j-andrews7.github.io/sciVizModules/reference/volcanoPlotInputsUI.md)
   : Input UI components for the volcanoPlot module
@@ -22,16 +23,48 @@ an auto-generated Up/Down/n.s. grouping.
   : Server logic for maPlot module
 - [`maPlotApp()`](https://j-andrews7.github.io/sciVizModules/reference/maPlotApp.md)
   : Create a standalone Shiny app for the maPlot module
+- [`pValueHistogram()`](https://j-andrews7.github.io/sciVizModules/reference/pValueHistogram.md)
+  : P-value histogram
+- [`pValueHistogramInputsUI()`](https://j-andrews7.github.io/sciVizModules/reference/pValueHistogramInputsUI.md)
+  : Input UI components for the pValueHistogram module
+- [`pValueHistogramOutputUI()`](https://j-andrews7.github.io/sciVizModules/reference/pValueHistogramOutputUI.md)
+  : Output UI components for the pValueHistogram module
+- [`pValueHistogramServer()`](https://j-andrews7.github.io/sciVizModules/reference/pValueHistogramServer.md)
+  : Server logic for the pValueHistogram module
+- [`pValueHistogramApp()`](https://j-andrews7.github.io/sciVizModules/reference/pValueHistogramApp.md)
+  : Create a standalone Shiny app for the pValueHistogram module
 
 ## Bulk expression
 
-Sample-level views of a bulk RNA-seq (or array) experiment held in a
-`SummarizedExperiment`: the sample PCA (feeding the PCAtools biplot),
-the sample-distance heatmap, and the heatmap of the top differentially
+Views of a bulk RNA-seq (or array) experiment held in a
+`SummarizedExperiment`: count distributions before and after
+normalisation, the mean-variance trend of a fitted DESeq2, edgeR or
+limma model, the sample PCA (feeding the PCAtools biplot), the
+sample-distance heatmap, and the heatmap of the top differentially
 expressed genes. The two heatmaps wrap VizModules’ ComplexHeatmap
 module, so they are InteractiveComplexHeatmap widgets rather than plotly
 figures.
 
+- [`countDistributions()`](https://j-andrews7.github.io/sciVizModules/reference/countDistributions.md)
+  : Count distributions before and after normalisation
+- [`countDistributionsInputsUI()`](https://j-andrews7.github.io/sciVizModules/reference/countDistributionsInputsUI.md)
+  : Input UI components for the countDistributions module
+- [`countDistributionsOutputUI()`](https://j-andrews7.github.io/sciVizModules/reference/countDistributionsOutputUI.md)
+  : Output UI components for the countDistributions module
+- [`countDistributionsServer()`](https://j-andrews7.github.io/sciVizModules/reference/countDistributionsServer.md)
+  : Server logic for the countDistributions module
+- [`countDistributionsApp()`](https://j-andrews7.github.io/sciVizModules/reference/countDistributionsApp.md)
+  : Create a standalone Shiny app for the countDistributions module
+- [`mean_variance()`](https://j-andrews7.github.io/sciVizModules/reference/mean_variance.md)
+  : Mean-variance estimates of a fitted RNA-seq model
+- [`meanVarianceInputsUI()`](https://j-andrews7.github.io/sciVizModules/reference/meanVarianceInputsUI.md)
+  : Input UI components for the meanVariance module
+- [`meanVarianceOutputUI()`](https://j-andrews7.github.io/sciVizModules/reference/meanVarianceOutputUI.md)
+  : Output UI components for the meanVariance module
+- [`meanVarianceServer()`](https://j-andrews7.github.io/sciVizModules/reference/meanVarianceServer.md)
+  : Server logic for the meanVariance module
+- [`meanVarianceApp()`](https://j-andrews7.github.io/sciVizModules/reference/meanVarianceApp.md)
+  : Create a standalone Shiny app for the meanVariance module
 - [`sample_pca()`](https://j-andrews7.github.io/sciVizModules/reference/sample_pca.md)
   : Principal component analysis of a bulk expression experiment
 - [`samplePCAInputsUI()`](https://j-andrews7.github.io/sciVizModules/reference/samplePCAInputsUI.md)
@@ -61,8 +94,11 @@ figures.
 
 ## Functional enrichment
 
-Dot plot and GO sunburst (“fan”) plot over over-representation or GSEA
-results, and the GSEA running enrichment score plot.
+Dot plot, GO sunburst (“fan”) plot, enrichment map and gene-concept
+network over over-representation or GSEA results, the GSEA running
+enrichment score plot, and the heatmap of per-sample gene set scores
+(GSVA), which wraps VizModules’ ComplexHeatmap module and so is not a
+plotly figure.
 
 - [`enrichmentDotPlotInputsUI()`](https://j-andrews7.github.io/sciVizModules/reference/enrichmentDotPlotInputsUI.md)
   : Input UI components for the enrichmentDotPlot module
@@ -92,6 +128,34 @@ results, and the GSEA running enrichment score plot.
   : Server logic for the gseaEnrichmentPlot module
 - [`gseaEnrichmentPlotApp()`](https://j-andrews7.github.io/sciVizModules/reference/gseaEnrichmentPlotApp.md)
   : Create a standalone Shiny app for the gseaEnrichmentPlot module
+- [`enrichmentMap()`](https://j-andrews7.github.io/sciVizModules/reference/enrichmentMap.md)
+  : Enrichment map
+- [`enrichmentMapInputsUI()`](https://j-andrews7.github.io/sciVizModules/reference/enrichmentMapInputsUI.md)
+  : Input UI components for the enrichmentMap module
+- [`enrichmentMapOutputUI()`](https://j-andrews7.github.io/sciVizModules/reference/enrichmentMapOutputUI.md)
+  : Output UI components for the enrichmentMap module
+- [`enrichmentMapServer()`](https://j-andrews7.github.io/sciVizModules/reference/enrichmentMapServer.md)
+  : Server logic for the enrichmentMap module
+- [`enrichmentMapApp()`](https://j-andrews7.github.io/sciVizModules/reference/enrichmentMapApp.md)
+  : Create a standalone Shiny app for the enrichmentMap module
+- [`geneConceptNetwork()`](https://j-andrews7.github.io/sciVizModules/reference/geneConceptNetwork.md)
+  : Gene-concept network
+- [`geneConceptNetworkInputsUI()`](https://j-andrews7.github.io/sciVizModules/reference/geneConceptNetworkInputsUI.md)
+  : Input UI components for the geneConceptNetwork module
+- [`geneConceptNetworkOutputUI()`](https://j-andrews7.github.io/sciVizModules/reference/geneConceptNetworkOutputUI.md)
+  : Output UI components for the geneConceptNetwork module
+- [`geneConceptNetworkServer()`](https://j-andrews7.github.io/sciVizModules/reference/geneConceptNetworkServer.md)
+  : Server logic for the geneConceptNetwork module
+- [`geneConceptNetworkApp()`](https://j-andrews7.github.io/sciVizModules/reference/geneConceptNetworkApp.md)
+  : Create a standalone Shiny app for the geneConceptNetwork module
+- [`gsvaHeatmapInputsUI()`](https://j-andrews7.github.io/sciVizModules/reference/gsvaHeatmapInputsUI.md)
+  : Input UI components for the gsvaHeatmap module
+- [`gsvaHeatmapOutputUI()`](https://j-andrews7.github.io/sciVizModules/reference/gsvaHeatmapOutputUI.md)
+  : Output UI components for the gsvaHeatmap module
+- [`gsvaHeatmapServer()`](https://j-andrews7.github.io/sciVizModules/reference/gsvaHeatmapServer.md)
+  : Server logic for the gsvaHeatmap module
+- [`gsvaHeatmapApp()`](https://j-andrews7.github.io/sciVizModules/reference/gsvaHeatmapApp.md)
+  : Create a standalone Shiny app for the gsvaHeatmap module
 
 ## Genetics (GWAS)
 
@@ -204,6 +268,75 @@ server, and exports through the SVG button on its toolbar.
   : Server logic for the fusionView module
 - [`fusionViewApp()`](https://j-andrews7.github.io/sciVizModules/reference/fusionViewApp.md)
   : Create a standalone Shiny app for the fusionView module
+
+## Microbiome and microbiology
+
+Composition, diversity, ordination and rarefaction of a microbiome
+experiment held in a `phyloseq` or `TreeSummarizedExperiment` object,
+the taxonomy of a Kraken 2 report, and the resistance genes
+AMRFinderPlus, ABRicate or RGI find in each isolate. `amrGenePresence`
+wraps VizModules’ ComplexHeatmap module, so it is not a plotly figure.
+
+- [`taxaAbundanceBarInputsUI()`](https://j-andrews7.github.io/sciVizModules/reference/taxaAbundanceBarInputsUI.md)
+  : Input UI components for the taxaAbundanceBar module
+- [`taxaAbundanceBarOutputUI()`](https://j-andrews7.github.io/sciVizModules/reference/taxaAbundanceBarOutputUI.md)
+  : Output UI components for the taxaAbundanceBar module
+- [`taxaAbundanceBarServer()`](https://j-andrews7.github.io/sciVizModules/reference/taxaAbundanceBarServer.md)
+  : Server logic for the taxaAbundanceBar module
+- [`taxaAbundanceBarApp()`](https://j-andrews7.github.io/sciVizModules/reference/taxaAbundanceBarApp.md)
+  : Create a standalone Shiny app for the taxaAbundanceBar module
+- [`alpha_diversity()`](https://j-andrews7.github.io/sciVizModules/reference/alpha_diversity.md)
+  : Alpha diversity of each sample
+- [`alphaDiversityInputsUI()`](https://j-andrews7.github.io/sciVizModules/reference/alphaDiversityInputsUI.md)
+  : Input UI components for the alphaDiversity module
+- [`alphaDiversityOutputUI()`](https://j-andrews7.github.io/sciVizModules/reference/alphaDiversityOutputUI.md)
+  : Output UI components for the alphaDiversity module
+- [`alphaDiversityServer()`](https://j-andrews7.github.io/sciVizModules/reference/alphaDiversityServer.md)
+  : Server logic for the alphaDiversity module
+- [`alphaDiversityApp()`](https://j-andrews7.github.io/sciVizModules/reference/alphaDiversityApp.md)
+  : Create a standalone Shiny app for the alphaDiversity module
+- [`beta_ordination()`](https://j-andrews7.github.io/sciVizModules/reference/beta_ordination.md)
+  : Ordinate the samples of a microbiome experiment
+- [`betaOrdinationInputsUI()`](https://j-andrews7.github.io/sciVizModules/reference/betaOrdinationInputsUI.md)
+  : Input UI components for the betaOrdination module
+- [`betaOrdinationOutputUI()`](https://j-andrews7.github.io/sciVizModules/reference/betaOrdinationOutputUI.md)
+  : Output UI components for the betaOrdination module
+- [`betaOrdinationServer()`](https://j-andrews7.github.io/sciVizModules/reference/betaOrdinationServer.md)
+  : Server logic for the betaOrdination module
+- [`betaOrdinationApp()`](https://j-andrews7.github.io/sciVizModules/reference/betaOrdinationApp.md)
+  : Create a standalone Shiny app for the betaOrdination module
+- [`rarefactionCurves()`](https://j-andrews7.github.io/sciVizModules/reference/rarefactionCurves.md)
+  : Rarefaction curves
+- [`rarefactionCurvesInputsUI()`](https://j-andrews7.github.io/sciVizModules/reference/rarefactionCurvesInputsUI.md)
+  : Input UI components for the rarefactionCurves module
+- [`rarefactionCurvesOutputUI()`](https://j-andrews7.github.io/sciVizModules/reference/rarefactionCurvesOutputUI.md)
+  : Output UI components for the rarefactionCurves module
+- [`rarefactionCurvesServer()`](https://j-andrews7.github.io/sciVizModules/reference/rarefactionCurvesServer.md)
+  : Server logic for the rarefactionCurves module
+- [`rarefactionCurvesApp()`](https://j-andrews7.github.io/sciVizModules/reference/rarefactionCurvesApp.md)
+  : Create a standalone Shiny app for the rarefactionCurves module
+- [`read_kraken_report()`](https://j-andrews7.github.io/sciVizModules/reference/read_kraken_report.md)
+  : Read Kraken 2 or Bracken reports
+- [`taxonomySunburst()`](https://j-andrews7.github.io/sciVizModules/reference/taxonomySunburst.md)
+  : Taxonomic composition of a Kraken 2 report
+- [`taxonomySunburstInputsUI()`](https://j-andrews7.github.io/sciVizModules/reference/taxonomySunburstInputsUI.md)
+  : Input UI components for the taxonomySunburst module
+- [`taxonomySunburstOutputUI()`](https://j-andrews7.github.io/sciVizModules/reference/taxonomySunburstOutputUI.md)
+  : Output UI components for the taxonomySunburst module
+- [`taxonomySunburstServer()`](https://j-andrews7.github.io/sciVizModules/reference/taxonomySunburstServer.md)
+  : Server logic for the taxonomySunburst module
+- [`taxonomySunburstApp()`](https://j-andrews7.github.io/sciVizModules/reference/taxonomySunburstApp.md)
+  : Create a standalone Shiny app for the taxonomySunburst module
+- [`read_amr()`](https://j-andrews7.github.io/sciVizModules/reference/read_amr.md)
+  : Read antimicrobial-resistance gene reports
+- [`amrGenePresenceInputsUI()`](https://j-andrews7.github.io/sciVizModules/reference/amrGenePresenceInputsUI.md)
+  : Input UI components for the amrGenePresence module
+- [`amrGenePresenceOutputUI()`](https://j-andrews7.github.io/sciVizModules/reference/amrGenePresenceOutputUI.md)
+  : Output UI components for the amrGenePresence module
+- [`amrGenePresenceServer()`](https://j-andrews7.github.io/sciVizModules/reference/amrGenePresenceServer.md)
+  : Server logic for the amrGenePresence module
+- [`amrGenePresenceApp()`](https://j-andrews7.github.io/sciVizModules/reference/amrGenePresenceApp.md)
+  : Create a standalone Shiny app for the amrGenePresence module
 
 ## Survival analysis
 
@@ -548,6 +681,73 @@ InteractiveComplexHeatmap widget rather than a plotly figure.
 - [`dittoFreqPlotApp()`](https://j-andrews7.github.io/sciVizModules/reference/dittoFreqPlotApp.md)
   : Create a standalone Shiny app for the dittoFreqPlot module
 
+## Single-cell workflows and spatial
+
+The steps around a single-cell analysis: empty droplets and damaged
+cells, the separation of clusters, automated cell type annotation,
+trajectories, and spots or cells in the tissue. `scQC` and
+`barcodeRankPlot` take a data frame, and the others the objects of the
+usual Bioconductor packages. `annotationHeatmap` wraps VizModules’
+ComplexHeatmap module, so it is an InteractiveComplexHeatmap widget
+rather than a plotly figure.
+
+- [`scQC()`](https://j-andrews7.github.io/sciVizModules/reference/scQC.md)
+  : Per-cell quality control
+- [`scQCInputsUI()`](https://j-andrews7.github.io/sciVizModules/reference/scQCInputsUI.md)
+  : Input UI components for the scQC module
+- [`scQCOutputUI()`](https://j-andrews7.github.io/sciVizModules/reference/scQCOutputUI.md)
+  : Output UI components for the scQC module
+- [`scQCServer()`](https://j-andrews7.github.io/sciVizModules/reference/scQCServer.md)
+  : Server logic for the scQC module
+- [`scQCApp()`](https://j-andrews7.github.io/sciVizModules/reference/scQCApp.md)
+  : Create a standalone Shiny app for the scQC module
+- [`barcodeRankPlot()`](https://j-andrews7.github.io/sciVizModules/reference/barcodeRankPlot.md)
+  : Barcode rank plot
+- [`barcodeRankPlotInputsUI()`](https://j-andrews7.github.io/sciVizModules/reference/barcodeRankPlotInputsUI.md)
+  : Input UI components for the barcodeRankPlot module
+- [`barcodeRankPlotOutputUI()`](https://j-andrews7.github.io/sciVizModules/reference/barcodeRankPlotOutputUI.md)
+  : Output UI components for the barcodeRankPlot module
+- [`barcodeRankPlotServer()`](https://j-andrews7.github.io/sciVizModules/reference/barcodeRankPlotServer.md)
+  : Server logic for the barcodeRankPlot module
+- [`barcodeRankPlotApp()`](https://j-andrews7.github.io/sciVizModules/reference/barcodeRankPlotApp.md)
+  : Create a standalone Shiny app for the barcodeRankPlot module
+- [`clusterSilhouette()`](https://j-andrews7.github.io/sciVizModules/reference/clusterSilhouette.md)
+  : Cluster silhouettes
+- [`clusterSilhouetteInputsUI()`](https://j-andrews7.github.io/sciVizModules/reference/clusterSilhouetteInputsUI.md)
+  : Input UI components for the clusterSilhouette module
+- [`clusterSilhouetteOutputUI()`](https://j-andrews7.github.io/sciVizModules/reference/clusterSilhouetteOutputUI.md)
+  : Output UI components for the clusterSilhouette module
+- [`clusterSilhouetteServer()`](https://j-andrews7.github.io/sciVizModules/reference/clusterSilhouetteServer.md)
+  : Server logic for the clusterSilhouette module
+- [`clusterSilhouetteApp()`](https://j-andrews7.github.io/sciVizModules/reference/clusterSilhouetteApp.md)
+  : Create a standalone Shiny app for the clusterSilhouette module
+- [`pseudotimeExpression()`](https://j-andrews7.github.io/sciVizModules/reference/pseudotimeExpression.md)
+  : Gene expression along pseudotime
+- [`pseudotimeExpressionInputsUI()`](https://j-andrews7.github.io/sciVizModules/reference/pseudotimeExpressionInputsUI.md)
+  : Input UI components for the pseudotimeExpression module
+- [`pseudotimeExpressionOutputUI()`](https://j-andrews7.github.io/sciVizModules/reference/pseudotimeExpressionOutputUI.md)
+  : Output UI components for the pseudotimeExpression module
+- [`pseudotimeExpressionServer()`](https://j-andrews7.github.io/sciVizModules/reference/pseudotimeExpressionServer.md)
+  : Server logic for the pseudotimeExpression module
+- [`pseudotimeExpressionApp()`](https://j-andrews7.github.io/sciVizModules/reference/pseudotimeExpressionApp.md)
+  : Create a standalone Shiny app for the pseudotimeExpression module
+- [`annotationHeatmapInputsUI()`](https://j-andrews7.github.io/sciVizModules/reference/annotationHeatmapInputsUI.md)
+  : Input UI components for the annotationHeatmap module
+- [`annotationHeatmapOutputUI()`](https://j-andrews7.github.io/sciVizModules/reference/annotationHeatmapOutputUI.md)
+  : Output UI components for the annotationHeatmap module
+- [`annotationHeatmapServer()`](https://j-andrews7.github.io/sciVizModules/reference/annotationHeatmapServer.md)
+  : Server logic for the annotationHeatmap module
+- [`annotationHeatmapApp()`](https://j-andrews7.github.io/sciVizModules/reference/annotationHeatmapApp.md)
+  : Create a standalone Shiny app for the annotationHeatmap module
+- [`spatialSpotPlotInputsUI()`](https://j-andrews7.github.io/sciVizModules/reference/spatialSpotPlotInputsUI.md)
+  : Input UI components for the spatialSpotPlot module
+- [`spatialSpotPlotOutputUI()`](https://j-andrews7.github.io/sciVizModules/reference/spatialSpotPlotOutputUI.md)
+  : Output UI components for the spatialSpotPlot module
+- [`spatialSpotPlotServer()`](https://j-andrews7.github.io/sciVizModules/reference/spatialSpotPlotServer.md)
+  : Server logic for the spatialSpotPlot module
+- [`spatialSpotPlotApp()`](https://j-andrews7.github.io/sciVizModules/reference/spatialSpotPlotApp.md)
+  : Create a standalone Shiny app for the spatialSpotPlot module
+
 ## Module Gallery & Figure Builder
 
 Every module in one app, each on example data with its main features
@@ -570,26 +770,32 @@ This package sets no `LazyData`, so load them with
 - [`airway_deseq2`](https://j-andrews7.github.io/sciVizModules/reference/airway_deseq2.md)
   : Example DESeq2 results from airway dataset
 
-- [`airway_edger`](https://j-andrews7.github.io/sciVizModules/reference/airway_edger.md)
-  : Example edgeR results from airway dataset
-
-- [`airway_voom`](https://j-andrews7.github.io/sciVizModules/reference/airway_voom.md)
-  : Example limma-voom results from airway dataset
-
 - [`dose_response`](https://j-andrews7.github.io/sciVizModules/reference/dose_response.md)
   : Example dose-response data (simulated)
 
 - [`example_biomarkers`](https://j-andrews7.github.io/sciVizModules/reference/example_biomarkers.md)
   : Example diagnostic biomarker data (simulated)
 
+- [`example_cell_qc`](https://j-andrews7.github.io/sciVizModules/reference/example_cell_qc.md)
+  : Per-cell quality metrics of four simulated samples
+
 - [`example_cn_segment`](https://j-andrews7.github.io/sciVizModules/reference/example_cn_segment.md)
   : Example copy number segmentation results from sesame
+
+- [`example_droplets`](https://j-andrews7.github.io/sciVizModules/reference/example_droplets.md)
+  : Barcodes of two simulated droplet runs
 
 - [`example_methylation`](https://j-andrews7.github.io/sciVizModules/reference/example_methylation.md)
   : Example multi-array DNA methylation cohort
 
 - [`example_enrichment`](https://j-andrews7.github.io/sciVizModules/reference/example_enrichment.md)
   : Example functional enrichment results (simulated)
+
+- [`example_ora`](https://j-andrews7.github.io/sciVizModules/reference/example_ora.md)
+  : Example over-representation analysis with gene lists
+
+- [`example_gsva`](https://j-andrews7.github.io/sciVizModules/reference/example_gsva.md)
+  : Example gene set scores (GSVA)
 
 - [`example_fusions`](https://j-andrews7.github.io/sciVizModules/reference/example_fusions.md)
   : Example gene fusion calls (synthetic)
@@ -613,6 +819,15 @@ This package sets no `LazyData`, so load them with
 
 - [`example_sce`](https://j-andrews7.github.io/sciVizModules/reference/example_sce.md)
   : Example single-cell RNA-seq dataset (simulated)
+
+- [`example_singler`](https://j-andrews7.github.io/sciVizModules/reference/example_singler.md)
+  : A SingleR annotation of simulated blood cells
+
+- [`example_spatial`](https://j-andrews7.github.io/sciVizModules/reference/example_spatial.md)
+  : Simulated Visium spots of a mouse brain section
+
+- [`example_trajectory`](https://j-andrews7.github.io/sciVizModules/reference/example_trajectory.md)
+  : Simulated cells along two lineages
 
 - [`mm_kinetics`](https://j-andrews7.github.io/sciVizModules/reference/mm_kinetics.md)
   : Example Michaelis-Menten enzyme-kinetics observations (simulated)

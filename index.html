@@ -42,6 +42,7 @@
     <li><a class="dropdown-item" href="articles/single-cell.html">Single-cell RNA-seq Results</a></li>
     <li><a class="dropdown-item" href="articles/genomics.html">GWAS, CRISPR Screens and Methylation Arrays</a></li>
     <li><a class="dropdown-item" href="articles/mutations.html">Somatic Mutations and Gene Fusions</a></li>
+    <li><a class="dropdown-item" href="articles/microbiology.html">Microbiome Profiles, Metagenomes and Resistance Genes</a></li>
     <li><a class="dropdown-item" href="articles/clinical.html">Survival, Risk Models and Biomarkers</a></li>
     <li><a class="dropdown-item" href="articles/pharmacology.html">Pharmacology and Plate Assays</a></li>
     <li><a class="dropdown-item" href="articles/structural-biology.html">Structural Biology Results</a></li>
@@ -95,15 +96,17 @@
 <p>Each guide goes from the output of common analysis tools to the modules that show it:</p>
 <ul>
 <li>
-<a href="https://j-andrews7.github.io/sciVizModules/articles/rnaseq.html">Bulk RNA-seq</a>: DESeq2, edgeR and limma results, counts and PCA</li>
+<a href="https://j-andrews7.github.io/sciVizModules/articles/rnaseq.html">Bulk RNA-seq</a>: DESeq2, edgeR and limma results, their diagnostics, counts and PCA</li>
 <li>
-<a href="https://j-andrews7.github.io/sciVizModules/articles/enrichment.html">Functional enrichment</a>: clusterProfiler and fgsea results</li>
+<a href="https://j-andrews7.github.io/sciVizModules/articles/enrichment.html">Functional enrichment</a>: clusterProfiler, fgsea and GSVA results</li>
 <li>
-<a href="https://j-andrews7.github.io/sciVizModules/articles/single-cell.html">Single-cell RNA-seq</a>: <code>SingleCellExperiment</code> and Seurat objects</li>
+<a href="https://j-andrews7.github.io/sciVizModules/articles/single-cell.html">Single-cell RNA-seq</a>: droplet and cell quality, <code>SingleCellExperiment</code> and Seurat objects, SingleR labels, slingshot lineages and spatial data</li>
 <li>
 <a href="https://j-andrews7.github.io/sciVizModules/articles/genomics.html">GWAS, CRISPR screens and methylation arrays</a>: summary statistics, MAGeCK and SeSAMe output</li>
 <li>
 <a href="https://j-andrews7.github.io/sciVizModules/articles/mutations.html">Somatic mutations and gene fusions</a>: MAF files, substitution counts and fusion calls</li>
+<li>
+<a href="https://j-andrews7.github.io/sciVizModules/articles/microbiology.html">Microbiome, metagenomes and resistance genes</a>: phyloseq and TreeSummarizedExperiment objects, Kraken 2 reports, AMRFinderPlus tables</li>
 <li>
 <a href="https://j-andrews7.github.io/sciVizModules/articles/clinical.html">Survival, risk models and biomarkers</a>: patient-level tables</li>
 <li>
@@ -146,6 +149,12 @@
 <li>
 <strong><code>gseaEnrichmentPlot</code></strong> — the GSEA running enrichment score for one or more gene sets, with hit ticks and the ranked statistic, from fgsea output or a clusterProfiler <code>gseaResult</code>.</li>
 <li>
+<strong><code>geneConceptNetwork</code></strong> — the genes behind each enriched term as a network (a cnetplot), coloured by fold change, from a clusterProfiler result or any table with a gene list per term.</li>
+<li>
+<strong><code>enrichmentMap</code></strong> — enriched terms joined where they share genes (an emapplot), so groups of related terms show as clusters.</li>
+<li>
+<strong><code>gsvaHeatmap</code></strong> — per-sample gene set scores from <a href="https://bioconductor.org/packages/GSVA/" class="external-link">GSVA</a> or a similar tool, for the sets that differ most between groups. It is an InteractiveComplexHeatmap widget and not a plotly figure.</li>
+<li>
 <strong><code>crisprScreenRank</code></strong> — gene rank plot of a pooled CRISPR screen from a MAGeCK RRA or MLE gene summary (<code><a href="reference/read_mageck.html">read_mageck()</a></code>), with depletion and enrichment on one signed axis and FDR hits coloured (wraps <code>VizModules::dittoViz_scatterPlot</code>).</li>
 <li>
 <strong><code>alphafoldConfidence</code></strong> — AlphaFold prediction confidence: the per-residue pLDDT over the AlphaFold DB confidence bands, above the predicted aligned error (PAE) heatmap on the same residue axis, with chain boundaries for multimers. <code><a href="reference/read_alphafold.html">read_alphafold()</a></code> reads AlphaFold DB PAE/confidence JSON, ColabFold score files, or the pLDDT stored in a model’s PDB/mmCIF B-factors.</li>
@@ -172,6 +181,25 @@
 </ul>
 </div>
 <div class="section level3">
+<h3 id="microbiome-and-microbiology">Microbiome and microbiology<a class="anchor" aria-label="anchor" href="#microbiome-and-microbiology"></a>
+</h3>
+<p>The first four take a <code>phyloseq</code> or <code>TreeSummarizedExperiment</code> object, a table of Kraken 2 reports or a plain count matrix with its taxonomy, and open on the GlobalPatterns data <a href="https://bioconductor.org/packages/phyloseq/" class="external-link">phyloseq</a> ships. Their statistics are computed in the package and match <a href="https://cran.r-project.org/package=vegan" class="external-link">vegan</a>’s.</p>
+<ul>
+<li>
+<strong><code>taxaAbundanceBar</code></strong> — each sample’s composition at a chosen rank, with the most abundant taxa by name and the rest pooled (wraps <code>VizModules::plotthis_BarPlot</code>).</li>
+<li>
+<strong><code>alphaDiversity</code></strong> — richness, diversity and evenness by group, with rarefied richness at a common depth and group tests (wraps <code>VizModules::dittoViz_yPlot</code>).</li>
+<li>
+<strong><code>betaOrdination</code></strong> — PCoA or NMDS of the samples on Bray-Curtis, Jaccard, Aitchison or Hellinger distances, with a PERMANOVA of the groups (wraps <code>VizModules::dittoViz_scatterPlot</code>; NMDS needs vegan).</li>
+<li>
+<strong><code>rarefactionCurves</code></strong> — expected richness against sequencing depth per sample.</li>
+<li>
+<strong><code>taxonomySunburst</code></strong> — where a metagenome’s reads fall in the taxonomy, from Kraken 2 or Bracken reports (<code><a href="reference/read_kraken_report.html">read_kraken_report()</a></code>), as a zoomable sunburst, icicle or treemap.</li>
+<li>
+<strong><code>amrGenePresence</code></strong> — resistance genes per isolate from AMRFinderPlus, ABRicate or RGI (<code><a href="reference/read_amr.html">read_amr()</a></code>), split by drug class, with isolate annotations. Like the heatmaps below, it is an InteractiveComplexHeatmap widget and not a plotly figure.</li>
+</ul>
+</div>
+<div class="section level3">
 <h3 id="bulk-expression">Bulk expression<a class="anchor" aria-label="anchor" href="#bulk-expression"></a>
 </h3>
 <p>Sample-level views of a bulk experiment in a <code>SummarizedExperiment</code>, with the counts transformed in the module (DESeq2’s variance-stabilising transformation, log2 CPM or log2). The <code>*App()</code> functions open on the <a href="https://bioconductor.org/packages/airway/" class="external-link">airway</a> package’s counts, so need airway.</p>
@@ -182,8 +210,17 @@
 <strong><code>sampleDistanceHeatmap</code></strong> — Euclidean distances (or correlations) between samples, clustered, with <code>colData</code> annotations.</li>
 <li>
 <strong><code>deHeatmap</code></strong> — per-gene z-scores of the top differentially expressed genes from a results table, split into up and down.</li>
+<li>
+<strong><code>countDistributions</code></strong> — library sizes, per-sample boxes or densities, and relative log expression, before and after normalisation.</li>
 </ul>
-<p>The two heatmaps, like <code>dittoHeatmap</code> below, wrap VizModules’ <code>ComplexHeatmap_Heatmap</code> module: they are <a href="https://bioconductor.org/packages/InteractiveComplexHeatmap/" class="external-link">InteractiveComplexHeatmap</a> widgets (hover, click, brush a sub-heatmap) rather than plotly figures, and need ComplexHeatmap, InteractiveComplexHeatmap and circlize.</p>
+<p>Two more check the test itself:</p>
+<ul>
+<li>
+<strong><code>meanVariance</code></strong> — the mean-variance diagnostic of the fit it is given: DESeq2’s dispersion plot, edgeR’s BCV and quasi-likelihood plots, limma’s voom trend or <code>plotSA()</code>, or a mean-SD plot of transformed values (wraps <code>VizModules::dittoViz_scatterPlot</code>).</li>
+<li>
+<strong><code>pValueHistogram</code></strong> — the raw p-values of each contrast against the level expected of true nulls, with the estimated share of them.</li>
+</ul>
+<p><code>sampleDistanceHeatmap</code> and <code>deHeatmap</code>, like <code>dittoHeatmap</code> below, wrap VizModules’ <code>ComplexHeatmap_Heatmap</code> module: they are <a href="https://bioconductor.org/packages/InteractiveComplexHeatmap/" class="external-link">InteractiveComplexHeatmap</a> widgets (hover, click, brush a sub-heatmap) rather than plotly figures, and need ComplexHeatmap, InteractiveComplexHeatmap and circlize.</p>
 </div>
 <div class="section level3">
 <h3 id="principal-component-analysis-pcatools">Principal component analysis (PCAtools)<a class="anchor" aria-label="anchor" href="#principal-component-analysis-pcatools"></a>
@@ -228,6 +265,25 @@
 </ul>
 </div>
 <div class="section level3">
+<h3 id="single-cell-workflows-and-spatial">Single-cell workflows and spatial<a class="anchor" aria-label="anchor" href="#single-cell-workflows-and-spatial"></a>
+</h3>
+<p>These cover the steps around the plots above, and take what the tool at each step returns:</p>
+<ul>
+<li>
+<strong><code>barcodeRankPlot</code></strong> — the total count of every droplet barcode against its rank, with the knee, the inflection and the cells called by <a href="https://bioconductor.org/packages/DropletUtils/" class="external-link">DropletUtils</a>’ <code>emptyDrops()</code>.</li>
+<li>
+<strong><code>scQC</code></strong> — library size, detected genes and mitochondrial share per sample, with the cells that lie too many median absolute deviations from their sample’s median marked.</li>
+<li>
+<strong><code>clusterSilhouette</code></strong> — how well each cell sits in its cluster, from the silhouette widths in an embedding.</li>
+<li>
+<strong><code>annotationHeatmap</code></strong> — the scores behind <a href="https://bioconductor.org/packages/SingleR/" class="external-link">SingleR</a>’s cell type labels, with the margin of each call and the pruned cells. It is an InteractiveComplexHeatmap widget and not a plotly figure.</li>
+<li>
+<strong><code>pseudotimeExpression</code></strong> — genes along the lineages of <a href="https://bioconductor.org/packages/slingshot/" class="external-link">slingshot</a> or another tool, with splines or the curves of a <a href="https://bioconductor.org/packages/tradeSeq/" class="external-link">tradeSeq</a> model, or as a heatmap.</li>
+<li>
+<strong><code>spatialSpotPlot</code></strong> — spots or cells of a <code>SpatialExperiment</code> where they lie in the tissue, over its image, coloured by a gene or annotation (wraps <code>VizModules::dittoViz_scatterPlot</code>).</li>
+</ul>
+</div>
+<div class="section level3">
 <h3 id="example">Example<a class="anchor" aria-label="anchor" href="#example"></a>
 </h3>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
@@ -253,7 +309,7 @@
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/j-andrews7/sciVizModules" class="external-link">sciVizModules</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/sciFigureBuilderApp.html">sciFigureBuilderApp</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p><code><a href="reference/sci_figure_builder_registry.html">sci_figure_builder_registry()</a></code> returns the registry itself, so you can combine it with your own modules (or with the VizModules ones) and pass the result to <code><a href="https://j-andrews7.github.io/VizModules/reference/figureBuilderApp.html" class="external-link">VizModules::figureBuilderApp()</a></code>.</p>
-<p>The single-cell modules, the bulk expression modules, <code>cnSegmentPlot</code>, <code>michaelisMenten</code>, the PCAtools modules and <code>alphafoldConfidence</code> are not registered: the builder’s dataset catalogue holds data frames, and those take a <code>SingleCellExperiment</code>, a <code>SummarizedExperiment</code>, a <code>CNSegment</code> object, a bundle carrying a model fit, a PCAtools <code>pca</code> object and a <code><a href="reference/read_alphafold.html">read_alphafold()</a></code> result respectively. <code>structureViewer</code> is a 3D widget rather than a plotly figure, and <code>fusionView</code> pairs a plotly figure with the ProteinPaint widget. <code>mutationalProfile</code> is registered; <code>forestPlot</code> and the other newer data-frame modules (GWAS, GSEA, CRISPR, the MAF modules, ROC, PK, plate and MD) are not registered yet. Run their <code>*App()</code> functions instead.</p>
+<p>The single-cell modules other than <code>scQC</code> and <code>barcodeRankPlot</code>, the bulk expression modules, the microbiome modules, <code>cnSegmentPlot</code>, <code>michaelisMenten</code>, the PCAtools modules and <code>alphafoldConfidence</code> are not registered: the builder’s dataset catalogue holds data frames, and those take a <code>SingleCellExperiment</code>, a <code>SummarizedExperiment</code>, a <code>phyloseq</code>, a <code>CNSegment</code> object, a bundle carrying a model fit, a PCAtools <code>pca</code> object and a <code><a href="reference/read_alphafold.html">read_alphafold()</a></code> result respectively. <code>structureViewer</code> is a 3D widget rather than a plotly figure, and <code>fusionView</code> pairs a plotly figure with the ProteinPaint widget. <code>mutationalProfile</code> is registered; <code>forestPlot</code> and the other newer data-frame modules (GWAS, GSEA, CRISPR, the MAF modules, ROC, PK, plate and MD) are not registered yet. Run their <code>*App()</code> functions instead.</p>
 </div>
 <div class="section level2">
 <h2 id="working-with-an-ai-coding-agent">Working with an AI Coding Agent<a class="anchor" aria-label="anchor" href="#working-with-an-ai-coding-agent"></a>

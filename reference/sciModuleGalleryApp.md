@@ -37,12 +37,12 @@ and `server`.
 ## Details
 
 The tabs sit in navbar menus by field (Expression, Enrichment,
-Single-cell, PCA, Genomics, Mutations, Clinical, Pharmacology,
-Structure), and an **Overview** page lists every module as a card that
-opens its tab. Each tab carries the module's full set of controls, a
-link to its reference documentation, and beneath the plot either a
-filterable data table that feeds it (for the modules that take a data
-frame) or a read-only preview of the object it is bound to.
+Single-cell, PCA, Genomics, Mutations, Microbiology, Clinical,
+Pharmacology, Structure), and an **Overview** page lists every module as
+a card that opens its tab. Each tab carries the module's full set of
+controls, a link to its reference documentation, and beneath the plot
+either a filterable data table that feeds it (for the modules that take
+a data frame) or a read-only preview of the object it is bound to.
 
 A module's server starts the first time its tab is opened, so the
 gallery launches quickly and a module that is never visited costs
