@@ -11,7 +11,7 @@ crispr_mle_file <- function() {
 test_that("all crisprScreenRank functions are exported", {
     for (name in c("read_mageck", "crisprScreenRankInputsUI", "crisprScreenRankOutputUI",
         "crisprScreenRankServer", "crisprScreenRankApp")) {
-        expect_true(is.function(get0(name, envir = asNamespace("sciVizModules"))), info = name)
+        expect_true(name %in% getNamespaceExports("sciVizModules"), info = name)
     }
 })
 
@@ -257,4 +257,20 @@ test_that("the server plots the chosen MLE condition", {
 test_that("the app bundles both MAGeCK examples", {
     expect_s3_class(crisprScreenRankApp(), "shiny.appobj")
     expect_identical(attr(.crispr_example("mle"), "mageck_type"), "mle")
+})
+
+test_that("an RRA gene's fold change comes from the side it is called on", {
+    # The two sides differ under --gene-lfc-method alphamedian and secondbest.
+    df <- data.frame(
+        id = c("down", "up"), num = 4, `neg|score` = c(0.001, 0.9), `neg|p-value` = c(0.001, 0.9),
+        `neg|fdr` = c(0.01, 0.9), `neg|rank` = 1:2, `neg|goodsgrna` = 4, `neg|lfc` = c(-2, 0.1),
+        `pos|score` = c(0.9, 0.001), `pos|p-value` = c(0.9, 0.001), `pos|fdr` = c(0.9, 0.01), `pos|rank` = 2:1,
+        `pos|goodsgrna` = 4, `pos|lfc` = c(-0.1, 2), check.names = FALSE
+    )
+    out <- .crispr_prepare(df)
+    expect_equal(out$screen.lfc[match(c("down", "up"), out$gene)], c(-2, 2))
+
+    none <- df[!grepl("lfc", names(df))]
+    expect_error(.crispr_prepare(none), "no fold changes")
+    expect_equal(nrow(.crispr_prepare(none, metric = "score")), 2)
 })

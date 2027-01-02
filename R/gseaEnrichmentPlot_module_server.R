@@ -34,7 +34,8 @@ gseaEnrichmentPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = N
         setup = function(input, output, session, object, params) {
             palette_groups <- reactive({
                 sets <- input$pathways
-                if (length(sets) == 0) character(0) else sets
+                # With no set chosen the plot draws its default ones, so they get colours too.
+                if (length(sets) == 0) .gsea_default_pathways(object()) else sets
             })
 
             # One colour per selected gene set, through the server-side store so
@@ -54,7 +55,7 @@ gseaEnrichmentPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = N
             gseaEnrichmentPlot(
                 x,
                 pathways = isolate_fn(input$pathways),
-                gsea.param = isolate_fn(input$gsea.param) %||% 1,
+                gsea.param = na_to_null(isolate_fn(input$gsea.param)) %||% 1,
                 colors = isolate_fn(state$palette_store()),
                 show.ticks = isTRUE(isolate_fn(input$show.ticks)),
                 show.metric = isTRUE(isolate_fn(input$show.metric)),

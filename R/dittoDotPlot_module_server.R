@@ -92,7 +92,7 @@ dittoDotPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, d
                 scale = isTRUE(isolate_fn(input$scale)),
                 split.by = split.by,
                 vars.dir = isolate_fn(input$vars.dir) %||% "x",
-                size = isolate_fn(input$size) %||% 6,
+                size = na_to_null(isolate_fn(input$size)) %||% 6,
                 min.color = isolate_fn(input$min.color) %||% "grey90",
                 max.color = isolate_fn(input$max.color) %||% "#C51B7D",
                 mid.color = mid.color,

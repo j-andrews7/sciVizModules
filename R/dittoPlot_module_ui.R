@@ -21,14 +21,18 @@
 #' - `plots` - Representations to draw (default: c("jitter", "vlnplot"))
 #' - `split.by` - Discrete metadata to facet by (default: none)
 #' - `jitter.size` - Jitter point size (default: 1)
+#' - `jitter.width` - Spread of the jitter points, except over ridges (default: 0.2)
 #' - `jitter.color` - Color of the jitter points (default: "#000000")
-#' - `vlnplot.width` - Width of the violins (default: 1)
+#' - `vlnplot.width` - Width shared by a category's violins, and of the dodge between
+#'   `color.by` groups (default: 1)
+#' - `vlnplot.lineweight` - Line weight of the violin outlines (default: 1)
 #' - `vlnplot.scaling` - Violin scaling method: "area", "count", or "width"
 #'   (default: "area")
+#' - `boxplot.width` - Width shared by a category's boxes (default: 0.2)
 #' - `boxplot.lineweight` - Line weight of the boxplot outlines (default: 1)
 #' - `ridgeplot.scale` - Ridge overlap scale (default: 1.25)
 #' - `ridgeplot.lineweight` - Line weight of the ridge outlines (default: 1)
-#' - `palette.selection` - Colors for discrete groups (multiColorPicker)
+#' - `palette.colours` - Colors for discrete groups (multiColorPicker)
 #' - `annotate.by` - Metadata used to identify cells, or `"cell.id"` for their names
 #'   (default: none). Cells picked with the lasso or box tools are labelled with it.
 #'   Applies to jitter points, so needs Jitter and not Ridge
@@ -81,12 +85,11 @@ dittoPlotInputsUI <- function(id, data, defaults = NULL, title = "dittoPlot Sett
     )
 
     cont.choices <- .ditto_continuous_choices(data, include.blank = FALSE)
-    cont.flat <- unlist(cont.choices, use.names = FALSE)
     disc <- .ditto_discrete_metas(data)
     group.choices <- stats::setNames(disc, disc)
     color.choices <- c("Same as Group" = "", stats::setNames(disc, disc))
 
-    default.var <- get_default(defaults, "var", if (length(cont.flat)) cont.flat[1] else "")
+    default.var <- get_default(defaults, "var", .ditto_default_vars(data))
     default.group <- get_default(defaults, "group.by", if (length(disc)) disc[1] else "")
 
     inputs <- list(

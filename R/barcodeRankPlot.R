@@ -61,7 +61,7 @@ barcodeRankPlot <- function(data, total.by = NULL, sample.by = NULL, call.by = N
     total <- data[[total.by]]
     called <- .barcode_calls(data, call.by, na_to_null(fdr) %||% 0.01)
     sample <- if (nz_value(sample.by) && sample.by %in% names(data)) {
-        factor(data[[sample.by]])
+        .sample_factor(data[[sample.by]])
     } else {
         factor(rep("All barcodes", length(total)))
     }
@@ -73,7 +73,7 @@ barcodeRankPlot <- function(data, total.by = NULL, sample.by = NULL, call.by = N
     palette <- resolve_palette(
         samples, NULL, default_palettes()[["choices"]][["Defaults"]][["dittoColors"]], colors
     )
-    number <- function(x) format(round(x), big.mark = ",", trim = TRUE)
+    number <- function(x) format(round(x), big.mark = ",", scientific = FALSE, trim = TRUE)
     parts <- lapply(samples, function(s) {
         i <- which(ok & sample == s)
         calls <- if (!is.null(called)) called[i]
@@ -182,7 +182,7 @@ barcodeRankPlot <- function(data, total.by = NULL, sample.by = NULL, call.by = N
     if (methods::is(x, "SummarizedExperiment")) {
         meta <- .se_coldata(x)
         if (is.null(colnames(x))) rownames(meta) <- NULL
-        x <- SummarizedExperiment::assay(x, .se_default_assay(x))
+        x <- .se_assay(x)
     }
     if (length(dim(x)) != 2) {
         stop("'", arg, "' must be a data frame of barcodes, their total counts, a count matrix or a ",
@@ -211,7 +211,8 @@ barcodeRankPlot <- function(data, total.by = NULL, sample.by = NULL, call.by = N
 #' @rdname INTERNAL_barcode_total_col
 .barcode_call_cols <- function(data) {
     p <- .p_like_cols(data)
-    c(names(data)[vapply(data, is.logical, logical(1))], p[!p %in% c("PValue", "p.value")])
+    # `Limited` in emptyDrops() output is about the precision of the p-value.
+    c(setdiff(names(data)[vapply(data, is.logical, logical(1))], "Limited"), p[!p %in% c("PValue", "p.value")])
 }
 
 

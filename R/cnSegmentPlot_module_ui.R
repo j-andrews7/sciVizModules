@@ -272,7 +272,7 @@ cnSegmentPlotInputsUI <- function(id, seg, defaults = NULL,
             ),
             tipify(
                 numericInput(ns("label.size"), "Gene Label Size",
-                    value = get_default(defaults, "label.size", 8), min = 0, step = 1
+                    value = get_default(defaults, "label.size", 10), min = 0, step = 1
                 ),
                 "Text size of gene labels (only used when genes are supplied).",
                 placement = "top", options = list(container = "body")
@@ -298,7 +298,7 @@ cnSegmentPlotInputsUI <- function(id, seg, defaults = NULL,
                     numericInput(ns("y.max"), "Y-Axis Max",
                         value = get_default(defaults, "y.max", NA), step = 0.1
                     ),
-                    "Upper limit for the y-axis. Values above this are squished to the limit. Leave blank for automatic.",
+                    "Upper limit for the y-axis. Values above it are drawn at the limit. Leave blank for automatic.",
                     placement = "top", options = list(container = "body")
                 ),
                 tipify(

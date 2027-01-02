@@ -251,8 +251,10 @@ test_that("the mean-SD view matches vsn, and skips transforming values that are 
     mv <- mean_variance(m)
     expect_equal(attr(mv, "labels")[1], "Rank of mean expression")
     expect_equal(mv$value, apply(m, 1, stats::sd))
-    expect_equal(.mv_default_transform(.as_count_se(m)), "none")
-    expect_equal(.mv_default_transform(.as_count_se(.count_matrix())), .se_default_transform())
+    expect_equal(.se_default_transform(.as_count_se(m)), "none")
+    expect_equal(.se_default_transform(.as_count_se(.count_matrix())), .se_default_transform())
+    # Fractional counts, which DESeq2 refuses.
+    expect_equal(.se_default_transform(.as_count_se(.count_matrix() + 0.5)), "log2cpm")
     expect_error(mean_variance(m, view = "voom"), "no 'voom' view")
     expect_error(mean_variance(lm(1 ~ 1)), "no mean-variance trend")
 
@@ -295,4 +297,23 @@ test_that("a view, assay or transformation left over from another object falls b
     expect_equal(d$mv.view, "meansd")
     expect_equal(d$mv.assay, "counts")
     expect_equal(.mv_defaults(NULL)$mv.view, "dispersion")
+})
+
+test_that("library sizes are drawn when no gene is counted in every sample", {
+    m <- diag(50, 6)
+    m <- rbind(m, m)
+    dimnames(m) <- list(paste0("g", 1:12), paste0("s", 1:6))
+    expect_error(countDistributions(m), "choose TMM")
+    fig <- countDistributions(m, view = "library")
+    expect_equal(attr(fig, "table")$library.size, rep(100, 6))
+    expect_true(all(is.na(attr(fig, "table")$size.factor)))
+})
+
+test_that("genes without counts are left out of the mean-SD plot, whatever the transformation", {
+    m <- rbind(.count_matrix(), matrix(0, 40, 6, dimnames = list(paste0("empty", 1:40), NULL)))
+    for (transform in c("log2", "log2cpm", if (requireNamespace("DESeq2", quietly = TRUE)) "vst")) {
+        points <- mean_variance(m, view = "meansd", transform = transform)
+        expect_false(any(grepl("^empty", points$gene)), info = transform)
+        expect_equal(nrow(points), sum(rowSums(m) > 0), info = transform)
+    }
 })

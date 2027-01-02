@@ -18,8 +18,36 @@
     )
 }
 
+# A case on the module's gallery example, its inputs read from its own inputs UI.
+# `change` is what redraws the plot: the name of a switch, or a list of inputs.
+.gallery_case <- function(module, change) {
+    entry <- Filter(function(e) identical(e$module, module), .sci_module_showcase())[[1]]
+    if (length(.sci_showcase_missing(entry))) {
+        return(NULL)
+    }
+    data <- .sci_example_dataset(entry$dataset)
+    inputs_ui <- get(paste0(module, "InputsUI"), envir = asNamespace("sciVizModules"))
+    inputs <- ui_initial_values(suppressWarnings(inputs_ui("m", data, defaults = entry$defaults)), "m-")$values
+    list(
+        server = entry$server_fn, data = data, builder = module, package = "sciVizModules", base = "base_plot",
+        generate = "generate_plot", defaults = entry$defaults,
+        inputs = utils::modifyList(inputs, list(auto.update = TRUE, download.format = "png")),
+        structural = if (is.list(change)) change else stats::setNames(list(!inputs[[change]]), change)
+    )
+}
+
+# The modules without a case of their own below.
+.gallery_changes <- list(
+    alphafoldConfidence = "show.bands", gseaEnrichmentPlot = "show.metric", mdTrajectoryMetrics = "show.raw",
+    mutationLollipop = "show.domains", mutationSummary = "show.median", oncoPlot = "show.tmb",
+    pcaEigencorPlot = "show.values", pcaLoadingsPlot = "absolute",
+    pcaPairsPlot = list(shape.by = "cell"), pcaScreePlot = "show.cumulative", pkConcentrationTime = "log.y",
+    plateHeatmap = "marginals", rocCurve = "show.youden", survivalCurve = "conf.int"
+)
+
 .pipeline_cases <- function() {
-    cases <- .all_pipeline_cases()
+    gallery <- Map(.gallery_case, names(.gallery_changes), .gallery_changes)
+    cases <- c(.all_pipeline_cases(), Filter(Negate(is.null), gallery))
     # dittoSeq draws its hexes with hexbin, a Suggests.
     if (!requireNamespace("hexbin", quietly = TRUE)) cases$hex <- NULL
     if (!requireNamespace("igraph", quietly = TRUE)) cases$cnet <- cases$emap <- NULL
@@ -45,7 +73,7 @@
     list(
         bar = .ditto_case("dittoBarPlot", list(
             var = "celltype", group.by = "condition", scale = "percent", split.by = "", split.nrow = NA,
-            split.ncol = NA, x.labels.rotate = TRUE, retain.factor.levels = FALSE
+            split.ncol = NA, retain.factor.levels = FALSE
         ), list(scale = "count"), celltypes),
         hex = .ditto_case("dittoDimHex", list(
             reduction.use = "UMAP", color.var = "", color.method = "", bins = 30, dim.1 = 1, dim.2 = 2, split.by = "",
@@ -68,7 +96,7 @@
         ), list(jitter.size = 2), celltypes),
         ridge = .ditto_case("dittoRidgeJitter", list(
             var = "nCount", group.by = "celltype", color.by = "", split.by = "", jitter.color = "black",
-            jitter.size = 1, jitter.width = 0.2, ridgeplot.bins = 30, ridgeplot.lineweight = 1,
+            jitter.size = 1, ridgeplot.bins = 30, ridgeplot.lineweight = 1,
             ridgeplot.scale = 1.25, ridgeplot.shape = "smooth"
         ), list(jitter.size = 2), celltypes),
         scatter = .ditto_case("dittoScatterPlot", c(
@@ -81,7 +109,8 @@
             size.legend.x = 1.02, size.legend.y = 0.5
         ), list(size = 8)),
         forest = list(
-            server = modelForestPlotServer, data = survival_lung, builder = "modelForestPlot", package = "sciVizModules",
+            server = modelForestPlotServer, data = survival_lung, builder = "modelForestPlot",
+            package = "sciVizModules",
             base = "base_modelForestPlot", generate = "generate_modelForestPlot",
             inputs = c(list(
                 auto.update = TRUE, model = "cox", time = "time", status = "status", outcome = "status",
@@ -286,7 +315,9 @@
 
     code <- substitute(code)
     caller <- parent.frame()
-    shiny::testServer(case$server, args = list(id = "m", data = shiny::reactive(case$data)), {
+    args <- list(id = "m", data = shiny::reactive(case$data))
+    if (length(case$defaults)) args$defaults <- case$defaults
+    shiny::testServer(case$server, args = args, {
         env <- environment()
         styled <- function() suppressWarnings(get(case$generate, envir = env)())
         draws_so_far <- function() draws
@@ -299,7 +330,24 @@
     })
 }
 
+test_that("every module that draws its own figure has a case", {
+    draws <- Filter(function(m) {
+        server <- get(paste0(m, "Server"), envir = asNamespace("sciVizModules"))
+        any(c("cached_structure", ".sci_plot_server") %in% all.names(body(server)))
+    }, .exported_modules())
+    servers <- lapply(.all_pipeline_cases(), `[[`, "server")
+    covered <- Filter(function(m) {
+        server <- get(paste0(m, "Server"), envir = asNamespace("sciVizModules"))
+        any(vapply(servers, identical, logical(1), server))
+    }, draws)
+    missing <- setdiff(draws, c(covered, names(.gallery_changes)))
+    expect_identical(missing, character(0), info = paste("No case for:", toString(missing)))
+})
+
+# Each of these loops over every case and takes a minute or so, so they are left
+# to CI where Bioconductor limits the time a check may take.
 test_that("a styling change restyles the figure without redrawing the plot", {
+    skip_on_bioc()
     cases <- .pipeline_cases()
     for (nm in names(cases)) {
         case <- cases[[nm]]
@@ -326,6 +374,7 @@ test_that("a styling change restyles the figure without redrawing the plot", {
 })
 
 test_that("a structural change redraws the plot once, and going back is cached", {
+    skip_on_bioc()
     cases <- .pipeline_cases()
     for (nm in names(cases)) {
         case <- cases[[nm]]
@@ -344,9 +393,24 @@ test_that("a structural change redraws the plot once, and going back is cached",
     }
 })
 
+# An emptied numeric box arrives as a logical NA, which `%||%` lets through.
+test_that("a cleared numeric box leaves the plot drawn", {
+    skip_on_bioc()
+    cases <- .pipeline_cases()
+    for (nm in names(cases)) {
+        case <- cases[[nm]]
+        numbers <- names(case$inputs)[vapply(case$inputs, is.numeric, logical(1))]
+        .with_pipeline(case, {
+            set(stats::setNames(rep(list(NA), length(numbers)), numbers))
+            expect_no_error(plotly::plotly_build(styled()))
+        })
+    }
+})
+
 # The filter table feeding these modules in the gallery and in createModuleApp()
 # turns every text column into a factor.
 test_that("a data-frame module draws the same figure from the filter table's factors", {
+    skip_on_bioc()
     cases <- Filter(function(case) is.data.frame(case$data), .pipeline_cases())
     expect_gt(length(cases), 5)
     for (nm in names(cases)) {
@@ -682,6 +746,61 @@ test_that("colour and shape get their own legend sections", {
 test_that("a continuous colour with a shape keeps plotly's legend", {
     fig <- .ditto_figure(.pipeline_cases()$dim, var = "nCount", shape.by = "condition")
     expect_null(fig$x$data[[1]]$meta$vizmodules_legend)
+})
+
+# The colours a ditto figure draws each of `groups` in, from its markers or fills.
+.drawn_colors <- function(fig, groups) {
+    out <- lapply(groups, function(g) {
+        traces <- Filter(function(tr) grepl(paste0("(^|\\()", g, "(,|$)"), tr$name %||% ""), fig$x$data)
+        colors <- unlist(lapply(traces, function(tr) {
+            if (!is.null(tr$fillcolor)) tr$fillcolor else if (!identical(tr$type, "scatter")) tr$marker$color
+        }))
+        marks <- unlist(lapply(traces, function(tr) if (identical(tr$mode, "markers")) tr$marker$color))
+        unique(sub("rgba?\\((\\d+,\\d+,\\d+).*", "\\1", if (length(colors)) colors else marks))
+    })
+    stats::setNames(out, groups)
+}
+
+test_that("each group is drawn in the colour picked for it, whatever the order of its levels", {
+    cases <- .pipeline_cases()
+    picked <- c(Control = "#0000FF", Treated = "#FF0000")
+    inputs <- list(
+        dim = list(var = "condition"), scatter = list(color.var = "condition"),
+        ditto = list(group.by = "condition", plots = "vlnplot"), ridge = list(group.by = "condition"),
+        freq = list(group.by = "condition", plots = "boxplot"), bar = list(var = "condition", group.by = "celltype")
+    )
+    for (nm in names(inputs)) {
+        case <- cases[[nm]]
+        case$data$condition <- factor(as.character(case$data$condition), levels = c("Treated", "Control"))
+        fig <- suppressMessages(do.call(.ditto_figure, c(list(case, palette.colours = picked), inputs[[nm]])))
+        expect_identical(.drawn_colors(fig, names(picked)), list(Control = "0,0,255", Treated = "255,0,0"), info = nm)
+    }
+})
+
+test_that("numbered clusters are drawn as groups, in numeric order", {
+    cases <- .pipeline_cases()
+    inputs <- list(
+        dim = list(var = "cluster_id", shape.by = "half"), scatter = list(color.var = "cluster_id", shape.by = "half"),
+        ditto = list(group.by = "cluster_id", plots = c("vlnplot", "jitter")), ridge = list(group.by = "cluster_id"),
+        freq = list(var = "cluster_id", group.by = "half", sample.by = "", plots = "jitter"),
+        bar = list(var = "cluster_id", group.by = "half")
+    )
+    for (nm in names(inputs)) {
+        case <- cases[[nm]]
+        case$data$cluster_id <- as.integer(seq_len(ncol(case$data)) %% 12)
+        case$data$half <- rep(1:2, length.out = ncol(case$data))
+        fig <- suppressMessages(do.call(.ditto_figure, c(list(case), inputs[[nm]])))
+        expect_gt(length(fig$x$data), 1)
+        expect_false(any(vapply(fig$x$data, function(tr) isTRUE(tr$marker$showscale), logical(1))), info = nm)
+    }
+    expect_identical(.ditto_group_levels(case$data, "cluster_id"), as.character(0:11))
+})
+
+test_that("a measurement of a small object is not taken for a grouping", {
+    expect_true(.ditto_numbered_groups(rep(1:12, 5)))
+    expect_false(.ditto_numbered_groups(c(1200, 4031, 977, 2210, 1845, 3002)))
+    expect_false(.ditto_numbered_groups(rnorm(500)))
+    expect_false(.ditto_numbered_groups(rep(c("a", "b"), 4)))
 })
 
 # ---- dittoDimPlot's annotations -----------------------------------------------

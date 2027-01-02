@@ -4,7 +4,9 @@
 #' of a binary outcome, with the area under each curve (AUC), its DeLong 95%
 #' confidence interval (when pROC is installed), and the Youden-optimal cut-off.
 #' The curves and AUCs are computed in the package and match [pROC::roc()]; the
-#' AUC is the Mann-Whitney estimate, so ties count one half.
+#' AUC is the Mann-Whitney estimate, so ties count one half. An infinite score,
+#' such as `-log10(0)`, ranks beyond every finite one. Rows without a score are left
+#' out of its curve.
 #'
 #' @param data A data frame.
 #' @param response The binary outcome column (two distinct values).
@@ -45,9 +47,10 @@ rocCurve <- function(data, response, predictors, positive = NULL, direction = "a
     rows <- list()
     fig <- plot_ly()
     for (p in predictors) {
-        keep <- !is.na(outcome$case) & is.finite(data[[p]])
-        roc <- .roc_curve(outcome$case[keep], data[[p]][keep], direction)
-        ci_vals <- if (isTRUE(ci)) .roc_ci(outcome$case[keep], data[[p]][keep], roc$direction) else c(NA, NA)
+        keep <- !is.na(outcome$case) & !is.na(data[[p]])
+        score <- .roc_finite(data[[p]][keep])
+        roc <- .roc_curve(outcome$case[keep], score, direction)
+        ci_vals <- if (isTRUE(ci)) .roc_ci(outcome$case[keep], score, roc$direction) else c(NA, NA)
         yd <- roc$youden
         label <- if (all(is.finite(ci_vals))) {
             sprintf("%s (AUC %.3f, 95%% CI %.3f-%.3f)", p, roc$auc, ci_vals[1], ci_vals[2])
@@ -111,6 +114,26 @@ rocCurve <- function(data, response, predictors, positive = NULL, direction = "a
         stop("'", positive, "' is not a value of the response.", call. = FALSE)
     }
     list(case = ifelse(is.na(x), NA, as.character(x) == as.character(positive)), positive = as.character(positive))
+}
+
+
+#' Infinite predictor values as finite ones of the same rank
+#'
+#' The curve depends only on the order of the values, so `-log10(0)` counts as the
+#' highest score rather than being left out.
+#'
+#' @param x A numeric vector without missing values.
+#' @return `x`, with `Inf` one above its largest finite value and `-Inf` one below
+#'   its smallest.
+#'
+#' @author Jared Andrews
+#' @rdname INTERNAL_roc_finite
+#' @keywords internal
+.roc_finite <- function(x) {
+    ends <- range(0, x[is.finite(x)])
+    x[x == Inf] <- ends[2] + 1
+    x[x == -Inf] <- ends[1] - 1
+    x
 }
 
 
@@ -200,9 +223,11 @@ rocCurve <- function(data, response, predictors, positive = NULL, direction = "a
 .roc_defaults <- function(data, defaults = NULL) {
     binary <- names(data)[vapply(data, function(v) length(unique(v[!is.na(v)])) == 2, logical(1))]
     preferred <- binary[grepl("outcome|disease|status|class|label|response|case|group", binary, ignore.case = TRUE)]
-    response <- c(preferred, binary)[1] %||% ""
+    response <- c(preferred, binary)[1]
+    response <- get_default(defaults, "response", if (is.na(response)) "" else response,
+        function(v) is.character(v) && length(v) == 1 && v %in% names(data))
     num <- setdiff(names(data)[vapply(data, is.numeric, logical(1))], response)
-    positive <- if (nzchar(response)) .roc_outcome(data[[response]])$positive else ""
+    positive <- tryCatch(.roc_outcome(data[[response]])$positive, error = function(e) "")
     base <- list(
         response = response,
         positive = positive,

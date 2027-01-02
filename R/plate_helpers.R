@@ -175,7 +175,10 @@
         if (length(hit)) hit[1] else ""
     }
     num <- nms[vapply(data, is.numeric, logical(1))]
-    value <- pick("signal|value|readout|intensity|lum|fluor|response|od", num)
+    # A numbered row or column of the plate is not a reading.
+    num <- num[!grepl("^(row|col|column|plate|well|rep|replicate)([._ ]?(num|number|no|index|id))?$", num,
+        ignore.case = TRUE)]
+    value <- pick("signal|value|readout|reading|intensity|(^|[._ ])lum|fluor|response|(^|[._ ])od([._ 0-9]|$)", num)
     if (!nzchar(value) && length(num)) value <- num[1]
     control <- pick("^(control|type|well[._ ]?type|role|content)$")
     labels <- if (nzchar(control)) unique(as.character(data[[control]])) else character(0)

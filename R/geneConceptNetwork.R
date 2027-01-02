@@ -46,7 +46,9 @@
 #' @param gene.color Colour of genes without a fold change.
 #' @param gene.size Diameter of the genes' nodes.
 #' @param label.size Font size of the gene names; terms are a little larger.
-#' @param fold.name Title of the fold change colourbar.
+#' @param fold.name Title of the fold change colourbar. Default: `"log2 fold
+#'   change"` for `fold.changes`, and `"Ranking statistic"` for the ranked list of
+#'   a `gseaResult`, which can hold any statistic.
 #' @param main Optional plot title.
 #'
 #' @return A `plotly` object. Attribute `"table"` holds one row per gene: the
@@ -68,13 +70,14 @@ geneConceptNetwork <- function(enrichment, fold.changes = NULL, terms = NULL, n.
                                layout = c("kk", "fr", "circle"), colors = NULL,
                                low.color = "#2166AC", mid.color = "#F7F7F7", high.color = "#B2182B",
                                fold.limit = NULL, gene.color = "#B0B0B0", gene.size = 11, label.size = 10,
-                               fold.name = "log<sub>2</sub> fold change", main = NULL) {
+                               fold.name = NULL, main = NULL) {
     .assert_igraph("The gene-concept network")
     label.genes <- match.arg(label.genes)
     layout <- match.arg(layout)
     x <- .cnet_input(enrichment, fold.changes)
     sets <- .enrich_pick(x$sets, terms, n.terms)
     fold <- x$fold
+    fold.name <- fold.name %||% if (x$ranked) "Ranking statistic" else "log<sub>2</sub> fold change"
 
     links <- data.frame(
         term = rep(sets$terms$term, lengths(sets$genes)), gene = unlist(sets$genes, use.names = FALSE),
@@ -172,7 +175,7 @@ geneConceptNetwork <- function(enrichment, fold.changes = NULL, terms = NULL, n.
 .term_hover <- function(tm, p.name = NULL, score.name = NULL) {
     paste(c(
         paste0("<b>", tm$term, "</b>"),
-        paste(tm$count, "genes"),
+        paste0(tm$count, " genes", if (is.finite(tm$set.size)) sprintf(" (set size %s)", tm$set.size)),
         if (is.finite(tm$p)) paste0(p.name, ": ", format(tm$p, digits = 3)),
         if (is.finite(tm$score)) paste0(score.name, ": ", format(tm$score, digits = 3)),
         if (!is.na(tm$group)) tm$group
@@ -185,8 +188,9 @@ geneConceptNetwork <- function(enrichment, fold.changes = NULL, terms = NULL, n.
 #' @param x As `enrichment` in [geneConceptNetwork()].
 #' @param fold.changes As there; wins over what `x` carries.
 #' @param arg Argument name for error messages.
-#' @return A list with `sets`, a [.enrich_sets()] result, and `fold`, a named
-#'   numeric vector or `NULL`.
+#' @return A list with `sets`, a [.enrich_sets()] result, `fold`, a named
+#'   numeric vector or `NULL`, and `ranked`, whether that is a `gseaResult`'s
+#'   ranked list.
 #'
 #' @author Jared Andrews
 #' @rdname INTERNAL_cnet_input
@@ -200,6 +204,7 @@ geneConceptNetwork <- function(enrichment, fold.changes = NULL, terms = NULL, n.
         x <- x[["enrichment"]]
     }
     sets <- .enrich_sets(x, arg)
+    ranked <- is.null(fold.changes) && !is.null(sets$fold)
     fold <- fold.changes %||% sets$fold
     if (!is.null(fold)) {
         if (!is.numeric(fold) || is.null(names(fold))) {
@@ -215,7 +220,7 @@ geneConceptNetwork <- function(enrichment, fold.changes = NULL, terms = NULL, n.
             fold <- NULL
         }
     }
-    structure(list(sets = sets, fold = fold), class = "cnet_input")
+    structure(list(sets = sets, fold = fold, ranked = ranked), class = "cnet_input")
 }
 
 

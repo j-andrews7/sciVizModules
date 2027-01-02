@@ -29,11 +29,12 @@
 #' The following parameters can be accessed via UI inputs and/or the `defaults` argument:
 #'
 #' - `x.by` - X-axis variable (auto-detected from mean abundance columns: baseMean, logCPM, AveExpr)
-#' - `y.by` - Y-axis variable (auto-detected from effect size columns: log2FoldChange, logFC, LFC)
+#' - `y.by` - Y-axis variable (auto-detected from the fold change columns DESeq2, edgeR, limma and Seurat write)
 #' - `color.by` - Coloring variable (default: "group", auto-generated from thresholds)
-#' - `x.adj.fxn` - X adjustment function (default: "log10" for log10 mean abundance)
+#' - `x.adj.fxn` - X adjustment function (default: "log10" for DESeq2's `baseMean`, none for the
+#'   abundances edgeR and limma write, which are already logged)
 #' - `show.others` - Show others (default: FALSE)
-#' - `hover.data` - Hover data columns (default: c("symbol", x.by, y.by))
+#' - `hover.data` - Hover data columns (default: c("symbol", x.by, y.by), those the data have)
 #' - `sig.thresh` - Significance threshold (UI: "Significance Threshold", default: 0.05)
 #' - `fc.thresh` - Log2 fold change threshold (UI: "LFC Threshold (log2)", default: 0)
 #' - All other [dittoViz::scatterPlot()] parameters are also available via the wrapped UI
@@ -45,7 +46,8 @@
 #' - `color.up`, `color.down`, `color.ns` - Colors for the three significance
 #'   groups, assembled into the wrapped module's `color.panel` mapping. A named
 #'   `color.panel` vector may be given instead and takes precedence.
-#' - `group` - Auto-generated grouping column based on sig.thresh and fc.thresh
+#' - `group` - Auto-generated grouping column based on sig.thresh and fc.thresh. A
+#'   `group` column already in the data is kept as `group.1`.
 #'
 #' @param id The ID for the Shiny module.
 #' @param data The data frame used for plot generation.
@@ -100,13 +102,13 @@ maPlotInputsUI <- function(id, data, defaults = NULL, title = "MA Settings", col
 
     extras <- organize_inputs(extras, columns = columns)
 
-    # Ensure 'group' is in the data so it appears in the choices for dittoViz_ScatterPlotInputsUI
-    # This allows the default selected="group" for color.by to work correctly
-    if (!"group" %in% names(data)) {
-        data$group <- "dummy"
-    }
+    # The server adds the `group` column the points are coloured by, so list it.
+    data <- .de_add_group(data)
 
-    outs <- dittoViz_scatterPlotInputsUI(id = id, data = data, defaults = defaults, title = h3(title), columns = columns)
+    outs <- dittoViz_scatterPlotInputsUI(
+        id = id, data = data, defaults = defaults, columns = columns,
+        title = if (is.null(title) || inherits(title, c("shiny.tag", "shiny.tag.list"))) title else h3(title)
+    )
 
     tagList(extras, outs)
 }

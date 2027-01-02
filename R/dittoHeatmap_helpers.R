@@ -48,7 +48,7 @@
         return(genes)
     }
     tryCatch({
-        x <- SummarizedExperiment::assay(object, assay %||% .ditto_default_assay(object))
+        x <- .se_assay(object, assay %||% .ditto_default_assay(object))
         k <- ncol(x)
         one <- rep(1, k)
         s1 <- as.vector(x %*% one)
@@ -145,7 +145,7 @@
     storage.mode(mat) <- "double"
     mat <- .heatmap_clean_rows(mat)[, .ditto_heatmap_order(object, order.by), drop = FALSE]
 
-    .heatmap_frame(mat, .ditto_cell_meta(object, colnames(mat)), label = "gene", key = "cell")
+    .heatmap_frame(mat, .ditto_cell_meta(object, colnames(object)), label = "gene", key = "cell")
 }
 
 

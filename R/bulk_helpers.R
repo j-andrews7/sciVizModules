@@ -50,6 +50,22 @@
 }
 
 
+#' One assay of a SummarizedExperiment
+#'
+#' @param se A `SummarizedExperiment`.
+#' @param assay One of `.se_assays(se)`, where an unnamed assay goes by its
+#'   position, or `NULL` for the default.
+#' @return The assay.
+#'
+#' @author Jared Andrews
+#' @rdname INTERNAL_se_assay
+#' @keywords internal
+.se_assay <- function(se, assay = NULL) {
+    assay <- assay %||% .se_default_assay(se)
+    SummarizedExperiment::assay(se, if (assay %in% assayNames(se)) assay else as.integer(assay))
+}
+
+
 #' Transformations offered for a bulk expression assay
 #'
 #' The variance-stabilising transformation is offered only when DESeq2 is
@@ -70,15 +86,34 @@
 }
 
 
-#' The default transformation for a bulk count assay
+#' The default transformation for a bulk assay
 #'
-#' @return `"vst"` when DESeq2 is installed, otherwise `"log2cpm"`.
+#' Only whole counts can be variance-stabilised. Fractional ones (RSEM, salmon,
+#' TPM) are far larger than any log value, which tells them from an assay that is
+#' already on a log scale.
+#'
+#' @param se A `SummarizedExperiment`, or `NULL` for the default for counts.
+#' @param assay The assay, or `NULL` / `""` for the default one.
+#' @return For counts, `"vst"` when DESeq2 is installed and `"log2cpm"`
+#'   otherwise; `"log2cpm"` for fractional counts; `"none"` for log values.
 #'
 #' @author Jared Andrews
 #' @rdname INTERNAL_se_default_transform
 #' @keywords internal
-.se_default_transform <- function() {
-    if (requireNamespace("DESeq2", quietly = TRUE)) "vst" else "log2cpm"
+.se_default_transform <- function(se = NULL, assay = NULL) {
+    counts <- if (requireNamespace("DESeq2", quietly = TRUE)) "vst" else "log2cpm"
+    if (is.null(se)) {
+        return(counts)
+    }
+    mat <- .se_transform(se, blank_to_null(assay), "none")
+    mat <- mat[is.finite(mat)]
+    if (!length(mat)) {
+        return(counts)
+    }
+    if (any(mat < 0)) {
+        return("none")
+    }
+    if (all(mat == round(mat))) counts else if (max(mat) > 50) "log2cpm" else "none"
 }
 
 
@@ -153,9 +188,7 @@
 #' @keywords internal
 .se_transform <- function(se, assay = NULL, method = c("vst", "log2cpm", "log2", "none")) {
     method <- match.arg(method)
-    assay <- assay %||% .se_default_assay(se)
-    a <- if (assay %in% assayNames(se)) assay else as.integer(assay)
-    mat <- as.matrix(SummarizedExperiment::assay(se, a))
+    mat <- as.matrix(.se_assay(se, assay))
     storage.mode(mat) <- "double"
     if (is.null(colnames(mat))) colnames(mat) <- paste0("sample", seq_len(ncol(mat)))
     if (is.null(rownames(mat))) rownames(mat) <- paste0("feature", seq_len(nrow(mat)))
@@ -216,7 +249,8 @@
 #' be plotted.
 #'
 #' @param se A `SummarizedExperiment`.
-#' @return A data frame with one row per sample, row names the sample names.
+#' @return A data frame with one row per sample, row names the sample names, made
+#'   unique where cells of several samples share a barcode.
 #'
 #' @importFrom SummarizedExperiment colData
 #' @author Jared Andrews
@@ -226,7 +260,7 @@
     cd <- colData(se)
     keep <- vapply(seq_len(ncol(cd)), function(i) is.atomic(cd[[i]]) || is.factor(cd[[i]]), logical(1))
     df <- as.data.frame(cd[, keep, drop = FALSE], optional = TRUE)
-    rownames(df) <- colnames(se) %||% paste0("sample", seq_len(ncol(se)))
+    rownames(df) <- make.unique(colnames(se) %||% paste0("sample", seq_len(ncol(se))))
     df
 }
 
@@ -293,8 +327,9 @@
 #' @param feature.labels A `rowData` column whose values name the features in
 #'   the loadings (e.g. `"symbol"`), or `NULL` for the row names.
 #' @param metadata For a matrix `object`, an optional data frame of sample
-#'   metadata with one row per column; ignored for a `SummarizedExperiment`,
-#'   whose `colData` is used.
+#'   metadata with one row per column, matched to the columns by row name when it
+#'   has their names and by position when it has none of them. Ignored for a
+#'   `SummarizedExperiment`, whose `colData` is used.
 #'
 #' @return A list of class `"pca"` with elements `rotated` (sample scores),
 #'   `loadings`, `variance` (percent explained), `sdev`, `metadata`, `xvars`
@@ -316,10 +351,10 @@ sample_pca <- function(object, assay = NULL, transform = .se_default_transform()
     if (is.matrix(object) || is.data.frame(object)) {
         mat <- as.matrix(object)
         if (!is.numeric(mat)) stop("'object' must be a numeric matrix or a SummarizedExperiment.", call. = FALSE)
+        if (is.null(colnames(mat))) colnames(mat) <- paste0("sample", seq_len(ncol(mat)))
         se <- SummarizedExperiment::SummarizedExperiment(assays = list(values = mat))
         if (!is.null(metadata)) {
-            metadata <- as.data.frame(metadata)
-            if (nrow(metadata) != ncol(mat)) stop("'metadata' needs one row per column of 'object'.", call. = FALSE)
+            metadata <- .match_rows(metadata, colnames(mat))
             SummarizedExperiment::colData(se) <- S4Vectors::DataFrame(metadata, check.names = FALSE)
         }
         assay <- "values"
@@ -353,8 +388,6 @@ sample_pca <- function(object, assay = NULL, transform = .se_default_transform()
 
     pc <- prcomp(t(mat), center = isTRUE(center), scale. = isTRUE(scale))
     comps <- paste0("PC", seq_along(pc$sdev))
-    total <- if (isTRUE(scale)) nrow(mat) else sum(.row_vars(mat))
-
     scores <- as.data.frame(pc$x)
     names(scores) <- comps
     loadings <- as.data.frame(pc$rotation)
@@ -365,7 +398,7 @@ sample_pca <- function(object, assay = NULL, transform = .se_default_transform()
     out <- list(
         rotated = scores,
         loadings = loadings,
-        variance = stats::setNames(pc$sdev^2 / total * 100, comps),
+        variance = stats::setNames(pc$sdev^2 / sum(pc$sdev^2) * 100, comps),
         sdev = pc$sdev,
         metadata = if (ncol(meta)) meta else NULL,
         xvars = rownames(loadings),

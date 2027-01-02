@@ -73,13 +73,13 @@
 #' }
 #' @export
 #' @author Jared Andrews
-fusionViewServer <- function(id, data, defaults = NULL, hide.inputs = NULL, hide.tabs = NULL) {
+fusionViewServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, defaults = NULL) {
     default_palette_values <- default_palettes()[["choices"]][["Defaults"]][["dittoColors"]]
 
     .sci_plot_server(
         id, data, hide.inputs, hide.tabs, defaults,
         name = "fusionView",
-        validate = .sci_require_df,
+        validate = .fusion_table,
         setup = function(input, output, session, object, params) {
             palette_groups <- reactive(input$count.cols %||% character(0))
             palette_store <- setup_group_colors(
@@ -99,7 +99,7 @@ fusionViewServer <- function(id, data, defaults = NULL, hide.inputs = NULL, hide
 
             # Not in `state` as reactives of its own, so they stay out of the
             # read-support plot's cache key.
-            view <- .fusion_view_state(input, output, session, object, params)
+            view <- .fusion_view_state(input, output, session, object, params, function() .fusion_hosts(defaults))
             list(palette_groups = palette_groups, palette_store = palette_store, view = view)
         },
         build = function(df, input, isolate_fn, state) {
@@ -142,7 +142,7 @@ fusionViewServer <- function(id, data, defaults = NULL, hide.inputs = NULL, hide
             samples <- .fusion_view_samples(.fusion_view_rows(df, d, d$fusion), d$sample.col)
             update_viz_select(session, "fusion", choices = labels, selected = d$fusion)
             update_viz_select(session, "view.sample", choices = samples, selected = d$view.sample)
-            updateTextInput(session, "host", value = d$host)
+            update_viz_select(session, "host", choices = .fusion_hosts(defaults), selected = d$host)
             updateMaterialSwitch(session, "show.values", value = isTRUE(d$show.values))
             reset_group_colors(session, "palette.colours", defaults, state$palette_groups(), default_palette_values)
             state$view$reset(d$fusion, d$view.sample, labels, samples)
@@ -172,6 +172,8 @@ fusionViewServer <- function(id, data, defaults = NULL, hide.inputs = NULL, hide
 #'   Both follow Auto Update, as the plot does.
 #'
 #' @param input,output,session,object,params As in [.sci_plot_server()]'s `setup`.
+#' @param hosts A function returning the ProteinPaint servers allowed. Any other value
+#'   the browser reports is ignored.
 #' @return A list of the reactives `drawn` (fusion, row, text, label, message),
 #'   `selected` and `text`, and `reset(fusion, sample, labels, samples)`, which
 #'   puts the drawn call back with the controls' Reset.
@@ -180,15 +182,15 @@ fusionViewServer <- function(id, data, defaults = NULL, hide.inputs = NULL, hide
 #' @author Jared Andrews
 #' @rdname INTERNAL_fusion_view_state
 #' @keywords internal
-.fusion_view_state <- function(input, output, session, object, params) {
+.fusion_view_state <- function(input, output, session, object, params, hosts = .fusion_hosts) {
     current <- function(key) if (!is.null(params) && params$has(key)) params$get(key) else input[[key]]
     driven <- function(key) !is.null(params) && params$has(key)
     mapping <- function() stats::setNames(lapply(.fusion_column_keys, current), .fusion_column_keys)
-    # Typed URLs are debounced; until the debounce first catches up (it starts
-    # from the value it saw before the control reported), the reported value is
-    # used as is, so the first view neither waits nor flashes an error.
-    host_typed <- .sci_debounced_input(input, "host", params)
-    host <- reactive(host_typed() %||% current("host"))
+    host <- reactive({
+        allowed <- hosts()
+        asked <- .pp_host(current("host"))
+        if (isTRUE(asked %in% allowed)) asked else allowed[1]
+    })
 
     chosen <- reactiveVal(list(fusion = NULL, sample = NULL))
     sent <- new.env(parent = emptyenv())
@@ -300,18 +302,12 @@ fusionViewServer <- function(id, data, defaults = NULL, hide.inputs = NULL, hide
     widget_args <- .fusion_settled(reactive({
         isolate_fn <- setup_auto_update_logic(input, params)
         v <- drawn()
-        args <- list(
+        list(
             text = v$text, message = v$message,
             genome = isolate_fn(input$genome) %||% "hg38",
             position.type = isolate_fn(input$position.type) %||% "genomic",
-            host = .pp_host(isolate_fn(host()) %||% .pp_default_host)
+            host = isolate_fn(host())
         )
-        if (is.null(args$host)) {
-            args$text <- NULL
-            args$message <- "The ProteinPaint server must be given as an http(s) URL."
-            args$host <- .pp_default_host
-        }
-        args
     }))
 
     output$proteinpaint <- renderProteinpaintFusion({

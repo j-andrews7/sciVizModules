@@ -47,6 +47,23 @@
     out
 }
 
+#' The strongest row of each term
+#'
+#' @param id Term identifiers.
+#' @param value The value each row is judged by.
+#' @param lowest Logical; the lowest value is the strongest, as for a p-value,
+#'   rather than the largest in size.
+#' @return Row numbers, one per distinct `id`, in their original order.
+#'
+#' @author Jared Andrews
+#' @rdname INTERNAL_strongest_rows
+#' @keywords internal
+.strongest_rows <- function(id, value, lowest = FALSE) {
+    if (is.numeric(value) && !lowest) value <- -abs(value)
+    ord <- order(value, na.last = TRUE)
+    sort(ord[!duplicated(id[ord])])
+}
+
 #' Detect the GO ontology category
 #'
 #' Inspects a `ONTOLOGY`-style column (when present) and returns the most common

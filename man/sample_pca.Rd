@@ -37,8 +37,9 @@ scale it to unit variance.}
 the loadings (e.g. \code{"symbol"}), or \code{NULL} for the row names.}
 
 \item{metadata}{For a matrix \code{object}, an optional data frame of sample
-metadata with one row per column; ignored for a \code{SummarizedExperiment},
-whose \code{colData} is used.}
+metadata with one row per column, matched to the columns by row name when it
+has their names and by position when it has none of them. Ignored for a
+\code{SummarizedExperiment}, whose \code{colData} is used.}
 }
 \value{
 A list of class \code{"pca"} with elements \code{rotated} (sample scores),

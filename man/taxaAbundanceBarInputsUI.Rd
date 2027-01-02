@@ -38,14 +38,16 @@ that matches the \code{id} used in the \code{taxaAbundanceBarServer()} and
 The module draws the composition of each sample of a microbiome
 experiment as a stacked bar, the most common microbiome figure: the feature
 table is summed at a taxonomic rank, the most abundant taxa (by mean share)
-are kept, and the rest are pooled as "Other". Features without a name at that
-rank are "Unclassified". Taxa with the same name are summed together.
+are kept, and the rest are pooled as "Other", with any taxon that is itself
+called "Other". Features without a name at that rank are "Unclassified". Taxa
+with the same name are summed together.
 
-The result is a long table with columns \code{sample}, \code{taxon}, \code{relative} (the
-share of the sample's reads), \code{count} and the sample metadata, drawn by
+The result is a long table with columns \code{Sample}, \code{Taxon}, \verb{Relative abundance}
+(the share of the sample's reads), \code{Reads} and the sample metadata, drawn by
 \code{\link[VizModules:plotthis_BarPlotInputsUI]{VizModules::plotthis_BarPlotInputsUI()}}, so every bar-plot control applies;
-those inputs are documented there. Switch the Y value between \code{relative} and
-\code{count}, and facet by a metadata column to separate groups of samples.
+those inputs are documented there. Switch the Y value between
+\verb{Relative abundance} and \code{Reads}, and facet by a metadata column to separate
+groups of samples.
 }
 \section{Plot parameters and defaults}{
 
@@ -60,7 +62,7 @@ The following parameters can be accessed via UI inputs and/or the \code{defaults
 
 The wrapped bar module's defaults set here:
 \itemize{
-\item \code{x.data} - \code{"sample"}; \code{y.data} - \code{"relative"}; \code{fill.by} - \code{"taxon"}
+\item \code{x.data} - \code{"Sample"}; \code{y.data} - \code{"Relative abundance"}; \code{fill.by} - \code{"Taxon"}
 \item \code{facet.by} - The first metadata column that groups samples, with
 \code{facet.scale = "free_x"}
 \item \code{palette.colours} - Greys for "Other" and "Unclassified"

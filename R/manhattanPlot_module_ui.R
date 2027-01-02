@@ -18,6 +18,9 @@
 #' kept, plus a reproducible `thin.fraction` of the rest; the source-data
 #' download describes the plotted (thinned) variants.
 #'
+#' Facetting (`split.by`) or adjusting an axis leaves out the chromosome labels and
+#' the significance lines, whose positions are those of the whole, unadjusted plot.
+#'
 #' @section Plot parameters and defaults:
 #' The following parameters can be accessed via UI inputs and/or the `defaults` argument:
 #'
@@ -53,6 +56,7 @@
 #' manhattanPlotInputsUI("manhattan", example_gwas)
 manhattanPlotInputsUI <- function(id, data, defaults = NULL, title = "Manhattan Plot Settings", columns = 2) {
     ns <- NS(id)
+    data <- .gwas_table(data)
     d <- .manhattan_defaults(data, defaults)
     .gwas_require_columns(d)
 

@@ -57,7 +57,8 @@ read_xvg <- function(file, series = NULL) {
     names_out <- if (!is.null(series)) {
         rep_len(series, n_series)
     } else if (length(legends)) {
-        vapply(seq_len(n_series) - 1, function(i) legends[as.character(i)] %||% paste0("s", i), character(1))
+        found <- legends[as.character(seq_len(n_series) - 1)]
+        ifelse(is.na(found) | !nzchar(found), paste0("s", seq_len(n_series) - 1), found)
     } else if (n_series == 1) {
         stem
     } else {

@@ -24,7 +24,7 @@ oncoPlot(
 frame in MAF columns: \code{Hugo_Symbol}, \code{Tumor_Sample_Barcode},
 \code{Variant_Classification}, and optionally a protein-change column
 (\code{HGVSp_Short}, \code{Protein_Change} or \code{AAChange}). Silent variants are
-dropped as \code{\link[maftools:read.maf]{maftools::read.maf()}} drops them. Sample annotations are the
+dropped as \code{\link[maftools:read.maf]{maftools::read.maf()}} drops them, or as it did for a \code{MAF} object. Sample annotations are the
 MAF object's clinical data, or for a data frame the columns that are
 constant within each sample.}
 
@@ -53,8 +53,9 @@ they keep their order in the MAF.}
 \item{main}{Optional plot title.}
 }
 \value{
-A \code{plotly} object. The shown genes' summary (mutated samples, their
-percentage, and variants per class) is attached as attribute \code{"table"}.
+A \code{plotly} object. The shown genes' summary (mutated samples, the
+percentage of samples altered, and samples per class) is attached as attribute
+\code{"table"}.
 }
 \description{
 The interactive counterpart of \code{\link[maftools:oncoplot]{maftools::oncoplot()}}: a gene-by-sample grid
@@ -66,6 +67,11 @@ the oncoplot "waterfall"; both orders follow maftools' \code{createOncoMatrix()}
 Hovering a tile gives the gene, sample, class and protein change.
 }
 \details{
+Copy-number calls in a MAF object (\code{cnTable} or GISTIC results given to
+\code{\link[maftools:read.maf]{maftools::read.maf()}}) are drawn where the gene has no mutation in the sample
+and named in the hover text where it has one. They count towards a gene's
+frequency, but not towards the burden or the choice of the \code{top.n} genes.
+
 maftools draws its oncoplot with base graphics, so this is built natively in
 plotly from the same tables; maftools itself is not needed.
 }

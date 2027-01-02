@@ -14,7 +14,7 @@ A \code{pca} object (a list) with elements:
 \item{metadata}{Sample metadata: \code{dex} (treatment), \code{cell} (cell line),
 \code{avgLength} (mean read length), \code{lib.size} (total counts) and
 \code{size.factor} (DESeq2 size factor)}
-\item{xvars, yvars, components}{Sample names, gene names and component names}
+\item{xvars, yvars, components}{Gene names, sample names and component names}
 }
 }
 \source{

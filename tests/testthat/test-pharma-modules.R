@@ -7,11 +7,10 @@
 test_that("all dose-response and Michaelis-Menten functions are exported", {
     for (m in c("doseResponse", "michaelisMenten")) {
         for (suffix in c("InputsUI", "OutputUI", "Server", "App")) {
-            fn <- get0(paste0(m, suffix), envir = asNamespace("sciVizModules"))
-            expect_true(is.function(fn), info = paste0(m, suffix))
+            expect_true(paste0(m, suffix) %in% getNamespaceExports("sciVizModules"), info = paste0(m, suffix))
         }
     }
-    expect_true(is.function(get0("michaelisMentenPlot", envir = asNamespace("sciVizModules"))))
+    expect_true("michaelisMentenPlot" %in% getNamespaceExports("sciVizModules"))
 })
 
 test_that("OutputUI builds a container and honours resizable", {
@@ -38,13 +37,45 @@ test_that("doseResponseServer hides the tabs a single curve has no use for, plus
     data(dose_response, package = "sciVizModules")
     captured <- NULL
     local_mocked_bindings(
-        dittoViz_scatterPlotServer = function(id, data, hide.inputs, hide.tabs, defaults) {
-            captured <<- list(hide.tabs = hide.tabs)
+        dittoViz_scatterPlotServer = function(id, data, hide.inputs, hide.tabs, defaults, fig.fn) {
+            captured <<- list(hide.tabs = hide.tabs, defaults = defaults, fig.fn = fig.fn)
         }
     )
-    doseResponseServer("dr", shiny::reactive(dose_response), hide.tabs = "Legend")
+    shiny::testServer(doseResponseServer, args = list(
+        data = shiny::reactive(dose_response), hide.tabs = "Legend"
+    ), expr = {
+        session$setInputs(reset = 1)
+        expect_false(session$isClosed())
+    })
+    expect_identical(captured$fig.fn, .dose_response_layers)
+    # The switch is this module's own; the scatter module has no such input.
+    expect_false("log.dose" %in% names(captured$defaults))
     # Marginals of the doses say nothing: they are the design, not a result.
     expect_true(all(c("Trajectory", "Marginals", "Legend") %in% captured$hide.tabs))
+})
+
+test_that("the dose-response axes and model follow a dataset with other column names", {
+    data(dose_response, package = "sciVizModules")
+    other <- data.frame(`Dose (uM)` = c(1, 10, 100), Viability = c(90, 50, 10), check.names = FALSE)
+    seen <- NULL
+    supplied <- shiny::reactiveVal(dose_response)
+    local_mocked_bindings(dittoViz_scatterPlotServer = function(id, data, ..., defaults) seen <<- defaults)
+    shiny::testServer(function(input, output, session) doseResponseServer("dr", supplied), {
+        session$flushReact()
+        first <- seen$x.by()
+        expect_true(first %in% names(dose_response))
+        expect_match(seen$custom.models$model1$formula, first, fixed = TRUE)
+
+        supplied(other)
+        session$flushReact()
+        expect_identical(c(seen$x.by(), seen$y.by()), c("Dose (uM)", "Viability"))
+        sent <- list()
+        local_mocked_bindings(updateMultiDynamicInput = function(session, inputId, elements, ...) {
+            sent[[inputId]] <<- elements
+        })
+        session$setInputs(`dr-reset` = 1)
+        expect_identical(sent$custom.models$model1$formula, "Viability ~ `Dose (uM)`")
+    })
 })
 
 test_that("michaelisMentenInputsUI builds from the bundled kinetics data", {
@@ -83,7 +114,6 @@ test_that("the drc model backend is registered at load", {
 })
 
 test_that("*App() factories return a shiny app object", {
-    skip_if_not_installed("dittoViz")
     app <- doseResponseApp()
     expect_s3_class(app, "shiny.appobj")
 

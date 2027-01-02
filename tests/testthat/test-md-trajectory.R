@@ -5,7 +5,7 @@ md_file <- function(f) system.file("extdata", f, package = "sciVizModules")
 test_that("all mdTrajectoryMetrics functions are exported", {
     for (name in c("read_xvg", "mdTrajectoryMetrics", "mdTrajectoryMetricsInputsUI", "mdTrajectoryMetricsOutputUI",
         "mdTrajectoryMetricsServer", "mdTrajectoryMetricsApp")) {
-        expect_true(is.function(get0(name, envir = asNamespace("sciVizModules"))), info = name)
+        expect_true(name %in% getNamespaceExports("sciVizModules"), info = name)
     }
 })
 
@@ -126,4 +126,10 @@ test_that("Group By and Panel By leave out columns with too many levels", {
         expect_true("series" %in% choices_of(html, id), info = id)
         expect_false("frame.id" %in% choices_of(html, id), info = id)
     }
+})
+
+test_that("a series without a legend line is numbered", {
+    file <- tempfile(fileext = ".xvg")
+    writeLines(c("@ s0 legend \"Rg\"", "@ s2 legend \"RgZ\"", "0 1 2 3", "1 1 2 3"), file)
+    expect_identical(unique(read_xvg(file)$series), c("Rg", "s1", "RgZ"))
 })

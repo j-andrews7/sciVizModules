@@ -26,7 +26,7 @@
 #'   default: `"t"`; `error.ci.method` in [pkConcentrationTime()]; shown while the error type is `"ci95"`)
 #' - `error.ribbon.opacity` - Band fill opacity, 0 to 1 (UI: "Ribbon Opacity", default: 0.25; mean mode)
 #' - `log.y` - Log concentration axis (default: TRUE)
-#' - `show.lambda` - Draw the terminal elimination fits (default: FALSE)
+#' - `show.lambda` - Draw the terminal elimination fits (default: FALSE; individual mode)
 #' - `auc.method` - `"lin up/log down"` or `"linear"` (default: `"lin up/log down"`)
 #' - `palette.colours` - Named subject or group colours (multiColorPicker)
 #'

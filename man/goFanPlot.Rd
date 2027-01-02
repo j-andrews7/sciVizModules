@@ -14,7 +14,7 @@ goFanPlot(
   onto = c("BP", "CC", "MF"),
   go.annotation.level.cutoff = 4,
   filter.nodes.by.edge.number = 2,
-  fill.na.by.0 = TRUE,
+  fill.na.by.0 = !fill \%in\% .enrichment_pval_candidates,
   must.keep = NULL,
   only.keep = NULL,
   ...
@@ -56,8 +56,10 @@ passed to \code{\link[GOfan:sunburstGO]{GOfan::sunburstGO()}} as \code{GO_annota
 \item{filter.nodes.by.edge.number}{Filter the sub-graphs by their edge number
 (passed as \code{filterNodesByEdgeNumber}, default \code{2}).}
 
-\item{fill.na.by.0}{Logical; fill \code{NA} values in the colour column with \code{0}
-(passed as \code{fillNAby0}, default \code{TRUE}).}
+\item{fill.na.by.0}{Logical; colour the terms of the fan that are not in \code{data}
+as \code{0} (passed as \code{fillNAby0}). The default is \code{FALSE} for a p-value or
+q-value column, where 0 would make an untested term the most significant,
+and \code{TRUE} for any other.}
 
 \item{must.keep}{Optional character vector of GO terms that must be kept
 (passed as \code{mustkeep}).}
@@ -84,6 +86,11 @@ colour (for example a q-value or \code{-log10} p-value). \code{\link[GOfan:sunbu
 resolves the hierarchical relationships among the supplied GO terms using the
 organism annotation database given in \code{org}, so the appropriate \code{OrgDb}
 package (e.g. \code{org.Hs.eg.db} for human) must be installed.
+
+Each GO term has one segment. A term with several rows, as in a
+\code{compareCluster()} result, is drawn from its strongest one: the lowest value of
+a p-value \code{fill}, and the largest in size of any other. Subset \code{data} to one
+comparison to see that comparison alone.
 
 \code{GOfan::sunburstGO()} is rendered with \code{plotBy = "plotly"} so the returned
 figure is genuinely interactive: hovering a segment reveals its label and

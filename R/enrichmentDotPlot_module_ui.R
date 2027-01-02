@@ -22,6 +22,8 @@
 #' - A `neg_log10_pvalue` column (\eqn{-\log_{10}(p)}) is derived from
 #'   the first available p-value column (`p.adjust`, `padj`,
 #'   `FDR`, `qvalue`, `pvalue`, ...).
+#' - A GSEA table without a ratio or count gains `abs_NES`, the size of its
+#'   normalised enrichment score, and `Direction`, the score's sign.
 #' - A categorical grouping column is guaranteed for the x-axis (a constant
 #'   `Group` column is added when none is detected).
 #'
@@ -30,11 +32,11 @@
 #' `defaults` takes precedence):
 #'
 #' - `y.data` - The enrichment term column (e.g. `Description`)
-#' - `x.data` - A grouping column (e.g. `Cluster`) or a constant
-#'   `Group` column when none is present
-#' - `size.by` - `GeneRatio` (or another detected ratio column)
-#' - `size.scale.min` - 0 when that column is a ratio or count (never negative), so dot area is
-#'   proportional to it and the size legend starts at 0; a signed score such as NES keeps its range
+#' - `x.data` - A grouping column (e.g. `Cluster`), or when none is present
+#'   `Direction` for a GSEA table and a constant `Group` column for any other
+#' - `size.by` - `GeneRatio` (or another detected ratio column), or `abs_NES`
+#' - `size.scale.min` - 0 when that column is never negative, so dot area is
+#'   proportional to it and the size legend starts at 0
 #' - `fill.by` - `neg_log10_pvalue`
 #'
 #' All other [plotthis::DotPlot()] parameters remain available via the wrapped UI.
@@ -68,7 +70,7 @@ enrichmentDotPlotInputsUI <- function(id, data, defaults = NULL, title = "Enrich
         id = id,
         data = prepared$data,
         defaults = defaults,
-        title = if (is.null(title)) NULL else if (inherits(title, c("shiny.tag", "shiny.tag.list"))) title else h3(title),
+        title = if (is.null(title) || inherits(title, c("shiny.tag", "shiny.tag.list"))) title else h3(title),
         columns = columns
     )
 }

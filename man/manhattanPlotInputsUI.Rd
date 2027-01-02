@@ -45,6 +45,9 @@ Catalog harmonised): e.g. \code{CHR} / \code{chromosome}, \code{BP} / \code{POS}
 summary statistics are thinned by default: every variant below \code{thin.p} is
 kept, plus a reproducible \code{thin.fraction} of the rest; the source-data
 download describes the plotted (thinned) variants.
+
+Facetting (\code{split.by}) or adjusting an axis leaves out the chromosome labels and
+the significance lines, whose positions are those of the whole, unadjusted plot.
 }
 \section{Plot parameters and defaults}{
 

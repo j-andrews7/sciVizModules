@@ -25,9 +25,10 @@
 #' - `jitter.size` - Jitter point size (default: 1)
 #' - `jitter.width` - Horizontal spread of the jitter points (default: 0.2)
 #' - `jitter.color` - Color of the jitter points (default: "#000000")
-#' - `boxplot.width` - Width of the boxplots (default: 0.4)
-#' - `vlnplot.width` - Relative width of the violins (default: 1)
-#' - `palette.selection` - Colors for discrete groups (multiColorPicker)
+#' - `boxplot.width` - Width shared by a category's boxes (default: 0.4)
+#' - `vlnplot.width` - Width shared by a category's violins, and of the dodge between
+#'   `color.by` groups (default: 1)
+#' - `palette.colours` - Colors for discrete groups (multiColorPicker)
 #'
 #' @param id The ID for the Shiny module.
 #' @param data A `SingleCellExperiment`, `Seurat`, or `SummarizedExperiment` object

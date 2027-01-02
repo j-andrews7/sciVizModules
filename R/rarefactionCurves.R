@@ -49,6 +49,7 @@ rarefactionCurves <- function(x, color.by = NULL, rank = NULL, max.depth = NULL,
     totals <- colSums(counts)
     common <- min(totals)
     max.depth <- na_to_null(max.depth) %||% Inf
+    if (max.depth < 2) stop("The maximum depth must be 2 reads or more.", call. = FALSE)
 
     color.by <- if (nz_value(color.by) && color.by %in% names(mb$samples)) color.by else NULL
     group <- if (is.null(color.by)) samples else as.character(mb$samples[samples, color.by])
@@ -69,7 +70,7 @@ rarefactionCurves <- function(x, color.by = NULL, rank = NULL, max.depth = NULL,
             showlegend = !g %in% shown, line = list(color = palette[[g]], width = line.width),
             text = sprintf("%s%s<br>%s reads<br>%.1f expected", samples[i],
                 if (is.null(color.by)) "" else paste0("<br>", color.by, ": ", g),
-                format(depth, big.mark = ",", trim = TRUE), richness),
+                format(depth, big.mark = ",", scientific = FALSE, trim = TRUE), richness),
             hoverinfo = "text"
         )
         shown <- c(shown, g)

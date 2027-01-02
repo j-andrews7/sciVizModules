@@ -20,7 +20,7 @@
 #'   for the smallest standard plate that holds every well.
 #' @param colors Low, mid and high colours of the colour scale.
 #' @param midpoint Value at the mid colour, or `NULL` for 0 (z- and B-scores),
-#'   50 (percentages) or the median (raw).
+#'   100 (percent of control), 50 (percent inhibition) or the median (raw).
 #' @param show.controls Logical; outline the control wells.
 #' @param positive.color,negative.color Outline colours of the control wells.
 #' @param marginals Logical; draw the sample wells' row and column means beside
@@ -62,7 +62,7 @@ plateHeatmap <- function(data, well, value, plate = NULL, control = NULL, positi
         plate = if (is.null(plate)) "Plate 1" else as.character(data[[plate]]),
         well = toupper(as.character(data[[well]])),
         row = wells$row, col = wells$col,
-        raw = as.numeric(data[[value]]),
+        raw = .as_number(data[[value]]),
         stringsAsFactors = FALSE
     )
     labels <- if (is.null(control)) rep(NA_character_, nrow(df)) else as.character(data[[control]])
@@ -88,7 +88,7 @@ plateHeatmap <- function(data, well, value, plate = NULL, control = NULL, positi
     zmin <- min(finite)
     zmax <- max(finite)
     if (zmax == zmin) zmax <- zmin + 1
-    midpoint <- midpoint %||% switch(normalise, raw = stats::median(finite),
+    midpoint <- na_to_null(midpoint) %||% switch(normalise, raw = stats::median(finite),
         percent.control = 100, percent.inhibition = 50, 0)
     frac <- min(max((midpoint - zmin) / (zmax - zmin), 0.001), 0.999)
     colorscale <- list(list(0, colors[1]), list(frac, colors[2]), list(1, colors[3]))
@@ -202,7 +202,8 @@ plateHeatmap <- function(data, well, value, plate = NULL, control = NULL, positi
         textposition = "none") %>%
         layout(yaxis = list(title = list(text = ""), showgrid = FALSE))
     right <- plot_ly(y = seq_len(nr)[rm], x = as.vector(row_means)[rm], type = "bar", orientation = "h",
-        marker = list(color = bar), text = sprintf("Row %s mean %s", rev(row_labels)[rm], num(as.vector(row_means)[rm])),
+        marker = list(color = bar),
+        text = sprintf("Row %s mean %s", rev(row_labels)[rm], num(as.vector(row_means)[rm])),
         hoverinfo = "text", textposition = "none") %>%
         layout(xaxis = list(title = list(text = ""), showgrid = FALSE))
     corner <- plot_ly(type = "scatter", mode = "markers") %>%

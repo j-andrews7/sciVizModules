@@ -144,7 +144,7 @@
 #' @importFrom ggplot2 theme_minimal theme element_text element_blank xlab ylab ggtitle
 #' @importFrom ggplot2 facet_grid vars
 #' @importFrom plotly ggplotly add_annotations config
-#' @importFrom scales squish
+#' @importFrom scales oob_keep squish
 #' @importFrom stats setNames
 #'
 #' @export
@@ -347,9 +347,15 @@ cnSegmentPlot <- function(seg,
                 if (is.null(y.min)) NA else y.min,
                 if (is.null(y.max)) NA else y.max
             ),
-            oob = squish,
+            # The points take their colours from their y values below, before
+            # those beyond the limits are moved to them.
+            oob = oob_keep,
             expand = c(0,0)
         )
+        within_y <- function(y) pmin(pmax(y, y.min %||% -Inf), y.max %||% Inf)
+        if (!is.null(label.df) && nrow(label.df) > 0) label.df$y <- within_y(label.df$y)
+    } else {
+        within_y <- identity
     }
 
     if (!is.null(main) && length(main) == 1 && !is.na(main) && nzchar(main)) {
@@ -422,6 +428,11 @@ cnSegmentPlot <- function(seg,
             fig$x$data[color.trace.idx] <- NULL
         }
     }
+
+    fig$x$data <- lapply(fig$x$data, function(trace) {
+        if (is.numeric(trace$y)) trace$y <- within_y(trace$y)
+        trace
+    })
 
     if (!is.null(label.df) && nrow(label.df) > 0) {
         for (label.idx in seq_len(nrow(label.df))) {
@@ -529,6 +540,10 @@ cnSegmentPlot <- function(seg,
         id <- id[!is.na(id) & nzchar(id)]
         seg.names[i] <- if (length(id) == 1L) id else paste("Sample", i)
     }
+
+    # Every object segmented without a sample ID carries DNAcopy's "Sample.1".
+    unnamed <- unnamed[seg.names[unnamed] %in% seg.names[duplicated(seg.names)]]
+    seg.names[unnamed] <- paste("Sample", unnamed)
 
     names(seg.list) <- make.unique(seg.names)
     seg.list

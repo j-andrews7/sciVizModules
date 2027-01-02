@@ -63,8 +63,9 @@ taxonomySunburst <- function(data, sample = NULL, type = c("sunburst", "icicle",
         text = sprintf("%.1f%%", nodes$percent),
         textinfo = if (identical(type, "sunburst")) "label" else "label+text",
         hovertext = sprintf("%s<br>%s<br>%s reads (%.2f%%)<br>%s assigned to it directly",
-            nodes$name, nodes$rank.name, format(nodes$reads, big.mark = ",", trim = TRUE), nodes$percent,
-            format(nodes$direct, big.mark = ",", trim = TRUE)),
+            nodes$name, nodes$rank.name, format(nodes$reads, big.mark = ",", scientific = FALSE, trim = TRUE),
+            nodes$percent,
+            format(nodes$direct, big.mark = ",", scientific = FALSE, trim = TRUE)),
         hoverinfo = "text"
     )
     if (identical(type, "sunburst")) trace$insidetextorientation <- "auto"

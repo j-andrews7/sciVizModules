@@ -13,6 +13,11 @@
 #' organism annotation database given in `org`, so the appropriate `OrgDb`
 #' package (e.g. `org.Hs.eg.db` for human) must be installed.
 #'
+#' Each GO term has one segment. A term with several rows, as in a
+#' `compareCluster()` result, is drawn from its strongest one: the lowest value of
+#' a p-value `fill`, and the largest in size of any other. Subset `data` to one
+#' comparison to see that comparison alone.
+#'
 #' `GOfan::sunburstGO()` is rendered with `plotBy = "plotly"` so the returned
 #' figure is genuinely interactive: hovering a segment reveals its label and
 #' clicking a segment zooms into that GO term and its offspring.
@@ -43,8 +48,10 @@
 #'   (default `4`).
 #' @param filter.nodes.by.edge.number Filter the sub-graphs by their edge number
 #'   (passed as `filterNodesByEdgeNumber`, default `2`).
-#' @param fill.na.by.0 Logical; fill `NA` values in the colour column with `0`
-#'   (passed as `fillNAby0`, default `TRUE`).
+#' @param fill.na.by.0 Logical; colour the terms of the fan that are not in `data`
+#'   as `0` (passed as `fillNAby0`). The default is `FALSE` for a p-value or
+#'   q-value column, where 0 would make an untested term the most significant,
+#'   and `TRUE` for any other.
 #' @param must.keep Optional character vector of GO terms that must be kept
 #'   (passed as `mustkeep`).
 #' @param only.keep Optional character vector of GO terms; only branches
@@ -80,7 +87,7 @@ goFanPlot <- function(data,
                       onto = c("BP", "CC", "MF"),
                       go.annotation.level.cutoff = 4,
                       filter.nodes.by.edge.number = 2,
-                      fill.na.by.0 = TRUE,
+                      fill.na.by.0 = !fill %in% .enrichment_pval_candidates,
                       must.keep = NULL,
                       only.keep = NULL,
                       ...) {
@@ -120,6 +127,14 @@ goFanPlot <- function(data,
             "' with no extractable GO ID."
         )
         df <- df[keep, , drop = FALSE]
+    }
+
+    # GOfan would keep the first row of a repeated term, whatever it holds.
+    if (anyDuplicated(df[[term.id]])) {
+        rows <- .strongest_rows(df[[term.id]], df[[fill]], lowest = fill %in% .enrichment_pval_candidates)
+        warning(nrow(df) - length(rows), " row(s) repeat a GO term; the strongest of each term is drawn.",
+            call. = FALSE)
+        df <- df[rows, , drop = FALSE]
     }
 
     orgdb <- .resolve_orgdb(org)

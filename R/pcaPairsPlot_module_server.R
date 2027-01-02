@@ -34,7 +34,7 @@ pcaPairsPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, d
                 if (is.null(col) || !col %in% names(md)) {
                     return(character(0))
                 }
-                unique(as.character(md[[col]]))
+                levels(.sample_factor(md[[col]], keep.na = TRUE))
             })
 
             # The picker is rebuilt by renderUI() whenever the groups change, and
@@ -58,8 +58,8 @@ pcaPairsPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, d
                 color.by = blank_to_null(isolate_fn(input$color.by)),
                 shape.by = blank_to_null(isolate_fn(input$shape.by)),
                 colors = isolate_fn(state$palette_store()),
-                point.size = isolate_fn(input$point.size) %||% 8,
-                opacity = isolate_fn(input$opacity) %||% 1
+                point.size = na_to_null(isolate_fn(input$point.size)) %||% 8,
+                opacity = na_to_null(isolate_fn(input$opacity)) %||% 1
             )
         },
         reset = function(session, p, defaults, state) {

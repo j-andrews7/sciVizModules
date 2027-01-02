@@ -148,7 +148,7 @@ test_that("clustering uses the CpGs measured in every sample", {
     expect_equal(tree$hc$height, reference$height)
 })
 
-test_that("samples sharing no CpG still cluster, and the figure says so", {
+test_that("samples sharing no CpG still cluster", {
     # H1 and V2 share nothing, so no CpG is complete across the samples.
     betas <- rbind(c(0.1, 0.2, NA), c(NA, 0.3, 0.4), c(NA, NA, 0.5), c(0.9, NA, NA))
     colnames(betas) <- c("H1", "E1", "V2")

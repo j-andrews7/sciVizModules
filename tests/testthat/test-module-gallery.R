@@ -131,3 +131,12 @@ test_that("a module that fails to start leaves the rest of the gallery running",
         expect_identical(module_log$ids, "one")
     })
 })
+
+test_that("the deployed gallery names every optional package its tabs need", {
+    app <- readLines(system.file("apps", "module-gallery", "app.R", package = "sciVizModules"))
+    needs <- unique(c(
+        unlist(lapply(.sci_module_showcase(), `[[`, "needs")), unlist(lapply(.sci_example_catalogue(), `[[`, "needs"))
+    ))
+    named <- vapply(needs, function(p) any(grepl(paste0('requireNamespace("', p, '"'), app, fixed = TRUE)), logical(1))
+    expect_identical(needs[!named], character(0))
+})

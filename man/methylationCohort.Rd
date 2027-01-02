@@ -23,12 +23,14 @@ methylationCohort(
 \item{samples}{Optional data frame of sample information.}
 
 \item{probes}{Optional probe positions: a \code{GRanges} named by probe ID, or a list of
-them named as \code{betas} is.}
+them named as \code{betas} is. An array without an entry in the list is placed from
+its own data or sesameData.}
 
 \item{genome}{The genome build, such as \code{"hg38"}.}
 
 \item{assay}{For a \code{SummarizedExperiment}, the assay holding beta values. By default
-one named \code{betas}, \code{beta} or \code{Beta}, else the first.}
+one named \code{betas}, \code{beta} or \code{Beta}, else the only one. An experiment with several
+assays and none of those names needs it given.}
 
 \item{txns}{Optional transcripts as a \code{GRangesList} of exons, one element per
 transcript named by transcript ID, with \code{gene_name} in its \code{mcols()}. Its
@@ -73,7 +75,8 @@ samples has a value there. Without one, the cohort cannot tell a probe the array
 lacks from one that failed, and both are drawn in the NA colour.
 }
 
-Matrices have probe IDs as row names and samples as columns.
+Matrices have probe IDs as row names and samples as columns. A data frame is read
+the same way, or with its probe IDs in a column of their own.
 
 \strong{Positions.} Each array's positions come from the first of these it has:
 \enumerate{

@@ -46,7 +46,7 @@ alphafoldConfidenceServer <- function(id, data, hide.inputs = NULL, hide.tabs = 
                 line.color = isolate_fn(input$line.color) %||% "#333333",
                 pae.low.color = isolate_fn(input$pae.low.color) %||% "#0B4D1F",
                 pae.high.color = isolate_fn(input$pae.high.color) %||% "#FFFFFF",
-                track.height = isolate_fn(input$track.height) %||% 0.25
+                track.height = na_to_null(isolate_fn(input$track.height)) %||% 0.25
             )
         },
         reset = function(session, x, defaults, state) {

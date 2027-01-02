@@ -5,7 +5,8 @@
 #' optionally `results` (the [fgsea::fgsea()] table) - or a clusterProfiler
 #' `gseaResult`, whose `geneList`, `geneSets` and `result` slots hold the same
 #' three things. The clusterProfiler object is read through its slots, so
-#' neither clusterProfiler nor DOSE is needed.
+#' neither clusterProfiler nor DOSE is needed. Its sets are those in its result
+#' table, unless none passed the cut-off `clusterProfiler::GSEA()` was run with.
 #'
 #' @param x The input.
 #' @param arg Argument name for error messages.
@@ -20,9 +21,13 @@
 .gsea_input <- function(x, arg = "data") {
     if (methods::is(x, "gseaResult")) {
         res <- as.data.frame(methods::slot(x, "result"))
+        # `geneSets` holds every set tested, `result` only those below the p-value
+        # cut-off, which are the ones with a name and statistics to show.
+        sets <- methods::slot(x, "geneSets")
+        if (nrow(res)) sets <- sets[names(sets) %in% res$ID]
         x <- list(
             stats = methods::slot(x, "geneList"),
-            pathways = methods::slot(x, "geneSets"),
+            pathways = sets,
             results = data.frame(
                 pathway = res$ID, ES = res$enrichmentScore, NES = res$NES, pval = res$pvalue,
                 padj = res$p.adjust, size = res$setSize, stringsAsFactors = FALSE
@@ -48,7 +53,9 @@
         results <- results[, keep, drop = FALSE]
         if (!"pathway" %in% names(results)) results <- NULL
     }
-    labels <- x$labels %||% stats::setNames(names(x$pathways), names(x$pathways))
+    labels <- stats::setNames(names(x$pathways), names(x$pathways))
+    given <- intersect(names(x$labels), names(labels))
+    labels[given] <- as.character(x$labels[given])
 
     structure(
         list(stats = x$stats[is.finite(x$stats)], pathways = x$pathways, results = results, labels = labels),

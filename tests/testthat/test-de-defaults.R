@@ -1,5 +1,5 @@
 # Unit tests for the volcano and MA plot default helpers
-# (volcano_helpers.R and maPlot_helpers.R).
+# (volcanoPlot_helpers.R, maPlot_helpers.R and de_scatter_helpers.R).
 #
 # These exercise the pure default-computation and colour helpers that back the
 # differential-expression modules, using the bundled airway results and
@@ -79,10 +79,10 @@ test_that(".ma_defaults detects abundance, effect-size, and significance columns
     expect_identical(d$x.adj.fxn, "log10")
 })
 
-test_that(".ma_defaults uses identity x-axis for pre-logged abundance (edgeR)", {
+test_that(".ma_defaults leaves the x-axis alone for pre-logged abundance (edgeR)", {
     d <- .ma_defaults(edger_table())
     expect_identical(d$x.by, "logCPM")
-    expect_identical(d$x.adj.fxn, "identity")
+    expect_identical(d$x.adj.fxn, "")
 })
 
 test_that(".ma_defaults errors when a required column is missing", {
@@ -90,4 +90,54 @@ test_that(".ma_defaults errors when a required column is missing", {
         .ma_defaults(data.frame(logFC = 1, padj = 0.1)),
         "mean abundance"
     )
+})
+
+test_that("a gene whose adjusted p-value underflows to zero stays on the volcano", {
+    df <- data.frame(log2FoldChange = c(3, -2, 0.1, 1), padj = c(0, 1e-10, 0.5, NA), row.names = paste0("g", 1:4))
+    plotted <- NULL
+    local_mocked_bindings(dittoViz_scatterPlotServer = function(id, data, ...) plotted <<- data)
+    shiny::testServer(volcanoPlotServer, args = list(data = shiny::reactive(df)), expr = {
+        session$setInputs(auto.update = TRUE, x.by = "log2FoldChange", y.by = "padj", y.adj.fxn = "neg_log10",
+            sig.thresh = 0.05, fc.thresh = 1)
+        d <- plotted()
+        expect_identical(as.character(d$group), c("Up", "Down", "n.s.", "n.s."))
+        expect_true(all(is.finite(-log10(d$padj))))
+        expect_equal(which.max(-log10(d$padj)), 1)
+        # A cleared threshold means its default, not no genes.
+        session$setInputs(sig.thresh = NA, fc.thresh = NA)
+        expect_identical(as.character(plotted()$group), c("Up", "Down", "n.s.", "n.s."))
+    })
+})
+
+test_that("a column called group in the caller's table is kept", {
+    df <- data.frame(log2FoldChange = c(3, -2), padj = c(0.01, 0.01), group = c("mine", "yours"))
+    d <- .de_add_group(df, "log2FoldChange", "padj")
+    expect_identical(d$group.1, df$group)
+    expect_identical(as.character(d$group), c("Up", "Down"))
+})
+
+test_that("the DE defaults follow a dataset with other column names", {
+    seen <- NULL
+    data <- shiny::reactiveVal(NULL)
+    local_mocked_bindings(dittoViz_scatterPlotServer = function(id, data, ..., defaults) seen <<- defaults)
+    shiny::testServer(volcanoPlotServer, args = list(data = data), expr = {
+        session$flushReact()
+        expect_identical(seen$x.by(), "")
+        data(edger_table())
+        session$flushReact()
+        expect_identical(c(seen$x.by(), seen$y.by()), c("logFC", "FDR"))
+        data(limma_table())
+        session$flushReact()
+        expect_identical(c(seen$x.by(), seen$y.by()), c("logFC", "adj.P.Val"))
+    })
+})
+
+test_that("a gene exactly at the fold-change cut-off is called, as in deHeatmap", {
+    df <- data.frame(id = letters[1:5], lfc = c(1, -1, 0.9, 0, 2), p = c(0.01, 0.01, 0.01, 0.01, 0.2))
+    expect_identical(as.character(.de_add_group(df, "lfc", "p", 0.05, 1)$group),
+        c("Up", "Down", "n.s.", "n.s.", "n.s."))
+    # Without a cut-off, a gene that does not change is in neither direction.
+    expect_identical(as.character(.de_add_group(df, "lfc", "p", 0.05, 0)$group), c("Up", "Down", "Up", "n.s.", "n.s."))
+    expect_setequal(.de_select(df, df$id, padj.col = "p", lfc.col = "lfc", lfc.cutoff = 1, id.col = "id")$id,
+        c("a", "b"))
 })

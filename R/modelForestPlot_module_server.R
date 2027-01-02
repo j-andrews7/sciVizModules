@@ -52,7 +52,7 @@ modelForestPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL
         })
 
         observeEvent(input$reset, {
-            d <- .forest_defaults(data_reactive(), defaults)
+            d <- .sci_soft_errors(.forest_defaults(data_reactive(), defaults))
             update_viz_select(session, "model", selected = get_default(d, "model", "cox"))
             update_viz_select(session, "time", selected = get_default(d, "time", ""))
             update_viz_select(session, "status", selected = get_default(d, "status", ""))
@@ -90,15 +90,15 @@ modelForestPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL
                 status = blank_to_null(isolate_fn(input$status)),
                 outcome = blank_to_null(isolate_fn(input$outcome)),
                 multivariable = isTRUE(isolate_fn(input$multivariable)),
-                conf.level = isolate_fn(input$conf.level),
+                conf.level = na_to_null(isolate_fn(input$conf.level)) %||% 0.95,
                 show.reference = isTRUE(isolate_fn(input$show.reference)),
                 show.table = isTRUE(isolate_fn(input$show.table)),
                 sort.by = isolate_fn(input$sort.by) %||% "input",
-                digits = isolate_fn(input$digits) %||% 2,
+                digits = na_to_null(isolate_fn(input$digits)) %||% 2,
                 point.color = isolate_fn(input$point.color),
-                point.size = isolate_fn(input$point.size),
+                point.size = na_to_null(isolate_fn(input$point.size)) %||% 10,
                 ci.color = isolate_fn(input$ci.color),
-                ci.width = isolate_fn(input$ci.width)
+                ci.width = na_to_null(isolate_fn(input$ci.width)) %||% 2
             )
             list(fig = fig)
         }

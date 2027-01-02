@@ -317,12 +317,15 @@ mean_variance <- function(object, view = NULL, assay = NULL, transform = NULL, r
 #' @param assay,transform,ranks As for [mean_variance()].
 .mv_meansd <- function(object, assay = NULL, transform = NULL, ranks = TRUE) {
     se <- .mv_expression(object)
-    transform <- if (nz_value(transform)) transform else .mv_default_transform(se, assay)
+    transform <- if (nz_value(transform)) transform else .se_default_transform(se, assay)
     mat <- .se_transform(se, assay, transform)
     mean <- rowMeans(mat, na.rm = TRUE)
-    # A gene with one value has no spread, and one that never varies says nothing.
+    # A gene with one value has no spread, and one without counts says nothing. The
+    # variance-stabilising transformation gives those a value above zero, so the
+    # assay itself is asked.
+    counted <- rowSums(.se_transform(se, assay, "none") != 0, na.rm = TRUE) > 0
     sd <- ifelse(rowSums(!is.na(mat)) > 1, sqrt(.row_vars(mat)), NA_real_)
-    ok <- is.finite(mean) & is.finite(sd) & rowSums(mat != 0, na.rm = TRUE) > 0
+    ok <- is.finite(mean) & is.finite(sd) & counted
     r <- rep(NA_real_, length(mean))
     r[ok] <- rank(mean[ok], ties.method = "first")
 
@@ -358,23 +361,6 @@ mean_variance <- function(object, view = NULL, assay = NULL, transform = NULL, r
 .mv_expression <- function(object) {
     if (methods::is(object, "EList")) object <- object[["E"]]
     .as_count_se(object)
-}
-
-
-#' Transformation to check an assay's mean-SD relation with
-#'
-#' @param se A `SummarizedExperiment`.
-#' @param assay An assay, or `NULL`.
-#' @return `"none"` for values that are not whole-number counts, otherwise
-#'   [.se_default_transform()].
-#'
-#' @author Jared Andrews
-#' @rdname INTERNAL_mv_default_transform
-#' @keywords internal
-.mv_default_transform <- function(se, assay = NULL) {
-    mat <- .se_transform(se, blank_to_null(assay), "none")
-    counts <- all(mat >= 0 & mat == round(mat), na.rm = TRUE)
-    if (counts) .se_default_transform() else "none"
 }
 
 

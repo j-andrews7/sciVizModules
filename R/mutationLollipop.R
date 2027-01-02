@@ -18,7 +18,8 @@
 #' maftools' bundled Pfam/SMART table when maftools is installed (the longest
 #' isoform, as `lollipopPlot()` chooses), or from `domains` and
 #' `protein.length`; without either the protein runs to the last mutated
-#' position and no domains are drawn.
+#' position and no domains are drawn. Mutations numbered past the protein's end,
+#' on another isoform, are drawn there and counted in a note.
 #'
 #' @param maf A maftools `MAF` object or a data frame in MAF columns (see
 #'   [oncoPlot()]), with a protein-change column (`HGVSp_Short`,
@@ -55,7 +56,7 @@ mutationLollipop <- function(maf, gene = NULL, domains = NULL, protein.length = 
                              label.top = 3, point.size = 10, show.domains = TRUE, main = NULL) {
     m <- .maf_table(maf)
     gene <- gene %||% .maf_gene_summary(m)$Hugo_Symbol[1]
-    d <- m$data[m$data$nonsyn & m$data$Hugo_Symbol %in% gene, , drop = FALSE]
+    d <- m$data[m$data$nonsyn & !m$data$cnv & m$data$Hugo_Symbol %in% gene, , drop = FALSE]
     prot <- .maf_protein_col(d)
     if (is.null(prot)) stop("The MAF has no protein-change column (HGVSp_Short, Protein_Change or AAChange).",
         call. = FALSE)
@@ -73,6 +74,9 @@ mutationLollipop <- function(maf, gene = NULL, domains = NULL, protein.length = 
 
     info <- if (!is.null(domains)) list(domains = .lollipop_domains(domains)) else .maf_domains(gene)
     len <- protein.length %||% info$length %||% max(tab$pos)
+    # Positions numbered on another isoform can lie past the protein's end.
+    past <- sum(tab$count[tab$pos > len])
+    end <- max(len, tab$pos, if (isTRUE(show.domains)) info$domains$end, na.rm = TRUE)
     top <- max(tab$count)
     bh <- max(0.3, top * 0.08)
 
@@ -113,7 +117,7 @@ mutationLollipop <- function(maf, gene = NULL, domains = NULL, protein.length = 
         t <- tab[tab$class == cl, , drop = FALSE]
         fig <- add_trace(fig, type = "scatter", mode = "markers", x = t$pos, y = t$count, name = gsub("_", " ", cl),
             marker = list(color = pal[[cl]], size = point.size, line = list(color = "#FFFFFF", width = 1)),
-            hoverinfo = "text", text = sprintf("p.%s<br>%s<br>%d sample%s", t$change, gsub("_", " ", cl), t$count,
+            hoverinfo = "text", text = sprintf("p.%s<br>%s<br>%d mutation%s", t$change, gsub("_", " ", cl), t$count,
                 ifelse(t$count == 1, "", "s")))
     }
 
@@ -133,17 +137,22 @@ mutationLollipop <- function(maf, gene = NULL, domains = NULL, protein.length = 
     ticks <- pretty(c(0, top))
     fig <- layout(fig,
         title = list(text = title),
-        xaxis = list(title = list(text = "Amino acid position"), range = c(-len * 0.01, len * 1.01),
+        xaxis = list(title = list(text = "Amino acid position"), range = c(-end * 0.01, end * 1.01),
             showgrid = FALSE, zeroline = FALSE),
         yaxis = list(title = list(text = "Mutations"), range = c(-bh * 2, top * 1.25 + 0.5),
             tickvals = ticks[ticks >= 0], showgrid = FALSE, zeroline = FALSE),
         annotations = anns
     )
-    if (dropped > 0) {
+    notes <- c(
+        if (dropped > 0) sprintf("%d variant%s without a protein position not shown", dropped,
+            if (dropped == 1) "" else "s"),
+        if (past > 0) sprintf("%d variant%s past the end of the %d aa protein: numbered on another isoform?", past,
+            if (past == 1) "" else "s", as.integer(len))
+    )
+    if (length(notes)) {
         fig$x$layout$annotations <- c(fig$x$layout$annotations, list(list(
             x = 1, y = 1, xref = "paper", yref = "paper", xanchor = "right", yanchor = "top", showarrow = FALSE,
-            text = sprintf("%d variant%s without a protein position not shown", dropped, if (dropped == 1) "" else "s"),
-            font = list(size = 10, color = "#7F7F7F")
+            align = "right", text = paste(notes, collapse = "<br>"), font = list(size = 10, color = "#7F7F7F")
         )))
     }
     attr(fig, "table") <- tab
@@ -168,6 +177,9 @@ mutationLollipop <- function(maf, gene = NULL, domains = NULL, protein.length = 
     }
     data.frame(
         start = as.numeric(domains$start), end = as.numeric(domains$end),
-        label = as.character(domains$label %||% domains$name %||% "domain"), stringsAsFactors = FALSE
+        label = {
+            label <- as.character(domains$label %||% domains$name %||% NA_character_)
+            ifelse(is.na(label) | !nzchar(label), "domain", label)
+        }, stringsAsFactors = FALSE
     )
 }

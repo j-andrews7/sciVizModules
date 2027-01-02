@@ -48,7 +48,9 @@
 #' - `genome` - ProteinPaint genome, `"hg38"` or `"hg19"` (default: `"hg38"`)
 #' - `position.type` - What the breakpoints are: `"genomic"` (`chr:position`, 1-based),
 #'   `"codon"` or `"rna"` (default: `"genomic"`)
-#' - `host` - ProteinPaint server (default: `"https://proteinpaint.stjude.org"`)
+#' - `host` - ProteinPaint server (default: `"https://proteinpaint.stjude.org"`). Several
+#'   URLs offer a choice, starting with the first. The server's script runs in the app's
+#'   page, so users cannot enter another
 #'
 #' Columns tab (each detected from the usual fusion caller column names; see
 #' Details):
@@ -76,11 +78,8 @@
 #' @param id The ID for the Shiny module.
 #' @param data The data frame of fusion calls.
 #' @param defaults A named list of default values for the inputs.
-#' @param hide.inputs,hide.tabs Accepted so the module can be built with the
-#'   same arguments as its server; hiding is done by [fusionViewServer()].
 #' @param title An optional title for the UI grid.
 #' @param columns Number of columns for the UI grid.
-#' @param ... Not used.
 #' @return A Shiny tagList containing the UI elements
 #'
 #' @import shiny
@@ -95,10 +94,9 @@
 #' library(sciVizModules)
 #' data(example_fusions)
 #' fusionViewInputsUI("fusion", example_fusions)
-fusionViewInputsUI <- function(id, data, defaults = NULL, hide.inputs = NULL, hide.tabs = NULL,
-                               title = "Fusion View Settings", columns = 2, ...) {
+fusionViewInputsUI <- function(id, data, defaults = NULL, title = "Fusion View Settings", columns = 2) {
     ns <- NS(id)
-    data <- as.data.frame(data)
+    data <- .fusion_table(data)
     d <- .fusion_defaults(data, defaults)
     cols <- names(data)
     rows <- .fusion_view_rows(data, d, d$fusion)
@@ -122,8 +120,9 @@ fusionViewInputsUI <- function(id, data, defaults = NULL, hide.inputs = NULL, hi
             "What the breakpoints are: genomic positions (chr:position, 1-based), codons,",
             "or positions along the transcript."
         )),
-        .sci_tip(textInput(ns("host"), "ProteinPaint Server", value = d$host),
-            "The ProteinPaint server the view is drawn from. It needs a network connection.")
+        .sci_tip(viz_select_input(ns("host"), "ProteinPaint Server",
+            choices = isolate(.fusion_hosts(defaults)), selected = d$host
+        ), "The ProteinPaint server the view is drawn from. It needs a network connection.")
     )
 
     columns_tab <- tagList(

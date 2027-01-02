@@ -41,6 +41,8 @@ head(survival_lung, 3)
 - **Time** is numeric, from the start of follow-up to the event or censoring. Work it out
   from dates first: `as.numeric(last_contact - diagnosis)`.
 - **Status** follows `survival::Surv()`: 0 and 1, or 1 and 2, with the higher value the event.
+  `TRUE` and `FALSE`, and words such as "Dead" and "Alive", are read too. A coding that could be
+  read two ways is reported rather than guessed; `?survivalCurve` lists what is accepted.
 - **Groups and categorical covariates** should be factors. The first level is the reference in
   the forest plot, so set it with `relevel()`.
 

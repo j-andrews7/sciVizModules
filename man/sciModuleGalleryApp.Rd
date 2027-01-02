@@ -47,9 +47,11 @@ in your own app.
 Modules whose optional packages are not installed are left out, and their
 cards on the Overview name the packages to install: the heatmap modules need
 \pkg{ComplexHeatmap}, \pkg{InteractiveComplexHeatmap} and \pkg{circlize}; the
-bulk expression modules the \pkg{airway} data package; the somatic-mutation
-modules \pkg{maftools}; \code{goFanPlot} \pkg{GOfan} and \pkg{org.Hs.eg.db}; and
-\code{doseResponse} \pkg{drc}.
+bulk expression modules the \pkg{airway} data package, and \code{meanVariance}
+\pkg{DESeq2} too; the somatic-mutation modules \pkg{maftools}; the microbiome
+modules \pkg{phyloseq}; the enrichment networks \pkg{igraph}; \code{dittoDimHex}
+\pkg{hexbin}; \code{goFanPlot} \pkg{GOfan} and \pkg{org.Hs.eg.db}; and \code{doseResponse}
+\pkg{drc}.
 
 The same app ships as \code{system.file("apps/module-gallery", package = "sciVizModules")} for deployment to a Shiny server, shinyapps.io or Posit
 Connect.

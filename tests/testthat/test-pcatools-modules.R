@@ -8,8 +8,7 @@ test_that("every PCAtools module exports its InputsUI/OutputUI/Server/App and bu
     data(example_pca, package = "sciVizModules")
     for (m in pca_modules) {
         for (suffix in c("InputsUI", "OutputUI", "Server", "App")) {
-            expect_true(is.function(get0(paste0(m, suffix), envir = asNamespace("sciVizModules"))),
-                info = paste0(m, suffix))
+            expect_true(paste0(m, suffix) %in% getNamespaceExports("sciVizModules"), info = paste0(m, suffix))
         }
         ui <- get(paste0(m, "InputsUI"))("test", example_pca)
         expect_true(inherits(ui, c("shiny.tag", "shiny.tag.list")), info = m)
@@ -40,8 +39,7 @@ test_that("loading arrows take the top variables per axis, scaled into score spa
     sc <- example_pca$rotated
     r <- min(diff(range(sc$PC1)) / diff(range(ld$PC1)), diff(range(sc$PC2)) / diff(range(ld$PC2)))
     expect_equal(a$xend, ld[a$variable, "PC1"] * r)
-    # Every arrow stays within the span of the scores.
-    expect_true(all(abs(a$xend) <= max(abs(sc$PC1)) * 1.0001 | abs(a$yend) <= max(abs(sc$PC2)) * 1.0001))
+    expect_equal(a$yend, ld[a$variable, "PC2"] * r)
 })
 
 test_that("the biplot layers title the axes with variance and draw arrows only on raw scores", {
@@ -248,4 +246,54 @@ test_that("sample IDs and other wide metadata are not offered to colour or shape
     ))
     expect_identical(.pca_metadata_cols(p, "discrete"), c("grp", "flag"))
     expect_identical(.pca_metadata_cols(p, "numeric"), "depth")
+})
+
+test_that("the pairs plot gives samples without a group a colour of their own", {
+    data(example_pca, package = "sciVizModules")
+    pca <- example_pca
+    pca$metadata$dex <- as.character(pca$metadata$dex)
+    pca$metadata$dex[1] <- NA
+    fig <- plotly::plotly_build(pcaPairsPlot(pca, components = c("PC1", "PC2"), color.by = "dex", shape.by = "dex"))
+    names <- vapply(fig$x$data, function(tr) tr$name, character(1))
+    expect_setequal(names, c(unique(stats::na.omit(pca$metadata$dex)), "NA"))
+    expect_equal(sum(lengths(lapply(fig$x$data, function(tr) tr$x))), nrow(pca$metadata))
+    expect_length(unique(vapply(fig$x$data, function(tr) tr$marker$symbol[1], character(1))), 3)
+})
+
+test_that("absolute loadings run from the middle colour at zero to the high one", {
+    data(example_pca, package = "sciVizModules")
+    marker <- function(absolute) {
+        plotly::plotly_build(pcaLoadingsPlot(example_pca, absolute = absolute, low.color = "#0000FF",
+            mid.color = "#FFFFFF", high.color = "#FF0000"))$x$data[[1]]$marker
+    }
+    expect_identical(vapply(marker(TRUE)$colorscale, `[[`, character(1), 2), c("#FFFFFF", "#FF0000"))
+    expect_equal(marker(TRUE)$cmin, 0)
+    expect_identical(vapply(marker(FALSE)$colorscale, `[[`, character(1), 2), c("#0000FF", "#FFFFFF", "#FF0000"))
+})
+
+test_that("the pairs plot lists its colours and its shapes in sections of the legend", {
+    fig <- plotly::plotly_build(pcaPairsPlot(example_pca, color.by = "dex", shape.by = "cell"))
+    shown <- Filter(function(tr) isTRUE(tr$showlegend), fig$x$data)
+    title <- vapply(shown, function(tr) tr$legendgrouptitle$text %||% "", "")
+    names <- vapply(shown, function(tr) tr$name, "")
+    dex <- levels(factor(example_pca$metadata$dex))
+    cells <- levels(factor(example_pca$metadata$cell))
+    expect_identical(names, c(dex, cells))
+    expect_identical(title, c("dex", "", rep("cell", length(cells))))
+    # The entry's symbol is the one its samples are drawn with.
+    points <- Filter(function(tr) !isTRUE(tr$showlegend), fig$x$data)
+    drawn <- unique(do.call(rbind, lapply(points, function(tr) {
+        data.frame(cell = sub(".*cell: ([^<]*)<br>.*", "\\1", tr$text), symbol = tr$marker$symbol)
+    })))
+    entry <- vapply(shown[-(1:2)], function(tr) tr$marker$symbol, "")
+    expect_identical(drawn$symbol[match(cells, drawn$cell)], entry)
+    expect_length(unique(entry), length(cells))
+    # A colour's entry is a circle in the group of its points, so a click hides them in every panel.
+    expect_identical(vapply(shown[1:2], function(tr) tr$marker$symbol, ""), c("circle", "circle"))
+    group <- function(traces) vapply(traces, function(tr) tr$legendgroup, "")
+    expect_setequal(group(points), group(shown[1:2]))
+
+    # Without shapes, the legend is the colours alone.
+    plain <- plotly::plotly_build(pcaPairsPlot(example_pca, color.by = "dex"))$x$data
+    expect_equal(sum(vapply(plain, function(tr) isTRUE(tr$showlegend), NA)), 2)
 })

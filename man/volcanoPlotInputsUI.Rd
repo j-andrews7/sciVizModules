@@ -57,12 +57,12 @@ red / blue / lightgray) and therefore fully editable and covered by Reset.
 
 The following parameters can be accessed via UI inputs and/or the \code{defaults} argument:
 \itemize{
-\item \code{x.by} - X-axis variable (auto-detected from effect size columns: log2FoldChange, LFC, logFC)
-\item \code{y.by} - Y-axis variable (auto-detected from significance columns: padj, FDR, adj.P.Val, adj.p, svalue, pval, p)
+\item \code{x.by} - X-axis variable (auto-detected from the fold change columns DESeq2, edgeR, limma and Seurat write)
+\item \code{y.by} - Y-axis variable (auto-detected from their adjusted p-values, else the raw ones)
 \item \code{color.by} - Coloring variable (default: "group", auto-generated from thresholds)
 \item \code{y.adj.fxn} - Y adjustment function (default: "neg_log10" for -log10(p-value))
 \item \code{show.others} - Show others (default: FALSE)
-\item \code{hover.data} - Hover data columns (default: c("symbol", x.by, y.by))
+\item \code{hover.data} - Hover data columns (default: c("symbol", x.by, y.by), those the data have)
 \item \code{sig.thresh} - Significance threshold (UI: "Significance Threshold", default: 0.05)
 \item \code{fc.thresh} - Log2 fold change threshold (UI: "LFC Threshold (log2)", default: 0)
 \item All other \code{\link[dittoViz:scatterPlot]{dittoViz::scatterPlot()}} parameters are also available via the wrapped UI
@@ -76,8 +76,13 @@ The following parameters implementing volcano-specific features are also availab
 \item \code{color.up}, \code{color.down}, \code{color.ns} - Colors for the three significance
 groups, assembled into the wrapped module's \code{color.panel} mapping. A named
 \code{color.panel} vector may be given instead and takes precedence.
-\item \code{group} - Auto-generated grouping column based on sig.thresh and fc.thresh
+\item \code{group} - Auto-generated grouping column based on sig.thresh and fc.thresh. A
+\code{group} column already in the data is kept as \code{group.1}.
 }
+
+While the y-axis is drawn as -log10, a gene with no p-value (\code{NA}, as DESeq2's
+independent filtering leaves) is drawn at 1 and a p-value of 0 at the smallest
+number R holds, about 2e-308. The hover text and downloaded data show those values.
 }
 
 \examples{

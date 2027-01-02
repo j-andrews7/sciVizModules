@@ -51,8 +51,10 @@ The following parameters can be accessed via UI inputs and/or the \code{defaults
 \item \code{split.by} - Discrete metadata to facet by (default: none)
 \item \code{split.nrow}, \code{split.ncol} - Number of rows/columns for the facet
 layout when \code{split.by} is set (default: automatic)
-\item \code{x.labels.rotate} - Rotate x-axis labels (default: TRUE)
-\item \code{palette.selection} - Colors for the \code{var} levels (multiColorPicker)
+\item \code{retain.factor.levels} - Keep the order of a factor's levels, rather than sorting
+them (default: FALSE)
+\item \code{x.labels.rotate} - Not exposed; tick angles are on the Axes tab
+\item \code{palette.colours} - Colors for the \code{var} levels (multiColorPicker)
 }
 }
 

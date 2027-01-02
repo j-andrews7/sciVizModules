@@ -28,19 +28,26 @@
 manhattanPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = c("Trajectory", "Marginals"),
                                 defaults = NULL) {
     stopifnot(is.reactive(data))
-    d <- .manhattan_defaults(tryCatch(isolate(data()), error = function(e) NULL), defaults)
-    scatter_defaults <- d[setdiff(names(d), .manhattan_keys)]
 
     res <- moduleServer(id, function(input, output, session) {
-        prepared <- reactive({
+        table <- reactive({
             df <- data()
             req(df)
+            .sci_soft_errors(.gwas_table(df))
+        })
+
+        columns <- reactive({
             isolate_fn <- setup_auto_update_logic(input)
-            chr <- isolate_fn(input$chr.col)
-            bp <- isolate_fn(input$bp.col)
-            p <- isolate_fn(input$p.col)
-            req(nz_value(chr), nz_value(bp), nz_value(p))
-            .sci_soft_errors(.gwas_prepare(df, chr, bp, p))
+            .gwas_chosen_columns(table(), list(
+                chr.col = isolate_fn(input$chr.col), bp.col = isolate_fn(input$bp.col),
+                p.col = isolate_fn(input$p.col), snp.col = isolate_fn(input$snp.col)
+            ), defaults)
+        })
+
+        prepared <- reactive({
+            cols <- columns()
+            req(nz_value(cols$chr.col), nz_value(cols$bp.col), nz_value(cols$p.col))
+            .sci_soft_errors(.gwas_prepare(table(), cols$chr.col, cols$bp.col, cols$p.col))
         })
 
         thinned <- reactive({
@@ -49,27 +56,36 @@ manhattanPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = c("Tra
             if (!isTRUE(isolate_fn(input$thin))) {
                 return(df)
             }
-            .gwas_thin(df, isolate_fn(input$p.col), isolate_fn(input$thin.p) %||% 0.01,
-                isolate_fn(input$thin.fraction) %||% 1)
+            d <- .gwas_defaults(NULL, defaults)
+            .gwas_thin(df, columns()$p.col, na_to_null(isolate_fn(input$thin.p)) %||% d$thin.p,
+                na_to_null(isolate_fn(input$thin.fraction)) %||% d$thin.fraction)
         })
 
         # The wrapped scatter server resets its own inputs; these are the
         # Manhattan module's.
         observeEvent(input$reset, {
+            d <- .sci_soft_errors(.manhattan_defaults(table(), defaults))
             .gwas_reset_inputs(session, d)
             updateNumericInput(session, "sig.threshold", value = d$sig.threshold)
             updateNumericInput(session, "suggestive.threshold", value = d$suggestive.threshold)
         })
 
-        list(data = thinned, centres = reactive(attr(prepared(), "centres")))
+        # The wrapped module's defaults for the data and the columns chosen.
+        wrapped <- reactive(.manhattan_defaults(table(), utils::modifyList(defaults %||% list(), columns())))
+
+        list(data = thinned, centres = reactive(attr(prepared(), "centres")), defaults = wrapped)
     })
+
+    scatter_defaults <- .manhattan_defaults(NULL, defaults)
+    follow <- c("y.by", "hover.data", "annotate.by", "color.panel")
+    scatter_defaults[follow] <- .sci_follow_defaults(res$defaults, identity, follow, defaults)
 
     dittoViz_scatterPlotServer(
         id = id,
         data = res$data,
         hide.inputs = hide.inputs,
         hide.tabs = hide.tabs,
-        defaults = scatter_defaults,
+        defaults = scatter_defaults[setdiff(names(scatter_defaults), .manhattan_keys)],
         fig.fn = function(fig, input, isolate_fn) .manhattan_layers(fig, res$centres(), input, isolate_fn)
     )
 }

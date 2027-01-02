@@ -70,11 +70,18 @@
 #'   `Reference_Allele`, `Tumor_Seq_Allele2` and a protein-change column), or a
 #'   result of this function.
 #' @return A list of class `"sci_maf"`: `data` (every variant, character
-#'   columns, with a logical `nonsyn` column flagging maftools' non-synonymous
-#'   classes), `samples` (every sample, including those without non-synonymous
+#'   columns, with the logical columns `nonsyn` and `cnv`), `samples` (every
+#'   sample, including those without non-synonymous
 #'   variants) and `clinical` (one row per sample: `Tumor_Sample_Barcode` plus
 #'   the sample annotations - the MAF object's clinical data, or for a data
 #'   frame the columns that are constant within each sample).
+#'
+#' `nonsyn` marks the variants the plots show. A MAF object has settled that
+#' (`vc_nonSyn` of [maftools::read.maf()]) by keeping the others in its silent
+#' table; in a data frame they are maftools' default classes, or those marked in a
+#' logical `nonsyn` column of its own. `cnv` marks copy-number calls, which maftools
+#' adds to a MAF object as variants of type `"CNV"`: alterations of a gene, but not
+#' mutations to count.
 #'
 #' @author Jared Andrews
 #' @rdname INTERNAL_maf_table
@@ -85,7 +92,11 @@
     }
     clinical <- NULL
     if (methods::is(x, "MAF")) {
-        d <- .rbind_fill(list(as.data.frame(methods::slot(x, "data")), as.data.frame(methods::slot(x, "maf.silent"))))
+        shown <- as.data.frame(methods::slot(x, "data"))
+        silent <- as.data.frame(methods::slot(x, "maf.silent"))
+        shown$nonsyn <- rep(TRUE, nrow(shown))
+        silent$nonsyn <- rep(FALSE, nrow(silent))
+        d <- .rbind_fill(list(shown, silent))
         clinical <- as.data.frame(methods::slot(x, "clinical.data"))
     } else if (is.data.frame(x)) {
         d <- as.data.frame(x)
@@ -103,7 +114,12 @@
 
     d <- .factors_to_text(d)
     d <- d[!is.na(d$Tumor_Sample_Barcode) & nzchar(d$Tumor_Sample_Barcode), , drop = FALSE]
-    d$nonsyn <- d$Variant_Classification %in% .maf_nonsyn
+    d$cnv <- if ("Variant_Type" %in% names(d)) d$Variant_Type %in% "CNV" else rep(FALSE, nrow(d))
+    if (is.logical(d[["nonsyn"]])) {
+        d$nonsyn <- d$nonsyn %in% TRUE
+    } else {
+        d$nonsyn <- d$Variant_Classification %in% .maf_nonsyn | d$cnv
+    }
     rownames(d) <- NULL
 
     samples <- unique(d$Tumor_Sample_Barcode)
@@ -147,7 +163,7 @@
 #' @keywords internal
 .maf_sample_columns <- function(d) {
     s <- d$Tumor_Sample_Barcode
-    cand <- setdiff(names(d), c(.maf_variant_cols, "nonsyn"))
+    cand <- setdiff(names(d), c(.maf_variant_cols, "nonsyn", "cnv"))
     keep <- vapply(cand, function(cl) {
         u <- unique(data.frame(s = s, v = d[[cl]], stringsAsFactors = FALSE))
         !anyDuplicated(u$s)
@@ -183,7 +199,7 @@
 
 #' Non-synonymous variant counts per sample
 #'
-#' maftools' `getSampleSummary()`.
+#' maftools' `getSampleSummary()`, without its copy-number columns.
 #'
 #' @param m A result of [.maf_table()].
 #' @return A data frame: `Tumor_Sample_Barcode`, one column per variant class
@@ -194,7 +210,7 @@
 #' @rdname INTERNAL_maf_sample_summary
 #' @keywords internal
 .maf_sample_summary <- function(m) {
-    d <- m$data[m$data$nonsyn, , drop = FALSE]
+    d <- m$data[m$data$nonsyn & !m$data$cnv, , drop = FALSE]
     vcs <- sort(unique(d$Variant_Classification))
     tab <- table(factor(d$Tumor_Sample_Barcode, levels = m$samples), factor(d$Variant_Classification, levels = vcs))
     out <- data.frame(Tumor_Sample_Barcode = m$samples, stringsAsFactors = FALSE)
@@ -208,25 +224,28 @@
 
 #' Non-synonymous variant counts per gene
 #'
-#' maftools' `getGeneSummary()`.
+#' maftools' `getGeneSummary()`, without its copy-number columns.
 #'
 #' @param m A result of [.maf_table()].
 #' @return A data frame: `Hugo_Symbol`, one column per variant class present,
-#'   `total` (variants) and `MutatedSamples`, most frequently mutated first.
+#'   `total` (variants) and `MutatedSamples`, most frequently mutated first. Genes
+#'   with only copy-number calls have none, and variants outside genes are left out.
 #'
 #' @author Jared Andrews
 #' @rdname INTERNAL_maf_gene_summary
 #' @keywords internal
 .maf_gene_summary <- function(m) {
-    d <- m$data[m$data$nonsyn, , drop = FALSE]
-    vcs <- sort(unique(d$Variant_Classification))
+    d <- m$data[m$data$nonsyn & !is.na(m$data$Hugo_Symbol) & nzchar(m$data$Hugo_Symbol), , drop = FALSE]
     genes <- unique(d$Hugo_Symbol)
+    d <- d[!d$cnv, , drop = FALSE]
+    vcs <- sort(unique(d$Variant_Classification))
     tab <- table(factor(d$Hugo_Symbol, levels = genes), factor(d$Variant_Classification, levels = vcs))
     out <- data.frame(Hugo_Symbol = genes, stringsAsFactors = FALSE)
     for (v in vcs) out[[v]] <- as.integer(tab[, v])
     out$total <- as.integer(rowSums(tab))
     mutated <- tapply(d$Tumor_Sample_Barcode, factor(d$Hugo_Symbol, levels = genes), function(s) length(unique(s)))
     out$MutatedSamples <- as.integer(mutated)
+    out$MutatedSamples[is.na(out$MutatedSamples)] <- 0L
     out <- out[order(-out$MutatedSamples, -out$total, out$Hugo_Symbol), , drop = FALSE]
     rownames(out) <- NULL
     out
@@ -291,8 +310,9 @@
 #' The gene-by-sample alteration matrix of an oncoplot
 #'
 #' Each cell holds the variant class of the gene in the sample, `"Multi_Hit"`
-#' when it carries more than one variant (as maftools' `createOncoMatrix()`), or
-#' `""`. Genes run from most to least often mutated; samples are sorted so that
+#' when it carries more than one mutation (as maftools' `createOncoMatrix()`), the
+#' copy-number call of a gene without mutations, or `""`. Genes run from most to
+#' least often mutated; samples are sorted so that
 #' those mutated in the first gene come first, then the second, and so on (the
 #' oncoplot "waterfall").
 #'
@@ -303,7 +323,8 @@
 #'   mutated (at the right).
 #' @param sort Logical; sort the samples. Otherwise they keep their order.
 #' @return A list with `classes` (the character matrix), `changes` (a matrix of
-#'   the protein changes, for hover text) and `counts` (the number of variants).
+#'   the protein changes and copy-number calls, for hover text) and `counts` (the
+#'   number of mutations).
 #'
 #' @author Jared Andrews
 #' @rdname INTERNAL_maf_onco_matrix
@@ -325,12 +346,19 @@
         idx <- per_cell[[k]]
         g <- d$Hugo_Symbol[idx[1]]
         s <- d$Tumor_Sample_Barcode[idx[1]]
-        classes[g, s] <- if (length(idx) > 1) "Multi_Hit" else d$Variant_Classification[idx]
-        counts[g, s] <- length(idx)
-        if (!is.null(prot)) {
-            pc <- d[[prot]][idx]
-            changes[g, s] <- paste(unique(pc[!is.na(pc) & nzchar(pc)]), collapse = ", ")
+        hit <- idx[!d$cnv[idx]]
+        copies <- unique(d$Variant_Classification[idx[d$cnv[idx]]])
+        classes[g, s] <- if (length(hit) > 1) {
+            "Multi_Hit"
+        } else if (length(hit)) {
+            d$Variant_Classification[hit]
+        } else {
+            copies[1]
         }
+        counts[g, s] <- length(hit)
+        pc <- if (!is.null(prot)) d[[prot]][hit]
+        pc <- c(unique(pc[!is.na(pc) & nzchar(pc)]), if (length(hit)) copies)
+        changes[g, s] <- paste(pc, collapse = ", ")
     }
 
     # Genes by mutated samples, then samples by their binary pattern over those
@@ -378,7 +406,8 @@
 #'
 #' Parsed as maftools' `lollipopPlot()` does: the part after the last `.`, with
 #' a trailing `Ter...`, letters and `*` stripped, and the first number of a
-#' range taken. `"p.R882H"` gives 882, `"p.KIM2014fs"` 2014, `"p.R7*"` 7.
+#' range taken. `"p.R882H"` gives 882, `"p.KIM2014fs"` 2014, `"p.R7*"` 7. HGVS
+#' puts a predicted change in parentheses, `"p.(Arg882His)"`, which are ignored.
 #'
 #' @param x A character vector of protein changes.
 #' @return A numeric vector of positions, `NA` where none can be read.
@@ -387,7 +416,7 @@
 #' @rdname INTERNAL_maf_protein_position
 #' @keywords internal
 .maf_protein_position <- function(x) {
-    x <- as.character(x)
+    x <- gsub("[()]", "", as.character(x))
     last <- vapply(strsplit(ifelse(is.na(x), "", x), ".", fixed = TRUE), function(p) {
         if (length(p)) p[length(p)] else ""
     }, character(1))
@@ -455,14 +484,15 @@
 #' Variant classes and their colours for a mutation module's picker
 #'
 #' @param m A result of [.maf_table()].
-#' @param multi.hit Logical; include `"Multi_Hit"`.
+#' @param multi.hit Logical; for the oncoplot, which also draws copy-number calls and
+#'   `"Multi_Hit"`.
 #' @return The non-synonymous classes present, in maftools' colour order.
 #'
 #' @author Jared Andrews
 #' @rdname INTERNAL_maf_vc_levels
 #' @keywords internal
 .maf_vc_levels <- function(m, multi.hit = FALSE) {
-    present <- unique(m$data$Variant_Classification[m$data$nonsyn])
+    present <- unique(m$data$Variant_Classification[m$data$nonsyn & (isTRUE(multi.hit) | !m$data$cnv)])
     lv <- c(intersect(names(.maf_vc_colors), present), setdiff(sort(present), names(.maf_vc_colors)))
     if (isTRUE(multi.hit)) lv <- c(lv, "Multi_Hit")
     lv
@@ -563,7 +593,8 @@
             return(x)
         }
         m <- .maf_table(x)
-        d <- m$data[setdiff(names(m$data), "nonsyn")]
+        # `nonsyn` goes along, as the object may have classes of its own.
+        d <- m$data[setdiff(names(m$data), "cnv")]
         if (!is.null(m$clinical) && ncol(m$clinical) > 1) {
             d <- merge(d, m$clinical, by = "Tumor_Sample_Barcode", all.x = TRUE, sort = FALSE)
         }

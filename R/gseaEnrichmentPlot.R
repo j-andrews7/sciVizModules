@@ -36,9 +36,11 @@ gseaEnrichmentPlot <- function(x, pathways = NULL, gsea.param = 1, colors = NULL
     x <- .gsea_input(x, "x")
     pathways <- if (length(pathways)) intersect(pathways, names(x$pathways)) else .gsea_default_pathways(x)
     if (length(pathways) == 0) stop("Choose at least one gene set.", call. = FALSE)
-    gsea.param <- as.numeric(gsea.param %||% 1)
+    gsea.param <- as.numeric(na_to_null(gsea.param) %||% 1)
 
-    runs <- lapply(stats::setNames(pathways, pathways), function(pw) .gsea_running(x$stats, x$pathways[[pw]], gsea.param))
+    runs <- lapply(stats::setNames(nm = pathways), function(pw) {
+        .gsea_running(x$stats, x$pathways[[pw]], gsea.param)
+    })
     runs <- runs[!vapply(runs, is.null, logical(1))]
     if (length(runs) == 0) stop("None of the chosen gene sets has genes in the ranked list.", call. = FALSE)
     pathways <- names(runs)

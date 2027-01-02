@@ -38,5 +38,9 @@
 #' @keywords internal
 .enrichment_pval_candidates <- c(
     "qvalue", "qvalues", "p.adjust", "padj", "p_adjust", "FDR", "fdr",
-    "pvalue", "pval", "p.value", "PValue", "P.Value", "p"
+    # Enrichr (from R, and from the site or GSEApy), GSEA, and the g:Profiler site
+    "Adjusted.P.value", "Adjusted P-value", "Adjusted.P.Value", "FDR.q.val", "FDR q-val", "adjusted_p_value",
+    # g:Profiler's p_value is already corrected
+    "p_value",
+    "pvalue", "pval", "p.value", "PValue", "P.Value", "P.value", "P-value", "NOM.p.val", "NOM p-val", "p"
 )

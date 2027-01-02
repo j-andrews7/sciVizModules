@@ -94,18 +94,17 @@
 
 #' Choose a default dimensional reduction for a dittoSeq object
 #'
-#' Returns the name of the reduction to use by default: the first available
-#' reduction on the object, or an empty string when none are present.
-#'
 #' @param object A dittoSeq-compatible object.
-#' @return A length-one character naming a reduction, or `""` when none exist.
+#' @return The first UMAP, else t-SNE, else PCA, else the first reduction there
+#'   is, or `""` when there are none.
 #'
 #' @author Jacob Martin, Jared Andrews
 #' @rdname INTERNAL_get_default_reduction
 #' @keywords internal
 get_default_reduction <- function(object) {
     reds <- .ditto_reductions(object)
-    if (length(reds)) reds[1] else ""
+    ranked <- unlist(lapply(c("umap", "t[-_.]?sne", "pca"), grep, reds, ignore.case = TRUE, value = TRUE))
+    c(ranked, reds, "")[1]
 }
 
 #' Fetch the values of a single metadata column
@@ -130,13 +129,12 @@ get_default_reduction <- function(object) {
 #' Identify discrete metadata columns in a dittoSeq object
 #'
 #' Metadata are treated as discrete when they are logicals, numeric columns
-#' with a small number of unique values (<= `max.levels`), or factors and
+#' that number groups (see [.ditto_numbered_groups()]), or factors and
 #' characters with fewer than `max.categories` levels. A character column of
 #' cell barcodes is left out, since it would ask for one colour per cell.
 #'
 #' @param object A dittoSeq-compatible object.
-#' @param max.levels Maximum number of unique values for a numeric column to be
-#'   treated as discrete.
+#' @param max.levels Passed to [.ditto_numbered_groups()].
 #' @param max.categories Factor and character columns with this many or more
 #'   levels are left out. Passed to [VizModules::facet_check()].
 #' @return A character vector of discrete metadata names.
@@ -157,16 +155,56 @@ get_default_reduction <- function(object) {
         if (is.factor(vals) || is.character(vals)) {
             return(length(facet_check(data.frame(v = vals), max.categories)) > 0)
         }
-        is.logical(vals) || length(unique(stats::na.omit(vals))) <= max.levels
+        is.logical(vals) || .ditto_numbered_groups(vals, max.levels)
     }, logical(1))
     metas[keep]
+}
+
+#' Whether a numeric metadata column numbers groups, such as clusters
+#'
+#' It does when it has few distinct values, each shared by two cells or more on
+#' average. Without the second condition every measurement of an object with a
+#' few dozen samples would count as a grouping.
+#'
+#' @param vals A numeric vector.
+#' @param max.levels Most distinct values a grouping may have.
+#' @return `TRUE` or `FALSE`.
+#'
+#' @author Jared Andrews
+#' @rdname INTERNAL_ditto_numbered_groups
+#' @keywords internal
+.ditto_numbered_groups <- function(vals, max.levels = 30) {
+    vals <- vals[!is.na(vals)]
+    n <- length(unique(vals))
+    is.numeric(vals) && n <= max.levels && n <= max(1, length(vals) / 2)
+}
+
+#' Turn numbered groupings of an object into factors
+#'
+#' dittoSeq cannot group, colour or shape by a numeric column: ggplot2 takes it
+#' as continuous. The levels are in numeric order, so cluster 10 follows 9.
+#'
+#' @param object A dittoSeq-compatible object.
+#' @param metas The columns chosen as groupings. Anything that is not a numbered
+#'   grouping (a gene, a measurement, a factor, `NULL`) is left as it is.
+#' @return The object.
+#'
+#' @author Jared Andrews
+#' @rdname INTERNAL_ditto_factor_groups
+#' @keywords internal
+.ditto_factor_groups <- function(object, metas) {
+    for (m in intersect(unique(unlist(metas)), .ditto_metas(object))) {
+        vals <- .ditto_meta_values(object, m)
+        if (is.numeric(vals) && .ditto_numbered_groups(vals)) object[[m]] <- factor(vals)
+    }
+    object
 }
 
 #' Identify continuous metadata columns in a dittoSeq object
 #'
 #' @param object A dittoSeq-compatible object.
-#' @param max.levels Numeric columns with more than this many unique values are
-#'   treated as continuous.
+#' @param max.levels Passed to [.ditto_numbered_groups()]: a numeric column that
+#'   does not number groups is continuous.
 #' @return A character vector of continuous metadata names.
 #'
 #' @author Jacob Martin, Jared Andrews
@@ -182,7 +220,7 @@ get_default_reduction <- function(object) {
         if (is.null(vals)) {
             return(FALSE)
         }
-        is.numeric(vals) && length(unique(stats::na.omit(vals))) > max.levels
+        is.numeric(vals) && !.ditto_numbered_groups(vals, max.levels)
     }, logical(1))
     metas[keep]
 }
@@ -231,30 +269,60 @@ get_default_reduction <- function(object) {
     choices
 }
 
-#' Choose a sensible default dimensionality reduction
+#' The variables a ditto module opens on, and Reset returns to
 #'
 #' @param object A dittoSeq-compatible object.
-#' @return The name of the best-guess reduction (priority UMAP > t-SNE > PCA),
-#'   or `NULL` when none exist.
+#' @param n How many are wanted.
+#' @param continuous Logical; whether only numeric metadata counts.
+#' @return `n` names, metadata before genes. The last is repeated when there are
+#'   too few, and `""` stands for none.
 #'
-#' @author Jacob Martin, Jared Andrews
-#' @rdname INTERNAL_ditto_default_reduction
+#' @author Jared Andrews
+#' @rdname INTERNAL_ditto_default_vars
 #' @keywords internal
-.ditto_default_reduction <- function(object) {
-    reds <- .ditto_reductions(object)
-    if (length(reds) == 0) {
-        return(NULL)
+.ditto_default_vars <- function(object, n = 1, continuous = TRUE) {
+    choices <- if (continuous) {
+        .ditto_continuous_choices(object, include.blank = FALSE)
+    } else {
+        .ditto_var_choices(object, include.blank = FALSE)
     }
-    for (p in c("umap", "tsne", "pca")) {
-        hit <- grep(p, reds, ignore.case = TRUE, value = TRUE)
-        if (length(hit) > 0) {
-            return(hit[1])
-        }
+    vars <- utils::head(unlist(choices, use.names = FALSE), n)
+    if (!length(vars)) {
+        return(rep("", n))
     }
-    reds[1]
+    vars[pmin(seq_len(n), length(vars))]
+}
+
+
+#' Give converted boxes and violins the widths dittoSeq drew them at
+#'
+#' @param fig A figure converted from [dittoSeq::dittoPlot()] or
+#'   [dittoSeq::dittoFreqPlot()].
+#' @param plots The layers drawn.
+#' @param vlnplot.width,boxplot.width As given to dittoSeq, which dodges every
+#'   layer by the width of the violins.
+#' @return The figure.
+#'
+#' @author Jared Andrews
+#' @rdname INTERNAL_ditto_layer_widths
+#' @keywords internal
+.ditto_layer_widths <- function(fig, plots, vlnplot.width, boxplot.width) {
+    if ("ridgeplot" %in% plots || !isTRUE(vlnplot.width > 0)) {
+        return(fig)
+    }
+    if ("boxplot" %in% plots) {
+        fig <- align_box_positions(fig, dodge.width = vlnplot.width, box.width = boxplot.width / vlnplot.width)
+    }
+    if ("vlnplot" %in% plots) fig <- scale_violin_widths(fig, vlnplot.width)
+    fig
 }
 
 #' Discrete levels of a metadata column, for palette groups
+#'
+#' In the order dittoSeq draws them: a factor's level order, numeric order for a
+#' numbered grouping, otherwise sorted. Only the levels present are returned.
+#' The plots are given these colours by name, so a group keeps its colour in
+#' dittoBarPlot too, which sorts a factor's levels unless told to retain them.
 #'
 #' @param object A dittoSeq-compatible object.
 #' @param meta The name of a metadata column.
@@ -267,15 +335,11 @@ get_default_reduction <- function(object) {
     if (!.is_ditto_object(object) || is.null(meta) || !nzchar(meta)) {
         return(character(0))
     }
-    lv <- tryCatch(dittoSeq::metaLevels(meta, object), error = function(e) NULL)
-    if (is.null(lv)) {
-        vals <- .ditto_meta_values(object, meta)
-        if (is.null(vals)) {
-            return(character(0))
-        }
-        lv <- levels(as.factor(as.character(vals)))
+    vals <- .ditto_meta_values(object, meta)
+    if (is.null(vals)) {
+        return(character(0))
     }
-    as.character(lv)
+    levels(droplevels(as.factor(vals)))
 }
 
 # The Annotate By choice standing for each cell's own name.

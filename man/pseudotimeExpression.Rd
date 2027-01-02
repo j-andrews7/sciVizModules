@@ -90,8 +90,9 @@ least squares to the lineage's cells, with the confidence band of its mean.
 \item \code{"tradeseq"}: the curves of the negative binomial model \code{tradeSeq::fitGAM()}
 left in the object, as \code{tradeSeq::plotSmoothers()} draws them. The cells' own
 counts are divided by the model's offsets, and both are drawn as
-log2(count + 1). tradeSeq itself is not needed. Models with conditions are
-not supported.
+log2(count + 1). With covariates in the model, the curves are those of a cell
+with the first cell's values. tradeSeq itself is not needed. Models with
+conditions are not supported.
 }
 
 \strong{Heatmap.} Each gene is scaled to the mean and standard deviation of its own

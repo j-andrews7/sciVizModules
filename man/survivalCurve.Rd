@@ -107,10 +107,20 @@ its line's colour, sits underneath it and toggles with it from the legend.
 \details{
 The input \code{data} should be in the "tidy" survival format: one row per
 subject with a numeric follow-up \code{time} column and a \code{status} (event) indicator.
-The status column may be numeric (\code{0}/\code{1} where \code{1} = event, or \code{1}/\code{2} where
-\code{2} = event, following the \code{\link[survival:Surv]{survival::Surv()}} conventions), logical (\code{TRUE} =
-event), or a two-level factor/character where the level containing
-"dead"/"death"/"event"/"yes"/"true"/"1" is treated as the event.
+The status column is read as follows, and any other coding is an error, since a
+guess could count the censored subjects as events:
+\itemize{
+\item Numeric: \code{0}/\code{1} where \code{1} is the event, or \code{1}/\code{2} where \code{2} is, as
+\code{\link[survival:Surv]{survival::Surv()}} does. A column of \code{1}s alone is all events. Text or a
+factor holding these numbers is read the same way.
+\item Logical: \code{TRUE} is the event.
+\item cBioPortal's coded text (\code{"1:DECEASED"}, \code{"0:LIVING"}): by its number.
+\item Other text or a factor, ignoring case: "dead", "death", "died", "deceased",
+"event", "progressed", "progression", "relapsed", "relapse", "recurred",
+"recurrence", "yes" and "true" are events; "alive", "living", "censored",
+"event free", "disease free", "no event", "none", "no" and "false" are
+censored; blank, "unknown" and "not reported" are missing.
+}
 
 When \code{group.by} is supplied the curve is stratified by that column and the
 log-rank test p-value (from \code{\link[survival:survdiff]{survival::survdiff()}}) can be shown via \code{pval}.
@@ -142,7 +152,7 @@ a real difference, and the hazard ratio then averages over opposite
 effects, so read the tests against the curves.
 \item Groups with few subjects or events give unstable results; in
 \code{survival_lung}, \code{ph.ecog}'s "In bed >50\%" group is a single subject, yet
-its comparisons come out "significant". Check \code{n1}, \code{n2}, \code{events1} and
+two of its three comparisons have an unadjusted p-value below 0.05. Check \code{n1}, \code{n2}, \code{events1} and
 \code{events2}, and drop or merge sparse groups before testing.
 \item The tests ignore any order among the groups (stage, dose), for which a trend
 test is more powerful, and they are unadjusted for other covariates: see

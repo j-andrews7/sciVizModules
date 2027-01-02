@@ -46,8 +46,8 @@ mdTrajectoryMetrics <- function(df, x = "x", y = "value", group = "series", face
     group <- if (nz_value(group) && group %in% names(df)) group else NULL
     facet <- if (nz_value(facet) && facet %in% names(df)) facet else NULL
 
-    df$.x <- as.numeric(df[[x]])
-    df$.y <- as.numeric(df[[y]])
+    df$.x <- .as_number(df[[x]])
+    df$.y <- .as_number(df[[y]])
     df$.group <- if (is.null(group)) "all" else as.character(df[[group]])
     df$.facet <- if (is.null(facet)) "all" else as.character(df[[facet]])
     df$.xlab <- if ("x.label" %in% names(df)) as.character(df$x.label) else x
@@ -93,7 +93,9 @@ mdTrajectoryMetrics <- function(df, x = "x", y = "value", group = "series", face
         }
         layout(p,
             xaxis = list(title = list(text = sub$.xlab[1])),
-            yaxis = list(title = list(text = if (is.null(facet)) sub$.ylab[1] else paste0(facets[fi], "<br>", sub$.ylab[1])))
+            yaxis = list(title = list(
+                text = if (is.null(facet)) sub$.ylab[1] else paste0(facets[fi], "<br>", sub$.ylab[1])
+            ))
         )
     })
 

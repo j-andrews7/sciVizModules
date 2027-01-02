@@ -520,7 +520,7 @@
             defaults = list(clinical.tracks = "FAB_classification")
         ),
         mafsummary = entry(
-            "mutationSummary", "MAF Summary", "MAF Summary", "Mutations",
+            "mutationSummary", "Mutation Summary", "Mutation Summary", "Mutations",
             "Variant classes and types, the SNV spectrum, per-sample burden and the most mutated genes of a cohort.",
             "tcga_laml", "df"
         ),

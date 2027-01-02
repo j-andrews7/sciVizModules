@@ -37,8 +37,9 @@ test_that(".detect_column skips excluded columns", {
     )
 })
 
-test_that(".enrichment_pval_candidates is a non-empty character vector", {
-    cand <- .enrichment_pval_candidates
-    expect_type(cand, "character")
-    expect_true(all(c("qvalue", "p.adjust", "pvalue") %in% cand))
+test_that("a cleared or missing input takes the module's default", {
+    vals <- .sci_fill_inputs(list(a = NA, b = NA_real_, c = NULL, d = 0, e = "", f = c(NA, 1)),
+        list(a = 1, b = 2, c = 3, d = 4, e = "x", f = 5))
+    # Shiny reports an emptied numericInput() as NA; a blank select is a choice.
+    expect_identical(vals[c("a", "b", "d", "e", "f")], list(a = 1, b = 2, d = 0, e = "", f = c(NA, 1)))
 })

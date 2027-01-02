@@ -202,6 +202,13 @@ test_that("the beta assay is found by name, or asked for", {
     expect_identical(.meth_assay(se), "Beta")
     expect_identical(.meth_assay(se, "mvals"), "mvals")
     expect_error(.meth_assay(se, "other"), "No assay named")
+
+    # With none named for beta values, M-values are not drawn as if they were.
+    names(SummarizedExperiment::assays(se)) <- c("mvals", "cn")
+    expect_error(.meth_assay(se), "mvals, cn")
+    expect_identical(.meth_assay(se[, , drop = FALSE], "cn"), "cn")
+    SummarizedExperiment::assays(se) <- list(x = betas)
+    expect_identical(.meth_assay(se), "x")
 })
 
 test_that("positions match on a probe's prefix, either way round", {
@@ -360,4 +367,30 @@ test_that("a region and a gene match sesame's on one array", {
     theirs <- sesame::visualizeGene("DNMT1", betas, platform = "HM450", draw = FALSE)
     expect_identical(q$cpgs$probe.HM450, rownames(theirs))
     expect_equal(unname(q$betas), unname(theirs))
+})
+
+test_that("positions given for an unknown array are refused, not ignored", {
+    expect_error(methylationCohort(meth_betas()["HM450"], probes = list(EPIC = meth_probes()$EPIC)),
+        "must be named by array \\(HM450\\), not 'EPIC'")
+    expect_error(methylationCohort(meth_betas()["HM450"], probes = list(meth_probes()$HM450)), "named by array")
+    expect_s3_class(methylationCohort(meth_betas()["HM450"], probes = meth_probes()["HM450"]), "methylationCohort")
+})
+
+test_that("bare chromosome names are matched whichever way a region is typed", {
+    expect_identical(.meth_chr_name(c("1", "chr1", "X", "MT", "x", NA, "GL456210.1")),
+        c("chr1", "chr1", "chrX", "chrM", "chrX", NA, "GL456210.1"))
+    bare <- lapply(meth_probes(), function(p) meth_ranges(names(p), GenomicRanges::start(p), chr = "1"))
+    a <- methylationCohort(meth_betas(), probes = meth_probes())
+    b <- methylationCohort(meth_betas(), probes = bare)
+    for (region in c("chr1:50-450", "1:50-450")) {
+        expect_equal(.meth_query(b, .meth_parse_region(region))$betas, .meth_query(a, .meth_parse_region(region))$betas)
+    }
+})
+
+test_that("a data frame's column of probe IDs is not a sample", {
+    betas <- meth_betas()$HM450
+    df <- data.frame(Probe_ID = rownames(betas), betas)
+    expect_equal(.meth_frame_betas(df), betas)
+    expect_equal(.meth_frame_betas(as.data.frame(betas)), betas)
+    expect_error(.meth_frame_betas(cbind(df, gene = "x")), "Probe_ID, gene")
 })

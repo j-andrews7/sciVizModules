@@ -32,9 +32,7 @@ modelForestPlot(
 \item{covariates}{Character vector of covariate column names.}
 
 \item{time, status}{For \code{model = "cox"}, the follow-up time column and the
-event column. The event column may be 0/1 (1 = event), 1/2 (2 = event, the
-\code{\link[survival:Surv]{survival::Surv()}} convention), logical, or a factor/character with an
-event label such as \code{"dead"}.}
+event column, coded in one of the ways \code{\link[=survivalCurve]{survivalCurve()}} reads.}
 
 \item{outcome}{For \code{"logistic"}, a binary outcome column (0/1, logical, or a
 two-level factor/character whose second level is the event); for
@@ -78,7 +76,9 @@ reference line at 0.
 \details{
 Covariates may be numeric (one row, the effect per unit) or categorical (one
 row per level, plus a row for the reference level, which is the first factor
-level). Character and logical columns are treated as factors. With
+level). Character and logical columns are treated as factors, and each level of
+an ordered factor is compared with the first, as for any other. A covariate that
+the others determine is listed without an estimate. With
 \code{multivariable = TRUE} all covariates enter one model, so each estimate is
 adjusted for the others; with \code{FALSE} each covariate is fitted on its own
 (univariable estimates). Rows with a missing value in any variable a model uses

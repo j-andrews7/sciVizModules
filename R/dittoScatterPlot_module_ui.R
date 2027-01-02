@@ -30,7 +30,7 @@
 #' - `do.ellipse` - Draw grouping ellipses (default: FALSE)
 #' - `do.contour` - Overlay kernel-density contour lines (default: FALSE)
 #' - `min.color`, `max.color` - Colors for continuous color scales
-#' - `palette.selection` - Colors for discrete groups (multiColorPicker)
+#' - `palette.colours` - Colors for discrete groups (multiColorPicker)
 #' - `annotate.by` - Metadata used to identify cells, or `"cell.id"` for their names
 #'   (default: none). Cells picked with the lasso or box tools are labelled with it
 #' - `highlight.points` - Values of `annotate.by` to highlight, one label per cell
@@ -82,14 +82,14 @@ dittoScatterPlotInputsUI <- function(id, data, defaults = NULL, title = "Scatter
     )
 
     cont.choices <- .ditto_continuous_choices(data, include.blank = FALSE)
-    cont.flat <- unlist(cont.choices, use.names = FALSE)
     var.choices <- .ditto_var_choices(data, include.blank = TRUE)
     disc.choices <- c("None" = "", stats::setNames(
         .ditto_discrete_metas(data), .ditto_discrete_metas(data)
     ))
 
-    default.x <- get_default(defaults, "x.var", if (length(cont.flat) >= 1) cont.flat[1] else "")
-    default.y <- get_default(defaults, "y.var", if (length(cont.flat) >= 2) cont.flat[2] else default.x)
+    vars <- .ditto_default_vars(data, 2)
+    default.x <- get_default(defaults, "x.var", vars[1])
+    default.y <- get_default(defaults, "y.var", vars[2])
 
     inputs <- list(
         "Data" = tagList(

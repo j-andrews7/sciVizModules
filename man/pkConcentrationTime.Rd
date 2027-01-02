@@ -37,9 +37,10 @@ subject.}
 \item{mode}{\code{"individual"} (a line per subject) or \code{"mean"} (each group's mean
 at each nominal time, with the interval \code{error.type} selects).}
 
-\item{log.y}{Logical; log concentration axis. In mean mode, a lower bound at or
-below zero, which a log axis cannot show, is drawn at the smallest
-concentration plotted instead.}
+\item{log.y}{Logical; log concentration axis, which cannot show zero. In mean
+mode concentrations of zero still count towards each mean, a mean of zero is
+left out, and a lower bound at or below zero is drawn at the smallest
+concentration above it.}
 
 \item{show.lambda}{Logical; draw each subject's terminal elimination fit
 (individual mode).}
@@ -83,6 +84,11 @@ error bars, a shaded ribbon in each group's colour, or both, as in the
 VizModules line plot module. Its half-width is
 \code{\link[VizModules:error_bar_halfwidth]{VizModules::error_bar_halfwidth()}} of the concentrations at that time. A time
 with a single sample has no spread and is drawn without an interval.
+
+Subjects sampled at slightly different times are averaged at nominal times:
+times that most samples share with another subject are used as they are, and
+otherwise times closer to each other than any subject's own samples are taken
+as one, at their median. A subject missing a sample does not shift the others.
 }
 \examples{
 pkConcentrationTime(datasets::Theoph, time = "Time", conc = "conc", subject = "Subject",

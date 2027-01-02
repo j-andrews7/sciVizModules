@@ -17,8 +17,9 @@
 #'
 #' The VizModules servers read their `data` in observers, where an error ends the
 #' session. A [shiny::validate()] failure there does nothing, and the plot shows
-#' its message. So a wrapper prepares the data it hands to one of them in here.
-#' Pauses from [shiny::req()] pass through untouched.
+#' its message. So a wrapper prepares the data it hands to one of them in here,
+#' and any observer that reads the data, such as a Reset handler, does so in here
+#' too. Pauses from [shiny::req()] pass through untouched.
 #'
 #' @param expr The expression to evaluate.
 #' @return The value of `expr`.
@@ -35,6 +36,64 @@
             validate(need(FALSE, conditionMessage(e)))
         }
     )
+}
+
+
+#' The initial value of an object module's data, when it can be read
+#'
+#' A wrapper of a VizModules module works its defaults out from the first
+#' dataset, which may not exist when the server is constructed.
+#'
+#' @param data The data reactive.
+#' @param prepare A function applied to the value.
+#' @return `prepare(data())`, or `NULL`.
+#'
+#' @import shiny
+#' @author Jared Andrews
+#' @rdname INTERNAL_sci_initial_data
+#' @keywords internal
+.sci_initial_data <- function(data, prepare = identity) {
+    tryCatch(isolate({
+        x <- data()
+        if (is.null(x)) NULL else prepare(x)
+    }), error = function(e) NULL)
+}
+
+
+#' Defaults that follow the data
+#'
+#' A wrapper works some of the wrapped module's defaults out from its data (the
+#' axis columns, say), which may not have arrived when the server is built, and
+#' may be switched for another dataset later. Each becomes a reactive default
+#' ([VizModules::setup_reactive_defaults()]) that changes only when its own value
+#' does, so filtering or editing a table leaves the user's choices alone.
+#'
+#' @param data The data reactive.
+#' @param compute `function(data)` returning a named list of defaults. While it
+#'   errors, the last values stand.
+#' @param keys The defaults to follow.
+#' @param defaults The caller's defaults. A reactive one is passed on as it is.
+#' @return A named list of reactives, one per key.
+#'
+#' @import shiny
+#' @author Jared Andrews
+#' @rdname INTERNAL_sci_follow_defaults
+#' @keywords internal
+.sci_follow_defaults <- function(data, compute, keys, defaults = NULL) {
+    held <- reactiveValues()
+    update <- function(values) for (k in keys) held[[k]] <- values[[k]] %||% ""
+    update(.sci_initial_data(data, compute))
+    # Ahead of the wrapped module's own store (1000), so both change in one flush.
+    observe({
+        values <- tryCatch({
+            x <- data()
+            if (!is.null(x)) compute(x)
+        }, error = function(e) NULL)
+        if (!is.null(values)) update(values)
+    }, priority = 2000)
+    lapply(stats::setNames(keys, keys), function(k) {
+        if (is.reactive(defaults[[k]])) defaults[[k]] else reactive(held[[k]])
+    })
 }
 
 
@@ -259,12 +318,13 @@
         state <- if (is.function(setup)) setup(input, output, session, object, params) else list()
 
         observeEvent(input$reset, {
-            reset(session, object(), defaults, state)
             reset_axes_inputs(session, defaults)
             reset_legend_inputs(session, defaults)
             reset_lines_inputs(session, defaults = defaults)
             reset_plotly_inputs(session, defaults)
             reset_manual_edits(edit_store)
+            # The module's own defaults come from the data, which may be unusable.
+            .sci_soft_errors(reset(session, object(), defaults, state))
         })
 
         base_plot <- cached_structure(

@@ -12,7 +12,8 @@ doseResponseInputsUI(id, data, defaults = NULL, title = NULL, columns = 2)
 \item{data}{The dose-response data frame used to populate the input choices.}
 
 \item{defaults}{A named list of default values, merged over the module's
-dose-response defaults (user values win).}
+dose-response defaults (user values win). \code{log.dose} (default \code{TRUE}) sets the
+Log Dose Axis switch.}
 
 \item{title}{An optional title for the UI grid.}
 

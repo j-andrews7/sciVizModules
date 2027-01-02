@@ -77,7 +77,9 @@ test_that("scores are read from a matrix and from a list with sample metadata", 
     meta <- data.frame(arm = rep(1:2, 4), row.names = colnames(m))
     se <- .gs_input(list(scores = m, samples = meta[rev(seq_len(8)), , drop = FALSE]))
     expect_equal(se$arm, meta$arm)
-    expect_error(.gs_input(list(scores = m, samples = meta[1:3, , drop = FALSE])), "a row for each column")
+    expect_error(.gs_input(list(scores = m, samples = meta[1:3, , drop = FALSE])), "no row for")
+    rownames(meta) <- NULL
+    expect_error(.gs_input(list(scores = m, samples = meta[1:3, , drop = FALSE])), "3 rows for 8 samples")
     expect_error(.gs_input(unname(m)), "named gene sets")
     expect_error(.gs_input("a"), "SummarizedExperiment")
 })
@@ -86,4 +88,23 @@ test_that("long names are cut and stay unique", {
     x <- .shorten_labels(c("a long gene set name, one", "a long gene set name, two", "short"), 15)
     expect_equal(x, c("a long gene...", "a long gene....1", "short"))
     expect_equal(.shorten_labels(c("abc", "abc"), NA), c("abc", "abc.1"))
+})
+
+test_that("the server prepares the gene sets its inputs ask for", {
+    skip_if_not_installed("ComplexHeatmap")
+    skip_if_not_installed("InteractiveComplexHeatmap")
+    se <- gsva_scores()
+    seen <- NULL
+    local_mocked_bindings(ComplexHeatmap_HeatmapServer = function(id, data, ...) seen <<- list(data = data, ...))
+    shiny::testServer(function(input, output, session) gsvaHeatmapServer("g", reactive(se)), {
+        session$setInputs(`g-auto.update` = TRUE, `g-gs.assay` = SummarizedExperiment::assayNames(se)[1],
+            `g-gs.group` = "dex", `g-gs.block` = "cell", `g-gs.rank.by` = "test", `g-gs.top.n` = 4,
+            `g-gs.padj.cutoff` = 1, `g-gs.label.width` = NA)
+        frame <- seen$data()
+        expect_equal(nrow(frame$matrix), 4)
+        test <- .gs_test(SummarizedExperiment::assay(se), se$dex, se$cell)
+        best <- rownames(se)[order(test$p)][1:4]
+        expect_setequal(frame$matrix[[1]], best)
+        expect_setequal(frame$column_annotations[[1]], colnames(se))
+    })
 })

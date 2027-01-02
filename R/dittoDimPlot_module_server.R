@@ -16,6 +16,7 @@
 #'
 #' @import shiny
 #' @import plotly
+#' @importFrom colourpicker updateColourInput
 #' @importFrom shinyWidgets updateMaterialSwitch
 #' @importFrom dittoSeq dittoDimPlot
 #'
@@ -104,6 +105,10 @@ dittoDimPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, d
         observeEvent(input$reset, {
             obj <- data_reactive()
             req(obj)
+            update_viz_select(session, "var",
+                selected = get_default(defaults, "var", .ditto_default_vars(obj, continuous = FALSE)))
+            updateColourInput(session, "min.color", value = get_default(defaults, "min.color", "#F0E442"))
+            updateColourInput(session, "max.color", value = get_default(defaults, "max.color", "#0072B2"))
             update_viz_select(session, "reduction.use",
                 selected = get_default(defaults, "reduction.use", get_default_reduction(obj)))
             updateNumericInput(session, "dim.1", value = get_default(defaults, "dim.1", 1))
@@ -142,6 +147,7 @@ dittoDimPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, d
             shape.by <- blank_to_null(shape.by)
             split.by <- isolate_fn(input$split.by)
             split.by <- blank_to_null(split.by)
+            obj <- .ditto_factor_groups(obj, list(var, shape.by, split.by))
 
             # Annotations find their cells through the hover text, so it is drawn
             # while they are in use, with the Annotate By field first.
@@ -155,7 +161,7 @@ dittoDimPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, d
                     groups, isolate_fn(palette_store()), default_palette_values,
                     default_group_colors(defaults, "palette.colours")
                 )
-                color.panel <- unname(palette_values[groups])
+                color.panel <- palette_values[groups]
             }
 
             # Making theme arguments for uniform aesthetic
@@ -171,12 +177,12 @@ dittoDimPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, d
                 object = obj,
                 var = var,
                 reduction.use = reduction.use,
-                dim.1 = isolate_fn(input$dim.1),
-                dim.2 = isolate_fn(input$dim.2),
+                dim.1 = na_to_null(isolate_fn(input$dim.1)) %||% 1,
+                dim.2 = na_to_null(isolate_fn(input$dim.2)) %||% 2,
                 shape.by = shape.by,
                 split.by = split.by,
-                size = isolate_fn(input$size),
-                opacity = isolate_fn(input$opacity),
+                size = na_to_null(isolate_fn(input$size)) %||% 1,
+                opacity = na_to_null(isolate_fn(input$opacity)) %||% 1,
                 order = isolate_fn(input$order),
                 do.ellipse = isolate_fn(input$do.ellipse),
                 do.contour = isolate_fn(input$do.contour),
@@ -192,7 +198,7 @@ dittoDimPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, d
             fig <- plotly::plotly_build(if (inherits(gg, "plotly")) gg else plotly::ggplotly(gg))
             fig <- .ditto_annotate(
                 fig, obj, annotate.by, isolate_fn(annotations$highlights()), isolate_fn(annotations$selected()),
-                input, isolate_fn, size = isolate_fn(input$size)
+                input, isolate_fn, size = na_to_null(isolate_fn(input$size)) %||% 1
             )
             # With the lines, or an ellipse or contour would end up beneath the points.
             if (!isFALSE(isolate_fn(input$webgl))) {

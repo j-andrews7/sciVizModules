@@ -51,11 +51,14 @@ The following parameters can be accessed via UI inputs and/or the \code{defaults
 \item \code{color.by} - Discrete metadata used for fill colors (default: \code{group.by})
 \item \code{split.by} - Discrete metadata to facet by (default: none)
 \item \code{ridgeplot.scale} - Ridge overlap scale (default: 1.25)
-\item \code{ridgeplot.shape} - Ridge shape: "smooth" density or "hist" (default: "smooth")
+\item \code{ridgeplot.lineweight} - Line weight of the ridge outlines (default: 1)
+\item \code{ridgeplot.shape} - Ridge shape: "smooth" density or "hist" (default: "smooth").
+No points are drawn over a histogram
 \item \code{ridgeplot.bins} - Number of bins when \code{ridgeplot.shape} is "hist" (default: 30)
 \item \code{jitter.size} - Jitter point size (default: 1)
 \item \code{jitter.color} - Color of the jitter points (default: "#000000")
-\item \code{palette.selection} - Colors for discrete groups (multiColorPicker)
+\item \code{jitter.width} - Not exposed; the points are spread over the height of their ridge
+\item \code{palette.colours} - Colors for discrete groups (multiColorPicker)
 \item \code{webgl} - Draw the points with WebGL once there are 5,000 or more, as set by the
 \code{VizModules.webgl.threshold} option. WebGL points sit above the plot's SVG layers
 and are an embedded image in SVG downloads (UI: "Plot with WebGL", default: TRUE)

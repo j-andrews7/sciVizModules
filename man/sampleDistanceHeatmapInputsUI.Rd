@@ -60,8 +60,9 @@ The following parameters can be accessed via UI inputs and/or the \code{defaults
 \itemize{
 \item \code{sd.assay} - Assay (UI: "Assay", default: \code{"counts"} when present)
 \item \code{sd.transform} - Transformation (UI: "Transformation", default: \code{"vst"},
-DESeq2's variance-stabilising transformation, when DESeq2 is installed,
-otherwise \code{"log2cpm"}; also \code{"log2"} and \code{"none"})
+DESeq2's variance-stabilising transformation, for whole counts when DESeq2 is
+installed; \code{"log2cpm"} for counts otherwise; \code{"none"} for an assay already on a
+log scale; also \code{"log2"})
 \item \code{sd.ntop} - Most variable genes used (UI: "Top Variable Genes", default: 500)
 \item \code{sd.method} - \code{"euclidean"}, \code{"pearson"} or \code{"spearman"} (UI: "Measure",
 default: \code{"euclidean"})

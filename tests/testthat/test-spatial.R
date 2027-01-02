@@ -29,7 +29,7 @@ test_that("positions are read from wherever the object keeps them", {
     expect_identical(x$labels, c("pxl_col_in_fullres", "pxl_row_in_fullres"))
 
     expect_error(.sp_input(.cells(a = 1:6)), "no positions")
-    expect_error(.sp_input(data.frame(x = 1, y = 1)))
+    expect_error(.sp_input(data.frame(x = 1, y = 1)), "SingleCellExperiment")
 })
 
 test_that("samples come from the metadata, and each is drawn on its own", {
@@ -135,4 +135,11 @@ test_that("the server draws the colour chosen, and changing it changes the palet
         expect_identical(color(), "region")
         expect_false("Hippocampus1" %in% names(frame()))
     })
+})
+
+test_that("an object without spot names can be drawn", {
+    x <- .cells(x = 1:6, y = 1:6)
+    colnames(x) <- NULL
+    x <- .sp_input(x)
+    expect_identical(.sp_frame(x, .sp_defaults(x))$spot, paste0("spot", 1:6))
 })

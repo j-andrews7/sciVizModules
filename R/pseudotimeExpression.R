@@ -19,8 +19,9 @@
 #' - `"tradeseq"`: the curves of the negative binomial model `tradeSeq::fitGAM()`
 #'   left in the object, as `tradeSeq::plotSmoothers()` draws them. The cells' own
 #'   counts are divided by the model's offsets, and both are drawn as
-#'   log2(count + 1). tradeSeq itself is not needed. Models with conditions are
-#'   not supported.
+#'   log2(count + 1). With covariates in the model, the curves are those of a cell
+#'   with the first cell's values. tradeSeq itself is not needed. Models with
+#'   conditions are not supported.
 #'
 #' **Heatmap.** Each gene is scaled to the mean and standard deviation of its own
 #' curves, so one that hardly changes fills the colour range as well. Compare its
@@ -172,6 +173,7 @@ pseudotimeExpression <- function(object, genes, pseudotime = NULL, assay = NULL,
     }
     if (!length(genes)) stop("Choose one or more genes.", call. = FALSE)
     if (!nz_value(smoother)) smoother <- if (.pt_has_model(object)) "tradeseq" else "spline"
+    smoother <- match.arg(smoother, c("spline", "tradeseq"))
 
     if (smoother == "tradeseq") {
         if (!.pt_has_model(object)) stop("The object carries no tradeSeq model without conditions.", call. = FALSE)
@@ -241,7 +243,7 @@ pseudotimeExpression <- function(object, genes, pseudotime = NULL, assay = NULL,
         out <- vapply(genes, function(g) as.numeric(dittoSeq::gene(g, object, assay = assay)), numeric(ncol(object)))
         return(t(matrix(out, ncol = length(genes), dimnames = list(colnames(object), genes))))
     }
-    as.matrix(SummarizedExperiment::assay(object, assay)[genes, , drop = FALSE])
+    as.matrix(.se_assay(object, assay)[genes, , drop = FALSE])
 }
 
 
@@ -306,7 +308,8 @@ pseudotimeExpression <- function(object, genes, pseudotime = NULL, assay = NULL,
 #'
 #' `fitGAM()` keeps the model's design matrix and coefficients, so its curves at
 #' the cells' own pseudotimes need no more than their product. They are the
-#' expected counts of a cell with the mean offset.
+#' expected counts of a cell with the mean offset and, as in tradeSeq, the
+#' covariates of the first cell.
 #'
 #' @param object,genes As for [pseudotimeExpression()].
 #' @return As [.pt_data()], without the table.
@@ -323,6 +326,9 @@ pseudotimeExpression <- function(object, genes, pseudotime = NULL, assay = NULL,
     if (is.list(beta)) beta <- beta[[1]]
     beta <- as.matrix(beta)
     rownames(beta) <- rownames(object)
+    # Each cell's own covariates (`U` of fitGAM()) would put jumps in the curves.
+    fixed <- !grepl("[0-9]\\):l[1-9]", colnames(design))
+    design[, fixed] <- rep(design[1, fixed], each = nrow(design))
     offset <- dm[[grep("offset", names(dm))[1]]]
     lineages <- sort(as.integer(sub("^t", "", grep("^t[0-9]+$", names(dm), value = TRUE))))
     names <- paste("Lineage", lineages)
@@ -391,6 +397,10 @@ pseudotimeExpression <- function(object, genes, pseudotime = NULL, assay = NULL,
     lineages <- colnames(parts$time)
     if (nz_value(color.by) && color.by %in% .ditto_metas(object)) {
         x <- .ditto_meta_values(object, color.by)
+        # Each value would be a colour, a trace and a legend entry of its own.
+        if (is.numeric(x) && length(unique(x)) > 50) {
+            stop("'", color.by, "' is continuous. Colour the cells by a column of groups.", call. = FALSE)
+        }
         x <- if (is.factor(x)) droplevels(x) else factor(x)
         x[rowSums(inside) == 0] <- NA
         return(droplevels(x))
@@ -444,7 +454,7 @@ pseudotimeExpression <- function(object, genes, pseudotime = NULL, assay = NULL,
             list(
                 type = "scatter", mode = "markers", x = unname(x[i]), y = unname(parts$values[genes[g], i]), name = s,
                 legendgroup = paste("cells", s), showlegend = g == 1 && !s %in% lineages, hoverinfo = "text",
-                hovertext = sprintf("%s<br>%s<br>%.3g, %.3g", colnames(parts$values)[i], s, x[i],
+                hovertext = sprintf("%s<br>%s<br>%.3g, %.3g", colnames(parts$values)[i] %||% paste("cell", i), s, x[i],
                     parts$values[genes[g], i]),
                 marker = list(color = palette[[s]], size = point.size, opacity = 0.5), xaxis = "x", yaxis = "y"
             )

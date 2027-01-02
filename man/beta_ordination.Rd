@@ -18,7 +18,9 @@ beta_ordination(
 
 \item{distance}{\code{"bray"} (Bray-Curtis), \code{"jaccard"}, \code{"jaccard.binary"}
 (presence or absence), \code{"aitchison"} (Euclidean distance of centred
-log-ratios), \code{"hellinger"} or \code{"euclidean"}, as in \code{vegan::vegdist()}.}
+log-ratios), \code{"hellinger"} or \code{"euclidean"}, as in \code{vegan::vegdist()}. The
+Aitchison distance adds 1 to whole-number counts, and half the smallest
+value above zero to proportions.}
 
 \item{method}{\code{"PCoA"} or \code{"NMDS"} (needs vegan).}
 
@@ -29,7 +31,8 @@ drive them.}
 \item{rank}{A taxonomic rank to sum the features over first, or \code{NULL} for
 the features themselves.}
 
-\item{n.axes}{The number of axes to keep.}
+\item{n.axes}{The number of PCoA axes to keep. NMDS is fitted in two
+dimensions.}
 }
 \value{
 A list with \code{points} (a data frame: \code{sample}, \code{Axis1}, \code{Axis2}, ...,

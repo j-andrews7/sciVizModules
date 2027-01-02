@@ -6,8 +6,6 @@
     "Library size and genes detected" = "library"
 )
 
-.count_box_views <- c("box", "rle")
-
 
 #' Count distributions before and after normalisation
 #'
@@ -88,7 +86,12 @@ countDistributions <- function(object, view = c("box", "density", "rle", "librar
     kept <- counts[keep %in% TRUE, , drop = FALSE]
     if (nrow(kept) < 2) stop("Fewer than two genes have enough counts; lower the minimum.", call. = FALSE)
 
-    sf <- .size_factors(kept, normalize, se)
+    # Library sizes are drawn whether or not they can be normalised.
+    sf <- if (view == "library") {
+        tryCatch(.size_factors(kept, normalize, se), error = function(e) NULL)
+    } else {
+        .size_factors(kept, normalize, se)
+    }
     raw <- log2(kept + 1)
     norm <- if (is.null(sf)) NULL else log2(t(t(kept) / sf) + 1)
     rle <- .rle_matrix(norm %||% raw)

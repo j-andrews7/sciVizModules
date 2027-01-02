@@ -30,7 +30,7 @@ betaOrdinationServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL,
 
     parts <- moduleServer(id, function(input, output, session) {
         observeEvent(input$reset, {
-            dd <- .bo_defaults(.mb_input(data()), defaults)
+            dd <- .sci_soft_errors(.bo_defaults(.mb_input(data()), defaults))
             for (k in c("bo.distance", "bo.method", "bo.rank", "bo.permanova.by")) {
                 update_viz_select(session, k, selected = dd[[k]])
             }

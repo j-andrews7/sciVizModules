@@ -12,7 +12,7 @@ cells containing:
 \item{reducedDims}{\code{PCA}, \code{TSNE}, and \code{UMAP} embeddings}
 \item{colData}{\code{clustering}, \code{celltype}, \code{condition}, and
 \code{sample} (discrete), plus \code{nCount} and \code{percent.mito}
-(continuous)}
+(continuous; \code{percent.mito} is a fraction from 0 to 1)}
 }
 }
 \source{
@@ -26,8 +26,8 @@ data(example_sce)
 A small, simulated \link[SingleCellExperiment:SingleCellExperiment]{SingleCellExperiment::SingleCellExperiment} provided as a
 ready-to-use example for the dittoSeq-based modules (\code{\link[=dittoDimPlotServer]{dittoDimPlotServer()}},
 \code{\link[=dittoScatterPlotServer]{dittoScatterPlotServer()}}, \code{\link[=dittoPlotServer]{dittoPlotServer()}}, \code{\link[=dittoBarPlotServer]{dittoBarPlotServer()}},
-\code{\link[=dittoDimHexServer]{dittoDimHexServer()}}, \code{\link[=dittoFreqPlotServer]{dittoFreqPlotServer()}}, and
-\code{\link[=dittoRidgeJitterServer]{dittoRidgeJitterServer()}}).
+\code{\link[=dittoDimHexServer]{dittoDimHexServer()}}, \code{\link[=dittoFreqPlotServer]{dittoFreqPlotServer()}}, \code{\link[=dittoRidgeJitterServer]{dittoRidgeJitterServer()}},
+\code{\link[=dittoDotPlotServer]{dittoDotPlotServer()}} and \code{\link[=dittoHeatmapServer]{dittoHeatmapServer()}}).
 }
 \examples{
 library(sciVizModules)

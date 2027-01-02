@@ -24,8 +24,9 @@
 #'
 #' - `pca.assay` - Assay (UI: "Assay", default: `"counts"` when present)
 #' - `pca.transform` - Transformation (UI: "Transformation", default: `"vst"`,
-#'   DESeq2's variance-stabilising transformation, when DESeq2 is installed,
-#'   otherwise `"log2cpm"`; also `"log2"` and `"none"`)
+#'   DESeq2's variance-stabilising transformation, for whole counts when DESeq2 is
+#'   installed; `"log2cpm"` for counts otherwise; `"none"` for an assay already on a
+#'   log scale; also `"log2"`)
 #' - `pca.ntop` - Most variable genes kept (UI: "Top Variable Genes", default: 500,
 #'   as DESeq2's `plotPCA()`)
 #' - `pca.center`, `pca.scale` - Centre and scale each gene before the PCA (UI:
@@ -117,9 +118,10 @@ samplePCAOutputUI <- function(id, resizable = TRUE) {
 .spca_defaults <- function(se, defaults = NULL) {
     labels <- if (is.null(se)) character(0) else .se_label_cols(se)
     labels <- intersect(c("symbol", "SYMBOL", "gene_name", "gene_symbol"), labels)
+    assay <- if (is.null(se)) "" else get_default(defaults, "pca.assay", .se_default_assay(se))
     base <- list(
-        pca.assay = if (is.null(se)) "" else .se_default_assay(se),
-        pca.transform = .se_default_transform(),
+        pca.assay = assay,
+        pca.transform = .se_default_transform(se, assay),
         pca.ntop = 500,
         pca.center = TRUE,
         pca.scale = FALSE,

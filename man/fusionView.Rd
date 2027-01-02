@@ -46,9 +46,11 @@ support and no plotly export.
 \strong{Network dependency.} The view is drawn by ProteinPaint's own client,
 loaded from \code{host} (\verb{<host>/bin/proteinpaint.js}) the first time a view is
 shown on a page, and the gene models and protein domains are fetched from
-that server. Nothing is bundled with the package, so the widget needs a
-network connection to \code{host} (or a local ProteinPaint server given as
-\code{host}). If the script cannot be loaded the element shows a short message
+that server. It receives the genes, isoforms and breakpoints in \code{text}; for
+data that must stay in house, give a local ProteinPaint server as \code{host}.
+Nothing is bundled with the package, so the widget needs a network connection
+to \code{host}, whose script runs in the page: use only a server you trust. If the
+script cannot be loaded the element shows a short message
 instead. ProteinPaint attaches its own stylesheets to the page when it loads.
 
 \strong{Image export.} The view carries its own toolbar: "Toggle chimeric view",

@@ -40,7 +40,7 @@ pcaEigencorPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL
                 mid.color = isolate_fn(input$mid.color) %||% "#FFFFFF",
                 high.color = isolate_fn(input$high.color) %||% "#8B0000",
                 show.values = isTRUE(isolate_fn(input$show.values)),
-                digits = isolate_fn(input$digits) %||% 2
+                digits = na_to_null(isolate_fn(input$digits)) %||% 2
             )
         },
         reset = function(session, p, defaults, state) {

@@ -32,7 +32,7 @@
         .mb_from_phyloseq(x)
     } else if (methods::is(x, "SummarizedExperiment")) {
         list(
-            counts = as.matrix(SummarizedExperiment::assay(x, .mb_assay(x))),
+            counts = as.matrix(.se_assay(x)),
             taxonomy = .mb_rowdata_taxonomy(x),
             samples = .se_coldata(x)
         )
@@ -52,8 +52,8 @@
 #'
 #' @param counts A numeric matrix, features by samples.
 #' @param taxonomy,samples Data frames matched to the matrix's rows and columns,
-#'   by row name when they have the matrix's names and by position otherwise, or
-#'   `NULL`.
+#'   by row name when they have the matrix's names and by position when they
+#'   have none of them (see [.match_rows()]), or `NULL`.
 #' @return A `"microbiome_data"` list; see [.mb_input()].
 #'
 #' @author Jared Andrews
@@ -67,21 +67,13 @@
         stop("The feature table holds missing or negative values; use the untransformed counts.", call. = FALSE)
     }
     if (is.null(rownames(counts))) rownames(counts) <- paste0("feature", seq_len(nrow(counts)))
-    if (is.null(colnames(counts))) colnames(counts) <- paste0("sample", seq_len(ncol(counts)))
+    colnames(counts) <- make.unique(colnames(counts) %||% paste0("sample", seq_len(ncol(counts))))
 
     matched <- function(df, ids, what) {
         if (is.null(df)) {
             return(data.frame(row.names = ids))
         }
-        df <- as.data.frame(df, optional = TRUE)
-        if (all(ids %in% rownames(df))) {
-            return(df[ids, , drop = FALSE])
-        }
-        if (nrow(df) != length(ids)) {
-            stop("The ", what, " table has ", nrow(df), " rows for ", length(ids), " ", what, "s.", call. = FALSE)
-        }
-        rownames(df) <- ids
-        df
+        .match_rows(df, ids, what)
     }
     taxonomy <- matched(taxonomy, make.unique(rownames(counts)), "feature")
     taxonomy[] <- lapply(taxonomy, .mb_clean_taxon)
@@ -134,20 +126,6 @@
         df
     }
     list(counts = counts, taxonomy = taxonomy, samples = samples)
-}
-
-
-#' The count assay of a microbiome SummarizedExperiment
-#'
-#' @param x A `SummarizedExperiment`.
-#' @return `"counts"` when present, otherwise the first assay.
-#'
-#' @author Jared Andrews
-#' @rdname INTERNAL_mb_assay
-#' @keywords internal
-.mb_assay <- function(x) {
-    a <- .se_default_assay(x)
-    if (a %in% SummarizedExperiment::assayNames(x)) a else as.integer(a)
 }
 
 
@@ -269,7 +247,7 @@
 #' @param mb A [.mb_input()] result.
 #' @param rank The rank to summarise at.
 #' @param top.n The number of most abundant taxa (by mean relative abundance)
-#'   kept; the rest are summed as `"Other"`.
+#'   kept; the rest are summed as `"Other"`, with any taxon of that name.
 #' @param sort `"abundance"` to order the samples by the most abundant taxon's
 #'   share, or `"data"` to keep their order.
 #' @return A data frame with `Sample` and `Taxon` (factors in plotting order),
@@ -286,11 +264,13 @@
     share <- sweep(mat, 2, ifelse(totals > 0, totals, 1), "/")
 
     # "Unclassified" is a gap in the taxonomy rather than a taxon, so it is
-    # shown but does not take a place among the most abundant.
+    # shown but does not take a place among the most abundant. Nor does a taxon
+    # called "Other", QIIME's name for ambiguous reads, which joins the pool.
     ranked <- names(base::sort(rowMeans(share), decreasing = TRUE))
-    named <- setdiff(ranked, "Unclassified")
+    named <- ranked[!tolower(ranked) %in% c("unclassified", "other")]
     top <- utils::head(named, max(1L, as.integer(top.n)))
-    label <- ifelse(rownames(mat) %in% c(top, "Unclassified"), rownames(mat), "Other")
+    label <- ifelse(rownames(mat) %in% top, rownames(mat), "Other")
+    label[tolower(rownames(mat)) == "unclassified"] <- "Unclassified"
     levels <- c(top, intersect(c("Other", "Unclassified"), label))
 
     count <- rowsum(mat, label)[levels, , drop = FALSE]
@@ -399,6 +379,7 @@ alpha_diversity <- function(x, depth = NULL) {
     positive <- totals[totals > 0]
     if (!length(positive)) stop("Every sample is empty.", call. = FALSE)
     depth <- na_to_null(depth) %||% min(positive)
+    if (depth < 1) stop("The rarefaction depth must be 1 read or more.", call. = FALSE)
 
     p <- sweep(counts, 2, ifelse(totals > 0, totals, 1), "/")
     observed <- colSums(counts > 0)
@@ -444,15 +425,16 @@ alpha_diversity <- function(x, depth = NULL) {
 #' @param method One of `.mb_distances`.
 #' @param relative Logical; divide each sample by its total first. Ignored for
 #'   the presence, Aitchison and Hellinger distances, which do not depend on it.
-#' @param pseudocount Added to the counts before the Aitchison distance's
-#'   centred log-ratio.
+#' @param pseudocount Added to the table before the Aitchison distance's centred
+#'   log-ratio, as zeros have no logarithm. Default: 1 for whole-number counts,
+#'   and half the smallest value above zero for proportions.
 #' @return A `dist` object.
 #'
 #' @importFrom stats dist as.dist
 #' @author Jared Andrews
 #' @rdname INTERNAL_mb_distance
 #' @keywords internal
-.mb_distance <- function(counts, method = "bray", relative = TRUE, pseudocount = 1) {
+.mb_distance <- function(counts, method = "bray", relative = TRUE, pseudocount = NULL) {
     x <- t(counts)
     totals <- rowSums(x)
     if (any(totals == 0)) {
@@ -471,7 +453,8 @@ alpha_diversity <- function(x, depth = NULL) {
     }
     x <- switch(method,
         aitchison = {
-            logged <- log(x + pseudocount)
+            whole <- !any(x != round(x))
+            logged <- log(x + (pseudocount %||% if (whole) 1 else min(x[x > 0]) / 2))
             logged - rowMeans(logged)
         },
         hellinger = sqrt(x / totals),
@@ -491,14 +474,17 @@ alpha_diversity <- function(x, depth = NULL) {
 #' @param x As for [alpha_diversity()].
 #' @param distance `"bray"` (Bray-Curtis), `"jaccard"`, `"jaccard.binary"`
 #'   (presence or absence), `"aitchison"` (Euclidean distance of centred
-#'   log-ratios), `"hellinger"` or `"euclidean"`, as in `vegan::vegdist()`.
+#'   log-ratios), `"hellinger"` or `"euclidean"`, as in `vegan::vegdist()`. The
+#'   Aitchison distance adds 1 to whole-number counts, and half the smallest
+#'   value above zero to proportions.
 #' @param method `"PCoA"` or `"NMDS"` (needs vegan).
 #' @param relative Logical; convert each sample to proportions before the
 #'   Bray-Curtis, Jaccard and Euclidean distances, so sequencing depth does not
 #'   drive them.
 #' @param rank A taxonomic rank to sum the features over first, or `NULL` for
 #'   the features themselves.
-#' @param n.axes The number of axes to keep.
+#' @param n.axes The number of PCoA axes to keep. NMDS is fitted in two
+#'   dimensions.
 #' @return A list with `points` (a data frame: `sample`, `Axis1`, `Axis2`, ...,
 #'   and the sample metadata), `distance` (the `dist` object), `method`,
 #'   `variance` (PCoA: each axis's share, in percent, of the sum of the positive
@@ -648,25 +634,4 @@ beta_ordination <- function(x, distance = "bray", method = c("PCoA", "NMDS"), re
     env <- new.env(parent = emptyenv())
     utils::data("GlobalPatterns", package = "phyloseq", envir = env)
     env$GlobalPatterns
-}
-
-
-#' The initial value of an object module's data, when it can be read
-#'
-#' A wrapper of a VizModules module works its defaults out from the first
-#' dataset, which may not exist when the server is constructed.
-#'
-#' @param data The data reactive.
-#' @param prepare A function applied to the value.
-#' @return `prepare(data())`, or `NULL`.
-#'
-#' @import shiny
-#' @author Jared Andrews
-#' @rdname INTERNAL_sci_initial_data
-#' @keywords internal
-.sci_initial_data <- function(data, prepare = identity) {
-    tryCatch(isolate({
-        x <- data()
-        if (is.null(x)) NULL else prepare(x)
-    }), error = function(e) NULL)
 }

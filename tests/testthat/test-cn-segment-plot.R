@@ -5,7 +5,7 @@ test_that("all cnSegmentPlot functions are exported", {
         "cnSegmentPlot", "cnSegmentPlotInputsUI", "cnSegmentPlotOutputUI",
         "cnSegmentPlotServer", "cnSegmentPlotApp"
     )) {
-        expect_true(is.function(get0(name, envir = asNamespace("sciVizModules"))), info = name)
+        expect_true(name %in% getNamespaceExports("sciVizModules"), info = name)
     }
 })
 
@@ -408,4 +408,27 @@ test_that("cnSegmentPlotInputsUI exposes centromere and border line controls", {
     )) {
         expect_match(html, input.id, fixed = TRUE)
     }
+})
+
+test_that("y limits move points without changing their colours", {
+    data("example_cn_segment", package = "sciVizModules", envir = environment())
+    points <- function(fig) {
+        is_point <- vapply(fig$x$data, function(tr) !is.null(tr$marker$colorscale), logical(1))
+        fig$x$data[is_point][[1]]
+    }
+    free <- points(cnSegmentPlot(example_cn_segment))
+    limited <- points(cnSegmentPlot(example_cn_segment, y.min = -0.1, y.max = 0.1))
+    expect_equal(limited$marker$color, free$marker$color)
+    expect_gt(max(abs(limited$marker$color)), 0.1)
+    expect_equal(limited$y, pmin(pmax(free$y, -0.1), 0.1))
+    expect_equal(points(cnSegmentPlot(example_cn_segment, y.max = 0.1))$y, pmin(free$y, 0.1))
+})
+
+test_that("samples that all carry DNAcopy's default ID are numbered", {
+    data("example_cn_segment", package = "sciVizModules", envir = environment())
+    one <- example_cn_segment
+    one$seg.signals$ID <- "Sample.1"
+    expect_identical(names(.cn_seg_as_list(list(one, one))), c("Sample 1", "Sample 2"))
+    expect_identical(names(.cn_seg_as_list(list(one))), "Sample.1")
+    expect_identical(names(.cn_seg_as_list(list(a = one, one))), c("a", "Sample.1"))
 })

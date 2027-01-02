@@ -8,6 +8,11 @@
 #' the oncoplot "waterfall"; both orders follow maftools' `createOncoMatrix()`.
 #' Hovering a tile gives the gene, sample, class and protein change.
 #'
+#' Copy-number calls in a MAF object (`cnTable` or GISTIC results given to
+#' [maftools::read.maf()]) are drawn where the gene has no mutation in the sample
+#' and named in the hover text where it has one. They count towards a gene's
+#' frequency, but not towards the burden or the choice of the `top.n` genes.
+#'
 #' maftools draws its oncoplot with base graphics, so this is built natively in
 #' plotly from the same tables; maftools itself is not needed.
 #'
@@ -15,7 +20,7 @@
 #'   frame in MAF columns: `Hugo_Symbol`, `Tumor_Sample_Barcode`,
 #'   `Variant_Classification`, and optionally a protein-change column
 #'   (`HGVSp_Short`, `Protein_Change` or `AAChange`). Silent variants are
-#'   dropped as [maftools::read.maf()] drops them. Sample annotations are the
+#'   dropped as [maftools::read.maf()] drops them, or as it did for a `MAF` object. Sample annotations are the
 #'   MAF object's clinical data, or for a data frame the columns that are
 #'   constant within each sample.
 #' @param genes Genes to show, or `NULL` for the `top.n` most often mutated.
@@ -32,8 +37,9 @@
 #' @param background.color Colour of unmutated tiles.
 #' @param main Optional plot title.
 #'
-#' @return A `plotly` object. The shown genes' summary (mutated samples, their
-#'   percentage, and variants per class) is attached as attribute `"table"`.
+#' @return A `plotly` object. The shown genes' summary (mutated samples, the
+#'   percentage of samples altered, and samples per class) is attached as attribute
+#'   `"table"`.
 #'
 #' @import plotly
 #' @seealso [oncoPlotServer()], [maftools::oncoplot()]
@@ -81,7 +87,11 @@ oncoPlot <- function(maf, genes = NULL, top.n = 20, colors = NULL, clinical.trac
         zmin = -0.5, zmax = k + 0.5, showscale = FALSE, xgap = 1, ygap = 1)
     # Legend entries: 1px markers (plotly leaves a trace without points out of
     # the legend), drawn there at a set size (`itemsizing` below).
-    for (cl in lv) {
+    burden <- if (isTRUE(show.tmb)) .maf_sample_summary(m)
+    shown <- union(lv, setdiff(names(burden), c("Tumor_Sample_Barcode", "total")))
+    shown <- c(intersect(names(.maf_vc_colors), shown), setdiff(shown, names(.maf_vc_colors)))
+    pal <- .maf_class_colors(shown, colors)
+    for (cl in shown) {
         heat <- add_trace(heat, type = "scatter", mode = "markers", x = samples[1], y = rev_g[1],
             marker = list(color = pal[[cl]], symbol = "square", size = 1), name = gsub("_", " ", cl),
             legendgroup = cl, showlegend = TRUE, hoverinfo = "skip", inherit = FALSE)
@@ -95,14 +105,10 @@ oncoPlot <- function(maf, genes = NULL, top.n = 20, colors = NULL, clinical.trac
 
     rows <- list()
     if (isTRUE(show.tmb)) {
-        ss <- .maf_sample_summary(m)
-        ss <- ss[match(samples, ss$Tumor_Sample_Barcode), , drop = FALSE]
-        tmb_lv <- c(intersect(names(.maf_vc_colors), names(ss)), setdiff(setdiff(names(ss),
-            c("Tumor_Sample_Barcode", "total")), names(.maf_vc_colors)))
-        tmb_pal <- .maf_class_colors(tmb_lv, colors)
+        ss <- burden[match(samples, burden$Tumor_Sample_Barcode), , drop = FALSE]
         top <- plot_ly()
-        for (cl in tmb_lv) {
-            top <- add_bars(top, x = samples, y = ss[[cl]], marker = list(color = tmb_pal[[cl]]),
+        for (cl in intersect(shown, names(ss))) {
+            top <- add_bars(top, x = samples, y = ss[[cl]], marker = list(color = pal[[cl]]),
                 name = gsub("_", " ", cl), legendgroup = cl, showlegend = FALSE, hoverinfo = "text",
                 textposition = "none",
                 text = sprintf("%s<br>%s: %d<br>Total: %d", samples, gsub("_", " ", cl), ss[[cl]], ss$total))
@@ -155,8 +161,9 @@ oncoPlot <- function(maf, genes = NULL, top.n = 20, colors = NULL, clinical.trac
         xaxis = list(showticklabels = isTRUE(show.sample.names), tickangle = -90),
         legend = list(itemsizing = "constant", traceorder = "grouped"))
 
-    gs <- data.frame(gene = genes, mutated.samples = rowSums(cls != ""),
-        percent = round(100 * rowSums(cls != "") / n_all, 1), stringsAsFactors = FALSE)
+    gs <- data.frame(gene = genes, mutated.samples = rowSums(om$counts > 0), stringsAsFactors = FALSE)
+    if (any(m$data$cnv)) gs$altered.samples <- rowSums(cls != "")
+    gs$percent <- round(100 * rowSums(cls != "") / n_all, 1)
     for (cl in lv) gs[[cl]] <- rowSums(cls == cl)
     rownames(gs) <- NULL
     attr(fig, "table") <- gs

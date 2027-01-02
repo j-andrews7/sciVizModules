@@ -12,17 +12,9 @@ de_modules <- c("volcanoPlot", "maPlot")
 test_that("all volcano and MA module functions are exported", {
     for (m in de_modules) {
         for (suffix in c("InputsUI", "OutputUI", "Server", "App")) {
-            fn <- get0(paste0(m, suffix), envir = asNamespace("sciVizModules"))
-            expect_true(is.function(fn), info = paste0(m, suffix))
+            expect_true(paste0(m, suffix) %in% getNamespaceExports("sciVizModules"), info = paste0(m, suffix))
         }
     }
-})
-
-test_that("every argument these modules pass is in the wrapped server's signature", {
-    args <- names(formals(VizModules::dittoViz_scatterPlotServer))
-    expect_true(all(c("id", "data", "hide.inputs", "hide.tabs", "defaults") %in% args))
-    # Colours reach it through `defaults`; there is no colour argument of its own.
-    expect_false("manual.colors" %in% args)
 })
 
 test_that("DE defaults carry a color.panel mapping for the wrapped module", {
@@ -74,28 +66,32 @@ test_that("OutputUI accepts resizable, as the Figure Builder requires", {
     }
 })
 
-test_that("the servers reach the wrapped module with arguments it accepts", {
-    # testServer cannot drive the plotly output, so other errors are possible
-    # here; this asserts only that nothing is passed that the wrapped server
-    # does not take.
-    skip_if_not_installed("dittoViz")
+test_that("the servers hand the scatter module arguments it takes, with each gene's group", {
     data(airway_deseq2, package = "sciVizModules")
-
+    known <- names(formals(VizModules::dittoViz_scatterPlotServer))
     for (m in de_modules) {
-        server_fn <- get(paste0(m, "Server"))
-        msg <- tryCatch(
-            {
-                shiny::testServer(
-                    server_fn,
-                    args = list(data = shiny::reactive(airway_deseq2)),
-                    expr = {
-                        session$setInputs(sig.thresh = 0.05, fc.thresh = 1)
-                    }
-                )
-                ""
-            },
-            error = function(e) conditionMessage(e)
-        )
-        expect_false(grepl("unused argument", msg, fixed = TRUE), info = paste(m, msg))
+        passed <- NULL
+        local_mocked_bindings(dittoViz_scatterPlotServer = function(...) passed <<- list(...))
+        shiny::testServer(function(input, output, session) {
+            get(paste0(m, "Server"))("de", shiny::reactive(airway_deseq2))
+        }, {
+            session$setInputs(`de-auto.update` = TRUE, `de-sig.thresh` = 0.05, `de-fc.thresh` = 1)
+            expect_identical(setdiff(names(passed), known), character(0), info = m)
+            colors <- passed$defaults$color.panel
+            expect_setequal(names(colors), c("Up", "Down", "n.s."))
+            plotted <- passed$data()
+            group <- as.character(plotted[[passed$defaults$color.by]])
+            up <- plotted$log2FoldChange >= 1 & plotted$padj < 0.05
+            expect_identical(group == "Up", !is.na(up) & up, info = m)
+        })
+    }
+})
+
+test_that("a heading given as a tag is not put inside another", {
+    data(airway_deseq2, package = "sciVizModules")
+    for (m in de_modules) {
+        ui <- get(paste0(m, "InputsUI"))("de", airway_deseq2, title = shiny::h3("Mine"))
+        expect_match(as.character(ui), "<h3>Mine</h3>", fixed = TRUE)
+        expect_no_match(as.character(ui), "<h3>\\s*<h3>")
     }
 })

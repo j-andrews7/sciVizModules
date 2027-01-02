@@ -90,7 +90,7 @@ cnSegmentPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, 
         )
 
         observeEvent(input$reset, {
-            seg.list <- seg_obj()
+            seg.list <- .sci_soft_errors(seg_obj())
             req(seg.list)
 
             sample.choices <- names(seg.list)
@@ -105,7 +105,7 @@ cnSegmentPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, 
             update_viz_select(session, "hover.text.cols",
                 choices = hover.choices, selected = get_default(defaults, "hover.text.cols", c("signal", "genes")))
 
-            genes <- genes_obj()
+            genes <- .sci_soft_errors(genes_obj())
             if (!is.null(genes) && length(genes) > 0 && !is.null(input$id.col)) {
                 id.col.choices <- names(mcols(genes))
                 default.id.col <- get_default(defaults, "id.col",
@@ -192,11 +192,9 @@ cnSegmentPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, 
 
             color.limit.low <- isolate_fn(input$color.limit.low)
             color.limit.high <- isolate_fn(input$color.limit.high)
-            color.limits <- if (is.na(color.limit.low) || is.na(color.limit.high)) {
-                NULL
-            } else {
-                c(color.limit.low, color.limit.high)
-            }
+            # Both limits, or a scale that follows the data.
+            color.limits <- c(na_to_null(color.limit.low), na_to_null(color.limit.high))
+            if (length(color.limits) < 2) color.limits <- NULL
 
             y.range <- isolate_fn(y_range_store())
             y.min <- y.range$min
@@ -210,22 +208,22 @@ cnSegmentPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, 
                 id.col = id.col,
                 to.plot = to.plot,
                 hover.text.cols = hover.text.cols,
-                point.size = isolate_fn(input$point.size),
-                point.alpha = isolate_fn(input$point.alpha),
+                point.size = na_to_null(isolate_fn(input$point.size)) %||% 1.5,
+                point.alpha = na_to_null(isolate_fn(input$point.alpha)) %||% 0.8,
                 color.low = isolate_fn(input$color.low),
                 color.zero = isolate_fn(input$color.zero),
                 color.high = isolate_fn(input$color.high),
                 color.limits = color.limits,
                 color.seg = isolate_fn(input$color.seg),
-                seg.line.width = isolate_fn(input$seg.line.width),
+                seg.line.width = na_to_null(isolate_fn(input$seg.line.width)) %||% 1,
                 centromere.color = isolate_fn(input$centromere.color),
-                centromere.width = isolate_fn(input$centromere.width),
+                centromere.width = na_to_null(isolate_fn(input$centromere.width)) %||% 0.3,
                 centromere.linetype = isolate_fn(input$centromere.linetype),
                 border.color = isolate_fn(input$border.color),
-                border.width = isolate_fn(input$border.width),
+                border.width = na_to_null(isolate_fn(input$border.width)) %||% 0.3,
                 border.linetype = isolate_fn(input$border.linetype),
                 gene.line.color = isolate_fn(input$gene.line.color),
-                gene.line.width = isolate_fn(input$gene.line.width),
+                gene.line.width = na_to_null(isolate_fn(input$gene.line.width)) %||% 0.3,
                 gene.line.linetype = isolate_fn(input$gene.line.linetype),
                 # Per-panel borders follow the Axes tab's axis border controls,
                 # so a stacked plot boxes its panels the same way a single-panel
@@ -237,7 +235,7 @@ cnSegmentPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, 
                     0
                 },
                 panel.border.mirror = isTRUE(isolate_fn(input$axis.mirror)),
-                label.size = isolate_fn(input$label.size),
+                label.size = na_to_null(isolate_fn(input$label.size)) %||% 10,
                 free.y = isTRUE(isolate_fn(input$free.y)),
                 y.min = y.min,
                 y.max = y.max,

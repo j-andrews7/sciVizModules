@@ -53,11 +53,12 @@ red / blue / lightgray) and therefore fully editable and covered by Reset.
 The following parameters can be accessed via UI inputs and/or the \code{defaults} argument:
 \itemize{
 \item \code{x.by} - X-axis variable (auto-detected from mean abundance columns: baseMean, logCPM, AveExpr)
-\item \code{y.by} - Y-axis variable (auto-detected from effect size columns: log2FoldChange, logFC, LFC)
+\item \code{y.by} - Y-axis variable (auto-detected from the fold change columns DESeq2, edgeR, limma and Seurat write)
 \item \code{color.by} - Coloring variable (default: "group", auto-generated from thresholds)
-\item \code{x.adj.fxn} - X adjustment function (default: "log10" for log10 mean abundance)
+\item \code{x.adj.fxn} - X adjustment function (default: "log10" for DESeq2's \code{baseMean}, none for the
+abundances edgeR and limma write, which are already logged)
 \item \code{show.others} - Show others (default: FALSE)
-\item \code{hover.data} - Hover data columns (default: c("symbol", x.by, y.by))
+\item \code{hover.data} - Hover data columns (default: c("symbol", x.by, y.by), those the data have)
 \item \code{sig.thresh} - Significance threshold (UI: "Significance Threshold", default: 0.05)
 \item \code{fc.thresh} - Log2 fold change threshold (UI: "LFC Threshold (log2)", default: 0)
 \item All other \code{\link[dittoViz:scatterPlot]{dittoViz::scatterPlot()}} parameters are also available via the wrapped UI
@@ -72,7 +73,8 @@ The following parameters implementing MA-specific features are also available:
 \item \code{color.up}, \code{color.down}, \code{color.ns} - Colors for the three significance
 groups, assembled into the wrapped module's \code{color.panel} mapping. A named
 \code{color.panel} vector may be given instead and takes precedence.
-\item \code{group} - Auto-generated grouping column based on sig.thresh and fc.thresh
+\item \code{group} - Auto-generated grouping column based on sig.thresh and fc.thresh. A
+\code{group} column already in the data is kept as \code{group.1}.
 }
 }
 

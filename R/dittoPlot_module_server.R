@@ -14,6 +14,7 @@
 #'
 #' @import shiny
 #' @import plotly
+#' @importFrom colourpicker updateColourInput
 #' @importFrom dittoSeq dittoPlot
 #'
 #' @seealso [dittoSeq::dittoPlot()], [sciVizModules::dittoPlotInputsUI()],
@@ -102,6 +103,8 @@ dittoPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, defa
             obj <- data_reactive()
             req(obj)
             disc <- .ditto_discrete_metas(obj)
+            update_viz_select(session, "var", selected = get_default(defaults, "var", .ditto_default_vars(obj)))
+            updateColourInput(session, "jitter.color", value = get_default(defaults, "jitter.color", "#000000"))
             update_viz_select(session, "group.by",
                 selected = get_default(defaults, "group.by", if (length(disc)) disc[1] else ""))
             update_viz_select(session, "color.by", selected = get_default(defaults, "color.by", ""))
@@ -116,7 +119,8 @@ dittoPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, defa
             updateNumericInput(session, "vlnplot.width", value = get_default(defaults, "vlnplot.width", 1))
             update_viz_select(session, "vlnplot.scaling", selected = get_default(defaults, "vlnplot.scaling", "area"))
             updateNumericInput(session, "ridgeplot.scale", value = get_default(defaults, "ridgeplot.scale", 1.25))
-            updateNumericInput(session, "ridgeplot.lineweight", value = get_default(defaults, "ridgeplot.lineweight", 1))
+            updateNumericInput(session, "ridgeplot.lineweight",
+                value = get_default(defaults, "ridgeplot.lineweight", 1))
             reset_group_colors(session, "palette.colours", defaults, palette_groups(), default_palette_values)
             updateCheckboxInput(session, "webgl", value = get_default(defaults, "webgl", TRUE, is.logical))
             .ditto_reset_annotations(session, defaults, obj, annotations)
@@ -127,6 +131,15 @@ dittoPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, defa
             split.set <- nz_value(input$split.by)
             toggle_facet_title_inputs(session, split.set, hidden = hide.inputs)
         }, ignoreNULL = FALSE)
+
+        # ggridges spreads the points over the height of their ridge.
+        observeEvent(input$plots, {
+            if ("ridgeplot" %in% input$plots) {
+                hide_input(session, "jitter.width")
+            } else {
+                show_input(session, setdiff("jitter.width", hide.inputs))
+            }
+        })
 
         # What is drawn, cached by cached_structure(): it runs again only for a
         # change to the data, to `extra`, or to an input read here as
@@ -146,6 +159,7 @@ dittoPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, defa
             color.by <- blank_to_null(color.by) %||% group.by
             split.by <- isolate_fn(input$split.by)
             split.by <- blank_to_null(split.by)
+            obj <- .ditto_factor_groups(obj, list(group.by, color.by, split.by))
 
             # Annotations find their cells through the hover text, so it is drawn
             # while they are in use, with the Annotate By field first. Only jitter
@@ -161,8 +175,11 @@ dittoPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, defa
                     groups, isolate_fn(palette_store()), default_palette_values,
                     default_group_colors(defaults, "palette.colours")
                 )
-                color.panel <- unname(palette_values[groups])
+                color.panel <- palette_values[groups]
             }
+            # Over ridges dittoSeq adds a colour scale nothing is mapped to, which warns
+            # of names that match no value. The groups are in the order they are drawn.
+            if ("ridgeplot" %in% plots) color.panel <- unname(color.panel)
 
             # Making theme arguments for uniform aesthetic
             additional_theme <- create_ggplot_axis_style(input, isolate_fn = isolate_fn)
@@ -173,8 +190,11 @@ dittoPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, defa
                 strip.background = element_blank()
             )
 
-            # ggplot2 draws a jitter layer's seed when the layer is created, so build under
-            # a fixed one or the points jump to new positions on every rebuild.
+            vlnplot.width <- na_to_null(isolate_fn(input$vlnplot.width)) %||% 1
+            boxplot.width <- na_to_null(isolate_fn(input$boxplot.width)) %||% 0.2
+            # ggplot2 draws a jitter layer's seed when the layer is created, and ggridges
+            # when the plot is converted, so both run under a fixed one or the points jump
+            # to new positions on every rebuild.
             gg <- with_stable_seed(dittoSeq::dittoPlot(
                 object = obj,
                 var = var,
@@ -182,16 +202,16 @@ dittoPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, defa
                 color.by = color.by,
                 plots = plots,
                 split.by = split.by,
-                jitter.size = isolate_fn(input$jitter.size),
-                jitter.width = isolate_fn(input$jitter.width),
+                jitter.size = na_to_null(isolate_fn(input$jitter.size)) %||% 1,
+                jitter.width = na_to_null(isolate_fn(input$jitter.width)) %||% 0.2,
                 jitter.color = isolate_fn(input$jitter.color),
-                vlnplot.lineweight = isolate_fn(input$vlnplot.lineweight),
-                boxplot.width = isolate_fn(input$boxplot.width),
-                boxplot.lineweight = isolate_fn(input$boxplot.lineweight),
-                vlnplot.width = isolate_fn(input$vlnplot.width),
+                vlnplot.lineweight = na_to_null(isolate_fn(input$vlnplot.lineweight)) %||% 1,
+                boxplot.width = boxplot.width,
+                boxplot.lineweight = na_to_null(isolate_fn(input$boxplot.lineweight)) %||% 1,
+                vlnplot.width = vlnplot.width,
                 vlnplot.scaling = isolate_fn(input$vlnplot.scaling),
-                ridgeplot.scale = isolate_fn(input$ridgeplot.scale),
-                ridgeplot.lineweight = isolate_fn(input$ridgeplot.lineweight),
+                ridgeplot.scale = na_to_null(isolate_fn(input$ridgeplot.scale)) %||% 1.25,
+                ridgeplot.lineweight = na_to_null(isolate_fn(input$ridgeplot.lineweight)) %||% 1,
                 color.panel = color.panel,
                 do.hover = !is.null(annotate.by),
                 hover.data = unique(c(annotate.by, var)),
@@ -199,10 +219,11 @@ dittoPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, defa
             ))
 
             # dittoSeq converts the plot itself when it draws the hover text.
-            fig <- plotly::plotly_build(if (inherits(gg, "plotly")) gg else plotly::ggplotly(gg))
+            fig <- with_stable_seed(plotly::plotly_build(if (inherits(gg, "plotly")) gg else plotly::ggplotly(gg)))
+            fig <- .ditto_layer_widths(fig, plots, vlnplot.width, boxplot.width)
             fig <- .ditto_annotate(
                 fig, obj, annotate.by, isolate_fn(annotations$highlights()), isolate_fn(annotations$selected()),
-                input, isolate_fn, size = isolate_fn(input$jitter.size)
+                input, isolate_fn, size = na_to_null(isolate_fn(input$jitter.size)) %||% 1
             )
             if (!isFALSE(isolate_fn(input$webgl))) {
                 fig <- auto_webgl(fig)

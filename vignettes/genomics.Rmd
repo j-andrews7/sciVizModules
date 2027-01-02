@@ -39,17 +39,16 @@ position. They find these under the names the common tools use:
 |---|---|---|---|---|
 | PLINK 1.9 | `CHR` | `BP` | `P` | `SNP` |
 | PLINK 2 | `#CHROM` | `POS` | `P` | `ID` |
-| REGENIE | `CHROM` | `GENPOS` | see below | `ID` |
+| REGENIE | `CHROM` | `GENPOS` | `LOG10P` | `ID` |
 | GWAS Catalog | `chromosome` | `base_pair_location` | `p_value` | `variant_id` |
 
 ```{r read-gwas, eval = FALSE}
-# PLINK 2. Without check.names = FALSE, R renames "#CHROM".
-gwas <- read.delim("results.PHENO1.glm.linear", check.names = FALSE)
+# PLINK 2. R renames "#CHROM" to "X.CHROM", which the modules know too.
+gwas <- read.delim("results.PHENO1.glm.linear")
 gwas <- gwas[gwas$TEST == "ADD", ]
 
-# REGENIE reports -log10(p), so work the p-value out.
+# REGENIE reports -log10(p), from which the modules work out the p-value.
 gwas <- read.table("results_PHENO1.regenie", header = TRUE)
-gwas$P <- 10^-gwas$LOG10P
 ```
 
 For large files, `data.table::fread()` is much faster. Pass the modules a plain data frame

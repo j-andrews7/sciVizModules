@@ -72,7 +72,8 @@ modelForestPlotInputsUI <- function(id, data, defaults = NULL, title = "Forest P
                 choices = num.choices, selected = get_default(defaults, "time", NULL)
             ), "Numeric follow-up time column (Cox model)."),
             tip(viz_select_input(ns("status"), "Status (Event)",
-                choices = names(data), selected = get_default(defaults, "status", NULL)
+                choices = c(if (!nz_value(defaults$status)) "", names(data)),
+                selected = get_default(defaults, "status", NULL)
             ), paste(
                 "Event indicator column (Cox model). Accepts 0/1 (1 = event), 1/2 (2 = event),",
                 "logical, or a factor/character with an event label such as 'dead'."

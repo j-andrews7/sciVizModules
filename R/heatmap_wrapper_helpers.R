@@ -29,19 +29,6 @@
 )
 
 
-#' Whether the heatmap modules can run
-#'
-#' @return `TRUE` when ComplexHeatmap, InteractiveComplexHeatmap and circlize
-#'   are all installed.
-#'
-#' @author Jared Andrews
-#' @rdname INTERNAL_heatmap_available
-#' @keywords internal
-.heatmap_available <- function() {
-    length(.sci_missing_packages(.heatmap_pkgs)) == 0
-}
-
-
 #' Stop unless the heatmap packages are installed
 #'
 #' @return `TRUE`, invisibly.
@@ -269,11 +256,11 @@
 
     wrapped <- moduleServer(id, function(input, output, session) {
         if (is.function(reset)) {
-            observeEvent(input$reset, {
+            observeEvent(input$reset, .sci_soft_errors({
                 obj <- data()
                 req(obj)
                 reset(session, obj)
-            })
+            }))
         }
 
         staged <- reactive({

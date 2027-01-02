@@ -3,7 +3,7 @@
 
 test_that("all rocCurve functions are exported", {
     for (name in c("rocCurve", "rocCurveInputsUI", "rocCurveOutputUI", "rocCurveServer", "rocCurveApp")) {
-        expect_true(is.function(get0(name, envir = asNamespace("sciVizModules"))), info = name)
+        expect_true(name %in% getNamespaceExports("sciVizModules"), info = name)
     }
 })
 
@@ -80,4 +80,21 @@ test_that("the server builds, finishes and exports the AUC table", {
     d <- .roc_defaults(example_biomarkers)
     expect_identical(c(d$response, d$positive), c("disease", "Disease"))
     expect_true(inherits(rocCurveInputsUI("r", example_biomarkers), c("shiny.tag", "shiny.tag.list")))
+})
+
+test_that("the case value defaults to one of the response the caller chose", {
+    df <- data.frame(outcome = c("no", "yes"), arm = c("x", "w"), stage = c("i", "ii"), marker = 1:2)
+    expect_identical(.roc_defaults(df)[c("response", "positive")], list(response = "outcome", positive = "yes"))
+    expect_identical(.roc_defaults(df, list(response = "arm"))$positive, "x")
+    expect_identical(.roc_defaults(df, list(response = "arm", positive = "w"))$positive, "w")
+    expect_identical(.roc_defaults(df["marker"])[c("response", "positive")], list(response = "marker", positive = "2"))
+})
+
+test_that("an infinite score ranks beyond every finite one", {
+    df <- data.frame(case = rep(c(FALSE, TRUE), each = 4), score = c(1, 2, 3, 6, 4, 5, Inf, Inf))
+    shown <- attr(rocCurve(df, "case", "score", ci = FALSE), "table")
+    df$score[is.infinite(df$score)] <- 100
+    expect_equal(shown$auc, attr(rocCurve(df, "case", "score", ci = FALSE), "table")$auc)
+    expect_equal(shown$auc, 14 / 16)
+    expect_equal(.roc_finite(c(-Inf, 5, 7, Inf)), c(-1, 5, 7, 8))
 })

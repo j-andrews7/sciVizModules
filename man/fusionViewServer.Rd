@@ -7,9 +7,9 @@
 fusionViewServer(
   id,
   data,
-  defaults = NULL,
   hide.inputs = NULL,
-  hide.tabs = NULL
+  hide.tabs = NULL,
+  defaults = NULL
 )
 }
 \arguments{
@@ -18,13 +18,13 @@ fusionViewServer(
 \item{data}{A \code{reactive} returning the data frame of fusion calls, one row per
 sample and fusion.}
 
-\item{defaults}{A named list of default values for the inputs, typically the
-same list passed to \code{\link[=fusionViewInputsUI]{fusionViewInputsUI()}}. An entry may also be a
-\code{\link[shiny:reactive]{shiny::reactive()}}, in which case the input tracks it.}
-
 \item{hide.inputs}{A character vector of input IDs to hide (e.g. \code{"host"}).}
 
 \item{hide.tabs}{A character vector of tab names to hide (e.g. \code{"Columns"}).}
+
+\item{defaults}{A named list of default values for the inputs, typically the
+same list passed to \code{\link[=fusionViewInputsUI]{fusionViewInputsUI()}}. An entry may also be a
+\code{\link[shiny:reactive]{shiny::reactive()}}, in which case the input tracks it.}
 }
 \value{
 A list of reactives:

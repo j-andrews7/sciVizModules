@@ -203,7 +203,7 @@ clusterSilhouette <- function(object, clusters = NULL, reduction = NULL, n.dims 
     x <- x[ok, , drop = FALSE]
     if (nlevels(f) < 2) stop("Silhouette widths compare clusters, so there must be at least two.", call. = FALSE)
     if (method == "exact" && nrow(x) > 5000) {
-        stop("Exact widths need the distances between all ", format(nrow(x), big.mark = ","),
+        stop("Exact widths need the distances between all ", format(nrow(x), big.mark = ",", scientific = FALSE),
             " cells; use the approximate ones above 5,000.", call. = FALSE)
     }
 
@@ -225,6 +225,8 @@ clusterSilhouette <- function(object, clusters = NULL, reduction = NULL, n.dims 
     other <- max.col(-far, ties.method = "first")
     b <- far[cbind(seq_along(group), other)]
     width <- (b - own) / pmax(own, b)
+    # Cells in the same place as both clusters are as close to one as the other.
+    width[own == b] <- 0
     # A cell alone in its cluster has no distance to it, and by convention a width of zero.
     if (method == "exact") width[size[group] == 1] <- 0
     data.frame(cell = cells[ok], cluster = f, other = levels(f)[other], width = unname(width),
@@ -289,7 +291,8 @@ clusterSilhouette <- function(object, clusters = NULL, reduction = NULL, n.dims 
             type = "scatter", mode = "lines", x = start[k] + c(i[1] - 1, i), y = w$width[c(1, i)],
             fill = "tozeroy", fillcolor = palette[[name]], line = list(color = palette[[name]], width = 1),
             name = name, legendgroup = name, hoverinfo = "text", hovertext = sprintf(
-                "<b>%s</b>, %s cells<br>width %.3f<br>closest other: %s", name, format(nrow(w), big.mark = ","),
+                "<b>%s</b>, %s cells<br>width %.3f<br>closest other: %s", name,
+                format(nrow(w), big.mark = ",", scientific = FALSE),
                 w$width[c(1, i)], w$other[c(1, i)]
             ), showlegend = TRUE, inherit = FALSE
         )
@@ -312,7 +315,7 @@ clusterSilhouette <- function(object, clusters = NULL, reduction = NULL, n.dims 
             type = "scatter", mode = "lines", x = shape$x, y = shape$y, fill = "toself",
             fillcolor = palette[[levels[k]]], line = list(color = "#4D4D4D", width = 0.8), hoveron = "fills",
             hoverinfo = "text", text = sprintf("<b>%s</b>: %s cells<br>mean width %.3f<br>%.1f%% negative", levels[k],
-                format(length(w), big.mark = ","), mean(w), 100 * mean(w < 0)),
+                format(length(w), big.mark = ",", scientific = FALSE), mean(w), 100 * mean(w < 0)),
             name = levels[k], legendgroup = levels[k], showlegend = TRUE, inherit = FALSE
         )
     }
@@ -320,12 +323,14 @@ clusterSilhouette <- function(object, clusters = NULL, reduction = NULL, n.dims 
     drawn <- .some_points(drawn)
     if (length(drawn)) {
         p <- widths[drawn, ]
-        near <- ifelse(p$width < 0, p$other, as.character(p$cluster))
+        near <- unlist(palette)[ifelse(p$width < 0, p$other, as.character(p$cluster))]
+        # Widths of part of the clusters can name one that has no colour.
+        near[is.na(near)] <- "#7F7F7F"
         fig <- add_trace(fig,
             type = "scatter", mode = "markers",
             x = place[drawn] + with_stable_seed(stats::runif(length(drawn), -0.3, 0.3)), y = p$width,
             marker = list(
-                color = unname(unlist(palette[near])), size = 5, line = list(color = "#000000", width = 0.6)
+                color = unname(near), size = 5, line = list(color = "#000000", width = 0.6)
             ),
             name = "Cells", showlegend = FALSE, hoverinfo = "text",
             hovertext = sprintf("%s<br>in %s, closest other: %s<br>width %.3f", p$cell, p$cluster, p$other, p$width),

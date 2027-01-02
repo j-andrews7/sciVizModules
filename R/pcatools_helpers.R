@@ -295,13 +295,13 @@
     if (isTRUE(isolate_fn(input$show.loadings)) && x %in% comps && y %in% comps) {
         arrows <- .pca_loading_arrows(
             p, x, y,
-            n = isolate_fn(input$n.top.loadings) %||% 5,
-            length.factor = isolate_fn(input$loadings.length.factor) %||% 0.5
+            n = na_to_null(isolate_fn(input$n.top.loadings)) %||% 5,
+            length.factor = na_to_null(isolate_fn(input$loadings.length.factor)) %||% 0.5
         )
         fig <- .pca_add_loading_arrows(
             fig, arrows,
             color = isolate_fn(input$loadings.color) %||% "#000000",
-            label.size = isolate_fn(input$loadings.label.size) %||% 12
+            label.size = na_to_null(isolate_fn(input$loadings.label.size)) %||% 12
         )
     }
     fig

@@ -7,10 +7,18 @@
 #'
 #' @details The input `data` should be in the "tidy" survival format: one row per
 #' subject with a numeric follow-up `time` column and a `status` (event) indicator.
-#' The status column may be numeric (`0`/`1` where `1` = event, or `1`/`2` where
-#' `2` = event, following the [survival::Surv()] conventions), logical (`TRUE` =
-#' event), or a two-level factor/character where the level containing
-#' "dead"/"death"/"event"/"yes"/"true"/"1" is treated as the event.
+#' The status column is read as follows, and any other coding is an error, since a
+#' guess could count the censored subjects as events:
+#' - Numeric: `0`/`1` where `1` is the event, or `1`/`2` where `2` is, as
+#'   [survival::Surv()] does. A column of `1`s alone is all events. Text or a
+#'   factor holding these numbers is read the same way.
+#' - Logical: `TRUE` is the event.
+#' - cBioPortal's coded text (`"1:DECEASED"`, `"0:LIVING"`): by its number.
+#' - Other text or a factor, ignoring case: "dead", "death", "died", "deceased",
+#'   "event", "progressed", "progression", "relapsed", "relapse", "recurred",
+#'   "recurrence", "yes" and "true" are events; "alive", "living", "censored",
+#'   "event free", "disease free", "no event", "none", "no" and "false" are
+#'   censored; blank, "unknown" and "not reported" are missing.
 #'
 #' When `group.by` is supplied the curve is stratified by that column and the
 #' log-rank test p-value (from [survival::survdiff()]) can be shown via `pval`.
@@ -41,7 +49,7 @@
 #'   effects, so read the tests against the curves.
 #' - Groups with few subjects or events give unstable results; in
 #'   `survival_lung`, `ph.ecog`'s "In bed >50%" group is a single subject, yet
-#'   its comparisons come out "significant". Check `n1`, `n2`, `events1` and
+#'   two of its three comparisons have an unadjusted p-value below 0.05. Check `n1`, `n2`, `events1` and
 #'   `events2`, and drop or merge sparse groups before testing.
 #' - The tests ignore any order among the groups (stage, dose), for which a trend
 #'   test is more powerful, and they are unadjusted for other covariates: see
@@ -152,6 +160,10 @@ survivalCurve <- function(data,
     stopifnot(is.data.frame(data))
     if (!time %in% names(data)) stop("Time column '", time, "' not found in data.")
     if (!status %in% names(data)) stop("Status column '", status, "' not found in data.")
+    if (nz_value(group.by) && !group.by %in% names(data)) {
+        stop("Grouping column '", group.by, "' not found in data.")
+    }
+    p.adjust.method <- match.arg(p.adjust.method, stats::p.adjust.methods)
     if (!is.numeric(conf.level) || length(conf.level) != 1 || is.na(conf.level) ||
         conf.level <= 0 || conf.level >= 1) {
         conf.level <- 0.95
@@ -162,10 +174,10 @@ survivalCurve <- function(data,
 
     # Standardize the time and status columns onto fixed names so the survival
     # formula does not have to deal with awkward user-supplied column names.
-    df[[".surv_time"]] <- as.numeric(df[[time]])
+    df[[".surv_time"]] <- .as_number(df[[time]])
     df[[".surv_status"]] <- .normalize_survival_status(df[[status]])
 
-    has_group <- !is.null(group.by) && length(group.by) == 1 && nzchar(group.by) && group.by %in% names(df)
+    has_group <- nz_value(group.by)
     df[[".stratum"]] <- if (has_group) as.character(df[[group.by]]) else "All"
 
     # Drop rows that cannot contribute to the fit.
@@ -229,7 +241,6 @@ survivalCurve <- function(data,
     }
 
     logrank <- if (has_group && length(lv) > 1) .km_logrank(df) else NULL
-    if (!isTRUE(p.adjust.method %in% stats::p.adjust.methods)) p.adjust.method <- "holm"
     # With two groups the one pairwise test is the global test.
     pw <- if (isTRUE(pairwise) && has_group && length(lv) >= 3) .km_pairwise(df, lv, pairs, p.adjust.method)
     lines <- if (isTRUE(pval) && !is.null(logrank)) .km_pvalue_text(logrank$p) else character(0)
@@ -274,36 +285,64 @@ survivalCurve <- function(data,
 }
 
 
+# How a text status column names its events, its censored subjects and its missing
+# values, in lower case with separators as single spaces.
+.surv_event_words <- c(
+    "dead", "death", "died", "deceased", "event", "progressed", "progression", "relapsed", "relapse",
+    "recurred", "recurrence", "recurred progressed", "yes", "y", "true", "t"
+)
+.surv_censored_words <- c(
+    "alive", "living", "censored", "censor", "event free", "eventfree", "progression free", "relapse free",
+    "disease free", "diseasefree", "no event", "none", "no", "n", "false", "f"
+)
+.surv_missing_words <- c("", "na", "n a", "unknown", "not reported", "not available")
+
 #' Normalize a survival status/event indicator to 0/1
 #'
-#' Coerces a variety of status encodings to a numeric 0 (censored) / 1 (event)
-#' vector suitable for [survival::Surv()].
+#' Reads the codings [survivalCurve()] documents as 0 (censored) and 1 (event),
+#' and stops on any other rather than guess which value is the event.
 #'
-#' @param x A status vector: numeric (`0`/`1` or `1`/`2`), logical, or a
-#'   two-level factor/character.
+#' @param x A status vector.
 #' @return A numeric vector of 0 (censored) and 1 (event) values.
 #'
-#' @author Jacob Martin
+#' @author Jacob Martin, Jared Andrews
 #' @rdname INTERNAL_normalize_survival_status
 #' @keywords internal
 .normalize_survival_status <- function(x) {
+    hint <- "Code the status as 0 (censored) and 1 (event), or as 1 and 2."
     if (is.logical(x)) {
-        return(as.integer(x))
-    }
-
-    if (is.numeric(x)) {
-        vals <- unique(stats::na.omit(x))
-        # 1/2 coding (2 = event) is remapped to 0/1; 0/1 is already correct.
-        if (length(vals) > 0 && all(vals %in% c(1, 2))) {
-            return(as.numeric(x) - 1)
-        }
         return(as.numeric(x))
     }
 
-    # Factor/character: treat recognizable "event" labels as 1, everything else 0.
-    chr <- tolower(trimws(as.character(x)))
-    event_tokens <- c("dead", "death", "event", "deceased", "yes", "true", "1")
-    out <- ifelse(chr %in% event_tokens, 1, 0)
-    out[is.na(chr)] <- NA
-    as.numeric(out)
+    if (!is.numeric(x)) {
+        chr <- trimws(as.character(x))
+        words <- trimws(gsub("[[:space:]_./-]+", " ", tolower(chr)))
+        chr[words %in% .surv_missing_words] <- NA
+        # cBioPortal's "1:DECEASED" and "0:LIVING".
+        coded <- !is.na(chr) & grepl("^[0-9]+[[:space:]]*:", chr)
+        if (all(coded | is.na(chr))) chr <- sub("[[:space:]]*:.*$", "", chr)
+        number <- suppressWarnings(as.numeric(chr))
+        if (anyNA(number[!is.na(chr)])) {
+            out <- ifelse(words %in% .surv_event_words, 1, ifelse(words %in% .surv_censored_words, 0, NA_real_))
+            unread <- unique(chr[is.na(out) & !is.na(chr)])
+            if (length(unread)) {
+                stop("Cannot tell whether a status of ", paste(dQuote(utils::head(unread, 3), FALSE), collapse = ", "),
+                    " is an event. ", hint, call. = FALSE)
+            }
+            return(out)
+        }
+        x <- number
+    }
+
+    x <- as.numeric(x)
+    vals <- sort(unique(x[!is.na(x)]))
+    if (all(vals %in% c(0, 1))) {
+        return(x)
+    }
+    # 1/2 coding, where 2 is the event.
+    if (all(vals %in% c(1, 2))) {
+        return(x - 1)
+    }
+    stop("Cannot tell which status values are events: the column holds ",
+        paste(utils::head(vals, 4), collapse = ", "), if (length(vals) > 4) ", ...", ". ", hint, call. = FALSE)
 }

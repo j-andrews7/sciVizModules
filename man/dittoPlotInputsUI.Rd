@@ -51,14 +51,18 @@ The following parameters can be accessed via UI inputs and/or the \code{defaults
 \item \code{plots} - Representations to draw (default: c("jitter", "vlnplot"))
 \item \code{split.by} - Discrete metadata to facet by (default: none)
 \item \code{jitter.size} - Jitter point size (default: 1)
+\item \code{jitter.width} - Spread of the jitter points, except over ridges (default: 0.2)
 \item \code{jitter.color} - Color of the jitter points (default: "#000000")
-\item \code{vlnplot.width} - Width of the violins (default: 1)
+\item \code{vlnplot.width} - Width shared by a category's violins, and of the dodge between
+\code{color.by} groups (default: 1)
+\item \code{vlnplot.lineweight} - Line weight of the violin outlines (default: 1)
 \item \code{vlnplot.scaling} - Violin scaling method: "area", "count", or "width"
 (default: "area")
+\item \code{boxplot.width} - Width shared by a category's boxes (default: 0.2)
 \item \code{boxplot.lineweight} - Line weight of the boxplot outlines (default: 1)
 \item \code{ridgeplot.scale} - Ridge overlap scale (default: 1.25)
 \item \code{ridgeplot.lineweight} - Line weight of the ridge outlines (default: 1)
-\item \code{palette.selection} - Colors for discrete groups (multiColorPicker)
+\item \code{palette.colours} - Colors for discrete groups (multiColorPicker)
 \item \code{annotate.by} - Metadata used to identify cells, or \code{"cell.id"} for their names
 (default: none). Cells picked with the lasso or box tools are labelled with it.
 Applies to jitter points, so needs Jitter and not Ridge

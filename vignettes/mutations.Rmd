@@ -135,7 +135,8 @@ calls <- do.call(rbind, lapply(files, function(file) {
 ```
 
 The gene, breakpoint and read count columns of STAR-Fusion and similar tables are detected by
-name. Drawing the fusion also needs an isoform for each partner. In STAR-Fusion these are
+name. Arriba names the two genes but not the fusion, which is then labelled from them. Drawing
+the fusion also needs an isoform for each partner. In STAR-Fusion these are
 `CDS_LEFT_ID` and `CDS_RIGHT_ID`, which it writes only with `--examine_coding_effect`. The
 Columns tab sets any column that was not detected.
 
@@ -157,7 +158,8 @@ if (interactive()) fusionViewApp(example_fusions, defaults = fusion_defaults)
 ```
 
 ProteinPaint's viewer loads from its public server, and that server receives the fusion's
-genes, isoforms and breakpoints. Set `host` to use an instance of your own. Set `genome` to
+genes, isoforms and breakpoints. Set `host` to use an instance of your own; users of the
+app cannot enter another, since the server's script runs in the page. Set `genome` to
 `"hg19"` for calls on that build.
 
 Both halves can be drawn on their own:

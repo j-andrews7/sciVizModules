@@ -15,6 +15,7 @@
 #'
 #' @import shiny
 #' @import plotly
+#' @importFrom colourpicker updateColourInput
 #' @importFrom dittoSeq dittoRidgeJitter
 #'
 #' @seealso [dittoSeq::dittoRidgeJitter()], [sciVizModules::dittoRidgeJitterInputsUI()],
@@ -97,16 +98,18 @@ dittoRidgeJitterServer <- function(id, data, hide.inputs = NULL, hide.tabs = NUL
             obj <- data_reactive()
             req(obj)
             disc <- .ditto_discrete_metas(obj)
+            update_viz_select(session, "var", selected = get_default(defaults, "var", .ditto_default_vars(obj)))
+            updateColourInput(session, "jitter.color", value = get_default(defaults, "jitter.color", "#000000"))
             update_viz_select(session, "group.by",
                 selected = get_default(defaults, "group.by", if (length(disc)) disc[1] else ""))
             update_viz_select(session, "color.by", selected = get_default(defaults, "color.by", ""))
             update_viz_select(session, "split.by", selected = get_default(defaults, "split.by", ""))
             updateNumericInput(session, "ridgeplot.scale", value = get_default(defaults, "ridgeplot.scale", 1.25))
-            updateNumericInput(session, "ridgeplot.lineweight", value = get_default(defaults, "ridgeplot.lineweight", 1))
+            updateNumericInput(session, "ridgeplot.lineweight",
+                value = get_default(defaults, "ridgeplot.lineweight", 1))
             update_viz_select(session, "ridgeplot.shape", selected = get_default(defaults, "ridgeplot.shape", "smooth"))
             updateNumericInput(session, "ridgeplot.bins", value = get_default(defaults, "ridgeplot.bins", 30))
             updateNumericInput(session, "jitter.size", value = get_default(defaults, "jitter.size", 1))
-            updateNumericInput(session, "jitter.width", value = get_default(defaults, "jitter.width", 0.2))
             reset_group_colors(session, "palette.colours", defaults, palette_groups(), default_palette_values)
             updateCheckboxInput(session, "webgl", value = get_default(defaults, "webgl", TRUE, is.logical))
             .ditto_reset_uniform(session, defaults, edit_store)
@@ -116,6 +119,14 @@ dittoRidgeJitterServer <- function(id, data, hide.inputs = NULL, hide.tabs = NUL
             split.set <- nz_value(input$split.by)
             toggle_facet_title_inputs(session, split.set, hidden = hide.inputs)
         }, ignoreNULL = FALSE)
+
+        # ggridges draws no points over a histogram, and only a histogram has bins.
+        observeEvent(input$ridgeplot.shape, {
+            points <- c("jitter.size", "jitter.color")
+            hist <- identical(input$ridgeplot.shape, "hist")
+            hide_input(session, if (hist) points else "ridgeplot.bins")
+            show_input(session, setdiff(if (hist) "ridgeplot.bins" else points, hide.inputs))
+        })
 
         # What is drawn, cached by cached_structure(): it runs again only for a
         # change to the data, to `extra`, or to an input read here as
@@ -132,6 +143,7 @@ dittoRidgeJitterServer <- function(id, data, hide.inputs = NULL, hide.tabs = NUL
             color.by <- blank_to_null(color.by) %||% group.by
             split.by <- isolate_fn(input$split.by)
             split.by <- blank_to_null(split.by)
+            obj <- .ditto_factor_groups(obj, list(group.by, color.by, split.by))
 
             groups <- isolate_fn(palette_groups())
             color.panel <- default_palette_values
@@ -140,6 +152,8 @@ dittoRidgeJitterServer <- function(id, data, hide.inputs = NULL, hide.tabs = NUL
                     groups, isolate_fn(palette_store()), default_palette_values,
                     default_group_colors(defaults, "palette.colours")
                 )
+                # Unnamed, as dittoSeq also adds a colour scale nothing is mapped to, which
+                # warns of names that match no value. The groups are in drawing order.
                 color.panel <- unname(palette_values[groups])
             }
 
@@ -152,26 +166,25 @@ dittoRidgeJitterServer <- function(id, data, hide.inputs = NULL, hide.tabs = NUL
                 strip.background = element_blank()
             )
 
-            # ggplot2 draws a jitter layer's seed when the layer is created, so build under
-            # a fixed one or the points jump to new positions on every rebuild.
-            gg <- with_stable_seed(dittoSeq::dittoRidgeJitter(
+            # ggridges places the points at random when the plot is converted, so that runs
+            # under a fixed seed or they jump to new positions on every rebuild.
+            gg <- dittoSeq::dittoRidgeJitter(
                 object = obj,
                 var = var,
                 group.by = group.by,
                 color.by = color.by,
                 split.by = split.by,
-                ridgeplot.scale = isolate_fn(input$ridgeplot.scale),
-                ridgeplot.lineweight = isolate_fn(input$ridgeplot.lineweight),
+                ridgeplot.scale = na_to_null(isolate_fn(input$ridgeplot.scale)) %||% 1.25,
+                ridgeplot.lineweight = na_to_null(isolate_fn(input$ridgeplot.lineweight)) %||% 1,
                 ridgeplot.shape = isolate_fn(input$ridgeplot.shape),
-                ridgeplot.bins = isolate_fn(input$ridgeplot.bins),
-                jitter.size = isolate_fn(input$jitter.size),
-                jitter.width = isolate_fn(input$jitter.width),
+                ridgeplot.bins = na_to_null(isolate_fn(input$ridgeplot.bins)) %||% 30,
+                jitter.size = na_to_null(isolate_fn(input$jitter.size)) %||% 1,
                 jitter.color = isolate_fn(input$jitter.color),
                 color.panel = color.panel,
                 theme = theme_style
-            ))
+            )
 
-            fig <- plotly::ggplotly(gg)
+            fig <- with_stable_seed(plotly::plotly_build(plotly::ggplotly(gg)))
             if (!isFALSE(isolate_fn(input$webgl))) {
                 fig <- auto_webgl(fig)
             }

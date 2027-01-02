@@ -31,14 +31,14 @@ pcaLoadingsPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL
             pcaLoadingsPlot(
                 p,
                 components = isolate_fn(input$components),
-                range.retain = isolate_fn(input$range.retain) %||% 0.05,
+                range.retain = na_to_null(isolate_fn(input$range.retain)) %||% 0.05,
                 absolute = isTRUE(isolate_fn(input$absolute)),
                 low.color = isolate_fn(input$low.color) %||% "#FFD700",
                 mid.color = isolate_fn(input$mid.color) %||% "#FFFFFF",
                 high.color = isolate_fn(input$high.color) %||% "#4169E1",
-                point.size = isolate_fn(input$point.size) %||% 12,
+                point.size = na_to_null(isolate_fn(input$point.size)) %||% 12,
                 show.labels = isTRUE(isolate_fn(input$show.labels)),
-                label.size = isolate_fn(input$label.size) %||% 10
+                label.size = na_to_null(isolate_fn(input$label.size)) %||% 10
             )
         },
         reset = function(session, p, defaults, state) {

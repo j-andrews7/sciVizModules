@@ -8,7 +8,9 @@
 #'
 #' Covariates may be numeric (one row, the effect per unit) or categorical (one
 #' row per level, plus a row for the reference level, which is the first factor
-#' level). Character and logical columns are treated as factors. With
+#' level). Character and logical columns are treated as factors, and each level of
+#' an ordered factor is compared with the first, as for any other. A covariate that
+#' the others determine is listed without an estimate. With
 #' `multivariable = TRUE` all covariates enter one model, so each estimate is
 #' adjusted for the others; with `FALSE` each covariate is fitted on its own
 #' (univariable estimates). Rows with a missing value in any variable a model uses
@@ -22,9 +24,7 @@
 #' @param model One of `"cox"`, `"logistic"` or `"linear"`.
 #' @param covariates Character vector of covariate column names.
 #' @param time,status For `model = "cox"`, the follow-up time column and the
-#'   event column. The event column may be 0/1 (1 = event), 1/2 (2 = event, the
-#'   [survival::Surv()] convention), logical, or a factor/character with an
-#'   event label such as `"dead"`.
+#'   event column, coded in one of the ways [survivalCurve()] reads.
 #' @param outcome For `"logistic"`, a binary outcome column (0/1, logical, or a
 #'   two-level factor/character whose second level is the event); for
 #'   `"linear"`, a numeric outcome column.
@@ -166,13 +166,14 @@ modelForestPlot <- function(data,
             x <- factor(x)
         }
         if (is.factor(x)) {
-            x <- droplevels(x)
+            # An ordered factor would be fitted as polynomial trends, which no level's row could show.
+            x <- factor(droplevels(x), ordered = FALSE)
         }
         df[[safe[i]]] <- x
     }
 
     if (identical(model, "cox")) {
-        df$.time <- as.numeric(data[[time]])
+        df$.time <- .as_number(data[[time]])
         df$.status <- .normalize_survival_status(data[[status]])
         lhs <- "survival::Surv(.time, .status)"
     } else if (identical(model, "logistic")) {
@@ -221,6 +222,8 @@ modelForestPlot <- function(data,
     ratio <- !identical(model, "linear")
     tf <- if (ratio) exp else identity
     null <- if (ratio) 1 else 0
+    # A covariate that others determine has no estimate, and some summaries drop its row.
+    cell <- function(m, nm, col) if (nm %in% rownames(m)) unname(m[nm, col]) else NA_real_
 
     rows <- list()
     for (i in seq_along(covs)) {
@@ -238,8 +241,8 @@ modelForestPlot <- function(data,
                 rows[[length(rows) + 1]] <- data.frame(
                     variable = covs[i], level = l, label = paste0(covs[i], ": ", l),
                     estimate = tf(unname(beta[nm])),
-                    conf.low = tf(unname(ci[nm, 1])), conf.high = tf(unname(ci[nm, 2])),
-                    p.value = unname(cf[nm, p.col]), n = sum(x == l), reference = FALSE,
+                    conf.low = tf(cell(ci, nm, 1)), conf.high = tf(cell(ci, nm, 2)),
+                    p.value = cell(cf, nm, p.col), n = sum(x == l), reference = FALSE,
                     stringsAsFactors = FALSE
                 )
             }
@@ -248,8 +251,8 @@ modelForestPlot <- function(data,
             rows[[length(rows) + 1]] <- data.frame(
                 variable = covs[i], level = "", label = covs[i],
                 estimate = tf(unname(beta[nm])),
-                conf.low = tf(unname(ci[nm, 1])), conf.high = tf(unname(ci[nm, 2])),
-                p.value = unname(cf[nm, p.col]), n = nrow(df), reference = FALSE,
+                conf.low = tf(cell(ci, nm, 1)), conf.high = tf(cell(ci, nm, 2)),
+                p.value = cell(cf, nm, p.col), n = nrow(df), reference = FALSE,
                 stringsAsFactors = FALSE
             )
         }
@@ -332,27 +335,34 @@ modelForestPlot <- function(data,
     null <- if (ratio) 1 else 0
 
     fmt <- function(x) ifelse(is.na(x), "", formatC(x, digits = digits, format = "f"))
+    none <- !est$reference & is.na(est$estimate)
     est$ci.text <- ifelse(
         est$reference, "Reference",
-        paste0(fmt(est$estimate), " (", fmt(est$conf.low), ", ", fmt(est$conf.high), ")")
+        ifelse(none, "Not estimable",
+            paste0(fmt(est$estimate), " (", fmt(est$conf.low), ", ", fmt(est$conf.high), ")"))
     )
-    est$p.text <- ifelse(is.na(est$p.value), "", format.pval(est$p.value, digits = 2, eps = 0.001))
+    p.text <- format.pval(est$p.value, digits = 2, eps = 0.001)
+    est$p.text <- ifelse(is.na(est$p.value), "",
+        ifelse(startsWith(p.text, "<"), sub("^<", "p < ", p.text), paste("p =", p.text)))
     est$hover <- paste0(
         "<b>", est$label, "</b><br>", est$ci.text,
-        ifelse(nzchar(est$p.text), paste0("<br>p = ", est$p.text), ""),
+        ifelse(nzchar(est$p.text), paste0("<br>", est$p.text), ""),
         "<br>n = ", est$n
     )
 
-    # plotly cannot take NA in an error array, so a reference row gets no bar.
-    upper <- ifelse(est$reference, 0, est$conf.high - est$estimate)
-    lower <- ifelse(est$reference, 0, est$estimate - est$conf.low)
+    # plotly drops a point without a value but not its colour or bar, which would then go
+    # to the next row, so a row that cannot be estimated is left out here. It keeps its label.
+    drawn <- est[!none, , drop = FALSE]
+    # plotly cannot take NA in an error array, so a row without an interval gets no bar.
+    upper <- ifelse(is.na(drawn$conf.high), 0, drawn$conf.high - drawn$estimate)
+    lower <- ifelse(is.na(drawn$conf.low), 0, drawn$estimate - drawn$conf.low)
 
     fig <- plot_ly(
-        est,
+        drawn,
         x = ~estimate, y = ~label, type = "scatter", mode = "markers",
         text = ~hover, hoverinfo = "text", showlegend = FALSE,
         marker = list(
-            color = ifelse(est$reference, "rgba(0,0,0,0)", point.color),
+            color = ifelse(drawn$reference, "rgba(0,0,0,0)", point.color),
             size = point.size, symbol = "square",
             line = list(color = point.color, width = 1.5)
         ),
@@ -379,11 +389,14 @@ modelForestPlot <- function(data,
         ))
     )
 
+    # The axis covers only the rows with a point unless told otherwise.
+    if (any(none)) fig <- layout(fig, yaxis = list(range = c(-0.5, nrow(est) - 0.5)))
+
     if (isTRUE(show.table)) {
         annos <- lapply(seq_len(nrow(est)), function(i) {
             list(
                 x = 1.02, xref = "paper", xanchor = "left", y = est$label[i], yref = "y",
-                text = paste0(est$ci.text[i], if (nzchar(est$p.text[i])) paste0("   p = ", est$p.text[i])),
+                text = paste0(est$ci.text[i], if (nzchar(est$p.text[i])) paste0("   ", est$p.text[i])),
                 showarrow = FALSE, align = "left"
             )
         })
@@ -397,12 +410,38 @@ modelForestPlot <- function(data,
 }
 
 
+#' Columns that could be covariates of a model
+#'
+#' Leaves out what a model cannot use: columns of one value, identifiers (by
+#' name, or text with nearly as many values as rows) and survival endpoints.
+#'
+#' @param data The data frame.
+#' @return A character vector of column names; all of them when none qualifies.
+#'
+#' @author Jared Andrews
+#' @rdname INTERNAL_forest_covariate_cols
+#' @keywords internal
+.forest_covariate_cols <- function(data) {
+    nm <- names(data)
+    ok <- vapply(data, function(x) {
+        n <- length(unique(x[!is.na(x)]))
+        n > 1 && (is.numeric(x) || n <= min(50, sum(!is.na(x)) / 2))
+    }, logical(1))
+    id <- grepl("(^|[._ ])id([._ ]|$)|(barcode|identifier)$|^(patient|subject|sample|case)([._ ]?(no|num|number))?$",
+        nm, ignore.case = TRUE) | grepl("[a-z]I[Dd]$", nm)
+    endpoint <- grepl(paste0("^", .surv_endpoints, "([._ ]|$)"), nm, ignore.case = TRUE)
+    out <- nm[ok & !id & !endpoint]
+    if (length(out)) out else nm
+}
+
+
 #' Default inputs for the forest plot module
 #'
 #' Shared by [modelForestPlotInputsUI()] and [modelForestPlotServer()] so the initial and
 #' reset states agree. Time and status are detected the way the survival curve
-#' module detects them, and the first three remaining columns become the
-#' covariates. User-supplied values win.
+#' module detects them, and the first three columns that could be covariates
+#' (see [.forest_covariate_cols()]) become the covariates. User-supplied values
+#' win.
 #'
 #' @param data The data frame.
 #' @param defaults A named list of user defaults, or `NULL`.
@@ -415,10 +454,11 @@ modelForestPlot <- function(data,
     if (is.null(defaults)) defaults <- list()
     num.choices <- names(data)[vapply(data, is.numeric, logical(1))]
 
+    time <- .detect_time_col(data, num.choices) %||% ""
     base <- list(
         model = "cox",
-        time = .detect_time_col(data, num.choices) %||% "",
-        status = .detect_status_col(data, num.choices) %||% "",
+        time = time,
+        status = .detect_status_col(data, num.choices, get_default(defaults, "time", time)) %||% "",
         multivariable = TRUE,
         conf.level = 0.95,
         show.reference = TRUE,
@@ -433,7 +473,7 @@ modelForestPlot <- function(data,
         margin.r = 260
     )
     base$outcome <- if (nzchar(base$status)) base$status else names(data)[1]
-    base$covariates <- utils::head(setdiff(names(data), c(base$time, base$status)), 3)
+    base$covariates <- utils::head(setdiff(.forest_covariate_cols(data), c(base$time, base$status)), 3)
 
     utils::modifyList(base, defaults)
 }

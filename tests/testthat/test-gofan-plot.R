@@ -11,8 +11,7 @@ test_that("all goFanPlot functions are exported", {
         "goFanPlot", "goFanPlotInputsUI", "goFanPlotOutputUI",
         "goFanPlotServer", "goFanPlotApp"
     )) {
-        fn <- get0(nm, envir = asNamespace("sciVizModules"))
-        expect_true(is.function(fn), info = nm)
+        expect_true(nm %in% getNamespaceExports("sciVizModules"), info = nm)
     }
 })
 
@@ -31,6 +30,24 @@ test_that("column-detection helpers pick sensible defaults from example_enrichme
         ),
         "qvalue"
     )
+})
+
+test_that("terms missing from the data are never coloured as the most significant", {
+    # The default for a p-value column leaves them out of the scale; 0 suits a count.
+    default <- formals(goFanPlot)$fill.na.by.0
+    value <- function(fill) eval(default, list(fill = fill), asNamespace("sciVizModules"))
+    expect_false(value("qvalue"))
+    expect_false(value("p.adjust"))
+    expect_true(value("Count"))
+
+    data(example_enrichment, package = "sciVizModules")
+    switched_on <- function(...) {
+        html <- as.character(goFanPlotInputsUI("g", example_enrichment, defaults = list(...)))
+        grepl("checked", regmatches(html, regexpr("<input[^>]*g-fill.na.by.0[^>]*>", html)), fixed = TRUE)
+    }
+    expect_false(switched_on())
+    expect_true(switched_on(fill = "Count"))
+    expect_true(switched_on(fill.na.by.0 = TRUE))
 })
 
 test_that(".gofan_id_col detects GO-like values in non-ID columns", {
@@ -67,13 +84,11 @@ test_that("goFanPlot validates its inputs", {
 })
 
 test_that("OutputUI builds a plotly output container", {
-    skip_if_not_installed("VizModules")
     ui <- goFanPlotOutputUI("test")
     expect_true(inherits(ui, c("shiny.tag", "shiny.tag.list", "shiny.tag.function")))
 })
 
 test_that("InputsUI builds UI from example_enrichment", {
-    skip_if_not_installed("VizModules")
     data(example_enrichment, package = "sciVizModules")
     ui <- goFanPlotInputsUI("test", example_enrichment)
     expect_true(inherits(ui, c("shiny.tag", "shiny.tag.list")))

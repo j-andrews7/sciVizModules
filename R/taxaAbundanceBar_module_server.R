@@ -28,7 +28,7 @@ taxaAbundanceBarServer <- function(id, data, hide.inputs = NULL, hide.tabs = NUL
 
     long <- moduleServer(id, function(input, output, session) {
         observeEvent(input$reset, {
-            dd <- .ta_defaults(.mb_input(data()), defaults)
+            dd <- .sci_soft_errors(.ta_defaults(.mb_input(data()), defaults))
             for (k in c("ta.rank", "ta.sort")) update_viz_select(session, k, selected = dd[[k]])
             updateNumericInput(session, "ta.top.n", value = dd$ta.top.n)
         })

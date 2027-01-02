@@ -15,12 +15,15 @@
 #' the one chosen.
 #'
 #' Only the modules that take a plain data frame can be registered. The
-#' builder's dataset catalogue holds data frames, so the `dittoSeq` modules
-#' (which take a `SingleCellExperiment`, `Seurat` or `SummarizedExperiment`),
-#' the bulk expression modules (`samplePCA`, `sampleDistanceHeatmap`,
-#' `deHeatmap`), `cnSegmentPlot` (a `CNSegment` object) and `michaelisMenten`
-#' (a bundle whose `stats` element is a model fit) have no place in it. Run
-#' their `*App()` functions instead.
+#' builder's dataset catalogue holds data frames, so the modules that take
+#' another object have no place in it: the `dittoSeq` and other single-cell
+#' modules, the bulk expression and microbiome modules, the PCAtools modules,
+#' `cnSegmentPlot`, `methylationTrack`, `michaelisMenten` and
+#' `alphafoldConfidence`, among others. `structureViewer` and the heatmaps are not
+#' plotly figures. Some data-frame modules (the GWAS, CRISPR and MAF modules,
+#' `modelForestPlot`, `rocCurve`, `pkConcentrationTime`, `plateHeatmap` and
+#' `mdTrajectoryMetrics`) are not registered yet. Run their `*App()` functions
+#' instead.
 #'
 #' A module is included only when the packages it needs are installed
 #' (`goFanPlot` needs `GOfan` plus an `OrgDb`, `doseResponse` needs `drc`), so

@@ -111,7 +111,7 @@ test_that("drug classes are tidied", {
 })
 
 test_that("the module drives the wrapped heatmap", {
-    skip_if(!.heatmap_available(), "The heatmap packages are not installed")
+    for (p in .heatmap_pkgs) skip_if_not_installed(p)
     hits <- .amr_example()
     seen <- NULL
     local_mocked_bindings(ComplexHeatmap_HeatmapServer = function(id, data, defaults = NULL, ...) {
@@ -130,4 +130,35 @@ test_that("the module drives the wrapped heatmap", {
     })
     expect_identical(seen$defaults$row_split_cols, "class")
     expect_true(inherits(amrGenePresenceInputsUI("t", hits), c("shiny.tag", "shiny.tag.list")))
+})
+
+test_that("isolate names keep the dots in a file's name", {
+    dir <- tempfile()
+    dir.create(dir)
+    on.exit(unlink(dir, recursive = TRUE))
+    columns <- c("Contig id", "Element symbol", "Element name", "Type", "Class", "Method",
+        "% Coverage of reference", "% Identity to reference")
+    row <- c("c1", "blaTEM-1", "TEM-1", "AMR", "BETA-LACTAM", "EXACTX", "100.00", "99.50")
+    files <- file.path(dir, c("E.coli_01.tsv", "E.coli_02.amrfinder.tsv", "GCF_000005845.2.txt"))
+    for (f in files) writeLines(c(paste(columns, collapse = "\t"), paste(row, collapse = "\t")), f)
+    expect_identical(read_amr(files)$isolate, c("E.coli_01", "E.coli_02", "GCF_000005845.2"))
+})
+
+test_that("a gene found without an identity is neither absent nor a perfect match", {
+    hits <- data.frame(
+        isolate = c("i1", "i1", "i2", "i2", "i3"), gene = c("blaA", "tetA", "blaA", "blaA", "tetA"),
+        identity = c(NA, 95, NA, 90, 80), class = "x", stringsAsFactors = FALSE
+    )
+    frame <- .amr_heatmap_data(hits, value = "identity")
+    m <- frame$matrix
+    rownames(m) <- m$gene
+    # The best hit with a value wins over one without.
+    expect_identical(unlist(m["blaA", c("i1", "i2", "i3")], use.names = FALSE), c(NA, 90, 0))
+    # Both still count as found.
+    expect_equal(m$isolates[m$gene == "blaA"], 2)
+    expect_equal(frame$column_annotations$genes.found, c(2, 1, 1))
+
+    presence <- .amr_heatmap_data(hits, value = "presence")$matrix
+    expect_identical(presence$i1[presence$gene == "blaA"], 1)
+    expect_identical(.amr_heat_defaults(frame)$na_col, "#E3B778")
 })

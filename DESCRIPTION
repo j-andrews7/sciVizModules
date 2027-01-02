@@ -42,7 +42,6 @@ Imports:
     methods,
     NGLVieweR,
     plotly,
-    readxl,
     S4Vectors,
     scales,
     Seqinfo,

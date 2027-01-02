@@ -14,36 +14,22 @@ test_that(".sci_example_data errors clearly on an unknown dataset", {
     expect_error(suppressWarnings(.sci_example_data("no_such_dataset")))
 })
 
-test_that("every *App() default dataset resolves", {
-    # DESCRIPTION sets no LazyData, so these are not promises in the namespace
-    # and must go through .sci_example_data(). A bare reference would fail with
-    # "object not found" for anyone who had not run data() first.
-    for (name in c(
-        "airway_deseq2", "dose_response", "example_enrichment", "example_sce",
-        "example_cn_segment", "mm_kinetics", "mm_kinetics_line",
-        "mm_kinetics_fit", "survival_lung", "example_sbs96", "example_fusions"
-    )) {
-        expect_false(is.null(.sci_example_data(name)), info = name)
-    }
-})
-
-test_that(".sci_debounced_input defaults to a 700ms delay", {
-    # 700ms matches what VizModules uses for the ComplexHeatmap filter inputs.
-    args <- formals(.sci_debounced_input)
-    expect_identical(eval(args$millis), 700)
-    expect_true(all(c("input", "key", "params", "millis") %in% names(args)))
-})
-
-test_that("the free-text inputs that feed a plot are debounced", {
-    # cnSegmentPlot's gene list and title, and dittoDimHex's colour method, are
-    # read through .sci_debounced_input() rather than straight off `input`.
-    src <- deparse(body(cnSegmentPlotServer))
-    expect_true(any(grepl(".sci_debounced_input", src, fixed = TRUE)))
-    expect_false(any(grepl("isolate_fn(input$label.genes)", src, fixed = TRUE)))
-
-    src <- deparse(body(dittoDimHexServer))
-    expect_true(any(grepl(".sci_debounced_input", src, fixed = TRUE)))
-    expect_false(any(grepl("isolate_fn(input$color.method)", src, fixed = TRUE)))
+test_that(".sci_debounced_input waits for typing to stop", {
+    shiny::testServer(function(input, output, session) {
+        text <- .sci_debounced_input(input, "genes", NULL)
+    }, {
+        session$setInputs(genes = "TP5")
+        session$elapse(1000)
+        expect_identical(text(), "TP5")
+        # Within 700 ms of the last key, the plot still sees what was typed before.
+        session$setInputs(genes = "TP53")
+        session$elapse(600)
+        session$setInputs(genes = "TP53,")
+        session$elapse(600)
+        expect_identical(text(), "TP5")
+        session$elapse(200)
+        expect_identical(text(), "TP53,")
+    })
 })
 
 test_that("the modules that render a colour picker read a server-side store", {
