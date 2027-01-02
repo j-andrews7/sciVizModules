@@ -1,4 +1,4 @@
-# Shared helpers for the somatic-mutation modules (oncoPlot, mafSummary,
+# Shared helpers for the somatic-mutation modules (oncoPlot, mutationSummary,
 # mutationLollipop). They read a maftools `MAF` object or a data frame in
 # Mutation Annotation Format columns into one standard table, and compute the
 # summaries maftools computes, so the modules need maftools only for protein

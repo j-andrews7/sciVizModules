@@ -1,8 +1,8 @@
-# Tests for the forestPlot module: the model fitting is checked against the
+# Tests for the modelForestPlot module: the model fitting is checked against the
 # fits it wraps, and the figure and server structurally.
 
-test_that("all forestPlot functions are exported", {
-    for (name in c("forestPlot", "forestPlotInputsUI", "forestPlotOutputUI", "forestPlotServer", "forestPlotApp")) {
+test_that("all modelForestPlot functions are exported", {
+    for (name in c("modelForestPlot", "modelForestPlotInputsUI", "modelForestPlotOutputUI", "modelForestPlotServer", "modelForestPlotApp")) {
         expect_true(is.function(get0(name, envir = asNamespace("sciVizModules"))), info = name)
     }
 })
@@ -54,9 +54,9 @@ test_that("bad choices fail with a readable message", {
     expect_error(.forest_estimates(survival_lung, "cox", "age", time = "time"), "time and a status")
 })
 
-test_that("forestPlot() draws a log-scale forest with a null line and an estimate table", {
+test_that("modelForestPlot() draws a log-scale forest with a null line and an estimate table", {
     data(survival_lung, package = "sciVizModules")
-    fig <- forestPlot(survival_lung, "cox", c("age", "sex"), time = "time", status = "status")
+    fig <- modelForestPlot(survival_lung, "cox", c("age", "sex"), time = "time", status = "status")
     built <- plotly::plotly_build(fig)
 
     expect_identical(built$x$layout$xaxis$type, "log")
@@ -65,12 +65,12 @@ test_that("forestPlot() draws a log-scale forest with a null line and an estimat
     # One table annotation per row.
     expect_length(built$x$layout$annotations, 3)
 
-    lin <- plotly::plotly_build(forestPlot(survival_lung, "linear", "sex", outcome = "age", show.table = FALSE))
+    lin <- plotly::plotly_build(modelForestPlot(survival_lung, "linear", "sex", outcome = "age", show.table = FALSE))
     expect_identical(lin$x$layout$xaxis$type, "linear")
     expect_identical(lin$x$layout$shapes[[1]]$x0, 0)
     expect_length(lin$x$layout$annotations, 0)
 
-    no_ref <- attr(forestPlot(survival_lung, "cox", "sex", time = "time", status = "status",
+    no_ref <- attr(modelForestPlot(survival_lung, "cox", "sex", time = "time", status = "status",
         show.reference = FALSE), "estimates")
     expect_false(any(no_ref$reference))
 })
@@ -87,7 +87,7 @@ test_that("the defaults pick survival columns and three covariates", {
 test_that("the server fits the chosen model and exports the estimates", {
     data(survival_lung, package = "sciVizModules")
     shiny::testServer(
-        forestPlotServer,
+        modelForestPlotServer,
         args = list(data = shiny::reactive(survival_lung)),
         expr = {
             do.call(session$setInputs, c(
@@ -100,11 +100,11 @@ test_that("the server fits the chosen model and exports the estimates", {
                 ),
                 test_axes_inputs()
             ))
-            expect_identical(plotly::plotly_build(generate_forestPlot())$x$layout$xaxis$type, "log")
+            expect_identical(plotly::plotly_build(generate_modelForestPlot())$x$layout$xaxis$type, "log")
             expect_identical(nrow(plot_source_reactive()$stats), 3L)
 
             session$setInputs(model = "logistic")
-            est <- attr(generate_forestPlot(), "estimates")
+            est <- attr(generate_modelForestPlot(), "estimates")
             g <- stats::glm(I(status == 2) ~ age + sex, data = survival_lung, family = stats::binomial())
             expect_equal(est$estimate[!est$reference], unname(exp(stats::coef(g))[-1]))
         }

@@ -102,7 +102,7 @@ holds the logic. Every module also ships a standalone `*App()` you can run to se
   returned by [`sesame::cnSegmentation()`](https://bioconductor.org/packages/sesame/). Bin-level
   log2 signal ratios are drawn across the genome with chromosome guides, centromere marks and
   optional gene labels; several samples stack vertically over a shared genomic x-axis.
-- **`forestPlot`** — forest plot of hazard ratios (Cox), odds ratios (logistic) or
+- **`modelForestPlot`** — forest plot of hazard ratios (Cox), odds ratios (logistic) or
   coefficients (linear regression), fitted from the raw data inside the module. Choose the
   outcome and covariates interactively, and switch between one adjusted (multivariable) model
   and one model per covariate; factors show a row per level against their reference level.
@@ -169,7 +169,7 @@ the TCGA LAML cohort maftools ships (so need maftools).
 - **`oncoPlot`** — the oncoplot: genes by samples coloured by variant class (Multi_Hit where a
   gene carries several), each sample's mutation burden above, each gene's frequency beside, and
   sample annotations as tracks, with a hover per tile.
-- **`mafSummary`** — the `plotmafSummary()` dashboard: counts per variant classification, type
+- **`mutationSummary`** — the `plotmafSummary()` dashboard: counts per variant classification, type
   and substitution class, variants per sample, and the most mutated genes.
 - **`mutationLollipop`** — one gene's mutations along its protein, over its Pfam/SMART domains
   (from maftools' table when installed).
@@ -331,7 +331,7 @@ PCAtools modules and `alphafoldConfidence` are not registered: the builder's dat
 holds data frames, and those take a `SingleCellExperiment`, a `SummarizedExperiment`, a `phyloseq`, a
 `CNSegment` object, a bundle carrying a model fit, a PCAtools `pca` object and a
 `read_alphafold()` result respectively. `structureViewer` is a 3D widget rather than a plotly
-figure, and `fusionView` pairs a plotly figure with the ProteinPaint widget. `mutationalProfile` is registered; `forestPlot` and the other newer data-frame modules
+figure, and `fusionView` pairs a plotly figure with the ProteinPaint widget. `mutationalProfile` is registered; `modelForestPlot` and the other newer data-frame modules
 (GWAS, GSEA, CRISPR, the MAF modules, ROC, PK, plate and MD) are not registered yet. Run their
 `*App()` functions instead.
 

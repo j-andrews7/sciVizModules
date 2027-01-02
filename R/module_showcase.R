@@ -520,7 +520,7 @@
             defaults = list(clinical.tracks = "FAB_classification")
         ),
         mafsummary = entry(
-            "mafSummary", "MAF Summary", "MAF Summary", "Mutations",
+            "mutationSummary", "MAF Summary", "MAF Summary", "Mutations",
             "Variant classes and types, the SNV spectrum, per-sample burden and the most mutated genes of a cohort.",
             "tcga_laml", "df"
         ),
@@ -603,7 +603,7 @@
             figure_builder = TRUE
         ),
         forest = entry(
-            "forestPlot", "Forest Plot", "Forest", "Clinical",
+            "modelForestPlot", "Forest Plot", "Forest", "Clinical",
             "Hazard ratios from a multivariable Cox model, with a table of estimates and intervals.",
             "survival_lung", "df",
             defaults = list(model = "cox", time = "time", status = "status", covariates = c("age", "sex", "ph.ecog"))

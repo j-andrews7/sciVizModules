@@ -6,7 +6,7 @@ is a candidate, not a commitment.
 
 **Implemented** (2026-10-01): `pcaPlot` (#17, as five modules: `pcaBiplot`, `pcaScreePlot`,
 `pcaLoadingsPlot`, `pcaPairsPlot`, `pcaEigencorPlot`), `alphafoldConfidence` (#70, with
-`read_alphafold()`) and `forestPlot` (#78, fitting Cox / logistic / linear models from raw data).
+`read_alphafold()`) and `modelForestPlot` (#78, fitting Cox / logistic / linear models from raw data).
 Also implemented: `manhattanPlot` and `gwasQQPlot` (#11, #12; wrappers on the VizModules scatter module using its `fig.fn` hook for chromosome ticks, significance lines, the QQ band and lambda GC; simulated `example_gwas`).
 Also implemented: `gseaEnrichmentPlot` (#22; native, from an fgsea bundle or a clusterProfiler `gseaResult`; running score computed in-package and tested equal to fgsea's; `example_gsea` from fgsea's MIT-licensed example data).
 Also implemented: `crisprScreenRank` (#29, with `read_mageck()`, which also reads `mageck mle` summaries ready for `crisprBetaScatter`; simulated MAGeCK example, since no MAGeCK output carries a licence to redistribute).
@@ -15,7 +15,7 @@ Also implemented: `mdTrajectoryMetrics` (#74, with `read_xvg()` for GROMACS outp
 Also implemented: `rocCurve` (#79; native; curves, AUCs and Youden cut-offs computed in-package and tested equal to pROC's, DeLong CI via pROC when installed; simulated `example_biomarkers`).
 Also implemented: `pkConcentrationTime` (#83; native; per-subject or mean +/- SD profiles, linear or log, with terminal fits; NCA parameters computed in-package and tested equal to PKNCA's on `Theoph`).
 Also implemented: `plateHeatmap` (#89; native; plates in physical layout from any 6- to 1536-well format, raw, percent-of-control, percent-inhibition, z, robust-z or B-score per plate, outlined controls, Z' per plate, row/column means for edge effects; simulated `example_plate`).
-Also implemented (2026-10-08): `oncoPlot`, `mafSummary` and `mutationLollipop` (#1-3; native plotly from a maftools `MAF` object or a MAF data frame through a shared `.maf_table()`, with gene, sample, Ti/Tv and oncoplot-matrix summaries tested equal to maftools'; `mafSummary` is a native six-panel dashboard rather than a `plotthis_BarPlot` wrapper, since that base does not refresh its y range when its data changes; examples use the TCGA LAML cohort maftools ships), `mutationalProfile` (#4; wraps `plotthis_BarPlot`, reads MutationalPatterns, maftools and SigProfiler layouts, registered with the Figure Builder; simulated `example_sbs96`), `samplePCA` (#16; with `sample_pca()`, tested equal to `PCAtools::pca()`; MDS not included), `sampleDistanceHeatmap` and `deHeatmap` (#18, #19; examples use the airway package), and `dittoDotPlot` and `dittoHeatmap` (#35, #36). The three heatmaps wrap `ComplexHeatmap_Heatmap` through shared helpers in `R/heatmap_wrapper_helpers.R`.
+Also implemented (2026-10-08): `oncoPlot`, `mutationSummary` and `mutationLollipop` (#1-3; native plotly from a maftools `MAF` object or a MAF data frame through a shared `.maf_table()`, with gene, sample, Ti/Tv and oncoplot-matrix summaries tested equal to maftools'; `mutationSummary` is a native six-panel dashboard rather than a `plotthis_BarPlot` wrapper, since that base does not refresh its y range when its data changes; examples use the TCGA LAML cohort maftools ships), `mutationalProfile` (#4; wraps `plotthis_BarPlot`, reads MutationalPatterns, maftools and SigProfiler layouts, registered with the Figure Builder; simulated `example_sbs96`), `samplePCA` (#16; with `sample_pca()`, tested equal to `PCAtools::pca()`; MDS not included), `sampleDistanceHeatmap` and `deHeatmap` (#18, #19; examples use the airway package), and `dittoDotPlot` and `dittoHeatmap` (#35, #36). The three heatmaps wrap `ComplexHeatmap_Heatmap` through shared helpers in `R/heatmap_wrapper_helpers.R`.
 Also implemented (2026-12-25): `taxaAbundanceBar`, `alphaDiversity`, `betaOrdination` and `rarefactionCurves` (#60-62, #64; one reader, `.mb_input()`, for phyloseq, (Tree)SummarizedExperiment, Kraken reports and plain lists, needing neither phyloseq nor mia; indices, rarefaction, distances and PERMANOVA computed in-package and tested equal to vegan's; UniFrac needs the tree and is not offered), `taxonomySunburst` (#66, with `read_kraken_report()`) and `amrGenePresence` (#67, with `read_amr()`; the heatmap without the per-class bars). GlobalPatterns from phyloseq is the example for the first four; the Kraken and AMRFinderPlus examples are simulated.
 Also implemented (2026-12-25): `pValueHistogram` (#20; native, since the bins have to start at 0 and carry the Storey null-proportion line; one panel per contrast), `countDistributions` (#21; library sizes, boxes, densities and RLE before and after DESeq2, edgeR or stored size factors, computed in-package and tested equal to theirs), `meanVariance` (#22; the DESeq2 dispersion, edgeR BCV and quasi-likelihood, limma voom and `plotSA()`, and vsn mean-SD plots, picked from the class of the object), `geneConceptNetwork` and `enrichmentMap` (#27, #28; native networks sharing one layout and drawing helper, from any over-representation table; igraph lays them out, so enrichplot is needed only by the tests) and `gsvaHeatmap` (#30; ranks the sets by an F test between groups, with an optional blocking factor). `example_ora` and `example_gsva` are computed from the airway results.
 Also implemented (2026-12-25): `scQC` (#37; native, so a violin per sample can carry that sample's own cut-off; the cut-offs are tested equal to `scuttle::isOutlier()`, and it reads scuttle, scrapper, Seurat and scanpy column names) and `spatialSpotPlot` (#42; a scatter wrapper with the image as a layout layer; cell outlines are not drawn). Four modules that were not on this list cover the other outputs of the usual single-cell workflow: `barcodeRankPlot` (#91; `emptyDrops()` results), `clusterSilhouette` (#92), `annotationHeatmap` (#93; SingleR scores) and `pseudotimeExpression` (#94; slingshot and tradeSeq). Their knees, widths and curves are tested equal to DropletUtils, bluster, cluster, `lm()` and tradeSeq.
@@ -72,7 +72,7 @@ in `sci_figure_builder_registry()`; **N** for S4 inputs (MAF, SE, phyloseq, ...)
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | `oncoPlot` | Oncoprint: gene x sample mutation tiles, TMB and frequency bars, clinical tracks | maftools | MAF | Native | Bioc #154 | maftools | N | Done |
 | 2 | `mutationLollipop` | Protein lollipop with domains | maftools | MAF | Native | Bioc #154 | maftools | N | Done |
-| 3 | `mafSummary` | Variant classification / type / SNV class / per-sample counts | maftools | MAF | Native (dashboard) | Bioc #154 | maftools | N | Done |
+| 3 | `mutationSummary` | Variant classification / type / SNV class / per-sample counts | maftools | MAF | Native (dashboard) | Bioc #154 | maftools | N | Done |
 | 4 | `mutationalProfile` | SBS96 trinucleotide spectrum | MutationalPatterns, maftools, sigminer | 96 x sample matrix | VM base: `plotthis_BarPlot` | Bioc #371 | none | Y | Done |
 | 5 | `signatureContribution` | Signature exposure per sample | MutationalPatterns, sigminer | signature x sample matrix | VM base: `plotthis_BarPlot` | Bioc #371 | none | Y | 2 |
 | 6 | `tiTvPlot` | Transition/transversion fractions | maftools | MAF | VM base: `plotthis_BarPlot`, `dittoViz_yPlot` | Bioc #154 | maftools | N | 2 |
@@ -134,7 +134,7 @@ in `sci_figure_builder_registry()`; **N** for S4 inputs (MAF, SE, phyloseq, ...)
 | 62 | `betaOrdination` | PCoA / NMDS on Bray-Curtis etc. | vegan, mia, phyloseq | phyloseq / TreeSE | VM base: `dittoViz_scatterPlot` | vegan 146k/mo | vegan | N | Done |
 | 63 | `phyloTree` | Phylogenetic tree with tip annotations | ape, treeio, ggtree (reference) | `phylo` / `treedata` | Native | ggtree Bioc #20 | ape | N | 2 |
 | 64 | `rarefactionCurves` | Richness vs sequencing depth per sample | vegan, iNEXT | counts / phyloseq / TreeSE | VM base: `linePlot` | vegan 146k/mo | vegan | N | Done |
-| 65 | `differentialAbundance` | Taxon log-fold changes with CIs | ANCOMBC, Maaslin2 | results df | VM base via `forestPlot` | ANCOMBC Bioc #178, Maaslin2 #266 | none | Y | 2 |
+| 65 | `differentialAbundance` | Taxon log-fold changes with CIs | ANCOMBC, Maaslin2 | results df | VM base via `modelForestPlot` | ANCOMBC Bioc #178, Maaslin2 #266 | none | Y | 2 |
 | 66 | `taxonomySunburst` | Krona-style taxonomic composition | Kraken2 / Bracken (non-R), Krona (reference) | Kraken2 report | Native (plotly sunburst / icicle) | Kraken2 GitHub 939 stars, Krona 502 | none (reader) | Y | Done |
 | 67 | `amrGenePresence` | AMR genes and drug classes per isolate | AMRFinderPlus, ABRicate, RGI (non-R) | tool TSV | VM base: `ComplexHeatmap_Heatmap`, `plotthis_BarPlot` | ncbi/amr 389, abricate 514, rgi 434 GitHub stars | none (reader) | Y | Done |
 | 68 | `antibiogram` | % susceptible per organism x antibiotic; S/I/R proportions | AMR | AST df | VM base: `ComplexHeatmap_Heatmap`, `plotthis_BarPlot` | 1.7k/mo | AMR | Y | 2 |
@@ -147,7 +147,7 @@ in `sci_figure_builder_registry()`; **N** for S4 inputs (MAF, SE, phyloseq, ...)
 | 75 | `fscCurve` | Fourier shell correlation vs resolution | RELION, cryoSPARC (non-R) | RELION `postprocess.star` / FSC table | VM base: `linePlot` | relion GitHub 558 stars | none (reader) | Y | 3 |
 | 76 | `cytometryBiaxial` | Biaxial scatter/density on transformed channels with gates | flowCore, CATALYST, ggcyto | flowFrame / flowSet / SCE | VM base: `dittoViz_scatterPlot` | flowCore Bioc #133 | flowCore | N | 2 |
 | 77 | `cytometryMedianHeatmap` | Median marker expression per cluster | CATALYST, FlowSOM | SCE | VM base: `ComplexHeatmap_Heatmap` | CATALYST Bioc #354, FlowSOM #231 | CATALYST | N | 2 |
-| 78 | `forestPlot` | Effect estimates with CIs (Cox, logistic, meta-analysis) | survival, forestplot, metafor | model / tidy df | Native | survival 237k/mo | none | Y | Done |
+| 78 | `modelForestPlot` | Effect estimates with CIs (Cox, logistic, meta-analysis) | survival, forestplot, metafor | model / tidy df | Native | survival 237k/mo | none | Y | Done |
 | 79 | `rocCurve` | ROC with AUC and CI, several predictors | pROC | df (response + predictors) | VM base: `linePlot` | pROC 149k/mo | pROC | Y | Done |
 | 80 | `waterfallPlot` | Best % change per patient, RECIST thresholds | none standard | df | VM base: `plotthis_BarPlot` | n/a | none | Y | 2 |
 | 81 | `swimmerPlot` | Per-patient time on treatment with events | swimplot (reference) | df | Native | 1k/mo | none | Y | 2 |
@@ -189,7 +189,7 @@ tables would serve every module in this section. Example data: maftools ships
    domains as rectangles. maftools reads domains from its bundled `protein_domains.RDs`;
    positions come from the amino-acid change column. Native (segments + markers + shapes).
 
-3. **`mafSummary`** - **Done.** the panels of `plotmafSummary()`: variant classification, variant type,
+3. **`mutationSummary`** - **Done.** the panels of `plotmafSummary()`: variant classification, variant type,
    SNV class and per-sample counts, each a `plotthis_BarPlot` from `getSampleSummary()` /
    `getGeneSummary()`. One module with a panel selector, or a set of thin wrappers.
 
@@ -575,7 +575,7 @@ bases. Example data: `GlobalPatterns`, shipped by both phyloseq and mia.
 
 65. **`differentialAbundance`** - ANCOM-BC (Bioc #178) and MaAsLin2 (#266) results as
     log-fold changes with CIs per taxon, sorted, coloured by significance. Structurally a
-    forest plot, so build it as a thin wrapper on `forestPlot`.
+    forest plot, so build it as a thin wrapper on `modelForestPlot`.
 
 ## Microbiology: isolates and pathogens
 
@@ -669,7 +669,7 @@ that would not be plotly (allowed as a flagged exception).
 
 ## Clinical and translational
 
-78. **`forestPlot`** - **Done.** hazard/odds ratios with CIs per term or subgroup, with a reference line
+78. **`modelForestPlot`** - **Done.** hazard/odds ratios with CIs per term or subgroup, with a reference line
     at 1 and an estimate table. Input is a `coxph`/`glm` fit (tidied in the module) or a tidy
     data frame (`term`, `estimate`, `conf.low`, `conf.high`). forestplot/forestploter are grid
     graphics, so build natively (horizontal error bars + log x-axis). Example data: the

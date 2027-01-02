@@ -51,18 +51,18 @@
 #' @importFrom survival coxph Surv
 #' @import plotly
 #'
-#' @seealso [forestPlotInputsUI()], [forestPlotServer()], [forestPlotApp()],
+#' @seealso [modelForestPlotInputsUI()], [modelForestPlotServer()], [modelForestPlotApp()],
 #'   [survival::coxph()], [stats::glm()], [stats::lm()]
 #'
 #' @export
 #' @author Jared Andrews
 #' @examples
 #' data(survival_lung)
-#' forestPlot(survival_lung,
+#' modelForestPlot(survival_lung,
 #'     model = "cox", time = "time", status = "status",
 #'     covariates = c("age", "sex", "ph.ecog")
 #' )
-forestPlot <- function(data,
+modelForestPlot <- function(data,
                        model = c("cox", "logistic", "linear"),
                        covariates,
                        time = NULL,
@@ -104,7 +104,7 @@ forestPlot <- function(data,
 #' column name works in the formula and every coefficient maps back to exactly
 #' one covariate and level.
 #'
-#' @inheritParams forestPlot
+#' @inheritParams modelForestPlot
 #' @return A data frame with one row per estimate: `variable`, `level`, `label`,
 #'   `estimate`, `conf.low`, `conf.high`, `p.value`, `n`, `reference`.
 #'
@@ -150,7 +150,7 @@ forestPlot <- function(data,
 
 #' Fit one forest model and return its tidy rows
 #'
-#' @inheritParams forestPlot
+#' @inheritParams modelForestPlot
 #' @param covs The covariates in this model.
 #' @return A data frame as described in [.forest_estimates()].
 #'
@@ -311,7 +311,7 @@ forestPlot <- function(data,
 #' Draw a forest plot from a tidy estimates table
 #'
 #' @param est A data frame from [.forest_estimates()].
-#' @inheritParams forestPlot
+#' @inheritParams modelForestPlot
 #' @return A `plotly` object with `est` (as drawn) attached as attribute
 #'   `"estimates"`.
 #'
@@ -399,7 +399,7 @@ forestPlot <- function(data,
 
 #' Default inputs for the forest plot module
 #'
-#' Shared by [forestPlotInputsUI()] and [forestPlotServer()] so the initial and
+#' Shared by [modelForestPlotInputsUI()] and [modelForestPlotServer()] so the initial and
 #' reset states agree. Time and status are detected the way the survival curve
 #' module detects them, and the first three remaining columns become the
 #' covariates. User-supplied values win.

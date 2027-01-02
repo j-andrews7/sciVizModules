@@ -1,4 +1,4 @@
-# Summary panels mafSummary() can draw, in dashboard order.
+# Summary panels mutationSummary() can draw, in dashboard order.
 .mafsum_panels <- c(
     "Variant classification" = "classification", "Variant type" = "type", "SNV class" = "snv",
     "Variants per sample" = "per.sample", "Classification per sample" = "box", "Top mutated genes" = "genes"
@@ -33,7 +33,7 @@
 #'   (maftools' `getSampleSummary()`) are attached as attribute `"table"`.
 #'
 #' @import plotly
-#' @seealso [mafSummaryServer()], [maftools::plotmafSummary()], [oncoPlot()]
+#' @seealso [mutationSummaryServer()], [maftools::plotmafSummary()], [oncoPlot()]
 #' @export
 #' @author Jared Andrews
 #' @examples
@@ -43,9 +43,9 @@
 #'         comment.char = "#")
 #'     clinical <- read.delim(system.file("extdata", "tcga_laml_annot.tsv", package = "maftools"))
 #'     laml <- merge(laml, clinical, by = "Tumor_Sample_Barcode")
-#'     mafSummary(laml)
+#'     mutationSummary(laml)
 #' }
-mafSummary <- function(maf, panels = c("classification", "type", "snv", "per.sample", "box", "genes"), top.n = 10,
+mutationSummary <- function(maf, panels = c("classification", "type", "snv", "per.sample", "box", "genes"), top.n = 10,
                        colors = NULL, show.median = TRUE, main = NULL) {
     m <- .maf_table(maf)
     panels <- intersect(.mafsum_panels, panels)

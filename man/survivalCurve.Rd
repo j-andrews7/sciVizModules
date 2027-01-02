@@ -146,7 +146,7 @@ its comparisons come out "significant". Check \code{n1}, \code{n2}, \code{events
 \code{events2}, and drop or merge sparse groups before testing.
 \item The tests ignore any order among the groups (stage, dose), for which a trend
 test is more powerful, and they are unadjusted for other covariates: see
-\code{\link[=forestPlot]{forestPlot()}} for a Cox model with covariates.
+\code{\link[=modelForestPlot]{modelForestPlot()}} for a Cox model with covariates.
 }
 
 The figure is built natively in plotly rather than converted from a ggplot:

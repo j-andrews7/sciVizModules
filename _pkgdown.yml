@@ -157,11 +157,11 @@ reference:
   - oncoPlotOutputUI
   - oncoPlotServer
   - oncoPlotApp
-  - mafSummary
-  - mafSummaryInputsUI
-  - mafSummaryOutputUI
-  - mafSummaryServer
-  - mafSummaryApp
+  - mutationSummary
+  - mutationSummaryInputsUI
+  - mutationSummaryOutputUI
+  - mutationSummaryServer
+  - mutationSummaryApp
   - mutationLollipop
   - mutationLollipopInputsUI
   - mutationLollipopOutputUI
@@ -243,11 +243,11 @@ reference:
     raw data inside the module (Cox, logistic or linear regression), and ROC
     curves with AUCs and optimal cut-offs for diagnostic markers.
   contents:
-  - forestPlot
-  - forestPlotInputsUI
-  - forestPlotOutputUI
-  - forestPlotServer
-  - forestPlotApp
+  - modelForestPlot
+  - modelForestPlotInputsUI
+  - modelForestPlotOutputUI
+  - modelForestPlotServer
+  - modelForestPlotApp
   - rocCurve
   - rocCurveInputsUI
   - rocCurveOutputUI

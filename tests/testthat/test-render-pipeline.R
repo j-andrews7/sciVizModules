@@ -81,8 +81,8 @@
             size.legend.x = 1.02, size.legend.y = 0.5
         ), list(size = 8)),
         forest = list(
-            server = forestPlotServer, data = survival_lung, builder = "forestPlot", package = "sciVizModules",
-            base = "base_forestPlot", generate = "generate_forestPlot",
+            server = modelForestPlotServer, data = survival_lung, builder = "modelForestPlot", package = "sciVizModules",
+            base = "base_modelForestPlot", generate = "generate_modelForestPlot",
             inputs = c(list(
                 auto.update = TRUE, model = "cox", time = "time", status = "status", outcome = "status",
                 covariates = c("age", "sex"), multivariable = TRUE, conf.level = 0.95, show.reference = TRUE,

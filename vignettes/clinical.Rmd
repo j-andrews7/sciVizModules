@@ -23,7 +23,7 @@ statistics themselves. There is no model object to prepare.
 | Module | Columns needed | Shows |
 |---|---|---|
 | `survivalCurve` | follow-up time, event status, optional group | Kaplan-Meier curves |
-| `forestPlot` | outcome and covariates | Hazard ratios, odds ratios or coefficients |
+| `modelForestPlot` | outcome and covariates | Hazard ratios, odds ratios or coefficients |
 | `rocCurve` | binary outcome, one or more numeric markers | ROC curves with their AUC |
 
 The figures below are drawn in the
@@ -79,12 +79,12 @@ if (interactive()) {
 
 ## Regression models
 
-`forestPlot()` fits a Cox, logistic or linear model and draws its estimates. The Kaplan-Meier
+`modelForestPlot()` fits a Cox, logistic or linear model and draws its estimates. The Kaplan-Meier
 curves above compare the sexes without allowing for anything else. This model adjusts for age
 and performance status:
 
 ```{r forest, eval = on_site}
-forestPlot(survival_lung,
+modelForestPlot(survival_lung,
     model = "cox", time = "time", status = "status",
     covariates = c("age", "sex", "ph.ecog")
 )
@@ -98,7 +98,7 @@ head(example_biomarkers, 3)
 ```
 
 ```{r logistic, eval = on_site}
-forestPlot(example_biomarkers,
+modelForestPlot(example_biomarkers,
     model = "logistic", outcome = "disease",
     covariates = c("marker_strong", "age", "sex")
 )
@@ -115,7 +115,7 @@ cox_defaults <- list(
 )
 
 if (interactive()) {
-    forestPlotApp(list(Lung = survival_lung), defaults = cox_defaults)
+    modelForestPlotApp(list(Lung = survival_lung), defaults = cox_defaults)
 }
 ```
 
@@ -179,8 +179,8 @@ ui <- fluidPage(
             survivalCurveOutputUI("km")
         ),
         module_tab("Cox model",
-            forestPlotInputsUI("cox", survival_lung, defaults = cox_defaults),
-            forestPlotOutputUI("cox")
+            modelForestPlotInputsUI("cox", survival_lung, defaults = cox_defaults),
+            modelForestPlotOutputUI("cox")
         )
     ),
     dataFilterUI("filter")
@@ -189,7 +189,7 @@ ui <- fluidPage(
 server <- function(input, output, session) {
     patients <- dataFilterServer("filter", reactive(survival_lung))
     survivalCurveServer("km", patients, defaults = km_defaults)
-    forestPlotServer("cox", patients, defaults = cox_defaults)
+    modelForestPlotServer("cox", patients, defaults = cox_defaults)
 }
 
 if (interactive()) shinyApp(ui, server)

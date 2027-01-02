@@ -45,7 +45,7 @@
 #'   `events2`, and drop or merge sparse groups before testing.
 #' - The tests ignore any order among the groups (stage, dose), for which a trend
 #'   test is more powerful, and they are unadjusted for other covariates: see
-#'   [forestPlot()] for a Cox model with covariates.
+#'   [modelForestPlot()] for a Cox model with covariates.
 #'
 #' The figure is built natively in plotly rather than converted from a ggplot:
 #' [plotly::ggplotly()] cannot draw the stepped confidence band survminer uses.

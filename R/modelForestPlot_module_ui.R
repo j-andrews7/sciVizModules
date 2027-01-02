@@ -1,14 +1,14 @@
-#' Input UI components for the forestPlot module
+#' Input UI components for the modelForestPlot module
 #'
 #' This should be placed in the UI where the inputs should be shown, with an `id`
-#' that matches the `id` used in the `forestPlotServer()` and
-#' `forestPlotOutputUI()` functions.
+#' that matches the `id` used in the `modelForestPlotServer()` and
+#' `modelForestPlotOutputUI()` functions.
 #'
 #' @details The user inputs for this module are separated from the outputs to allow for
 #' more flexible UI design.
 #'
 #' The module fits a model to the raw data and draws each covariate's effect
-#' estimate and confidence interval with [forestPlot()]: hazard ratios from a
+#' estimate and confidence interval with [modelForestPlot()]: hazard ratios from a
 #' Cox model ([survival::coxph()]), odds ratios from a logistic regression
 #' ([stats::glm()]), or coefficients from a linear regression ([stats::lm()]).
 #' The inputs are organized into tabs via [VizModules::organize_inputs()].
@@ -47,14 +47,14 @@
 #'
 #' @export
 #' @author Jared Andrews
-#' @seealso [forestPlot()], [VizModules::organize_inputs()],
-#' [sciVizModules::forestPlotOutputUI()], [sciVizModules::forestPlotServer()],
-#' [sciVizModules::forestPlotApp()]
+#' @seealso [modelForestPlot()], [VizModules::organize_inputs()],
+#' [sciVizModules::modelForestPlotOutputUI()], [sciVizModules::modelForestPlotServer()],
+#' [sciVizModules::modelForestPlotApp()]
 #' @examples
 #' library(sciVizModules)
 #' data(survival_lung)
-#' forestPlotInputsUI("forest", survival_lung)
-forestPlotInputsUI <- function(id, data, defaults = NULL, title = "Forest Plot Settings", columns = 2) {
+#' modelForestPlotInputsUI("forest", survival_lung)
+modelForestPlotInputsUI <- function(id, data, defaults = NULL, title = "Forest Plot Settings", columns = 2) {
     ns <- NS(id)
     defaults <- .forest_defaults(data, defaults)
     tip <- function(tag, text) tipify(tag, text, placement = "top", options = list(container = "body"))
@@ -132,7 +132,7 @@ forestPlotInputsUI <- function(id, data, defaults = NULL, title = "Forest Plot S
 
     organize_inputs(
         inputs,
-        id = ns("forestPlotTabsetPanel"),
+        id = ns("modelForestPlotTabsetPanel"),
         title = if (is.null(title)) {
             NULL
         } else if (inherits(title, "shiny.tag") || inherits(title, "shiny.tag.list")) {
@@ -146,7 +146,7 @@ forestPlotInputsUI <- function(id, data, defaults = NULL, title = "Forest Plot S
 }
 
 
-#' Output UI components for the forestPlot module
+#' Output UI components for the modelForestPlot module
 #'
 #' This should be placed in the UI where the plot should be shown.
 #'
@@ -161,12 +161,12 @@ forestPlotInputsUI <- function(id, data, defaults = NULL, title = "Forest Plot S
 #' @importFrom shinyjqui jqui_resizable
 #'
 #' @examples
-#' forestPlotOutputUI("forest")
+#' modelForestPlotOutputUI("forest")
 #' @export
 #' @author Jared Andrews
-forestPlotOutputUI <- function(id, resizable = TRUE) {
+modelForestPlotOutputUI <- function(id, resizable = TRUE) {
     ns <- NS(id)
-    plot_output <- plotlyOutput(ns("forestPlot"))
+    plot_output <- plotlyOutput(ns("modelForestPlot"))
     if (isTRUE(resizable)) {
         plot_output <- jqui_resizable(plot_output)
     }

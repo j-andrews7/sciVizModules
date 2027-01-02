@@ -1,4 +1,4 @@
-# Tests for the somatic-mutation modules (oncoPlot, mafSummary,
+# Tests for the somatic-mutation modules (oncoPlot, mutationSummary,
 # mutationLollipop) and the MAF helpers they share. The summaries are computed
 # in-package and tested equal to maftools' where it is installed.
 
@@ -124,18 +124,18 @@ test_that("oncoPlot() draws the grid, the bars and the tracks", {
     expect_identical(attr(oncoPlot(laml, genes = c("TP53", "NPM1")), "table")$gene, c("NPM1", "TP53"))
 })
 
-test_that("mafSummary() draws the chosen panels", {
+test_that("mutationSummary() draws the chosen panels", {
     laml <- laml_df()
-    fig <- mafSummary(laml)
+    fig <- mutationSummary(laml)
     b <- suppressWarnings(plotly::plotly_build(fig))
     titles <- vapply(b$x$layout$annotations, function(a) a$text, "")
     expect_identical(titles, paste0("<b>", names(.mafsum_panels), "</b>"))
     expect_identical(nrow(attr(fig, "table")), 193L)
 
-    two <- suppressWarnings(plotly::plotly_build(mafSummary(laml, panels = c("genes", "type"))))
+    two <- suppressWarnings(plotly::plotly_build(mutationSummary(laml, panels = c("genes", "type"))))
     expect_length(two$x$layout$annotations, 2)
     noalleles <- laml[, setdiff(names(laml), "Reference_Allele")]
-    expect_error(mafSummary(noalleles, panels = "snv"), "No summary panel")
+    expect_error(mutationSummary(noalleles, panels = "snv"), "No summary panel")
 })
 
 test_that("mutationLollipop() places mutations along the protein", {
@@ -157,7 +157,7 @@ test_that("the mutation module servers build, finish and export their plots", {
         oncoPlot = list(genes = character(0), top.n = 10, clinical.tracks = "FAB_classification",
             sort.samples = TRUE, include.unmutated = TRUE, show.tmb = TRUE, show.gene.bar = TRUE,
             show.sample.names = FALSE, background.color = "#ECF0F1"),
-        mafSummary = list(panels = c("classification", "genes"), top.n = 8, show.median = TRUE),
+        mutationSummary = list(panels = c("classification", "genes"), top.n = 8, show.median = TRUE),
         mutationLollipop = list(gene = "NPM1", label.top = 2, show.domains = TRUE, point.size = 9)
     )
     for (mod in names(own)) {

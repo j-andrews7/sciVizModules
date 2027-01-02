@@ -177,7 +177,7 @@ if (interactive()) dittoDimPlotApp()    # single-cell reduction, example_sce
 if (interactive()) doseResponseApp()    # pharmacology, dose_response
 if (interactive()) cnSegmentPlotApp()   # copy number, example_cn_segment
 if (interactive()) methylationTrackApp() # DNA methylation arrays, example_methylation
-if (interactive()) forestPlotApp()      # Cox / logistic / linear model, survival_lung
+if (interactive()) modelForestPlotApp()      # Cox / logistic / linear model, survival_lung
 if (interactive()) pcaBiplotApp()       # PCAtools pca object, example_pca
 if (interactive()) alphafoldConfidenceApp() # AlphaFold DB prediction for p53
 if (interactive()) manhattanPlotApp()   # GWAS summary statistics, example_gwas
@@ -396,17 +396,17 @@ Points to keep in mind when reading them:
   testing.
 - **These are unadjusted comparisons of unordered groups.** For ordered groups
   (stage, dose), a trend test is more powerful. For the effect of a group
-  allowing for other covariates, fit a Cox model with `forestPlot()`.
+  allowing for other covariates, fit a Cox model with `modelForestPlot()`.
 
 ### Clinical models
 
 | Module | Server function | Data type | Expected data | Example data |
 |---|---|---|---|---|
-| Forest plot | `forestPlotServer()` | `data.frame` | Raw data: for a Cox model a time and an event column (as for the survival curve); for a logistic model a binary outcome; for a linear model a numeric outcome; plus any numeric or categorical covariates. The module fits the model | `survival_lung` |
+| Forest plot | `modelForestPlotServer()` | `data.frame` | Raw data: for a Cox model a time and an event column (as for the survival curve); for a logistic model a binary outcome; for a linear model a numeric outcome; plus any numeric or categorical covariates. The module fits the model | `survival_lung` |
 | ROC curve | `rocCurveServer()` | `data.frame` | One row per subject: a binary outcome column and one or more numeric predictor columns | `example_biomarkers` |
 
 ```{r forest-format}
-forestPlot(survival_lung,
+modelForestPlot(survival_lung,
     model = "cox", time = "time", status = "status",
     covariates = c("age", "sex", "ph.ecog")
 )
@@ -567,7 +567,7 @@ head(mle)
 | Module | Server function | Data type | Expected data | Example data |
 |---|---|---|---|---|
 | Oncoplot | `oncoPlotServer()` | `data.frame` or maftools `MAF` | Variants in MAF columns: `Hugo_Symbol`, `Tumor_Sample_Barcode`, `Variant_Classification`, and a protein-change column (`HGVSp_Short`, `Protein_Change` or `AAChange`); columns constant within a sample are its annotations | maftools' TCGA LAML |
-| MAF summary | `mafSummaryServer()` | `data.frame` or maftools `MAF` | As above, plus `Variant_Type`, `Reference_Allele` and `Tumor_Seq_Allele2` for the type and substitution panels | maftools' TCGA LAML |
+| MAF summary | `mutationSummaryServer()` | `data.frame` or maftools `MAF` | As above, plus `Variant_Type`, `Reference_Allele` and `Tumor_Seq_Allele2` for the type and substitution panels | maftools' TCGA LAML |
 | Mutation lollipop | `mutationLollipopServer()` | `data.frame` or maftools `MAF` | As above; domains from maftools when installed, or the server's `domains` argument | maftools' TCGA LAML |
 | SBS96 spectrum | `mutationalProfileServer()` | matrix or `data.frame` | 96-channel substitution counts: 96 x samples (MutationalPatterns `mut_matrix()`), samples x 96 (maftools `trinucleotideMatrix()$nmf_matrix`), or a channel column plus one column per sample | `example_sbs96` |
 
@@ -748,8 +748,8 @@ enrichment, dose-response and survival modules, `scQC` and `barcodeRankPlot`. Th
 single-cell modules, the bulk expression modules, `meanVariance`, `gsvaHeatmap`, `geneConceptNetwork`, `cnSegmentPlot`, `methylationTrack`, `michaelisMenten`, the
 PCAtools modules, `gseaEnrichmentPlot` and `alphafoldConfidence` are not: the builder's dataset
 catalogue holds data frames, and those take other objects. `structureViewer`
-is a 3D widget rather than a plotly figure. `forestPlot`, the GWAS modules,
-`crisprScreenRank`, the MAF modules (`oncoPlot`, `mafSummary`,
+is a 3D widget rather than a plotly figure. `modelForestPlot`, the GWAS modules,
+`crisprScreenRank`, the MAF modules (`oncoPlot`, `mutationSummary`,
 `mutationLollipop`), `rocCurve`, `pkConcentrationTime`, `plateHeatmap` and
 `mdTrajectoryMetrics` are not registered yet.
 

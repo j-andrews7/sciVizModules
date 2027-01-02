@@ -24,7 +24,7 @@ and a table of fusion calls.
 
 | Input | Modules |
 |---|---|
-| MAF file or maftools `MAF` object | `oncoPlot`, `mafSummary`, `mutationLollipop` |
+| MAF file or maftools `MAF` object | `oncoPlot`, `mutationSummary`, `mutationLollipop` |
 | 96-channel substitution counts | `mutationalProfile` |
 | Fusion calls (STAR-Fusion, Arriba, ...) | `fusionView` |
 
@@ -59,10 +59,10 @@ The figures leave out silent variants, as `read.maf()` does. The protein change 
 
 ### The cohort
 
-`mafSummary()` draws six panels. `panels` picks among them:
+`mutationSummary()` draws six panels. `panels` picks among them:
 
 ```{r maf-summary, eval = on_site && has_maftools, fig.height = 6}
-mafSummary(laml, panels = c("classification", "snv", "per.sample", "genes"))
+mutationSummary(laml, panels = c("classification", "snv", "per.sample", "genes"))
 ```
 
 ```{r onco, eval = on_site && has_maftools, fig.height = 6}
@@ -84,7 +84,7 @@ onco_defaults <- list(clinical.tracks = "FAB_classification")
 lollipop_defaults <- list(gene = "DNMT3A", label.top = 4)
 
 if (interactive()) {
-    mafSummaryApp(list(LAML = laml))
+    mutationSummaryApp(list(LAML = laml))
     oncoPlotApp(list(LAML = laml), defaults = onco_defaults)
     mutationLollipopApp(list(LAML = laml), defaults = lollipop_defaults)
 }
@@ -197,8 +197,8 @@ ui <- fluidPage(
             mutationLollipopOutputUI("gene")
         ),
         module_tab("Summary",
-            mafSummaryInputsUI("summary", laml),
-            mafSummaryOutputUI("summary")
+            mutationSummaryInputsUI("summary", laml),
+            mutationSummaryOutputUI("summary")
         )
     )
 )
@@ -206,7 +206,7 @@ ui <- fluidPage(
 server <- function(input, output, session) {
     oncoPlotServer("onco", reactive(laml), defaults = onco_defaults)
     mutationLollipopServer("gene", reactive(laml), defaults = lollipop_defaults)
-    mafSummaryServer("summary", reactive(laml))
+    mutationSummaryServer("summary", reactive(laml))
 }
 
 if (interactive()) shinyApp(ui, server)
