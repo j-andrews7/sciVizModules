@@ -44,8 +44,8 @@ alphafoldConfidence <- function(x, residue.start = NULL, residue.end = NULL, max
     .assert_alphafold(x, "x")
     pl <- x$plddt
     n <- nrow(pl)
-    start <- max(1L, as.integer(residue.start %||% 1L))
-    end <- min(n, as.integer(residue.end %||% n))
+    start <- max(1L, as.integer(na_to_null(residue.start) %||% 1L))
+    end <- min(n, as.integer(na_to_null(residue.end) %||% n))
     if (is.na(start) || is.na(end) || start > end) {
         stop("The residue range is empty.", call. = FALSE)
     }

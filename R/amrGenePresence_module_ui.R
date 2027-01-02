@@ -26,7 +26,8 @@
 #' The following parameters can be accessed via UI inputs and/or the `defaults` argument:
 #'
 #' - `amr.value` - `"presence"` or `"identity"`, the best hit's percent identity
-#'   (UI: "Value", default: `"presence"`)
+#'   (UI: "Value", default: `"presence"`). A gene found without an identity, as
+#'   by AMRFinderPlus's HMMs, takes the NA colour (`na_col`, default `"#E3B778"`)
 #' - `amr.types` - Element types kept (UI: "Element Types", default: `"AMR"`;
 #'   AMRFinderPlus run with `--plus` also reports `"STRESS"` and `"VIRULENCE"`)
 #' - `amr.min.identity`, `amr.min.coverage` - Lowest percent identity and

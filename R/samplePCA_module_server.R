@@ -35,7 +35,7 @@ samplePCAServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, defa
 
     prepared <- moduleServer(id, function(input, output, session) {
         observeEvent(input$reset, {
-            dd <- .spca_defaults(data(), defaults)
+            dd <- .sci_soft_errors(.spca_defaults(data(), defaults))
             for (k in c("pca.assay", "pca.transform", "pca.labels")) update_viz_select(session, k, selected = dd[[k]])
             updateNumericInput(session, "pca.ntop", value = dd$pca.ntop)
             updateMaterialSwitch(session, "pca.center", value = isTRUE(dd$pca.center))

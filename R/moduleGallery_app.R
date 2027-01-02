@@ -27,9 +27,11 @@
 #' Modules whose optional packages are not installed are left out, and their
 #' cards on the Overview name the packages to install: the heatmap modules need
 #' \pkg{ComplexHeatmap}, \pkg{InteractiveComplexHeatmap} and \pkg{circlize}; the
-#' bulk expression modules the \pkg{airway} data package; the somatic-mutation
-#' modules \pkg{maftools}; `goFanPlot` \pkg{GOfan} and \pkg{org.Hs.eg.db}; and
-#' `doseResponse` \pkg{drc}.
+#' bulk expression modules the \pkg{airway} data package, and `meanVariance`
+#' \pkg{DESeq2} too; the somatic-mutation modules \pkg{maftools}; the microbiome
+#' modules \pkg{phyloseq}; the enrichment networks \pkg{igraph}; `dittoDimHex`
+#' \pkg{hexbin}; `goFanPlot` \pkg{GOfan} and \pkg{org.Hs.eg.db}; and `doseResponse`
+#' \pkg{drc}.
 #'
 #' The same app ships as `system.file("apps/module-gallery", package =
 #' "sciVizModules")` for deployment to a Shiny server, shinyapps.io or Posit

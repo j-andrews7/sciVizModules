@@ -37,3 +37,44 @@ test_annotation_inputs <- function(...) {
         annotation.arrowwidth = 1.5
     ), list(...))
 }
+
+# The values a module's inputs start with, read from the HTML of its inputs UI,
+# where every id starts with `prefix`. `controls` names every control the user
+# can change, including those whose starting value the server fills in.
+ui_initial_values <- function(ui, prefix) {
+    html <- as.character(ui)
+    find <- function(pattern) regmatches(html, gregexpr(pattern, html, perl = TRUE))[[1]]
+    attribute <- function(tag, name) {
+        hit <- regmatches(tag, regexec(paste0("[ ]", name, '="([^"]*)"'), tag))[[1]]
+        if (length(hit)) hit[2] else NA_character_
+    }
+    own <- function(id) !is.na(id) && startsWith(id, prefix)
+    bare <- function(id) substring(id, nchar(prefix) + 1)
+
+    values <- list()
+    for (tag in find("<input[^>]*>")) {
+        id <- attribute(tag, "id")
+        if (!own(id)) next
+        value <- attribute(tag, "value")
+        values[[bare(id)]] <- switch(attribute(tag, "type"),
+            number = if (is.na(value) || value == "NA") NA else as.numeric(value),
+            checkbox = grepl("checked", tag),
+            text = if (is.na(attribute(tag, "data-init-value"))) {
+                if (is.na(value)) "" else value
+            } else {
+                attribute(tag, "data-init-value")
+            }
+        )
+    }
+    for (script in find('<script[^>]*type="application/json"[^>]*data-for="[^"]+"[^>]*>.*?</script>')) {
+        id <- attribute(script, "data-for")
+        if (!own(id)) next
+        config <- jsonlite::fromJSON(sub("^<script[^>]*>(.*)</script>$", "\\1", script))
+        selected <- config$config$selectedValue
+        if (is.null(selected)) selected <- config$selectedValue
+        if (!is.null(selected)) values[[bare(id)]] <- unlist(selected)
+    }
+    labelled <- sub('^id="(.*)-label"$', "\\1", find('id="[^"]+-label"'))
+    labelled <- labelled[startsWith(labelled, prefix)]
+    list(values = values, controls = unique(c(names(values), bare(labelled))))
+}

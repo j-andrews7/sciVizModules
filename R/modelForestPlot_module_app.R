@@ -1,4 +1,4 @@
-#' Create a standalone Shiny app for the forestPlot module
+#' Create a standalone Shiny app for the modelForestPlot module
 #'
 #' Generates a Shiny application with modular forest plot components, built with
 #' [VizModules::createModuleApp()]: data import, a filterable data table, and the
@@ -15,17 +15,17 @@
 #' @inheritParams volcanoPlotApp
 #' @return A Shiny app object.
 #'
-#' @seealso [sciVizModules::forestPlotInputsUI()], [sciVizModules::forestPlotOutputUI()],
-#' [sciVizModules::forestPlotServer()], [sciVizModules::forestPlot()],
+#' @seealso [sciVizModules::modelForestPlotInputsUI()], [sciVizModules::modelForestPlotOutputUI()],
+#' [sciVizModules::modelForestPlotServer()], [sciVizModules::modelForestPlot()],
 #' [sciVizModules::survival_lung]
 #'
 #' @export
 #' @author Jared Andrews
 #' @examples
 #' library(sciVizModules)
-#' app <- forestPlotApp()
+#' app <- modelForestPlotApp()
 #' if (interactive()) shiny::runApp(app)
-forestPlotApp <- function(data_list = NULL, defaults = NULL, hide.inputs = NULL, hide.tabs = NULL) {
+modelForestPlotApp <- function(data_list = NULL, defaults = NULL, hide.inputs = NULL, hide.tabs = NULL) {
     if (is.null(data_list)) {
         example <- .sci_module_example("forest", defaults)
         data_list <- example$data_list
@@ -38,9 +38,9 @@ forestPlotApp <- function(data_list = NULL, defaults = NULL, hide.inputs = NULL,
     })
 
     createModuleApp(
-        inputs_ui_fn = forestPlotInputsUI,
-        output_ui_fn = forestPlotOutputUI,
-        server_fn    = forestPlotServer,
+        inputs_ui_fn = modelForestPlotInputsUI,
+        output_ui_fn = modelForestPlotOutputUI,
+        server_fn    = modelForestPlotServer,
         data_list    = data_list,
         defaults     = defaults,
         hide.inputs  = hide.inputs,

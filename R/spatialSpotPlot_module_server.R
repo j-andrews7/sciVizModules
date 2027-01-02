@@ -48,7 +48,7 @@ spatialSpotPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = c("T
         })
 
         observeEvent(input$reset, {
-            dd <- .sp_defaults(spots(), defaults)
+            dd <- .sci_soft_errors(.sp_defaults(spots(), defaults))
             for (k in c("sp.color", "sp.assay", "sp.sample", "sp.image.id")) {
                 update_viz_select(session, k, selected = dd[[k]])
             }

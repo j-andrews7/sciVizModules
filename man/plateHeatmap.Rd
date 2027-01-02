@@ -49,7 +49,7 @@ for the smallest standard plate that holds every well.}
 \item{colors}{Low, mid and high colours of the colour scale.}
 
 \item{midpoint}{Value at the mid colour, or \code{NULL} for 0 (z- and B-scores),
-50 (percentages) or the median (raw).}
+100 (percent of control), 50 (percent inhibition) or the median (raw).}
 
 \item{show.controls}{Logical; outline the control wells.}
 

@@ -3,8 +3,7 @@
 test_that("all GWAS functions are exported", {
     for (m in c("manhattanPlot", "gwasQQPlot")) {
         for (suffix in c("InputsUI", "OutputUI", "Server", "App")) {
-            expect_true(is.function(get0(paste0(m, suffix), envir = asNamespace("sciVizModules"))),
-                info = paste0(m, suffix))
+            expect_true(paste0(m, suffix) %in% getNamespaceExports("sciVizModules"), info = paste0(m, suffix))
         }
     }
 })
@@ -43,14 +42,23 @@ test_that("thinning keeps every significant variant and is reproducible", {
 test_that("lambda GC and the QQ frame follow their definitions", {
     p <- stats::ppoints(1000)
     expect_equal(.gwas_lambda(p), 1, tolerance = 0.01)
-    expect_equal(.gwas_lambda(p), stats::median(stats::qchisq(1 - p, 1)) / stats::qchisq(0.5, 1))
+    # Test statistics inflated by a factor give that factor back.
+    inflated <- stats::pchisq(1.3 * stats::qchisq(p, 1, lower.tail = FALSE), 1, lower.tail = FALSE)
+    expect_equal(.gwas_lambda(inflated), 1.3, tolerance = 0.01)
 
     data(example_gwas, package = "sciVizModules")
     qq <- .gwas_qq_frame(example_gwas, "P", "SNP")
     expect_equal(qq$qq.expected, -log10(stats::ppoints(nrow(example_gwas))))
     expect_equal(qq$qq.observed, -log10(sort(example_gwas$P)))
     expect_identical(qq$variant[1], example_gwas$SNP[which.min(example_gwas$P)])
-    expect_match(.gwas_qq_band(1000), "^M .* Z$")
+    # The band runs out along the lower limit and back along the upper one. The
+    # smallest of n uniform p-values has quantiles 1 - (1 - q)^(1 / n).
+    band <- .gwas_qq_band(1000, 0.95)
+    corners <- do.call(rbind, strsplit(strsplit(gsub("^M | Z$", "", band), " L ", fixed = TRUE)[[1]], ","))
+    corners <- matrix(as.numeric(corners), ncol = 2)
+    smallest <- -log10(1 - (1 - c(0.975, 0.025))^(1 / 1000))
+    expect_equal(corners[c(1, nrow(corners)), 2], smallest, tolerance = 1e-4)
+    expect_equal(corners[c(1, nrow(corners)), 1], rep(-log10(stats::ppoints(1000)[1]), 2), tolerance = 1e-4)
 })
 
 test_that("the Manhattan layers label chromosomes and draw both significance lines", {
@@ -93,7 +101,7 @@ test_that("the QQ layers add the band and lambda GC only on the QQ axes", {
 
 test_that("the servers hand the scatter module prepared data and a fig.fn hook", {
     data(example_gwas, package = "sciVizModules")
-    captured <- NULL
+    captured <- colors <- NULL
     local_mocked_bindings(
         dittoViz_scatterPlotServer = function(id, data, hide.inputs, hide.tabs, defaults, fig.fn) {
             captured <<- list(defaults = defaults, fig.fn = fig.fn, data = data, hide.tabs = hide.tabs)
@@ -105,14 +113,15 @@ test_that("the servers hand the scatter module prepared data and a fig.fn hook",
         prepared <- captured$data()
         expect_true(all(c("manhattan.x", "manhattan.chr") %in% names(prepared)))
         expect_lt(nrow(prepared), nrow(example_gwas))
+        colors <<- captured$defaults$color.panel()
     })
     expect_true(is.function(captured$fig.fn))
     expect_identical(captured$defaults$x.by, "manhattan.x")
     expect_identical(captured$defaults$y.adj.fxn, "neg_log10")
     expect_false(captured$defaults$legend.show)
-    # Two alternating colours, one per chromosome.
-    expect_length(captured$defaults$color.panel, 22)
-    expect_length(unique(captured$defaults$color.panel), 2)
+    # Two alternating colours, one per chromosome, following the data.
+    expect_length(colors, 22)
+    expect_length(unique(colors), 2)
     expect_false(any(.manhattan_keys %in% names(captured$defaults)))
     # Marginals of genomic position and of expected quantiles say nothing.
     expect_identical(captured$hide.tabs, c("Trajectory", "Marginals"))
@@ -177,4 +186,58 @@ test_that("the GWAS layers add no traces, so a restyle stays a layout-only updat
         sig.threshold = 5e-8, suggestive.threshold = 1e-5
     )
     expect_identical(.manhattan_layers(plain, c(a = 1), input, identity)$x$data, plain$x$data)
+})
+
+test_that("variants with a p-value of zero are kept, at the top", {
+    df <- data.frame(CHR = c(1, 1, 2), BP = c(5, 9, 3), P = c(0.5, 0, 1e-8), SNP = c("a", "b", "c"))
+    m <- .gwas_prepare(df, "CHR", "BP", "P")
+    expect_setequal(m$SNP, df$SNP)
+    expect_true(all(is.finite(-log10(m$P))))
+    expect_identical(m$SNP[which.min(m$P)], "b")
+    qq <- .gwas_qq_frame(df, "P", "SNP")
+    expect_identical(nrow(qq), 3L)
+    expect_identical(qq$variant[which.max(qq$qq.observed)], "b")
+    expect_true(all(is.finite(qq$qq.observed)))
+})
+
+test_that("1 and chr1 are one chromosome", {
+    df <- data.frame(CHR = c("1", "chr1", "chr2", "X"), BP = c(1, 2, 1, 1), P = 0.5)
+    m <- .gwas_prepare(df, "CHR", "BP", "P")
+    expect_identical(levels(m$manhattan.chr), c("1", "2", "X"))
+    expect_identical(sum(m$manhattan.chr == "1"), 2L)
+})
+
+test_that("REGENIE's output is read as it comes", {
+    # read.table() turns its #CHROM into X.CHROM, and it reports -log10(p) only.
+    regenie <- data.frame(CHROM = c(1, 1), GENPOS = c(10, 20), ID = c("rs1", "rs2"), LOG10P = c(400, 2))
+    d <- .gwas_table(regenie)
+    expect_equal(d$P, c(0, 0.01))
+    expect_identical(.gwas_columns(d)[c("chr", "bp", "p")], list(chr = "CHROM", bp = "GENPOS", p = "P"))
+    expect_identical(.gwas_columns(data.frame(X.CHROM = 1, POS = 1, P = 1))$chr, "X.CHROM")
+    expect_identical(nrow(.gwas_prepare(d, "CHROM", "GENPOS", "P")), 2L)
+})
+
+test_that("the wrapped defaults and Reset use the data on show", {
+    data(example_gwas, package = "sciVizModules")
+    other <- stats::setNames(example_gwas[1:200, c("CHR", "BP", "P", "SNP")], c("chrom", "pos", "pval", "rsid"))
+    seen <- list()
+    sent <- list()
+    local_mocked_bindings(
+        dittoViz_scatterPlotServer = function(id, data, ..., defaults) seen <<- list(data = data, defaults = defaults),
+        update_viz_select = function(session, inputId, ..., selected) sent[[inputId]] <<- selected
+    )
+    data <- shiny::reactiveVal(example_gwas)
+    shiny::testServer(manhattanPlotServer, args = list(data = data), expr = {
+        session$setInputs(auto.update = TRUE, chr.col = "CHR", bp.col = "BP", p.col = "P", snp.col = "SNP",
+            thin = FALSE, thin.p = NA, thin.fraction = NA)
+        expect_identical(seen$defaults$y.by(), "P")
+        # Another study, before its columns have been chosen.
+        data(other)
+        session$flushReact()
+        expect_identical(nrow(seen$data()), 200L)
+        expect_identical(seen$defaults$y.by(), "pval")
+        session$setInputs(reset = 1)
+        expect_identical(unname(unlist(sent[c("chr.col", "bp.col", "p.col", "snp.col")])),
+            c("chrom", "pos", "pval", "rsid"))
+    })
 })

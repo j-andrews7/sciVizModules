@@ -62,7 +62,9 @@ sub-rectangle (default: none)
 (default 4)
 \item \code{filter.nodes.by.edge.number} - Filter sub-graphs by edge number
 (default 2)
-\item \code{fill.na.by.0} - Fill missing colour values with 0 (default TRUE)
+\item \code{fill.na.by.0} - Colour terms that are not in the data as 0 (default
+FALSE when \code{fill} is a p-value or q-value column, where 0 would make them the
+most significant, otherwise TRUE)
 }
 }
 

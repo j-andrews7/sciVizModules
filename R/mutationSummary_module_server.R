@@ -1,6 +1,6 @@
-#' Server logic for the mafSummary module
+#' Server logic for the mutationSummary module
 #'
-#' Renders [mafSummary()]. The per-sample variant counts by classification are
+#' Renders [mutationSummary()]. The per-sample variant counts by classification are
 #' included in the source-data download as the statistics table.
 #'
 #' @param id The ID for the Shiny module.
@@ -9,26 +9,26 @@
 #' @param hide.inputs A character vector of input IDs to hide.
 #' @param hide.tabs A character vector of tab names to hide.
 #' @param defaults A named list of default values used when resetting the inputs.
-#'   Typically the same list passed to [mafSummaryInputsUI()].
+#'   Typically the same list passed to [mutationSummaryInputsUI()].
 #' @return A `reactive` returning the source-data list.
 #'
 #' @import shiny
 #' @importFrom shinyWidgets updateMaterialSwitch
 #'
-#' @seealso [mafSummary()], [sciVizModules::mafSummaryInputsUI()], [sciVizModules::mafSummaryOutputUI()],
-#' [sciVizModules::mafSummaryApp()]
+#' @seealso [mutationSummary()], [sciVizModules::mutationSummaryInputsUI()], [sciVizModules::mutationSummaryOutputUI()],
+#' [sciVizModules::mutationSummaryApp()]
 #' @examples
 #' library(sciVizModules)
-#' if (interactive()) mafSummaryApp()
+#' if (interactive()) mutationSummaryApp()
 #' @export
 #' @author Jared Andrews
-mafSummaryServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, defaults = NULL) {
+mutationSummaryServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, defaults = NULL) {
     default_palette_values <- default_palettes()[["choices"]][["Defaults"]][["dittoColors"]]
     defaults <- .maf_color_defaults(defaults)
 
     .sci_plot_server(
         id, data, hide.inputs, hide.tabs, defaults,
-        name = "mafSummary",
+        name = "mutationSummary",
         validate = .maf_validate,
         setup = function(input, output, session, object, params) {
             palette_groups <- reactive(.maf_vc_levels(object()))
@@ -43,7 +43,7 @@ mafSummaryServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, def
             panels <- isolate_fn(input$panels)
             top.n <- isolate_fn(input$top.n)
             if (!length(panels)) stop("Choose at least one panel.", call. = FALSE)
-            mafSummary(
+            mutationSummary(
                 m,
                 panels = panels,
                 top.n = na_to_null(top.n) %||% 10,

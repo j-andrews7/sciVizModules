@@ -63,7 +63,7 @@ priority UMAP > t-SNE > PCA)
 \item \code{do.ellipse} - Draw grouping ellipses (default: FALSE)
 \item \code{do.contour} - Overlay kernel-density contour lines (default: FALSE)
 \item \code{min.color}, \code{max.color} - Colors for continuous color scales
-\item \code{palette.selection} - Colors for discrete groups (multiColorPicker)
+\item \code{palette.colours} - Colors for discrete groups (multiColorPicker)
 \item \code{annotate.by} - Metadata used to identify cells, or \code{"cell.id"} for their names
 (default: none). Cells picked with the lasso or box tools are labelled with it
 \item \code{highlight.points} - Values of \code{annotate.by} to highlight, one label per cell

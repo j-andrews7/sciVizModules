@@ -15,6 +15,30 @@ test_that(".dose_response_defaults maps dose and response columns", {
     )
 })
 
+test_that("doses are drawn on a log axis with the curve fitted to the doses themselves", {
+    skip_if_not_installed("drc")
+    data(dose_response, package = "sciVizModules")
+    d <- .dose_response_defaults(dose_response)
+    expect_true(d$log.dose)
+    draw <- function(log.dose) {
+        build_scatter_figure(dose_response, .dose_response_layers, test_scatter_inputs(
+            x.by = d$x.by, y.by = d$y.by, custom.model.enable = TRUE, custom.models = d$custom.models,
+            log.dose = log.dose
+        ))
+    }
+    fig <- draw(TRUE)
+    axis <- fig$x$layout$xaxis
+    expect_identical(axis$type, "log")
+    expect_null(axis$tickvals)
+    expect_null(axis$range)
+    expect_identical(draw(FALSE)$x$layout$xaxis$type, "linear")
+
+    line <- Filter(function(tr) identical(tr$name, "model1"), fig$x$data)[[1]]
+    fit <- drc::drm(stats::reformulate(d$x.by, d$y.by), data = dose_response, fct = drc::LL.4())
+    at <- as.numeric(line$x)
+    expect_equal(as.numeric(line$y), as.numeric(stats::predict(fit, data.frame(at))), tolerance = 1e-6)
+})
+
 test_that(".dose_response_defaults falls back to numeric columns by position", {
     df <- data.frame(x = c(1, 2, 3), y = c(4, 5, 6))
     d <- .dose_response_defaults(df)

@@ -51,8 +51,8 @@
 #'   change first) (UI: "Rank By", default: `"padj"`)
 #' - `de.direction` - `"both"`, `"up"` or `"down"` (UI: "Direction", default: `"both"`)
 #' - `de.assay`, `de.transform` - Assay and transformation, as for
-#'   [sampleDistanceHeatmapInputsUI()] (default: `"counts"`, and `"vst"` when
-#'   DESeq2 is installed, otherwise `"log2cpm"`)
+#'   [sampleDistanceHeatmapInputsUI()] (default: `"counts"` when present, and
+#'   the transformation that suits the assay)
 #' - Wrapped heatmap defaults set here: `scale = "Rows"` (per-gene z-scores),
 #'   the `direction` row annotation on the left with the rows split by it, the
 #'   first two `colData` columns that group samples as column annotations, row labels at
@@ -88,11 +88,14 @@ deHeatmapInputsUI <- function(id, data, defaults = NULL, title = "DE Heatmap Set
     r <- .de_resolve(data)
     d <- .de_defaults(data, defaults)
     staged <- .se_stage(r$se, d$de.assay, d$de.transform)
-    frame <- .de_heatmap_data(staged, r$results, d)
+    frame <- .de_inputs_frame(staged, r$results, d)
 
     res <- r$results
     num <- names(res)[vapply(res, is.numeric, logical(1))]
     chr <- names(res)[vapply(res, function(v) is.character(v) || is.factor(v), logical(1))]
+
+    # Without a known name there is no default, rather than an arbitrary column.
+    pick <- function(col) c(if (!nz_value(col)) "", stats::setNames(num, num))
 
     extras <- tagList(
         .sci_tip(viz_select_input(ns("de.id.col"), "Gene ID Column",
@@ -101,9 +104,11 @@ deHeatmapInputsUI <- function(id, data, defaults = NULL, title = "DE Heatmap Set
         .sci_tip(viz_select_input(ns("de.label.col"), "Gene Label Column",
             choices = c("Gene ID" = "", stats::setNames(chr, chr)), selected = d$de.label.col
         ), "Results column used to label the rows, e.g. gene symbols."),
-        .sci_tip(viz_select_input(ns("de.padj.col"), "Adj. P-value Column", choices = num, selected = d$de.padj.col),
+        .sci_tip(viz_select_input(ns("de.padj.col"), "Adj. P-value Column",
+            choices = pick(d$de.padj.col), selected = d$de.padj.col),
             "Adjusted p-value (FDR) column of the results."),
-        .sci_tip(viz_select_input(ns("de.lfc.col"), "Log2 FC Column", choices = num, selected = d$de.lfc.col),
+        .sci_tip(viz_select_input(ns("de.lfc.col"), "Log2 FC Column",
+            choices = pick(d$de.lfc.col), selected = d$de.lfc.col),
             "Log2 fold change column of the results."),
         .sci_tip(numericInput(ns("de.padj.cutoff"), "Adj. P-value Cut-off",
             value = d$de.padj.cutoff, min = 0, max = 1, step = 0.01

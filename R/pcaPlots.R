@@ -140,7 +140,12 @@ pcaLoadingsPlot <- function(pcaobj, components = NULL, range.retain = 0.05, abso
         hoverinfo = "text", showlegend = FALSE,
         marker = list(
             color = tab$value, size = point.size,
-            colorscale = list(c(0, low.color), c(0.5, mid.color), c(1, high.color)),
+            # Absolute loadings start at zero, which is the middle colour.
+            colorscale = if (isTRUE(absolute)) {
+                list(c(0, mid.color), c(1, high.color))
+            } else {
+                list(c(0, low.color), c(0.5, mid.color), c(1, high.color))
+            },
             cmin = if (isTRUE(absolute)) 0 else -lim, cmax = lim,
             line = list(color = "#000000", width = 1),
             showscale = TRUE, colorbar = list(title = list(text = if (isTRUE(absolute)) "|Loading|" else "Loading"))
@@ -217,16 +222,14 @@ pcaPairsPlot <- function(pcaobj, components = NULL, color.by = NULL, shape.by = 
     color.by <- if (nz_value(color.by) && color.by %in% names(df)) color.by else NULL
     shape.by <- if (nz_value(shape.by) && shape.by %in% names(df)) shape.by else NULL
 
-    groups <- if (is.null(color.by)) "All" else unique(as.character(df[[color.by]]))
-    group_of <- if (is.null(color.by)) rep("All", nrow(df)) else as.character(df[[color.by]])
+    group_of <- .sample_factor(if (is.null(color.by)) rep("All", nrow(df)) else df[[color.by]], keep.na = TRUE)
+    groups <- levels(group_of)
+    group_of <- as.character(group_of)
     palette <- resolve_palette(groups, NULL, default_palettes()[["choices"]][["Defaults"]][["dittoColors"]], colors)
     symbols <- c("circle", "square", "diamond", "triangle-up", "cross", "x", "triangle-down", "star")
-    shape_levels <- if (is.null(shape.by)) NULL else unique(as.character(df[[shape.by]]))
-    symbol_of <- if (is.null(shape.by)) {
-        rep("circle", nrow(df))
-    } else {
-        symbols[(match(as.character(df[[shape.by]]), shape_levels) - 1) %% length(symbols) + 1]
-    }
+    shape_of <- if (!is.null(shape.by)) .sample_factor(df[[shape.by]], keep.na = TRUE)
+    symbols <- if (!is.null(shape.by)) stats::setNames(rep_len(symbols, nlevels(shape_of)), levels(shape_of))
+    symbol_of <- if (is.null(shape.by)) rep("circle", nrow(df)) else unname(symbols[as.character(shape_of)])
     hover <- paste0(
         "<b>", df$sample, "</b>",
         if (!is.null(color.by)) paste0("<br>", color.by, ": ", group_of) else "",
@@ -265,6 +268,26 @@ pcaPairsPlot <- function(pcaobj, components = NULL, color.by = NULL, shape.by = 
     # The upper triangle's placeholders only hold its cells in the grid; left in,
     # they make each cell a panel that draws the shared axes' gridlines.
     fig$x$data <- Filter(function(tr) any(!is.na(unlist(tr[["x"]]))), fig$x$data)
+    if (!is.null(shape.by) && !identical(shape.by, color.by)) {
+        # Colours and shapes vary independently, so each gets a section of the
+        # legend, of traces without points: a colour's own entry would show the
+        # shape of its first sample. A colour keeps a group of its own, which
+        # hides it in every panel, so only the first carries the title.
+        fig$x$data <- lapply(fig$x$data, function(tr) utils::modifyList(tr, list(showlegend = FALSE)))
+        entry <- function(name, group, title, color, symbol) {
+            list(type = "scatter", mode = "markers", x = list(NA), y = list(NA), name = name, legendgroup = group,
+                legendgrouptitle = if (!is.null(title)) list(text = title), showlegend = TRUE, hoverinfo = "skip",
+                xaxis = "x", yaxis = "y", marker = list(symbol = symbol, color = color, size = point.size,
+                    line = list(color = "#000000", width = 0.5)))
+        }
+        fig$x$data <- c(
+            fig$x$data,
+            if (!is.null(color.by)) {
+                lapply(groups, function(g) entry(g, g, if (g == groups[1]) color.by, palette[[g]], "circle"))
+            },
+            lapply(names(symbols), function(s) entry(s, "pca-pairs-shape", shape.by, "#7F7F7F", symbols[[s]]))
+        )
+    }
     for (cc in seq_len(k - 1)) {
         key <- if (cc == 1) "xaxis" else paste0("xaxis", cc)
         fig$x$layout[[key]]$title <- list(text = .pca_axis_title(pcaobj, components[cc]))

@@ -61,6 +61,16 @@ test_that("dittoHeatmap pulls the genes, drops flat ones and orders the cells", 
     expect_true(all(c("cell", "celltype", "nCount") %in% names(fr$column_annotations)))
     expect_error(.ditto_heatmap_data(example_sce, genes[1]), "at least two genes")
 
+    # Every cell keeps its own annotations, however the cells are ordered.
+    cd <- as.data.frame(SummarizedExperiment::colData(example_sce))
+    for (order.by in c("celltype", "sample", "")) {
+        ann <- .ditto_heatmap_data(example_sce, genes, "logcounts", order.by)$column_annotations
+        own <- cd[match(ann$cell, rownames(cd)), ]
+        for (k in c("celltype", "sample", "nCount")) {
+            expect_equal(as.character(ann[[k]]), as.character(own[[k]]), info = paste(order.by, k))
+        }
+    }
+
     d <- .dh_defaults(example_sce)
     hd <- .dh_heat_defaults(.ditto_heatmap_data(example_sce, d$dh.genes, d$dh.assay, d$dh.order.by), example_sce, d)
     expect_identical(hd$scale, "Rows")
@@ -113,6 +123,24 @@ test_that("the DE heatmap selects, ranks and annotates the top genes", {
     SummarizedExperiment::rowData(se) <- cbind(SummarizedExperiment::rowData(se), res)
     expect_identical(.de_defaults(se)$de.padj.col, "padj")
     expect_error(.de_resolve(list(results = airway_deseq2)), "object")
+})
+
+test_that("the DE heatmap's controls appear when the cut-offs leave nothing to draw", {
+    skip_without_heatmaps()
+    airway <- airway_se()
+    data(airway_deseq2, package = "sciVizModules")
+    b <- list(object = airway, results = airway_deseq2)
+    html <- as.character(deHeatmapInputsUI("h", b, defaults = list(de.transform = "log2cpm", de.lfc.cutoff = 50)))
+    expect_true(grepl("h-de.lfc.cutoff", html, fixed = TRUE))
+    expect_true(grepl("h-matrix.cols", html, fixed = TRUE))
+    # The plot itself still says why it is empty.
+    d <- .de_defaults(b, list(de.lfc.cutoff = 50))
+    expect_error(.de_heatmap_data(.se_stage(airway, "counts", "log2cpm"), airway_deseq2, d), "cut-off")
+
+    # Columns that cannot be recognised are asked for, not guessed.
+    odd <- stats::setNames(airway_deseq2[c("ensembl", "padj", "log2FoldChange")], c("ensembl", "q", "effect"))
+    d <- .de_defaults(list(object = airway, results = odd))
+    expect_identical(c(d$de.padj.col, d$de.lfc.col), c("", ""))
 })
 
 test_that("each heatmap wrapper builds its UI on the wrapped module", {
@@ -174,5 +202,26 @@ test_that("the heatmap wrappers drive the wrapped module's matrix", {
         session$setInputs(de.padj.cutoff = 1e-300)
         expect_error(session$returned(), "loosen")
         expect_match(output$HeatmapMessage, "loosen")
+    })
+})
+
+test_that("sampleDistanceHeatmap keeps the colours and legend title the caller chose", {
+    skip_without_heatmaps()
+    seen <- NULL
+    local_mocked_bindings(ComplexHeatmap_HeatmapServer = function(id, data, hide.inputs, hide.tabs, defaults) {
+        seen <<- defaults
+    })
+    se <- SummarizedExperiment::SummarizedExperiment(list(counts = matrix(
+        stats::rpois(400, 50), 100, dimnames = list(paste0("g", 1:100), paste0("s", 1:4))
+    )))
+    shiny::testServer(function(input, output, session) {
+        sampleDistanceHeatmapServer("m", shiny::reactive(se),
+            defaults = list(name = "Mine", high_color = "#123456", sd.transform = "log2"))
+    }, {
+        expect_identical(seen$name, "Mine")
+        expect_identical(seen$high_color, "#123456")
+        expect_identical(seen$low_color(), .sd_style("euclidean")$low_color)
+        session$setInputs(`m-sd.method` = "pearson")
+        expect_identical(seen$low_color(), .sd_style("pearson")$low_color)
     })
 })

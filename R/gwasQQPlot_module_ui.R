@@ -49,6 +49,7 @@
 #' gwasQQPlotInputsUI("qq", example_gwas)
 gwasQQPlotInputsUI <- function(id, data, defaults = NULL, title = "QQ Plot Settings", columns = 2) {
     ns <- NS(id)
+    data <- .gwas_table(data)
     d <- .gwas_qq_defaults(data, defaults)
     .gwas_require_columns(d, "p.col")
 

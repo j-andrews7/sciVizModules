@@ -85,10 +85,11 @@ test_that("the scatter colours cells by what marks them", {
     expect_equal(plotly::plotly_build(fig)$x$layout$xaxis$type, "log")
     expect_error(scQC(.qc_cells(), metrics = "sum", view = "scatter"), "two metrics")
 
-    # A line is drawn for a cut-off that all the samples share.
+    # A line is drawn for a cut-off that all the samples share, at its value: plotly
+    # takes a shape's position on a log axis in data units.
     fixed <- scQC(.qc_cells(), sample.by = "sample", view = "scatter", min.counts = 1000)
     lines <- plotly::plotly_build(fixed)$x$layout$shapes
-    expect_equal(lines[[1]]$x0, 3)
+    expect_equal(lines[[1]]$x0, 1000)
 })
 
 test_that("sample names are under the lowest panel of each column only", {
@@ -195,6 +196,10 @@ test_that("called cells are counted and drawn, by rate or by a logical", {
     expect_gt(table$knee, table$inflection)
     expect_length(named(fig, "All barcodes: 200 cells"), 2)
 
+    # emptyDrops()'s Limited is logical, but not about which droplets are cells.
+    df$Limited <- TRUE
+    expect_identical(.barcode_call_cols(df), "FDR")
+
     df$is.cell <- df$FDR %in% 1e-4
     expect_equal(attr(barcodeRankPlot(df, call.by = "is.cell"), "table")$cells, 200)
     expect_equal(attr(barcodeRankPlot(df, call.by = "FDR", fdr = 1e-5), "table")$cells, 0)
@@ -220,4 +225,44 @@ test_that("a run with too few barcodes for a knee is still drawn", {
     fig <- barcodeRankPlot(data.frame(total = c(500, 300, 200)))
     expect_true(is.na(attr(fig, "table")$knee))
     expect_length(named(fig, "Knee"), 0)
+})
+
+test_that("a cell without counts is drawn at the lowest value, and its hover says zero", {
+    df <- data.frame(sum = c(0, 100, 200, 400), detected = c(0, 50, 80, 90), row.names = paste0("c", 1:4))
+    points <- function(fig) {
+        Filter(function(tr) identical(tr$mode, "markers"), plotly::plotly_build(fig)$x$data)
+    }
+    scatter <- points(scQC(df, view = "scatter"))
+    x <- unlist(lapply(scatter, function(tr) tr$x))
+    hover <- unlist(lapply(scatter, function(tr) tr$hovertext))
+    expect_equal(sort(as.numeric(x)), c(100, 100, 200, 400))
+    expect_match(hover[grepl("^c1<", hover)], "sum: 0<br>detected: 0<br>")
+
+    violin <- points(scQC(df, points = "all"))
+    hover <- unlist(lapply(violin, function(tr) tr$hovertext))
+    expect_setequal(hover[grepl("^c1<", hover)], c("c1<br>sum: 0", "c1<br>detected: 0"))
+})
+
+test_that("samples without a name, and repeated barcodes, are drawn", {
+    df <- data.frame(sum = c(1:20 * 100), detected = 1:20 * 10, sample = rep(c("", "b"), 10))
+    expect_setequal(as.character(attr(scQC(df, sample.by = "sample"), "table")$sample), c("(blank)", "b"))
+    ranks <- barcodeRankPlot(data.frame(total = c(500:1, 400:1), sample = rep(c("", "b"), c(500, 400))),
+        sample.by = "sample")
+    expect_setequal(as.character(attr(ranks, "table")$sample), c("(blank)", "b"))
+    expect_identical(levels(.sample_factor(c("a", NA), keep.na = TRUE)), c("a", "NA"))
+    expect_identical(levels(.sample_factor(c("a", NA))), "a")
+
+    counts <- matrix(1:8, 2, dimnames = list(c("g1", "g2"), c("AAA", "CCC", "AAA", "GGG")))
+    x <- SingleCellExperiment::SingleCellExperiment(list(counts = counts),
+        colData = S4Vectors::DataFrame(sample = rep(c("s1", "s2"), each = 2)))
+    cells <- attr(scQC(x, metrics = "sum"), "cells")
+    expect_identical(cells$cell, c("AAA", "CCC", "AAA.1", "GGG"))
+    expect_equal(cells$sum, colSums(counts), ignore_attr = TRUE)
+})
+
+test_that("an assay without a name is read by its position", {
+    counts <- matrix(rep(1:50, 4), 2)
+    x <- SummarizedExperiment::SummarizedExperiment(list(counts))
+    expect_equal(.barcode_frame(x)$total, colSums(counts))
+    expect_identical(.se_assay(x, "1"), SummarizedExperiment::assay(x, 1))
 })

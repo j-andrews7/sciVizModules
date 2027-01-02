@@ -57,6 +57,8 @@ ggplot.multistats package (default: density only)
 metadata level) or for continuous data ("median", "mean", etc.)
 \item \code{split.by} - Discrete metadata to facet by (default: none)
 \item \code{min.color}, \code{max.color} - Colors for the continuous color scale
+\item \code{min.opacity}, \code{max.opacity} - Opacity of the least and most populated hexes when
+they are colored by \code{color.var} (default: 0.2 and 1)
 \item \code{do.contour} - Overlay kernel-density contour lines (default: FALSE)
 \item \code{do.ellipse} - Draw ellipses for a discrete \code{color.var} (default: FALSE)
 }

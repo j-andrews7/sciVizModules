@@ -1,4 +1,4 @@
-#' Create a standalone Shiny app for the mafSummary module
+#' Create a standalone Shiny app for the mutationSummary module
 #'
 #' Generates a Shiny application with modular MAF-summary components, built
 #' with [VizModules::createModuleApp()]: data import, a filterable data table,
@@ -11,25 +11,25 @@
 #' @inheritParams volcanoPlotApp
 #' @return A Shiny app object.
 #'
-#' @seealso [mafSummary()], [sciVizModules::mafSummaryInputsUI()], [sciVizModules::mafSummaryOutputUI()],
-#' [sciVizModules::mafSummaryServer()]
+#' @seealso [mutationSummary()], [sciVizModules::mutationSummaryInputsUI()], [sciVizModules::mutationSummaryOutputUI()],
+#' [sciVizModules::mutationSummaryServer()]
 #'
 #' @export
 #' @author Jared Andrews
 #' @examples
 #' library(sciVizModules)
 #' if (requireNamespace("maftools", quietly = TRUE)) {
-#'     app <- mafSummaryApp()
+#'     app <- mutationSummaryApp()
 #'     if (interactive()) shiny::runApp(app)
 #' }
-mafSummaryApp <- function(data_list = NULL, defaults = NULL, hide.inputs = NULL, hide.tabs = NULL) {
+mutationSummaryApp <- function(data_list = NULL, defaults = NULL, hide.inputs = NULL, hide.tabs = NULL) {
     if (is.null(data_list)) {
         example <- .sci_module_example("mafsummary", defaults)
         data_list <- example$data_list
         defaults <- example$defaults
     }
     .maf_module_app(
-        mafSummaryInputsUI, mafSummaryOutputUI, mafSummaryServer, data_list, "Modular MAF Summary",
+        mutationSummaryInputsUI, mutationSummaryOutputUI, mutationSummaryServer, data_list, "Modular MAF Summary",
         defaults = defaults, hide.inputs = hide.inputs, hide.tabs = hide.tabs
     )
 }

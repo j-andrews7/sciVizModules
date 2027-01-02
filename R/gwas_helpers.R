@@ -2,6 +2,7 @@
 #'
 #' Recognises the usual names for the chromosome, position, p-value and variant
 #' columns across qqman, PLINK, REGENIE and the GWAS Catalog harmonised format.
+#' [.gwas_table()] gives REGENIE's tables their p-value column.
 #'
 #' @param data A data frame of summary statistics.
 #' @return A list with `chr`, `bp`, `p` and `snp`, each a column name or `NULL`.
@@ -21,13 +22,55 @@
         hit
     }
     list(
-        chr = pick(c("CHR", "chr", "chrom", "chromosome", "#CHROM", "CHROM", "Chromosome")),
+        chr = pick(c("CHR", "chr", "chrom", "chromosome", "#CHROM", "X.CHROM", "CHROM", "Chromosome")),
         bp = pick(c("BP", "bp", "POS", "pos", "position", "base_pair_location", "GENPOS", "Position"),
             numeric = TRUE),
         p = pick(c("P", "p", "pval", "p_value", "P.value", "PVAL", "p.value", "Pvalue", "P_BOLT_LMM"),
             numeric = TRUE),
         snp = pick(c("SNP", "snp", "rsid", "variant_id", "ID", "MarkerName", "rs_id", "Variant"))
     )
+}
+
+
+#' Give summary statistics that only hold -log10(p) a p-value column
+#'
+#' REGENIE writes `LOG10P`, which is -log10 of the p-value, and no p-value.
+#'
+#' @param data A data frame of summary statistics.
+#' @return `data`, with a `P` column when it had none under a known name.
+#'
+#' @author Jared Andrews
+#' @rdname INTERNAL_gwas_table
+#' @keywords internal
+.gwas_table <- function(data) {
+    data <- as.data.frame(data)
+    logged <- .detect_column(data, c("LOG10P", "MLOG10P", "neg_log_10_p_value", "mlog10p"), numeric = TRUE)
+    if (!is.null(logged) && is.null(.gwas_columns(data)$p)) data$P <- 10^-data[[logged]]
+    data
+}
+
+
+#' The columns a GWAS module reads, by its inputs
+#'
+#' @param data A [.gwas_table()].
+#' @param chosen A named list of the column inputs. One that is not set, or
+#'   names a column of an earlier dataset, gives way to the default.
+#' @param defaults A named list of user defaults, or `NULL`.
+#' @return A list with `chr.col`, `bp.col`, `p.col` and `snp.col`, `""` where
+#'   there is no such column.
+#'
+#' @author Jared Andrews
+#' @rdname INTERNAL_gwas_chosen_columns
+#' @keywords internal
+.gwas_chosen_columns <- function(data, chosen, defaults = NULL) {
+    d <- .gwas_defaults(data, defaults)
+    keys <- c("chr.col", "bp.col", "p.col", "snp.col")
+    lapply(stats::setNames(keys, keys), function(k) {
+        value <- chosen[[k]]
+        # The variant column may be left out on purpose.
+        blank <- identical(k, "snp.col") && identical(value, "")
+        if (blank || isTRUE(value %in% names(data))) value else d[[k]]
+    })
 }
 
 
@@ -54,8 +97,9 @@
 
 #' Prepare summary statistics for a Manhattan plot
 #'
-#' Drops variants with a missing or out-of-range p-value or position, orders the
-#' chromosomes naturally, and lays them end to end: `manhattan.chr` is the
+#' Drops variants with a missing or out-of-range p-value or position, raises
+#' p-values of 0 to the smallest number R holds (about 2e-308, where they are
+#' drawn on a -log10 axis), orders the chromosomes naturally, and lays them end to end: `manhattan.chr` is the
 #' chromosome as an ordered factor (with any "chr" prefix removed) and
 #' `manhattan.x` the position along the concatenated genome, with a gap between
 #' chromosomes.
@@ -75,17 +119,20 @@
     if (length(missing)) {
         stop("Column(s) not in the data: ", paste(missing, collapse = ", "), call. = FALSE)
     }
-    pv <- suppressWarnings(as.numeric(data[[p]]))
-    pos <- suppressWarnings(as.numeric(data[[bp]]))
-    keep <- is.finite(pv) & pv > 0 & pv <= 1 & is.finite(pos) & !is.na(data[[chr]])
+    pv <- suppressWarnings(.as_number(data[[p]]))
+    pos <- suppressWarnings(.as_number(data[[bp]]))
+    keep <- is.finite(pv) & pv >= 0 & pv <= 1 & is.finite(pos) & !is.na(data[[chr]])
+    data[[p]] <- pmax(pv, .Machine$double.xmin)
     data <- data[keep, , drop = FALSE]
     if (nrow(data) == 0) stop("No variants with a valid position and p-value.", call. = FALSE)
 
     order_lv <- .gwas_chr_order(data[[chr]])
     labels <- sub("^chr", "", order_lv, ignore.case = TRUE)
-    data$manhattan.chr <- factor(sub("^chr", "", as.character(data[[chr]]), ignore.case = TRUE), levels = labels)
+    # "1" and "chr1" are one chromosome.
+    data$manhattan.chr <- factor(sub("^chr", "", as.character(data[[chr]]), ignore.case = TRUE),
+        levels = unique(labels))
 
-    pos <- as.numeric(data[[bp]])
+    pos <- .as_number(data[[bp]])
     spans <- tapply(pos, data$manhattan.chr, max)
     spans[is.na(spans)] <- 0
     starts <- tapply(pos, data$manhattan.chr, min)
@@ -143,8 +190,8 @@
 #' @rdname INTERNAL_gwas_lambda
 #' @keywords internal
 .gwas_lambda <- function(p) {
-    p <- p[is.finite(p) & p > 0 & p <= 1]
-    stats::median(stats::qchisq(1 - p, df = 1)) / stats::qchisq(0.5, df = 1)
+    p <- p[is.finite(p) & p >= 0 & p <= 1]
+    stats::median(stats::qchisq(p, df = 1, lower.tail = FALSE)) / stats::qchisq(0.5, df = 1)
 }
 
 
@@ -163,9 +210,9 @@
 .gwas_qq_frame <- function(data, p, snp = NULL) {
     data <- as.data.frame(data)
     if (!p %in% names(data)) stop("Column not in the data: ", p, call. = FALSE)
-    pv <- suppressWarnings(as.numeric(data[[p]]))
-    keep <- is.finite(pv) & pv > 0 & pv <= 1
-    pv <- pv[keep]
+    pv <- suppressWarnings(.as_number(data[[p]]))
+    keep <- is.finite(pv) & pv >= 0 & pv <= 1
+    pv <- pmax(pv[keep], .Machine$double.xmin)
     if (length(pv) == 0) stop("No valid p-values.", call. = FALSE)
     ord <- order(pv)
     n <- length(pv)
@@ -242,7 +289,7 @@
     )
     d <- utils::modifyList(base, d)
     if (!is.null(data) && nzchar(d$chr.col) && d$chr.col %in% names(data) && is.null(d$color.panel)) {
-        chrs <- sub("^chr", "", .gwas_chr_order(data[[d$chr.col]]), ignore.case = TRUE)
+        chrs <- unique(sub("^chr", "", .gwas_chr_order(data[[d$chr.col]]), ignore.case = TRUE))
         d$color.panel <- stats::setNames(rep(c(d$color.odd, d$color.even), length.out = length(chrs)), chrs)
     }
     d
@@ -377,6 +424,8 @@
 
 
 #' Restore the shared GWAS inputs on Reset
+#'
+#' Those of the data now loaded, which need not be the data the module opened on.
 #'
 #' @param session The module session.
 #' @param d Resolved defaults.

@@ -35,13 +35,14 @@
 #' A column name reduced for matching
 #'
 #' @param x Column names.
-#' @return Lower case, without a leading `#` or any non-alphanumeric character.
+#' @return Lower case, without any non-alphanumeric character. The `X.` that
+#'   [utils::read.delim()] puts in place of a leading `#` goes too.
 #'
 #' @author Jared Andrews
 #' @rdname INTERNAL_fusion_name_key
 #' @keywords internal
 .fusion_name_key <- function(x) {
-    gsub("[^a-z0-9]", "", tolower(x))
+    gsub("[^a-z0-9]", "", tolower(sub("^X\\.", "", x)))
 }
 
 
@@ -80,6 +81,51 @@
 }
 
 
+#' Fusion calls with a label for each fusion
+#'
+#' Arriba and others name the two genes but not the fusion.
+#'
+#' @param data A data frame of fusion calls.
+#' @return `data`, with a first column `fusion` (`"TPM3::NTRK1"`) when it names both
+#'   genes and has no column of labels. A gene that was not named is `"?"`.
+#'
+#' @author Jared Andrews
+#' @rdname INTERNAL_fusion_table
+#' @keywords internal
+.fusion_table <- function(data) {
+    data <- .sci_require_df(data)
+    genes <- vapply(c("gene5.col", "gene3.col"), function(k) .fusion_detect(data, k), character(1))
+    if (nzchar(.fusion_detect(data, "fusion.col")) || !all(nzchar(genes))) {
+        return(data)
+    }
+    named <- function(x) {
+        x <- as.character(x)
+        ifelse(is.na(x) | x %in% c("", "."), "?", x)
+    }
+    cbind(fusion = paste(named(data[[genes[1]]]), named(data[[genes[2]]]), sep = "::"), data, stringsAsFactors = FALSE)
+}
+
+
+#' The ProteinPaint servers the module may draw from
+#'
+#' A server's script runs in the app's own page, so the app decides which are used,
+#' and never a visitor.
+#'
+#' @param defaults The module's defaults, whose `host` holds one or more URLs or a
+#'   reactive returning them.
+#' @return The usable URLs, or the public server when there are none.
+#'
+#' @author Jared Andrews
+#' @rdname INTERNAL_fusion_hosts
+#' @keywords internal
+.fusion_hosts <- function(defaults = NULL) {
+    given <- defaults[["host"]]
+    if (is.reactive(given)) given <- tryCatch(given(), error = function(e) NULL)
+    hosts <- unique(unlist(lapply(given, .pp_host)))
+    if (length(hosts)) hosts else .pp_default_host
+}
+
+
 #' Default inputs for the fusionView module
 #'
 #' Shared by [fusionViewInputsUI()] and [fusionViewServer()] (its Reset) so the
@@ -107,9 +153,12 @@
 
     d <- list()
     char <- setdiff(cols, num)
+    parts <- vapply(.fusion_part_keys, function(k) .fusion_detect(data, k), character(1))
     d$fusion.col <- get_default(defaults, "fusion.col", .fusion_or(.fusion_detect(data, "fusion.col"), char[1]), is_col)
     d$sample.col <- get_default(
-        defaults, "sample.col", .fusion_or(.fusion_detect(data, "sample.col"), setdiff(char, d$fusion.col)[1]), is_col
+        defaults, "sample.col", .fusion_or(
+            .fusion_detect(data, "sample.col"), setdiff(char, c(d$fusion.col, parts))[1]
+        ), is_col
     )
     for (key in c("text.col", .fusion_part_keys)) {
         d[[key]] <- get_default(defaults, key, .fusion_detect(data, key), is_col_or_none)
@@ -136,7 +185,7 @@
     d$position.type <- get_default(defaults, "position.type", "genomic", function(v) {
         is.character(v) && length(v) == 1 && v %in% .pp_position_types
     })
-    d$host <- get_default(defaults, "host", .pp_default_host, function(v) !is.null(.pp_host(v)))
+    d$host <- isolate(.fusion_hosts(defaults))[1]
     d$show.values <- get_default(defaults, "show.values", TRUE, is.logical)
     d
 }

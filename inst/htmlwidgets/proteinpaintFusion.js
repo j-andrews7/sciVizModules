@@ -73,7 +73,9 @@
                             }
                             // ProteinPaint reports a bad fusion text (an unknown
                             // isoform, say) inside the holder itself.
-                            return Promise.resolve(window.runproteinpaint({
+                            // Called inside a promise, so an error it throws
+                            // at once is shown like one it reports later.
+                            return new Promise(function (resolve) { resolve(window.runproteinpaint({
                                 host: x.host,
                                 holder: holder,
                                 noheader: true,
@@ -81,7 +83,7 @@
                                 parseurl: false,
                                 genome: x.genome,
                                 genefusion: { text: x.text, positionType: x.positionType }
-                            })).catch(function (err) {
+                            })); }).catch(function (err) {
                                 if (mine === current && !holder.querySelector("svg")) {
                                     showMessage(el, "ProteinPaint could not draw this fusion: " +
                                         (err && err.message ? err.message : String(err)));

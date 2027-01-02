@@ -58,15 +58,12 @@ sampleDistanceHeatmapServer <- function(id, data, hide.inputs = NULL, hide.tabs 
                 order %||% d$sd.order)
         },
         # The legend title and colour ramp follow the measure: a distance is dark
-        # where samples are close, a correlation where they are similar.
+        # where samples are close, a correlation where they are similar. Those the
+        # caller chose stay.
         reactive.defaults = function(input, prepared) {
             style <- reactive(.sd_style(input$sd.method %||% d$sd.method))
-            list(
-                name = reactive(style()$name),
-                low_color = reactive(style()$low_color),
-                mid_color = reactive(style()$mid_color),
-                high_color = reactive(style()$high_color)
-            )
+            keys <- setdiff(names(.sd_style("euclidean")), names(defaults))
+            stats::setNames(lapply(keys, function(k) reactive(style()[[k]])), keys)
         },
         reset = function(session, se) {
             dd <- .sd_defaults(se, defaults)

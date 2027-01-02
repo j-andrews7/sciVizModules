@@ -9,19 +9,10 @@
 # or server. The demo-app dataset pickers are deliberately exempt -- they are app
 # chrome over a handful of names.
 
-module_prefixes <- c(
-    "cnSegmentPlot", "dittoBarPlot", "dittoDimHex", "dittoDimPlot",
-    "dittoFreqPlot", "dittoPlot", "dittoRidgeJitter", "dittoScatterPlot",
-    "doseResponse", "enrichmentDotPlot", "goFanPlot", "maPlot",
-    "michaelisMenten", "survivalCurve", "volcanoPlot",
-    "dittoDotPlot", "dittoHeatmap", "samplePCA", "sampleDistanceHeatmap", "deHeatmap",
-    "mutationalProfile", "mafSummary", "mutationLollipop", "oncoPlot", "methylationTrack", "fusionView"
-)
-
 module_functions <- function() {
     ns <- asNamespace("sciVizModules")
     out <- list()
-    for (p in module_prefixes) {
+    for (p in .exported_modules()) {
         for (suffix in c("InputsUI", "OutputUI", "Server")) {
             name <- paste0(p, suffix)
             fn <- get0(name, envir = ns)

@@ -37,6 +37,20 @@ test_that("a cell alone in its cluster has an exact width of zero", {
     expect_equal(own$width, c(1 - 1 / 10.5, 1 - 1 / 9.5, 1 - 1 / 9.5, 1 - 1 / 10.5, 0))
 })
 
+test_that("a cell as close to another cluster as to its own has a width of zero", {
+    same <- matrix(1, 6, 2)
+    for (method in c("approximate", "exact")) {
+        expect_identical(.sil_widths(same, rep(c("a", "b"), 3), method = method)$width, rep(0, 6), info = method)
+    }
+})
+
+test_that("a neighbour that is not among the clusters is drawn in grey", {
+    widths <- data.frame(cluster = rep(c("a", "b"), each = 5), other = "gone", width = c(-0.1, 1:4 / 10, 1:5 / 10))
+    fig <- clusterSilhouette(widths, view = "distribution", points = "negative")
+    cells <- Filter(function(tr) identical(tr$name, "Cells"), traces(fig))[[1]]
+    expect_identical(unname(unlist(cells$marker$color)), "#7F7F7F")
+})
+
 test_that("the table and the profile follow the widths", {
     sce <- .sil_example()
     fig <- clusterSilhouette(sce, "overclustered", "PCA")
@@ -184,5 +198,31 @@ test_that("the module opens on the example and prepares the matrix from its inpu
     data("example_singler", package = "sciVizModules", envir = environment())
     html <- as.character(annotationHeatmapInputsUI("a", example_singler))
     for (k in .sa_keys) expect_match(html, sprintf('id="a-%s"', k), fixed = TRUE)
+
+    seen <- NULL
+    local_mocked_bindings(ComplexHeatmap_HeatmapServer = function(id, data, ...) seen <<- list(data = data, ...))
+    shiny::testServer(function(input, output, session) annotationHeatmapServer("a", reactive(example_singler)), {
+        session$setInputs(`a-auto.update` = TRUE, `a-sa.order.by` = "labels", `a-sa.normalize` = TRUE,
+            `a-sa.drop.pruned` = FALSE, `a-sa.max.labels` = 5, `a-sa.max.cells` = 100)
+        frame <- seen$data()
+        # The labels, how many cells each was given, then the cells.
+        cells <- setdiff(names(frame$matrix)[-1], "cells.assigned")
+        expect_equal(nrow(frame$matrix), 5)
+        # A rare label keeps five cells, which can take the total over the limit.
+        expect_lt(length(cells), 100 + 5 * length(unique(example_singler$labels)))
+        expect_lt(length(cells), nrow(example_singler))
+        expect_equal(range(as.matrix(frame$matrix[cells])), c(0, 1))
+        expect_identical(frame$column_annotations[[1]], cells)
+        session$setInputs(`a-sa.max.labels` = 3)
+        expect_equal(nrow(seen$data()$matrix), 3)
+    })
     expect_s3_class(annotationHeatmapApp(), "shiny.appobj")
+})
+
+test_that("cells of different samples may share a barcode", {
+    scores <- matrix(c(0.9, 0.1, 0.2, 0.1, 0.8, 0.7), 3, dimnames = list(c("AAA", "CCC", "AAA"), c("B", "T")))
+    x <- .sa_input(list(scores = scores, cells = data.frame(sample = c("s1", "s1", "s2"))))
+    expect_identical(rownames(x$scores), c("AAA", "CCC", "AAA.1"))
+    expect_identical(x$labels, c("B", "T", "T"))
+    expect_identical(x$cells["AAA.1", "sample"], "s2")
 })

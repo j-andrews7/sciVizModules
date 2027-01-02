@@ -14,6 +14,7 @@
 #'
 #' @import shiny
 #' @import plotly
+#' @importFrom colourpicker updateColourInput
 #' @importFrom shinyWidgets updateMaterialSwitch
 #' @importFrom dittoSeq dittoScatterPlot
 #'
@@ -101,6 +102,11 @@ dittoScatterPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NUL
         observeEvent(input$reset, {
             obj <- data_reactive()
             req(obj)
+            vars <- .ditto_default_vars(obj, 2)
+            update_viz_select(session, "x.var", selected = get_default(defaults, "x.var", vars[1]))
+            update_viz_select(session, "y.var", selected = get_default(defaults, "y.var", vars[2]))
+            updateColourInput(session, "min.color", value = get_default(defaults, "min.color", "#F0E442"))
+            updateColourInput(session, "max.color", value = get_default(defaults, "max.color", "#0072B2"))
             update_viz_select(session, "color.var", selected = get_default(defaults, "color.var", ""))
             update_viz_select(session, "shape.by", selected = get_default(defaults, "shape.by", ""))
             update_viz_select(session, "split.by", selected = get_default(defaults, "split.by", ""))
@@ -137,6 +143,7 @@ dittoScatterPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NUL
             shape.by <- blank_to_null(shape.by)
             split.by <- isolate_fn(input$split.by)
             split.by <- blank_to_null(split.by)
+            obj <- .ditto_factor_groups(obj, list(color.var, shape.by, split.by))
 
             # Annotations find their cells through the hover text, so it is drawn
             # while they are in use, with the Annotate By field first.
@@ -150,7 +157,7 @@ dittoScatterPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NUL
                     groups, isolate_fn(palette_store()), default_palette_values,
                     default_group_colors(defaults, "palette.colours")
                 )
-                color.panel <- unname(palette_values[groups])
+                color.panel <- palette_values[groups]
             }
 
             # Making theme arguments for uniform aesthetic
@@ -169,8 +176,8 @@ dittoScatterPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NUL
                 color.var = color.var,
                 shape.by = shape.by,
                 split.by = split.by,
-                size = isolate_fn(input$size),
-                opacity = isolate_fn(input$opacity),
+                size = na_to_null(isolate_fn(input$size)) %||% 1,
+                opacity = na_to_null(isolate_fn(input$opacity)) %||% 1,
                 order = isolate_fn(input$order),
                 do.ellipse = isolate_fn(input$do.ellipse),
                 do.contour = isolate_fn(input$do.contour),
@@ -186,7 +193,7 @@ dittoScatterPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NUL
             fig <- plotly::plotly_build(if (inherits(gg, "plotly")) gg else plotly::ggplotly(gg))
             fig <- .ditto_annotate(
                 fig, obj, annotate.by, isolate_fn(annotations$highlights()), isolate_fn(annotations$selected()),
-                input, isolate_fn, size = isolate_fn(input$size)
+                input, isolate_fn, size = na_to_null(isolate_fn(input$size)) %||% 1
             )
             # With the lines, or an ellipse or contour would end up beneath the points.
             if (!isFALSE(isolate_fn(input$webgl))) {

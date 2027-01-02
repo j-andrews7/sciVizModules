@@ -42,8 +42,7 @@ When \code{data_list} is not provided (or \code{NULL}), the app launches with th
 bundled \code{example_enrichment} dataset, on the settings the module gallery
 (\code{\link[=sciModuleGalleryApp]{sciModuleGalleryApp()}}) opens this module on. Uploaded files are added to
 the available datasets and can be selected for plotting. If an uploaded file
-shares a name with an existing dataset, the existing one is overwritten with
-a warning.
+shares a name with an existing dataset, it replaces that one, with a warning.
 
 This is a convenience wrapper around \code{\link[VizModules:createModuleApp]{VizModules::createModuleApp()}}.
 }

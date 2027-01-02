@@ -15,7 +15,7 @@ NULL
 #'
 #' Produces the `defaults` list handed to the scatter plot module so the
 #' dose-response module opens with sensible mappings: the dose column on the
-#' x-axis (log10-adjusted), the response column on the y-axis, and a **drc**
+#' x-axis (a log axis, `log.dose`), the response column on the y-axis, and a **drc**
 #' log-logistic (`LL.4`) custom model enabled and drawn as the fitted curve.
 #'
 #' User-supplied `defaults` take precedence over these auto-detected values.
@@ -63,13 +63,14 @@ NULL
     base <- list(
         x.by = dose_col,
         y.by = resp_col,
+        log.dose = TRUE,
         # Points only; the fitted dose-response curve is the drc model line.
         linear.model = FALSE,
         custom.models = list(
             model1 = list(
                 model_type = "drm",
                 formula = if (!is.null(resp_col) && !is.null(dose_col)) {
-                    paste(resp_col, "~", dose_col)
+                    paste(.formula_name(resp_col), "~", .formula_name(dose_col))
                 } else {
                     ""
                 },
@@ -83,6 +84,47 @@ NULL
 
     # User-supplied defaults win, and `custom.models` is replaced as a whole.
     .sci_merge_defaults(base, defaults)
+}
+
+
+#' A column name as a formula takes it
+#'
+#' @param x A column name.
+#' @return `x`, in backticks unless it is a valid R name.
+#'
+#' @author Jared Andrews
+#' @rdname INTERNAL_formula_name
+#' @keywords internal
+.formula_name <- function(x) {
+    if (identical(make.names(x), x)) x else paste0("`", x, "`")
+}
+
+
+#' Draw the dose axis of a dose-response figure on a log scale
+#'
+#' The axis is made logarithmic rather than the doses transformed, so the model is
+#' still fitted to the doses, as the log-logistic family expects, and the ticks and
+#' hover text show doses. A dose of zero counts towards the fit but has no place on
+#' the axis.
+#'
+#' @param fig The styled figure.
+#' @param input,isolate_fn The module's input and isolation helper.
+#' @return The figure.
+#'
+#' @author Jared Andrews
+#' @rdname INTERNAL_dose_response_layers
+#' @keywords internal
+.dose_response_layers <- function(fig, input, isolate_fn) {
+    axis <- fig$x$layout$xaxis
+    if (isFALSE(isolate_fn(input$log.dose)) || identical(axis$type, "category")) {
+        return(fig)
+    }
+    # ggplotly's range and ticks are in the units of a linear axis.
+    axis[c("range", "tickvals", "ticktext", "tickmode", "nticks", "categoryorder", "categoryarray")] <- NULL
+    axis$type <- "log"
+    axis$autorange <- TRUE
+    fig$x$layout$xaxis <- axis
+    fig
 }
 
 #' Register the **drc** dose-response model backend

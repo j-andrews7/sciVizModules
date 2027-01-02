@@ -47,7 +47,9 @@ Receiver operating characteristic curves for one or more numeric predictors
 of a binary outcome, with the area under each curve (AUC), its DeLong 95\%
 confidence interval (when pROC is installed), and the Youden-optimal cut-off.
 The curves and AUCs are computed in the package and match \code{\link[pROC:roc]{pROC::roc()}}; the
-AUC is the Mann-Whitney estimate, so ties count one half.
+AUC is the Mann-Whitney estimate, so ties count one half. An infinite score,
+such as \code{-log10(0)}, ranks beyond every finite one. Rows without a score are left
+out of its curve.
 }
 \examples{
 data(example_biomarkers)

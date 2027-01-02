@@ -127,7 +127,13 @@ test_that("unusable experiments are refused with a reason", {
     mb <- small_microbiome()
     expect_error(.mb_input(mtcars), "must be a phyloseq")
     expect_error(.mb_input(list(counts = mb$counts - 5)), "negative")
-    expect_error(.mb_input(list(counts = mb$counts, samples = mb$samples[1:3, ])), "3 rows for 8 samples")
+    expect_error(.mb_input(list(counts = mb$counts, samples = mb$samples[1:3, ])), "no row for s4")
+    # A misspelt row name does not switch the table to matching by position.
+    typo <- mb$samples[8:1, ]
+    rownames(typo)[1] <- "s8x"
+    expect_error(.mb_input(list(counts = mb$counts, samples = typo)), "no row for s8")
+    unnamed <- data.frame(group = mb$samples$group)
+    expect_identical(.mb_input(list(counts = mb$counts, samples = unnamed))$samples$group, unnamed$group)
     expect_error(.mb_input(list(counts = mb$counts[0, ])), "empty")
 })
 
@@ -231,4 +237,50 @@ test_that("each microbiome module builds its inputs", {
         rarefactionCurvesInputsUI)) {
         expect_true(inherits(fn("m", mb), c("shiny.tag", "shiny.tag.list")))
     }
+})
+
+test_that("a taxon named Other joins the pool, and repeated sample names are told apart", {
+    mb <- small_microbiome()
+    mb$taxonomy$Genus[mb$taxonomy$Genus == "g__G1"] <- "g__Other"
+    x <- .mb_input(mb)
+    long <- .mb_abundance_long(x, "Genus", top.n = 3)
+    expect_identical(sum(levels(long$Taxon) == "Other"), 1L)
+    expect_false("Other" %in% levels(long$Taxon)[1:3])
+    expect_equal(as.vector(tapply(long$`Relative abundance`, long$Sample, sum)), rep(1, 8))
+
+    # Nothing is left to pool but the taxon itself.
+    all <- .mb_abundance_long(x, "Genus", top.n = 20)
+    own <- colSums(x$counts[x$taxonomy$Genus == "Other", ])
+    pooled <- all[all$Taxon == "Other", ]
+    expect_equal(pooled$Reads, unname(own[as.character(pooled$Sample)]))
+
+    counts <- matrix(1:6, 2, dimnames = list(c("f1", "f2"), c("s", "s", "t")))
+    expect_identical(colnames(.mb_input(list(counts = counts))$counts), c("s", "s.1", "t"))
+})
+
+test_that("the Aitchison pseudocount suits the table", {
+    counts <- small_microbiome()$counts
+    counts[1:3, 1] <- 0
+    clr <- function(x, pseudo) {
+        logged <- log(t(x) + pseudo)
+        dist(logged - rowMeans(logged))
+    }
+    expect_equal(as.vector(.mb_distance(counts, "aitchison")), as.vector(clr(counts, 1)))
+
+    # Proportions are far below 1, which would swamp them.
+    share <- sweep(counts, 2, colSums(counts), "/")
+    d <- .mb_distance(share, "aitchison")
+    expect_equal(as.vector(d), as.vector(clr(share, min(share[share > 0]) / 2)))
+    expect_gt(cor(as.vector(d), as.vector(.mb_distance(counts, "aitchison"))), 0.9)
+
+    skip_if_not_installed("vegan")
+    expect_equal(as.vector(.mb_distance(share, "aitchison", pseudocount = 0.01)),
+        as.vector(vegan::vegdist(t(share), "aitchison", pseudocount = 0.01)))
+})
+
+test_that("a depth below one read is refused", {
+    mb <- small_microbiome()
+    expect_error(alpha_diversity(mb, depth = -5), "1 read or more")
+    expect_error(rarefactionCurves(mb, max.depth = 0), "2 reads or more")
+    expect_false(anyNA(alpha_diversity(mb, depth = NA)$Rarefied))
 })

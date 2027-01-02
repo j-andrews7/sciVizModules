@@ -42,7 +42,7 @@ meanVarianceServer <- function(id, data, hide.inputs = NULL, hide.tabs = c("Traj
         })
 
         observeEvent(input$reset, {
-            dd <- .mv_defaults(data(), defaults)
+            dd <- .sci_soft_errors(.mv_defaults(data(), defaults))
             for (k in c("mv.view", "mv.assay", "mv.transform")) update_viz_select(session, k, selected = dd[[k]])
             for (k in c("mv.ranks", "mv.trend")) updateMaterialSwitch(session, k, value = isTRUE(dd[[k]]))
             updateNumericInput(session, "mv.min.disp", value = dd$mv.min.disp)

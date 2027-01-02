@@ -55,7 +55,7 @@ default: FALSE; mean mode)
 default: \code{"t"}; \code{error.ci.method} in \code{\link[=pkConcentrationTime]{pkConcentrationTime()}}; shown while the error type is \code{"ci95"})
 \item \code{error.ribbon.opacity} - Band fill opacity, 0 to 1 (UI: "Ribbon Opacity", default: 0.25; mean mode)
 \item \code{log.y} - Log concentration axis (default: TRUE)
-\item \code{show.lambda} - Draw the terminal elimination fits (default: FALSE)
+\item \code{show.lambda} - Draw the terminal elimination fits (default: FALSE; individual mode)
 \item \code{auc.method} - \code{"lin up/log down"} or \code{"linear"} (default: \code{"lin up/log down"})
 \item \code{palette.colours} - Named subject or group colours (multiColorPicker)
 }

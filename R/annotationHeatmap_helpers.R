@@ -24,7 +24,10 @@
         stop("'", arg, "' must be a SingleR result, or a list with a matrix `scores` of cells by named labels.",
             call. = FALSE)
     }
-    rownames(scores) <- rownames(scores) %||% rownames(fields) %||% paste0("cell", seq_len(nrow(scores)))
+    # Cells of several samples can share a barcode.
+    rownames(scores) <- make.unique(
+        rownames(scores) %||% rownames(fields) %||% paste0("cell", seq_len(nrow(scores)))
+    )
     labels <- fields[["labels"]]
     if (is.null(labels)) labels <- colnames(scores)[max.col(replace(scores, is.na(scores), -Inf), "first")]
 

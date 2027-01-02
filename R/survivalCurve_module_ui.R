@@ -87,10 +87,11 @@ survivalCurveInputsUI <- function(id, data, defaults = NULL, title = "Survival C
         "Data" = tagList(
             .sci_tip(viz_select_input(ns("time"), "Time", choices = num.choices, selected = d$time),
                 "Numeric follow-up time column."),
-            .sci_tip(viz_select_input(ns("status"), "Status (Event)", choices = names(data), selected = d$status),
+            .sci_tip(viz_select_input(ns("status"), "Status (Event)",
+                choices = c(if (!nz_value(d$status)) "", names(data)), selected = d$status),
                 paste(
-                    "Event indicator column. Accepts 0/1 (1 = event), 1/2 (2 = event),",
-                    "logical, or a two-level factor/character."
+                    "Event indicator column. Accepts 0/1 (1 = event), 1/2 (2 = event), logical,",
+                    "or text such as Dead/Alive or 1:DECEASED/0:LIVING."
                 )),
             .sci_tip(viz_select_input(ns("group.by"), "Group By", choices = group.choices, selected = d$group.by),
                 "Optional categorical column to stratify the curves by.")

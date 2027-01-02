@@ -140,7 +140,7 @@ meanVarianceOutputUI <- function(id, resizable = TRUE) {
     assay <- get_default(defaults, "mv.assay", if ("counts" %in% assays) "counts" else assays[1],
         function(x) x %in% assays)
     transform <- if (nz_value(assay)) {
-        .mv_default_transform(.mv_expression(object), assay)
+        .se_default_transform(.mv_expression(object), assay)
     } else {
         .se_default_transform()
     }

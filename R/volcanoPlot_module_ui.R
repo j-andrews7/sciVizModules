@@ -27,12 +27,12 @@
 #' @section Plot parameters and defaults:
 #' The following parameters can be accessed via UI inputs and/or the `defaults` argument:
 #'
-#' - `x.by` - X-axis variable (auto-detected from effect size columns: log2FoldChange, LFC, logFC)
-#' - `y.by` - Y-axis variable (auto-detected from significance columns: padj, FDR, adj.P.Val, adj.p, svalue, pval, p)
+#' - `x.by` - X-axis variable (auto-detected from the fold change columns DESeq2, edgeR, limma and Seurat write)
+#' - `y.by` - Y-axis variable (auto-detected from their adjusted p-values, else the raw ones)
 #' - `color.by` - Coloring variable (default: "group", auto-generated from thresholds)
 #' - `y.adj.fxn` - Y adjustment function (default: "neg_log10" for -log10(p-value))
 #' - `show.others` - Show others (default: FALSE)
-#' - `hover.data` - Hover data columns (default: c("symbol", x.by, y.by))
+#' - `hover.data` - Hover data columns (default: c("symbol", x.by, y.by), those the data have)
 #' - `sig.thresh` - Significance threshold (UI: "Significance Threshold", default: 0.05)
 #' - `fc.thresh` - Log2 fold change threshold (UI: "LFC Threshold (log2)", default: 0)
 #' - All other [dittoViz::scatterPlot()] parameters are also available via the wrapped UI
@@ -43,7 +43,12 @@
 #' - `color.up`, `color.down`, `color.ns` - Colors for the three significance
 #'   groups, assembled into the wrapped module's `color.panel` mapping. A named
 #'   `color.panel` vector may be given instead and takes precedence.
-#' - `group` - Auto-generated grouping column based on sig.thresh and fc.thresh
+#' - `group` - Auto-generated grouping column based on sig.thresh and fc.thresh. A
+#'   `group` column already in the data is kept as `group.1`.
+#'
+#' While the y-axis is drawn as -log10, a gene with no p-value (`NA`, as DESeq2's
+#' independent filtering leaves) is drawn at 1 and a p-value of 0 at the smallest
+#' number R holds, about 2e-308. The hover text and downloaded data show those values.
 #'
 #' @param id The ID for the Shiny module.
 #' @param data The data frame used for plot generation.
@@ -69,10 +74,6 @@ volcanoPlotInputsUI <- function(id, data, defaults = NULL, title = "Volcano Sett
     # Add a few extra inputs to control the DE thresholds
     ns <- NS(id)
 
-    if (is.null(defaults)) {
-        defaults <- list()
-    }
-
     # Compute volcano defaults (shared with volcanoPlotServer so the initial
     # state and the reset state stay in sync).
     defaults <- .volcano_defaults(data, defaults)
@@ -95,13 +96,13 @@ volcanoPlotInputsUI <- function(id, data, defaults = NULL, title = "Volcano Sett
 
     extras <- organize_inputs(extras, columns = columns)
 
-    # Ensure 'group' is in the data so it appears in the choices for dittoViz_ScatterPlotInputsUI
-    # This allows the default selected="group" for color.by to work correctly
-    if (!"group" %in% names(data)) {
-        data$group <- "dummy"
-    }
+    # The server adds the `group` column the points are coloured by, so list it.
+    data <- .de_add_group(data)
 
-    outs <- dittoViz_scatterPlotInputsUI(id = id, data = data, defaults = defaults, title = h3(title), columns = columns)
+    outs <- dittoViz_scatterPlotInputsUI(
+        id = id, data = data, defaults = defaults, columns = columns,
+        title = if (is.null(title) || inherits(title, c("shiny.tag", "shiny.tag.list"))) title else h3(title)
+    )
 
     tagList(extras, outs)
 }

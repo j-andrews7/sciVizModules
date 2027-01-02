@@ -38,7 +38,7 @@ crisprScreenRankServer <- function(id, data, hide.inputs = NULL, hide.tabs = c("
         observeEvent(input$reset, {
             update_viz_select(session, "metric", selected = d$metric)
             updateNumericInput(session, "fdr.threshold", value = d$fdr.threshold)
-            conds <- .mageck_conditions(data())
+            conds <- .sci_soft_errors(.mageck_conditions(data()))
             if (length(conds)) {
                 update_viz_select(session, "condition",
                     selected = if (isTRUE(d$condition %in% conds)) d$condition else conds[1]
@@ -52,8 +52,8 @@ crisprScreenRankServer <- function(id, data, hide.inputs = NULL, hide.tabs = c("
             validate(need(NROW(df) > 0, "There are no rows to plot."))
             isolate_fn <- setup_auto_update_logic(input)
             metric <- isolate_fn(input$metric)
-            thr <- isolate_fn(input$fdr.threshold)
-            req(nz_value(metric), !is.null(thr))
+            thr <- na_to_null(isolate_fn(input$fdr.threshold)) %||% d$fdr.threshold
+            req(nz_value(metric))
             .sci_soft_errors(.crispr_prepare(df, metric, thr, isolate_fn(input$condition)))
         })
     })

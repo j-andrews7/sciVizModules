@@ -14,19 +14,14 @@ defaults, axis conventions, and annotation layers relevant to each domain. sciVi
 researchers to rapidly deploy publication-ready, interactive visualizations with minimal code,
 bridging the gap between raw experimental data and interpretable scientific figures.
 
-Developed by [Jared Andrews](https://github.com/j-andrews7) and [Jacob Martin](https://github.com/Jacob1106)
-
 ## Install
 
 Note that this package is in development and may break at any time.
 
-VizModules 0.7.0 or newer must be installed first:
-
 ```r
-install.packages("VizModules")
-# ... or, for the development version:
-# remotes::install_github("j-andrews7/VizModules")
+BiocManager::install("sciVizModules")
 
+# ... or, for the development version:
 remotes::install_github("j-andrews7/sciVizModules")
 ```
 
@@ -102,7 +97,10 @@ holds the logic. Every module also ships a standalone `*App()` you can run to se
   returned by [`sesame::cnSegmentation()`](https://bioconductor.org/packages/sesame/). Bin-level
   log2 signal ratios are drawn across the genome with chromosome guides, centromere marks and
   optional gene labels; several samples stack vertically over a shared genomic x-axis.
-- **`forestPlot`** — forest plot of hazard ratios (Cox), odds ratios (logistic) or
+- **`methylationTrack`** — DNA methylation beta values around a gene, region or set of probes, as
+  [SeSAMe](https://bioconductor.org/packages/sesame/)'s track view: samples by CpGs under the
+  transcripts, with samples from different Infinium arrays joined on genomic position.
+- **`modelForestPlot`** — forest plot of hazard ratios (Cox), odds ratios (logistic) or
   coefficients (linear regression), fitted from the raw data inside the module. Choose the
   outcome and covariates interactively, and switch between one adjusted (multivariable) model
   and one model per covariate; factors show a row per level against their reference level.
@@ -169,7 +167,7 @@ the TCGA LAML cohort maftools ships (so need maftools).
 - **`oncoPlot`** — the oncoplot: genes by samples coloured by variant class (Multi_Hit where a
   gene carries several), each sample's mutation burden above, each gene's frequency beside, and
   sample annotations as tracks, with a hover per tile.
-- **`mafSummary`** — the `plotmafSummary()` dashboard: counts per variant classification, type
+- **`mutationSummary`** — the `plotmafSummary()` dashboard: counts per variant classification, type
   and substitution class, variants per sample, and the most mutated genes.
 - **`mutationLollipop`** — one gene's mutations along its protein, over its Pfam/SMART domains
   (from maftools' table when installed).
@@ -326,12 +324,12 @@ sciFigureBuilderApp()
 own modules (or with the VizModules ones) and pass the result to
 `VizModules::figureBuilderApp()`.
 
-The single-cell modules other than `scQC` and `barcodeRankPlot`, the bulk expression modules, the microbiome modules, `cnSegmentPlot`, `michaelisMenten`, the
-PCAtools modules and `alphafoldConfidence` are not registered: the builder's dataset catalogue
-holds data frames, and those take a `SingleCellExperiment`, a `SummarizedExperiment`, a `phyloseq`, a
-`CNSegment` object, a bundle carrying a model fit, a PCAtools `pca` object and a
-`read_alphafold()` result respectively. `structureViewer` is a 3D widget rather than a plotly
-figure, and `fusionView` pairs a plotly figure with the ProteinPaint widget. `mutationalProfile` is registered; `forestPlot` and the other newer data-frame modules
+The single-cell modules other than `scQC` and `barcodeRankPlot`, the bulk expression modules
+(`meanVariance` and `gsvaHeatmap` included), the microbiome modules, `geneConceptNetwork`,
+`cnSegmentPlot`, `methylationTrack`, `michaelisMenten`, the PCAtools modules and
+`alphafoldConfidence` are not registered: the builder's dataset catalogue holds data frames, and
+those take other objects. `structureViewer` is a 3D widget rather than a plotly
+figure, and `fusionView` pairs a plotly figure with the ProteinPaint widget. `mutationalProfile` is registered; `modelForestPlot` and the other newer data-frame modules
 (GWAS, GSEA, CRISPR, the MAF modules, ROC, PK, plate and MD) are not registered yet. Run their
 `*App()` functions instead.
 

@@ -39,17 +39,16 @@ enrichmentDotPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NU
         .sci_soft_errors(.prepare_enrichment(data())$data)
     })
 
-    # Resolve reset defaults from an isolated snapshot so the reset button
-    # restores the enrichment-aware selections rather than the generic DotPlot
-    # fallbacks. Falls back to the user-supplied defaults when no data is ready.
-    resolved_defaults <- tryCatch({
-        snapshot <- isolate(data())
-        if (is.null(snapshot) || nrow(as.data.frame(snapshot)) == 0) {
-            defaults
-        } else {
-            .enrich_defaults(defaults, .prepare_enrichment(snapshot)$mapping)
-        }
-    }, error = function(e) defaults)
+    # Reset restores the enrichment-aware selections rather than the generic
+    # DotPlot fallbacks, for the table shown and not only the first.
+    compute <- function(df) {
+        # Without rows there is nothing to choose by, so the last choices stand.
+        stopifnot(nrow(as.data.frame(df)) > 0)
+        .enrich_defaults(defaults, .prepare_enrichment(df)$mapping)
+    }
+    resolved_defaults <- .sci_initial_data(data, compute) %||% defaults %||% list()
+    follow <- c("y.data", "x.data", "size.by", "fill.by")
+    resolved_defaults[follow] <- .sci_follow_defaults(data, compute, follow, defaults)
 
     plotthis_DotPlotServer(
         id = id,

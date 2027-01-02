@@ -42,8 +42,8 @@ pkConcentrationTimeServer <- function(id, data, hide.inputs = NULL, hide.tabs = 
             output$palette.selection <- .sci_palette_picker_ui(input, session, palette_groups, palette_store,
                 default_palette_values, defaults, "Colors")
 
-            # The interval controls apply only to the group means, and the CI method
-            # only to a confidence interval. What the app hid via hide.inputs is
+            # The interval controls apply only to the group means, the CI method only
+            # to a confidence interval, and the terminal fits only to subjects. What the app hid via hide.inputs is
             # never shown again here.
             observeEvent(list(input$mode, input$error.bar.type), {
                 mean_mode <- identical(input$mode, "mean")
@@ -51,6 +51,7 @@ pkConcentrationTimeServer <- function(id, data, hide.inputs = NULL, hide.tabs = 
                     if (show) show_input(session, setdiff(ids, hide.inputs)) else hide_input(session, ids)
                 }
                 toggle(.pk_error_inputs, mean_mode)
+                toggle("show.lambda", !mean_mode)
                 toggle("error.bar.ci.method", mean_mode && identical(input$error.bar.type, "ci95"))
             }, ignoreInit = FALSE)
 

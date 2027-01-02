@@ -66,9 +66,10 @@
 #' @rdname INTERNAL_sd_defaults
 #' @keywords internal
 .sd_defaults <- function(se, defaults = NULL) {
+    assay <- if (is.null(se)) "" else get_default(defaults, "sd.assay", .se_default_assay(se))
     base <- list(
-        sd.assay = if (is.null(se)) "" else .se_default_assay(se),
-        sd.transform = .se_default_transform(),
+        sd.assay = assay,
+        sd.transform = .se_default_transform(se, assay),
         sd.ntop = 500,
         sd.method = "euclidean",
         sd.order = "cluster"
@@ -213,7 +214,8 @@
 #'
 #' @param res A results data frame.
 #' @param se The experiment, whose row names the identifier column must match.
-#' @return A list with `id` (`""` for the row names), `label`, `padj` and `lfc`.
+#' @return A list with `id` (`""` for the row names), `label`, `padj` and `lfc`
+#'   (`""` where no column has a known name).
 #'
 #' @author Jared Andrews
 #' @rdname INTERNAL_de_guess_cols
@@ -223,7 +225,7 @@
     chr <- names(res)[vapply(res, function(v) is.character(v) || is.factor(v), logical(1))]
     first <- function(cands, pool) {
         hit <- cands[cands %in% pool]
-        if (length(hit)) hit[1] else if (length(pool)) pool[1] else ""
+        if (length(hit)) hit[1] else ""
     }
     ids <- rownames(se)
     overlap <- vapply(chr, function(cl) sum(as.character(res[[cl]]) %in% ids), numeric(1))
@@ -262,7 +264,8 @@
         base$de.label.col <- g$label
         base$de.padj.col <- g$padj
         base$de.lfc.col <- g$lfc
-        base$de.assay <- .se_default_assay(r$se)
+        base$de.assay <- get_default(defaults, "de.assay", .se_default_assay(r$se))
+        base$de.transform <- .se_default_transform(r$se, base$de.assay)
     }
     lapply(stats::setNames(names(base), names(base)), function(k) get_default(defaults, k, base[[k]]))
 }
@@ -294,8 +297,8 @@
     if (!nz_value(padj.col) || !padj.col %in% names(res)) stop("Choose the adjusted p-value column.", call. = FALSE)
     if (!nz_value(lfc.col) || !lfc.col %in% names(res)) stop("Choose the log2 fold change column.", call. = FALSE)
     res$.id <- if (nz_value(id.col) && id.col %in% names(res)) as.character(res[[id.col]]) else rownames(res)
-    res$.padj <- as.numeric(res[[padj.col]])
-    res$.lfc <- as.numeric(res[[lfc.col]])
+    res$.padj <- .as_number(res[[padj.col]])
+    res$.lfc <- .as_number(res[[lfc.col]])
     keep <- !is.na(res$.padj) & !is.na(res$.lfc) & res$.id %in% ids &
         res$.padj < (padj.cutoff %||% 0.05) & abs(res$.lfc) >= (lfc.cutoff %||% 0)
     if (identical(direction, "up")) keep <- keep & res$.lfc > 0
@@ -340,6 +343,29 @@
         stringsAsFactors = FALSE
     )
     .heatmap_frame(mat, col.meta = .se_coldata(staged$se), label = "gene", row.annotations = ann, key = "sample")
+}
+
+
+#' The heatmap data the deHeatmap inputs are built from
+#'
+#' The inputs list the samples and their annotations, which do not depend on
+#' which genes are chosen. So when the results columns or the cut-offs leave no
+#' heatmap to draw, the inputs are built from the most variable genes instead,
+#' and the plot says why it is empty beside the controls that would fill it.
+#'
+#' @return `.de_inputs_frame()` returns a [.heatmap_frame()] result too.
+#'
+#' @author Jared Andrews
+#' @rdname INTERNAL_de_heatmap_data
+#' @keywords internal
+.de_inputs_frame <- function(staged, res, d) {
+    tryCatch(.de_heatmap_data(staged, res, d), error = function(e) {
+        staged$mat <- .se_top_variable(staged$mat, 50)
+        rownames(staged$mat) <- make.unique(rownames(staged$mat))
+        genes <- data.frame(p = rep(0, nrow(staged$mat)), lfc = rep_len(c(1, -1), nrow(staged$mat)),
+            row.names = rownames(staged$mat))
+        .de_heatmap_data(staged, genes, list(de.padj.col = "p", de.lfc.col = "lfc", de.lfc.cutoff = 0))
+    })
 }
 
 

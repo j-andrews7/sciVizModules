@@ -40,7 +40,8 @@ are: \code{\link[=beta_ordination]{beta_ordination()}} computes the distances be
 on axes, by PCoA or NMDS, and \code{\link[VizModules:dittoViz_scatterPlotInputsUI]{VizModules::dittoViz_scatterPlotInputsUI()}}
 draws them, so every scatter control applies (group ellipses, labels,
 trajectories, marginal distributions); those inputs are documented there. A
-PCoA axis is titled with the variance it explains, and an NMDS plot carries
+PCoA axis is titled with the variance it explains (unless the plot is facetted or
+an axis adjusted), and an NMDS plot carries
 its stress.
 
 A PERMANOVA of a metadata column can be printed on the plot: the share of the

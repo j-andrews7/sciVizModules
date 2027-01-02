@@ -41,7 +41,43 @@ test_that("sample_pca() takes a matrix, labels features and keeps the metadata",
     pm <- sample_pca(m, transform = "none", ntop = NA, metadata = meta)
     expect_identical(nrow(pm$loadings), 20L)
     expect_identical(pm$metadata$grp, meta$grp)
-    expect_error(sample_pca(m, transform = "none", metadata = meta[1:3, , drop = FALSE]), "one row per column")
+    expect_error(sample_pca(m, transform = "none", metadata = meta[1:3, , drop = FALSE]), "3 rows for 10 samples")
+
+    # Rows named by sample are matched by name, in whatever order they come.
+    named <- data.frame(id = rev(colnames(m)), row.names = rev(colnames(m)))
+    expect_identical(sample_pca(m, transform = "none", metadata = named)$metadata$id, colnames(m))
+    rownames(named)[1] <- "typo"
+    expect_error(sample_pca(m, transform = "none", metadata = named), "no row for s10")
+    expect_identical(sample_pca(unname(m), transform = "none")$yvars, paste0("sample", 1:10))
+})
+
+test_that("percent variance adds to 100 whatever the centring", {
+    set.seed(1)
+    m <- matrix(stats::rexp(200) + 5, 20, dimnames = list(paste0("g", 1:20), paste0("s", 1:10)))
+    for (center in c(TRUE, FALSE)) {
+        for (scale in c(TRUE, FALSE)) {
+            p <- sample_pca(m, transform = "none", center = center, scale = scale)
+            expect_equal(sum(p$variance), 100)
+        }
+    }
+})
+
+test_that("the default transform suits the assay", {
+    counts <- matrix(rpois(60, 100), 10, dimnames = list(NULL, paste0("s", 1:6)))
+    se <- function(m) SummarizedExperiment::SummarizedExperiment(list(x = m))
+    whole <- if (requireNamespace("DESeq2", quietly = TRUE)) "vst" else "log2cpm"
+    expect_identical(.se_default_transform(se(counts), "x"), whole)
+    # Estimated counts, which vst() refuses, and values already on a log scale.
+    expect_identical(.se_default_transform(se(counts + 0.5), "x"), "log2cpm")
+    expect_identical(.se_default_transform(se(log2(counts + 1)), "x"), "none")
+    expect_identical(.se_default_transform(se(counts - mean(counts)), "x"), "none")
+
+    logged <- SummarizedExperiment::SummarizedExperiment(list(logcounts = log2(counts + 1.5)),
+        colData = S4Vectors::DataFrame(g = rep(c("a", "b"), 3)))
+    for (ui in list(samplePCAInputsUI, sampleDistanceHeatmapInputsUI)) {
+        if (identical(ui, sampleDistanceHeatmapInputsUI)) skip_if_not_installed("ComplexHeatmap")
+        expect_no_error(ui("m", logged))
+    }
 })
 
 test_that("the transforms behave, and VST needs counts", {

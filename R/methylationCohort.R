@@ -30,7 +30,8 @@
 #'   samples has a value there. Without one, the cohort cannot tell a probe the array
 #'   lacks from one that failed, and both are drawn in the NA colour.
 #'
-#' Matrices have probe IDs as row names and samples as columns.
+#' Matrices have probe IDs as row names and samples as columns. A data frame is read
+#' the same way, or with its probe IDs in a column of their own.
 #'
 #' **Positions.** Each array's positions come from the first of these it has:
 #'
@@ -70,10 +71,12 @@
 #' @param betas The beta values, in one of the forms described in Details.
 #' @param samples Optional data frame of sample information.
 #' @param probes Optional probe positions: a `GRanges` named by probe ID, or a list of
-#'   them named as `betas` is.
+#'   them named as `betas` is. An array without an entry in the list is placed from
+#'   its own data or sesameData.
 #' @param genome The genome build, such as `"hg38"`.
 #' @param assay For a `SummarizedExperiment`, the assay holding beta values. By default
-#'   one named `betas`, `beta` or `Beta`, else the first.
+#'   one named `betas`, `beta` or `Beta`, else the only one. An experiment with several
+#'   assays and none of those names needs it given.
 #' @param txns Optional transcripts as a `GRangesList` of exons, one element per
 #'   transcript named by transcript ID, with `gene_name` in its `mcols()`. Its
 #'   `transcript_type`, `cdsStart` and `cdsEnd` are used where present. The shape of
@@ -85,6 +88,7 @@
 #'   `dropped` (the rows left out).
 #'
 #' @importFrom methods is
+#' @importFrom Seqinfo seqlevels seqlevels<-
 #' @seealso [methylationTrack()], [methylationTrackApp()]
 #' @export
 #' @author Jared Andrews
@@ -110,12 +114,29 @@ methylationCohort <- function(betas, samples = NULL, probes = NULL, genome = "hg
     if (!merged && (is.null(names(inputs)) || any(!nzchar(names(inputs))) || anyDuplicated(names(inputs)))) {
         stop("A list of arrays must be named by platform, each name once.", call. = FALSE)
     }
+    if (is.list(probes) || is(probes, "GRangesList")) {
+        # One list can serve several cohorts, but an array left without an entry
+        # beside an entry left unused is a misspelt name.
+        unused <- setdiff(names(probes) %||% "", names(inputs))
+        if (length(unused) && !all(names(inputs) %in% names(probes))) {
+            stop("A list of 'probes' must be named by array (", paste(names(inputs), collapse = ", "), "), not ",
+                paste0("'", unused, "'", collapse = ", "), ".", call. = FALSE)
+        }
+    }
     if (!is.null(txns) && !(is(txns, "GRangesList") && "gene_name" %in% names(S4Vectors::mcols(txns)))) {
         stop("'txns' must be a GRangesList with 'gene_name' in its mcols().", call. = FALSE)
     }
     if (!is.null(cytobands) && !all(c("chrom", "chromStart", "chromEnd", "gieStain") %in% names(cytobands))) {
         stop("'cytobands' needs chrom, chromStart, chromEnd and gieStain columns.", call. = FALSE)
     }
+
+    # Every table of positions uses the "chr" names of the manifests and of the
+    # regions typed, whichever style it came in.
+    if (!is.null(txns)) {
+        renamed <- .meth_chr_name(seqlevels(txns))
+        if (!anyDuplicated(renamed)) seqlevels(txns) <- renamed
+    }
+    if (!is.null(cytobands)) cytobands$chrom <- .meth_chr_name(cytobands$chrom)
 
     parts <- lapply(inputs, .meth_parts, assay = assay, genome = genome)
     tables <- lapply(names(parts), function(nm) {
@@ -218,7 +239,9 @@ print.methylationCohort <- function(x, ...) {
         )
         dimnames(part$betas) <- dimnames(x)
     } else if (length(dim(x)) == 2L) {
-        part <- list(betas = if (is.data.frame(x)) as.matrix(x) else x, coldata = NULL, rowdata = NULL, ranges = NULL)
+        part <- list(
+            betas = if (is.data.frame(x)) .meth_frame_betas(x) else x, coldata = NULL, rowdata = NULL, ranges = NULL
+        )
     } else {
         stop("Beta values must be a matrix or a SummarizedExperiment.", call. = FALSE)
     }
@@ -230,6 +253,31 @@ print.methylationCohort <- function(x, ...) {
         colnames(part$betas) <- paste0("sample", seq_len(ncol(part$betas)))
     }
     part
+}
+
+
+#' A data frame of beta values as a matrix
+#'
+#' @param x A data frame with a column per sample and, when its row names are not
+#'   the probe IDs, one of those.
+#' @return A numeric matrix named by probe ID.
+#'
+#' @author Jared Andrews
+#' @rdname INTERNAL_meth_cohort
+#' @keywords internal
+.meth_frame_betas <- function(x) {
+    x <- as.data.frame(x, optional = TRUE)
+    text <- which(!vapply(x, function(v) is.numeric(v) || is.logical(v), logical(1)))
+    if (length(text) > 1) {
+        stop("A table of beta values holds one column per sample and at most one of probe IDs, but these are not ",
+            "numeric: ", paste(names(x)[text], collapse = ", "), ".", call. = FALSE)
+    }
+    if (!length(text)) {
+        return(as.matrix(x))
+    }
+    betas <- as.matrix(x[-text])
+    rownames(betas) <- as.character(x[[text]])
+    betas
 }
 
 
@@ -250,7 +298,12 @@ print.methylationCohort <- function(x, ...) {
         }
         return(assay)
     }
-    c(intersect(c("betas", "beta", "Beta"), available), available)[1]
+    known <- intersect(c("betas", "beta", "Beta"), available)
+    if (!length(known) && length(available) > 1) {
+        stop("Name the assay that holds beta values in `assay`; there are: ", paste(available, collapse = ", "), ".",
+            call. = FALSE)
+    }
+    c(known, available)[1]
 }
 
 
@@ -505,6 +558,23 @@ print.methylationCohort <- function(x, ...) {
 }
 
 
+#' Chromosome names in UCSC style
+#'
+#' @param x Chromosome names.
+#' @return `x` as text, with "chr" added to the bare chromosomes (`1`, `X`, `MT`)
+#'   and other names, such as scaffolds, left as they are.
+#'
+#' @author Jared Andrews
+#' @rdname INTERNAL_meth_cohort
+#' @keywords internal
+.meth_chr_name <- function(x) {
+    x <- as.character(x)
+    bare <- !is.na(x) & grepl("^([0-9]{1,2}|[XYWZM]|MT)$", x, ignore.case = TRUE)
+    x[bare] <- paste0("chr", sub("^MT$", "M", toupper(x[bare])))
+    x
+}
+
+
 #' Positions to use for one array, from `probes`
 #'
 #' @param probes The `probes` argument of [methylationCohort()].
@@ -559,7 +629,9 @@ print.methylationCohort <- function(x, ...) {
     if (!any(keep)) {
         stop("None of the probes of '", name, "' could be placed on ", genome, ".", call. = FALSE)
     }
-    loci <- GRanges(place$chr[keep], IRanges(place$start[keep], pmax(place$start[keep], place$end[keep])))
+    loci <- GRanges(
+        .meth_chr_name(place$chr[keep]), IRanges(place$start[keep], pmax(place$start[keep], place$end[keep]))
+    )
     names(loci) <- ids[keep]
 
     list(

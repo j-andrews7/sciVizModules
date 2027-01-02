@@ -50,6 +50,8 @@ DotPlot UI so that the appropriate defaults can be selected:
 \item A \code{neg_log10_pvalue} column (\eqn{-\log_{10}(p)}) is derived from
 the first available p-value column (\code{p.adjust}, \code{padj},
 \code{FDR}, \code{qvalue}, \code{pvalue}, ...).
+\item A GSEA table without a ratio or count gains \code{abs_NES}, the size of its
+normalised enrichment score, and \code{Direction}, the score's sign.
 \item A categorical grouping column is guaranteed for the x-axis (a constant
 \code{Group} column is added when none is detected).
 }
@@ -60,11 +62,11 @@ The following defaults are selected automatically (any value supplied via
 \code{defaults} takes precedence):
 \itemize{
 \item \code{y.data} - The enrichment term column (e.g. \code{Description})
-\item \code{x.data} - A grouping column (e.g. \code{Cluster}) or a constant
-\code{Group} column when none is present
-\item \code{size.by} - \code{GeneRatio} (or another detected ratio column)
-\item \code{size.scale.min} - 0 when that column is a ratio or count (never negative), so dot area is
-proportional to it and the size legend starts at 0; a signed score such as NES keeps its range
+\item \code{x.data} - A grouping column (e.g. \code{Cluster}), or when none is present
+\code{Direction} for a GSEA table and a constant \code{Group} column for any other
+\item \code{size.by} - \code{GeneRatio} (or another detected ratio column), or \code{abs_NES}
+\item \code{size.scale.min} - 0 when that column is never negative, so dot area is
+proportional to it and the size legend starts at 0
 \item \code{fill.by} - \code{neg_log10_pvalue}
 }
 

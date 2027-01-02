@@ -25,8 +25,10 @@ test_that("gene lists are split on whichever separator the tool uses", {
     expect_equal(.split_genes("A|B"), list(c("A", "B")))
     expect_equal(.split_genes("A B"), list(c("A", "B")))
     expect_equal(.split_genes(list(c("A", NA), "B")), list("A", "B"))
-    # A semicolon list keeps commas out of it only when none are used first.
     expect_equal(.split_genes(factor("A")), list("A"))
+    # The separator is the one used most, since a name can hold another.
+    expect_equal(.split_genes(c("A;B/C;D", "E;F")), list(c("A", "B/C", "D"), c("E", "F")))
+    expect_equal(.split_genes("A / B"), list(c("A", "B")))
 })
 
 test_that("the common tools' tables are recognised", {
@@ -39,8 +41,13 @@ test_that("the common tools' tables are recognised", {
 
     enrichr <- data.frame(Term = "t", Adjusted.P.value = 0.1, P.value = 0.01, Genes = "A;B")
     expect_equal(.enrich_sets(enrichr)$genes$t, c("A", "B"))
-    gprofiler <- data.frame(term_name = "x", name = "t", p.value = 0.1, intersection = "A,B")
-    expect_equal(.enrich_sets(gprofiler)$genes$t, c("A", "B"))
+    # g:Profiler from R and from its site.
+    gost <- data.frame(term_id = "GO:1", term_name = "t", p_value = 0.1, intersection = "A,B")
+    expect_equal(.enrich_sets(gost)$genes$t, c("A", "B"))
+    expect_equal(.enrich_sets(gost)$terms$p, 0.1)
+    site <- data.frame(source = "GO:BP", term_name = "t", term_id = "GO:1", adjusted_p_value = 0.1,
+        intersections = "A,B")
+    expect_equal(.enrich_sets(site)$terms$p, 0.1)
 
     expect_error(.enrich_sets(data.frame(Description = "a", p = 1)), "lists each term's genes")
     expect_error(.enrich_sets(data.frame(x = "a", geneID = "A")), "names the terms")
@@ -194,4 +201,34 @@ test_that("a term keeps its colour as others come and go, and a new one takes a 
     expect_equal(.term_colors(c("Not in a cluster", "a"))[["Not in a cluster"]], "#A6A6A6")
     expect_equal(.term_colors("Several", c(Several = "#000000"))[["Several"]], "#000000")
     expect_length(.term_colors(paste0("t", 1:100)), 100)
+})
+
+test_that("the colourbar names the statistic, and only what it can colour is coloured", {
+    skip_if_not_installed("igraph")
+    title <- function(fig) {
+        bars <- lapply(fig$x$data, function(tr) tr$marker$colorbar$title$text)
+        unlist(bars)
+    }
+    sets <- .toy_terms()
+    genes <- unique(unlist(.enrich_sets(sets)$genes))
+    lfc <- stats::setNames(seq(-2, 2, length.out = length(genes)), genes)
+    expect_match(title(geneConceptNetwork(sets, lfc)), "fold change")
+    expect_identical(title(geneConceptNetwork(sets, lfc, fold.name = "t")), "t")
+
+    # A gseaResult's ranked list can hold any statistic.
+    if (!methods::isClass("gseaResult")) {
+        methods::setClass("gseaResult", methods::representation(result = "data.frame", geneList = "numeric"),
+            where = environment())
+    }
+    if (setequal(methods::slotNames("gseaResult"), c("result", "geneList"))) {
+        sets$core_enrichment <- sets$geneID
+        gsea <- methods::new("gseaResult", result = sets, geneList = lfc)
+        expect_identical(title(geneConceptNetwork(gsea)), "Ranking statistic")
+    }
+
+    # A limit of 0 has no scale, so it is taken as none given.
+    expect_equal(.node_scale(c(-1, 3), "a", "b", "c", TRUE, 0)$cmax, 3)
+    # No term has a score to colour by.
+    sets$NES <- NA_real_
+    expect_no_warning(plotly::plotly_build(enrichmentMap(sets, color.by = "score")))
 })

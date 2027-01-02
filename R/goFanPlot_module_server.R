@@ -67,10 +67,22 @@ goFanPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, defa
                 value = get_default(defaults, "go.annotation.level.cutoff", 4))
             updateNumericInput(session, "filter.nodes.by.edge.number",
                 value = get_default(defaults, "filter.nodes.by.edge.number", 2))
-            updateMaterialSwitch(session, "fill.na.by.0", value = get_default(defaults, "fill.na.by.0", TRUE))
+            updateMaterialSwitch(session, "fill.na.by.0", value = get_default(defaults, "fill.na.by.0",
+                !get_default(defaults, "fill", detected.fill) %in% .enrichment_pval_candidates))
             reset_plotly_inputs(session, defaults)
             reset_manual_edits(edit_store)
         })
+
+        # Terms missing from the data cannot be coloured as 0 for a p-value column,
+        # so the switch follows the colour column. Frozen only when it changes, as a
+        # value that does not is never reported back.
+        observeEvent(input$fill, {
+            value <- get_default(defaults, "fill.na.by.0", !input$fill %in% .enrichment_pval_candidates)
+            if (!identical(value, input$fill.na.by.0)) {
+                freezeReactiveValue(input, "fill.na.by.0")
+                updateMaterialSwitch(session, "fill.na.by.0", value = value)
+            }
+        }, ignoreInit = TRUE, priority = 10)
 
         # What is drawn, cached by cached_structure(): it runs again only for a
         # change to the data, to `extra`, or to an input read here as
@@ -95,8 +107,8 @@ goFanPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, defa
                 palette = isolate_fn(input$palette),
                 sub_rect = sub_rect,
                 onto = isolate_fn(input$onto),
-                go.annotation.level.cutoff = isolate_fn(input$go.annotation.level.cutoff),
-                filter.nodes.by.edge.number = isolate_fn(input$filter.nodes.by.edge.number),
+                go.annotation.level.cutoff = na_to_null(isolate_fn(input$go.annotation.level.cutoff)) %||% 4,
+                filter.nodes.by.edge.number = na_to_null(isolate_fn(input$filter.nodes.by.edge.number)) %||% 2,
                 fill.na.by.0 = isolate_fn(input$fill.na.by.0)
             )
             list(fig = fig)

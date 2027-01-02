@@ -14,6 +14,7 @@
 #'
 #' @import shiny
 #' @import plotly
+#' @importFrom colourpicker updateColourInput
 #' @importFrom shinyWidgets updateMaterialSwitch
 #' @importFrom dittoSeq dittoDimHex
 #'
@@ -60,6 +61,8 @@ dittoDimHexServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, de
             updateNumericInput(session, "bins", value = get_default(defaults, "bins", 30))
             updateTextInput(session, "color.method", value = get_default(defaults, "color.method", ""))
             update_viz_select(session, "split.by", selected = get_default(defaults, "split.by", ""))
+            updateColourInput(session, "min.color", value = get_default(defaults, "min.color", "#F0E442"))
+            updateColourInput(session, "max.color", value = get_default(defaults, "max.color", "#0072B2"))
             updateNumericInput(session, "min.opacity", value = get_default(defaults, "min.opacity", 0.2))
             updateNumericInput(session, "max.opacity", value = get_default(defaults, "max.opacity", 1))
             updateMaterialSwitch(session, "do.contour", value = get_default(defaults, "do.contour", FALSE))
@@ -103,16 +106,16 @@ dittoDimHexServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, de
             gg <- dittoSeq::dittoDimHex(
                 object = obj,
                 color.var = color.var,
-                bins = isolate_fn(input$bins),
+                bins = na_to_null(isolate_fn(input$bins)) %||% 30,
                 color.method = color.method,
                 reduction.use = reduction.use,
-                dim.1 = isolate_fn(input$dim.1),
-                dim.2 = isolate_fn(input$dim.2),
+                dim.1 = na_to_null(isolate_fn(input$dim.1)) %||% 1,
+                dim.2 = na_to_null(isolate_fn(input$dim.2)) %||% 2,
                 split.by = split.by,
                 min.color = isolate_fn(input$min.color),
                 max.color = isolate_fn(input$max.color),
-                min.opacity = isolate_fn(input$min.opacity),
-                max.opacity = isolate_fn(input$max.opacity),
+                min.opacity = na_to_null(isolate_fn(input$min.opacity)) %||% 0.2,
+                max.opacity = na_to_null(isolate_fn(input$max.opacity)) %||% 1,
                 do.contour = isolate_fn(input$do.contour),
                 do.ellipse = isolate_fn(input$do.ellipse),
                 color.panel = default_palette_values,

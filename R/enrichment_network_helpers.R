@@ -91,7 +91,8 @@
 #' Split a column of gene lists
 #'
 #' @param x A list column, or strings with genes separated by a slash, a
-#'   semicolon, a comma, a vertical bar or a space, whichever the column uses.
+#'   semicolon, a comma or a vertical bar, whichever the column uses most, as a
+#'   gene's own name can hold one of the others, or else by spaces.
 #' @return A list of character vectors without blanks or repeats.
 #'
 #' @author Jared Andrews
@@ -101,8 +102,8 @@
     if (!is.list(x)) {
         x <- as.character(x)
         x[is.na(x)] <- ""
-        used <- vapply(c("/", ";", ",", "|", " "), function(s) any(grepl(s, x, fixed = TRUE)), logical(1))
-        x <- if (any(used)) strsplit(x, names(which(used))[1], fixed = TRUE) else as.list(x)
+        used <- vapply(c("/", ";", ",", "|"), function(s) sum(nchar(x) - nchar(gsub(s, "", x, fixed = TRUE))), 0)
+        x <- strsplit(x, if (any(used > 0)) names(which.max(used)) else " ", fixed = TRUE)
     }
     lapply(x, function(g) {
         g <- trimws(as.character(g))
@@ -346,7 +347,7 @@
 #'   through `mid` at zero to `high`; others from `mid` to `high`.
 #' @param diverging Logical; whether the values have a sign.
 #' @param limit For signed values, the one drawn in the full colour, or `NULL`
-#'   for the largest.
+#'   or 0 for the largest.
 #' @return A list of plotly marker attributes: `colorscale`, `cmin`, `cmax`.
 #'
 #' @author Jared Andrews
@@ -355,7 +356,7 @@
 .node_scale <- function(values, low, mid, high, diverging, limit = NULL) {
     v <- values[is.finite(values)]
     if (diverging) {
-        top <- if (is.null(limit)) max(abs(v), 1e-6) else abs(limit)
+        top <- if (is.null(limit) || limit == 0) max(abs(v), 1e-6) else abs(limit)
         list(colorscale = list(list(0, low), list(0.5, mid), list(1, high)), cmin = -top, cmax = top)
     } else {
         r <- range(v)

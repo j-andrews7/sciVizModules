@@ -21,11 +21,14 @@
 #' - `color.by` - Discrete metadata used for fill colors (default: `group.by`)
 #' - `split.by` - Discrete metadata to facet by (default: none)
 #' - `ridgeplot.scale` - Ridge overlap scale (default: 1.25)
-#' - `ridgeplot.shape` - Ridge shape: "smooth" density or "hist" (default: "smooth")
+#' - `ridgeplot.lineweight` - Line weight of the ridge outlines (default: 1)
+#' - `ridgeplot.shape` - Ridge shape: "smooth" density or "hist" (default: "smooth").
+#'   No points are drawn over a histogram
 #' - `ridgeplot.bins` - Number of bins when `ridgeplot.shape` is "hist" (default: 30)
 #' - `jitter.size` - Jitter point size (default: 1)
 #' - `jitter.color` - Color of the jitter points (default: "#000000")
-#' - `palette.selection` - Colors for discrete groups (multiColorPicker)
+#' - `jitter.width` - Not exposed; the points are spread over the height of their ridge
+#' - `palette.colours` - Colors for discrete groups (multiColorPicker)
 #' - `webgl` - Draw the points with WebGL once there are 5,000 or more, as set by the
 #'   `VizModules.webgl.threshold` option. WebGL points sit above the plot's SVG layers
 #'   and are an embedded image in SVG downloads (UI: "Plot with WebGL", default: TRUE)
@@ -61,7 +64,7 @@ dittoRidgeJitterInputsUI <- function(id, data, defaults = NULL, title = "RidgeJi
         "var", "group.by", "color.by", "split.by",
         c("ridgeplot.scale", "ridgeplot.lineweight"),
         c("ridgeplot.shape", "ridgeplot.bins"),
-        c("jitter.size", "jitter.width", "jitter.color")
+        c("jitter.size", "jitter.color")
     )
 
     documentParameters <- get_documentation(
@@ -70,12 +73,11 @@ dittoRidgeJitterInputsUI <- function(id, data, defaults = NULL, title = "RidgeJi
     )
 
     cont.choices <- .ditto_continuous_choices(data, include.blank = FALSE)
-    cont.flat <- unlist(cont.choices, use.names = FALSE)
     disc <- .ditto_discrete_metas(data)
     group.choices <- stats::setNames(disc, disc)
     color.choices <- c("Same as Group" = "", stats::setNames(disc, disc))
 
-    default.var <- get_default(defaults, "var", if (length(cont.flat)) cont.flat[1] else "")
+    default.var <- get_default(defaults, "var", .ditto_default_vars(data))
     default.group <- get_default(defaults, "group.by", if (length(disc)) disc[1] else "")
 
     inputs <- list(
@@ -123,10 +125,6 @@ dittoRidgeJitterInputsUI <- function(id, data, defaults = NULL, title = "RidgeJi
             tipify(numericInput(ns("jitter.size"), "Jitter Size",
                 value = get_default(defaults, "jitter.size", 1), min = 0.1, step = 0.1),
                 documentParameters$jitter.size,
-                placement = "top", options = list(container = "body")),
-            tipify(numericInput(ns("jitter.width"), "Jitter Width",
-                value = get_default(defaults, "jitter.width", 0.2), min = 0, step = 0.05),
-                documentParameters$jitter.width,
                 placement = "top", options = list(container = "body")),
             tipify(colourInput(ns("jitter.color"), "Jitter Point Color",
                 value = get_default(defaults, "jitter.color", "#000000")),

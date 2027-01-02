@@ -35,7 +35,9 @@ Dose-response curve fitting built on the VizModules scatter plot module
 \strong{drc} \code{"drm"} model backend and delegates to the scatter plot server
 with dose-response defaults (dose on a log10 x-axis, response on the y-axis,
 and a \code{drc} log-logistic model drawn as the fitted curve). Tabs and inputs
-that are not relevant to a single dose-response curve are hidden.
+that are not relevant to a single dose-response curve are hidden. The curve is
+fitted to the doses themselves. A dose of zero counts towards the fit but is not
+drawn on the log axis; turn \strong{Log Dose Axis} off to see it.
 }
 \examples{
 library(sciVizModules)

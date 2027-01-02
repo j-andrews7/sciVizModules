@@ -38,7 +38,9 @@ read_amr <- function(files, isolates = NULL) {
     if (!is.null(isolates) && length(isolates) != length(files)) {
         stop("Give one isolate name per report.", call. = FALSE)
     }
-    fallback <- names(files) %||% sub("[.].*$", "", basename(files))
+    # Only what is known to be an extension goes, since isolate names hold dots.
+    fallback <- names(files) %||% sub("[.](amrfinder(plus)?|abricate|rgi)$", "",
+        sub("[.](tsv|csv|txt|tab|out)([.]gz)?$", "", basename(files), ignore.case = TRUE), ignore.case = TRUE)
     out <- lapply(seq_along(files), function(i) {
         raw <- read.delim(files[i], quote = "", comment.char = "", check.names = FALSE, colClasses = "character")
         tidy <- .amr_table(raw, basename(files[i]))
@@ -158,7 +160,8 @@ read_amr <- function(files, isolates = NULL) {
 #'
 #' @param data A [read_amr()] table, or a tool's own.
 #' @param value `"presence"` (1 or 0) or `"identity"` (percent identity of the
-#'   best hit, 0 when absent).
+#'   best hit, 0 when absent and `NA` when no hit has one, as those
+#'   AMRFinderPlus finds with an HMM do).
 #' @param types Element types to keep, or `NULL` for all.
 #' @param min.identity,min.coverage Hits below either percentage are dropped;
 #'   a hit without the value is kept.
@@ -194,20 +197,22 @@ read_amr <- function(files, isolates = NULL) {
     genes <- unique(as.character(hits$gene))
     mat <- matrix(0, length(genes), length(isolates), dimnames = list(genes, isolates))
     score <- if (identical(value, "identity") && "identity" %in% names(hits)) hits$identity else rep(1, nrow(hits))
-    score[is.na(score)] <- if (identical(value, "identity")) 100 else 1
+    cell <- cbind(match(hits$gene, genes), match(hits$isolate, isolates))
     # Several hits of one gene in an isolate count once, by the best.
-    o <- order(score)
-    mat[cbind(match(hits$gene, genes), match(hits$isolate, isolates))[o, , drop = FALSE]] <- score[o]
+    o <- order(score, na.last = FALSE)
+    mat[cell[o, , drop = FALSE]] <- score[o]
+    found <- mat != 0 | is.na(mat)
 
-    n <- rowSums(mat > 0)
+    n <- rowSums(found)
     show <- n >= (na_to_null(min.isolates) %||% 1)
     if (isTRUE(accessory)) show <- show & n < length(isolates)
     if (!any(show)) stop("No gene is found in that many isolates.", call. = FALSE)
     mat <- mat[show, , drop = FALSE]
+    found <- found[show, , drop = FALSE]
 
     class <- if ("class" %in% names(hits)) as.character(hits$class)[match(rownames(mat), hits$gene)] else "Other"
     class[is.na(class)] <- "Other"
-    meta$genes.found <- unname(colSums(mat > 0))
+    meta$genes.found <- unname(colSums(found))
     .heatmap_frame(
         mat, col.meta = meta, label = "gene",
         row.annotations = data.frame(class = class, isolates = unname(n[show]), stringsAsFactors = FALSE),
@@ -311,6 +316,7 @@ read_amr <- function(files, isolates = NULL) {
     meta <- frame$column_annotations[-1]
     base <- list(
         name = "Gene", scale = "None", low_color = "#F2F2F2", mid_color = "#8DA9C4", high_color = "#13315C",
+        na_col = "#E3B778",
         clustering_distance_rows = "binary", clustering_distance_columns = "binary",
         show_row_dend = FALSE,
         row_split_by = "Annotation", row_split_cols = "class", show_row_slice_titles = FALSE,

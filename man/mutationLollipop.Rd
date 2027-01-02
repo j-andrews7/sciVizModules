@@ -57,7 +57,8 @@ Positions are read from the protein-change column as maftools reads them
 maftools' bundled Pfam/SMART table when maftools is installed (the longest
 isoform, as \code{lollipopPlot()} chooses), or from \code{domains} and
 \code{protein.length}; without either the protein runs to the last mutated
-position and no domains are drawn.
+position and no domains are drawn. Mutations numbered past the protein's end,
+on another isoform, are drawn there and counted in a note.
 }
 \examples{
 if (requireNamespace("maftools", quietly = TRUE)) {

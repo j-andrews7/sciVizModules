@@ -9,7 +9,7 @@ A list of class \code{"CNSegment"} with elements:
 \describe{
 \item{seg.signals}{A data frame of called segments with \code{chrom},
 \code{loc.start}, \code{loc.end}, and \code{seg.mean} columns (plus \code{ID}, \code{num.mark},
-\code{pval}, \code{lcl}, and \code{ucl}, matching \code{\link[sesame:cnSegmentation]{sesame::cnSegmentation()}}'s output)}
+\code{seg.sd}, \code{seg.median}, \code{seg.mad}, \code{pval}, \code{lcl}, and \code{ucl}, matching \code{\link[sesame:cnSegmentation]{sesame::cnSegmentation()}}'s output)}
 \item{bin.coords}{A \code{GRanges} of hg38 genomic bins with chromosome
 \code{seqinfo}, plus \code{signal} (per-bin log2 signal ratio) and \code{genes} (a
 \code{CharacterList} of gene symbols overlapping the bin) metadata columns}

@@ -28,7 +28,7 @@ test_that("all survivalCurve functions are exported", {
         "survivalCurve", "survivalCurveInputsUI", "survivalCurveOutputUI",
         "survivalCurveServer", "survivalCurveApp"
     )) {
-        expect_true(is.function(get0(name, envir = asNamespace("sciVizModules"))), info = name)
+        expect_true(name %in% getNamespaceExports("sciVizModules"), info = name)
     }
 })
 
@@ -38,7 +38,7 @@ test_that(".detect_time_col prefers an exact 'time' match", {
     expect_identical(.detect_time_col(df, num), "time")
 
     # No recognizable name: fall back to the first numeric column.
-    df2 <- data.frame(a = 1, b = 2)
+    df2 <- data.frame(a = 3, b = 2)
     expect_identical(.detect_time_col(df2, names(df2)), "a")
 
     expect_null(.detect_time_col(df2, character(0)))
@@ -53,15 +53,57 @@ test_that(".detect_status_col prefers an exact 'status' match", {
     expect_identical(.detect_status_col(df2, names(df2)), "flag")
 })
 
+test_that("survival columns are told apart in TCGA and cBioPortal tables", {
+    # TCGA (UCSC Xena): OS is the event and OS.time the time.
+    xena <- data.frame(OS = c(0, 1, 1, 0), OS.time = c(10, 200, 35, 80), age = c(50, 61, 47, 70))
+    d <- .surv_defaults(xena)
+    expect_identical(c(d$time, d$status), c("OS.time", "OS"))
+
+    portal <- data.frame(PATIENT_ID = paste0("P", 1:4), SMOKING_STATUS = c("ever", "never", "ever", "ever"),
+        OS_STATUS = c("1:DECEASED", "0:LIVING", "0:LIVING", "1:DECEASED"), OS_MONTHS = c(1.5, 20, 31, 8))
+    d <- .surv_defaults(portal)
+    expect_identical(c(d$time, d$status), c("OS_MONTHS", "OS_STATUS"))
+
+    # A column of 1s for the censored is not an event column.
+    censored <- data.frame(time = c(5, 8, 13), censored = c(1, 0, 1))
+    expect_identical(.surv_defaults(censored)$status, "")
+})
+
 test_that(".normalize_survival_status maps every supported encoding to 0/1", {
-    expect_identical(.normalize_survival_status(c(TRUE, FALSE)), c(1L, 0L))
+    expect_identical(.normalize_survival_status(c(TRUE, FALSE)), c(1, 0))
     # survival::Surv()'s 1/2 convention: 2 is the event.
     expect_identical(.normalize_survival_status(c(1, 2, 1)), c(0, 1, 0))
     # 0/1 is already correct and passes through.
     expect_identical(.normalize_survival_status(c(0, 1, 1)), c(0, 1, 1))
-    expect_identical(.normalize_survival_status(c("Dead", "Alive")), c(1, 0))
+    expect_identical(.normalize_survival_status(c(1L, 1L, NA)), c(1, 1, NA))
+    # The same numbers as text or a factor.
+    expect_identical(.normalize_survival_status(c("1", "2", "1")), c(0, 1, 0))
+    expect_identical(.normalize_survival_status(factor(c(0, 1, 1))), c(0, 1, 1))
+    expect_identical(.normalize_survival_status(c("1:DECEASED", "0:LIVING", NA)), c(1, 0, NA))
+    expect_identical(.normalize_survival_status(c("0:DiseaseFree", "1:Recurred/Progressed")), c(0, 1))
+    expect_identical(.normalize_survival_status(c("Dead", "Alive", "Not Reported", "")), c(1, 0, NA, NA))
+    expect_identical(.normalize_survival_status(c("Died", "Lived")[1]), 1)
     expect_identical(.normalize_survival_status(factor(c("yes", "no"))), c(1, 0))
-    expect_true(is.na(.normalize_survival_status(c(NA_character_, "dead"))[1]))
+    expect_identical(.normalize_survival_status(c("Censored", "Recurred/Progressed")), c(0, 1))
+})
+
+test_that("a status coding that could be read either way is refused", {
+    expect_error(.normalize_survival_status(c(0, 2, 2)), "holds 0, 2")
+    expect_error(.normalize_survival_status(c(0, 1, 2)), "Code the status as 0")
+    expect_error(.normalize_survival_status(c("2", "3")), "holds 2, 3")
+    expect_error(.normalize_survival_status(c("Alive", "Moved away")), "\"Moved away\"", fixed = TRUE)
+})
+
+test_that("each coding of the lung data gives survival's own fit", {
+    lung <- survival::lung
+    ref <- summary(survival::survfit(survival::Surv(time, status) ~ 1, data = lung))$table
+    codings <- list(lung$status, as.character(lung$status), factor(lung$status), lung$status - 1, lung$status == 2,
+        ifelse(lung$status == 2, "1:DECEASED", "0:LIVING"), ifelse(lung$status == 2, "Died", "Alive"))
+    for (status in codings) {
+        lung$coded <- status
+        table <- attr(survivalCurve(lung, "time", "coded"), "table")
+        expect_equal(c(table$events, table$median), unname(ref[c("events", "median")]))
+    }
 })
 
 test_that("survival_lung has the columns the module expects", {
@@ -94,6 +136,7 @@ test_that(".km_frame starts each stratum at survival 1 and matches survfit", {
     for (fun in c("event", "cumhaz")) {
         tf <- .km_frame(lf$fit, lf$levels, fun)
         ok <- !is.na(tf$lower) & !is.na(tf$upper)
+        expect_gt(sum(ok), nrow(tf) / 2)
         expect_true(all(tf$lower[ok] <= tf$upper[ok]), info = fun)
     }
     expect_equal(.km_frame(lf$fit, lf$levels, "event")$surv, 1 - km$surv)
@@ -192,7 +235,7 @@ test_that("the p-value, medians and risk table match the survival package", {
     expect_true(.km_pvalue_text(p) %in% texts)
 
     median_line <- Filter(function(t) identical(t$name, "Median"), built$x$data)[[1]]
-    expect_true(all(stats::na.omit(as.numeric(median_line$x)) %in% c(0, tab$median)))
+    expect_setequal(stats::na.omit(as.numeric(median_line$x)), c(0, tab$median))
 
     risk <- Filter(function(t) identical(t$mode, "text"), built$x$data)
     expect_length(risk, 2)
@@ -498,4 +541,14 @@ test_that("the server exports the pairwise table beside the strata summary", {
             expect_s3_class(plot_source_reactive()$stats, "data.frame")
         }
     )
+})
+
+test_that("a mistyped column or adjustment is reported, and factor times are read as numbers", {
+    expect_error(survivalCurve(survival_lung, "time", "status", group.by = "sexx"), "'sexx' not found")
+    expect_error(survivalCurve(survival_lung, "time", "status", group.by = "sex", p.adjust.method = "holmes"),
+        "should be one of")
+    coded <- survival_lung
+    coded$time <- factor(coded$time)
+    expect_equal(attr(survivalCurve(coded, "time", "status"), "table"),
+        attr(survivalCurve(survival_lung, "time", "status"), "table"))
 })

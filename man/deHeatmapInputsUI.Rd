@@ -81,8 +81,8 @@ this (UI: "|Log2 FC| Cut-off", default: 1)
 change first) (UI: "Rank By", default: \code{"padj"})
 \item \code{de.direction} - \code{"both"}, \code{"up"} or \code{"down"} (UI: "Direction", default: \code{"both"})
 \item \code{de.assay}, \code{de.transform} - Assay and transformation, as for
-\code{\link[=sampleDistanceHeatmapInputsUI]{sampleDistanceHeatmapInputsUI()}} (default: \code{"counts"}, and \code{"vst"} when
-DESeq2 is installed, otherwise \code{"log2cpm"})
+\code{\link[=sampleDistanceHeatmapInputsUI]{sampleDistanceHeatmapInputsUI()}} (default: \code{"counts"} when present, and
+the transformation that suits the assay)
 \item Wrapped heatmap defaults set here: \code{scale = "Rows"} (per-gene z-scores),
 the \code{direction} row annotation on the left with the rows split by it, the
 first two \code{colData} columns that group samples as column annotations, row labels at

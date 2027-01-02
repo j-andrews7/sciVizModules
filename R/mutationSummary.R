@@ -1,4 +1,4 @@
-# Summary panels mafSummary() can draw, in dashboard order.
+# Summary panels mutationSummary() can draw, in dashboard order.
 .mafsum_panels <- c(
     "Variant classification" = "classification", "Variant type" = "type", "SNV class" = "snv",
     "Variants per sample" = "per.sample", "Classification per sample" = "box", "Top mutated genes" = "genes"
@@ -33,7 +33,7 @@
 #'   (maftools' `getSampleSummary()`) are attached as attribute `"table"`.
 #'
 #' @import plotly
-#' @seealso [mafSummaryServer()], [maftools::plotmafSummary()], [oncoPlot()]
+#' @seealso [mutationSummaryServer()], [maftools::plotmafSummary()], [oncoPlot()]
 #' @export
 #' @author Jared Andrews
 #' @examples
@@ -43,9 +43,9 @@
 #'         comment.char = "#")
 #'     clinical <- read.delim(system.file("extdata", "tcga_laml_annot.tsv", package = "maftools"))
 #'     laml <- merge(laml, clinical, by = "Tumor_Sample_Barcode")
-#'     mafSummary(laml)
+#'     mutationSummary(laml)
 #' }
-mafSummary <- function(maf, panels = c("classification", "type", "snv", "per.sample", "box", "genes"), top.n = 10,
+mutationSummary <- function(maf, panels = c("classification", "type", "snv", "per.sample", "box", "genes"), top.n = 10,
                        colors = NULL, show.median = TRUE, main = NULL) {
     m <- .maf_table(maf)
     panels <- intersect(.mafsum_panels, panels)
@@ -53,7 +53,7 @@ mafSummary <- function(maf, panels = c("classification", "type", "snv", "per.sam
     if (!all(c("Reference_Allele", "Tumor_Seq_Allele2") %in% names(m$data))) panels <- setdiff(panels, "snv")
     if (!length(panels)) stop("No summary panel can be drawn from this MAF.", call. = FALSE)
 
-    d <- m$data[m$data$nonsyn, , drop = FALSE]
+    d <- m$data[m$data$nonsyn & !m$data$cnv, , drop = FALSE]
     ss <- .maf_sample_summary(m)
     vcs <- setdiff(names(ss), c("Tumor_Sample_Barcode", "total"))
     vcs <- c(intersect(names(.maf_vc_colors), vcs), setdiff(vcs, names(.maf_vc_colors)))
@@ -122,7 +122,7 @@ mafSummary <- function(maf, panels = c("classification", "type", "snv", "per.sam
             p <- plot_ly()
             for (v in vcs) {
                 p <- add_trace(p, type = "box", y = ss[[v]], name = label(v), marker = list(color = pal[[v]]),
-                    line = list(color = pal[[v]]), fillcolor = pal[[v]], legendgroup = v,
+                    line = list(color = "#333333", width = 1.2), fillcolor = pal[[v]], legendgroup = v,
                     showlegend = legend_once(v), boxpoints = FALSE)
             }
             layout(p, xaxis = list(showticklabels = FALSE), yaxis = list(title = list(text = "Variants per sample")))

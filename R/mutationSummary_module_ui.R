@@ -1,10 +1,10 @@
-#' Input UI components for the mafSummary module
+#' Input UI components for the mutationSummary module
 #'
 #' This should be placed in the UI where the inputs should be shown, with an `id`
-#' that matches the `id` used in the `mafSummaryServer()` and
-#' `mafSummaryOutputUI()` functions.
+#' that matches the `id` used in the `mutationSummaryServer()` and
+#' `mutationSummaryOutputUI()` functions.
 #'
-#' @details The module draws [mafSummary()]: up to six panels summarising the
+#' @details The module draws [mutationSummary()]: up to six panels summarising the
 #' non-synonymous variants of a cohort (counts per variant classification, per
 #' variant type and per substitution class, variants per sample, the per-sample
 #' spread of each classification, and the most frequently mutated genes). Its
@@ -36,8 +36,8 @@
 #'
 #' @export
 #' @author Jared Andrews
-#' @seealso [mafSummary()], [sciVizModules::mafSummaryOutputUI()], [sciVizModules::mafSummaryServer()],
-#' [sciVizModules::mafSummaryApp()]
+#' @seealso [mutationSummary()], [sciVizModules::mutationSummaryOutputUI()], [sciVizModules::mutationSummaryServer()],
+#' [sciVizModules::mutationSummaryApp()]
 #' @examples
 #' library(sciVizModules)
 #' if (requireNamespace("maftools", quietly = TRUE)) {
@@ -46,9 +46,9 @@
 #'         comment.char = "#")
 #'     clinical <- read.delim(system.file("extdata", "tcga_laml_annot.tsv", package = "maftools"))
 #'     laml <- merge(laml, clinical, by = "Tumor_Sample_Barcode")
-#'     mafSummaryInputsUI("summary", laml)
+#'     mutationSummaryInputsUI("summary", laml)
 #' }
-mafSummaryInputsUI <- function(id, data, defaults = NULL, title = "MAF Summary Settings", columns = 2) {
+mutationSummaryInputsUI <- function(id, data, defaults = NULL, title = "MAF Summary Settings", columns = 2) {
     ns <- NS(id)
     .maf_validate(data)
     d <- .mafsum_defaults(defaults)
@@ -63,26 +63,26 @@ mafSummaryInputsUI <- function(id, data, defaults = NULL, title = "MAF Summary S
     )
     aes_tab <- tagList(uiOutput(ns("palette.selection")))
 
-    .sci_plot_inputs_ui(ns, "mafSummary", data_tab, aes_tab, defaults, title, columns, lines = FALSE)
+    .sci_plot_inputs_ui(ns, "mutationSummary", data_tab, aes_tab, defaults, title, columns, lines = FALSE)
 }
 
 
-#' Output UI components for the mafSummary module
+#' Output UI components for the mutationSummary module
 #'
 #' @param id The ID for the Shiny module.
 #' @param resizable Logical; when `TRUE` (the default) the plot output can be resized by dragging.
 #' @return A Shiny plotlyOutput.
 #'
 #' @examples
-#' mafSummaryOutputUI("summary")
+#' mutationSummaryOutputUI("summary")
 #' @export
 #' @author Jared Andrews
-mafSummaryOutputUI <- function(id, resizable = TRUE) {
-    .sci_plot_output_ui(id, "mafSummary", resizable = resizable, height = "700px")
+mutationSummaryOutputUI <- function(id, resizable = TRUE) {
+    .sci_plot_output_ui(id, "mutationSummary", resizable = resizable, height = "700px")
 }
 
 
-#' Default inputs for the mafSummary module
+#' Default inputs for the mutationSummary module
 #'
 #' @param defaults A named list of user defaults, or `NULL`.
 #' @return A named list of defaults.

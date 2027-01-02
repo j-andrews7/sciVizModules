@@ -53,3 +53,10 @@ test_that(".gofan_palettes is a named character vector of colorscales", {
     expect_true(all(nzchar(names(pal))))
     expect_true("Viridis" %in% pal)
 })
+
+test_that("a repeated GO term keeps its strongest row", {
+    id <- c("a", "b", "a", "b", "c")
+    # The lowest p-value, or the largest score of either sign; NA only when it is all there is.
+    expect_identical(.strongest_rows(id, c(0.5, 0.01, 0.02, NA, NA), lowest = TRUE), c(2L, 3L, 5L))
+    expect_identical(.strongest_rows(id, c(1, -5, 3, 2, 0)), c(2L, 3L, 5L))
+})

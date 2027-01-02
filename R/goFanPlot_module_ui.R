@@ -33,7 +33,9 @@
 #'   (default 4)
 #' - `filter.nodes.by.edge.number` - Filter sub-graphs by edge number
 #'   (default 2)
-#' - `fill.na.by.0` - Fill missing colour values with 0 (default TRUE)
+#' - `fill.na.by.0` - Colour terms that are not in the data as 0 (default
+#'   FALSE when `fill` is a p-value or q-value column, where 0 would make them the
+#'   most significant, otherwise TRUE)
 #'
 #' @param id The ID for the Shiny module.
 #' @param data The enrichment results data frame used for plot generation.
@@ -133,9 +135,10 @@ goFanPlotInputsUI <- function(id, data, defaults = NULL, title = "GO Sunburst Se
                 min = 0, step = 1),
                 "Filter the sub-graphs by their edge number.",
                 placement = "top", options = list(container = "body")),
-            tipify(materialSwitch(ns("fill.na.by.0"), "Fill NA colours with 0",
-                value = get_default(defaults, "fill.na.by.0", TRUE), status = "success"),
-                "Replace missing values in the colour column with 0.",
+            tipify(materialSwitch(ns("fill.na.by.0"), "Colour Missing Terms as 0",
+                value = get_default(defaults, "fill.na.by.0", !default.fill %in% .enrichment_pval_candidates),
+                status = "success"),
+                "Colour the terms that are not in the data as 0. Leave off for p-values, where 0 is the strongest.",
                 placement = "top", options = list(container = "body"))
         ),
         # A sunburst has no cartesian axes, which plotly's drawing tools need.

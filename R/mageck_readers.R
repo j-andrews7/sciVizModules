@@ -161,8 +161,9 @@ read_mageck <- function(file) {
 #' @return The tidy table with `screen.rank`, `screen.metric`, `screen.lfc`
 #'   (beta for MLE), `screen.fdr` (the FDR behind the gene's call) and
 #'   `screen.group` ("Depleted" / "Enriched" / "n.s.") added, sorted by rank.
-#'   The `"mageck_type"` attribute is kept, and an MLE table records the
-#'   plotted condition in `"mageck_condition"`.
+#'   The `"mageck_type"` attribute is kept, the cut-off is recorded in
+#'   `"fdr.threshold"`, and an MLE table records the plotted condition in
+#'   `"mageck_condition"`.
 #'
 #' @author Jared Andrews
 #' @rdname INTERNAL_crispr_prepare
@@ -173,20 +174,22 @@ read_mageck <- function(file) {
     metric <- match.arg(metric, c("lfc", "score", "fdr"))
     # The data filter hands character columns over as factors; labels need the text.
     df$gene <- as.character(df$gene)
-    neglog <- function(v) {
-        floor <- min(v[v > 0], na.rm = TRUE)
-        -log10(pmax(v, floor))
-    }
 
     if (identical(type, "rra")) {
-        lfc <- df$neg.lfc
         # Each gene takes the side it scores better on. NA scores lose.
         depleted <- !is.na(df$neg.score) & (is.na(df$pos.score) | df$neg.score <= df$pos.score)
+        # The two sides' fold changes differ under --gene-lfc-method alphamedian and secondbest.
+        # Older versions of MAGeCK wrote none.
+        neg_lfc <- df$neg.lfc %||% df$pos.lfc %||% rep(NA_real_, nrow(df))
+        lfc <- ifelse(depleted, neg_lfc, df$pos.lfc %||% neg_lfc)
+        if (identical(metric, "lfc") && all(is.na(lfc))) {
+            stop("This gene summary has no fold changes; plot the RRA score or the FDR instead.", call. = FALSE)
+        }
         sign <- ifelse(depleted, -1, 1)
         score <- ifelse(depleted, df$neg.score, df$pos.score)
         fdr <- ifelse(depleted, df$neg.fdr, df$pos.fdr)
-        signed_score <- sign * neglog(score)
-        value <- switch(metric, lfc = lfc, score = signed_score, fdr = sign * neglog(fdr))
+        signed_score <- sign * .neg_log10_p(score)
+        value <- switch(metric, lfc = lfc, score = signed_score, fdr = sign * .neg_log10_p(fdr))
         tiebreak <- if (identical(metric, "score")) lfc else signed_score
     } else {
         conds <- .mageck_conditions(df)
@@ -196,7 +199,7 @@ read_mageck <- function(file) {
         fdr <- col("fdr")
         depleted <- !is.na(lfc) & lfc < 0
         sign <- ifelse(depleted, -1, 1)
-        value <- switch(metric, lfc = lfc, score = col("z"), fdr = sign * neglog(fdr))
+        value <- switch(metric, lfc = lfc, score = col("z"), fdr = sign * .neg_log10_p(fdr))
         tiebreak <- lfc
     }
     hit <- !is.na(fdr) & fdr < fdr.threshold
@@ -214,6 +217,7 @@ read_mageck <- function(file) {
     df <- df[order(df$screen.rank), , drop = FALSE]
     rownames(df) <- NULL
     attr(df, "mageck_type") <- type
+    attr(df, "fdr.threshold") <- fdr.threshold
     if (identical(type, "mle")) attr(df, "mageck_condition") <- condition
     df
 }
@@ -282,7 +286,7 @@ read_mageck <- function(file) {
     labels <- .crispr_metric_labels(attr(prepared, "mageck_type") %||% "rra")
     fig$x$layout$yaxis$title$text <- names(labels)[labels == metric]
 
-    thr <- isolate_fn(input$fdr.threshold)
+    thr <- attr(prepared, "fdr.threshold")
     if (identical(metric, "fdr") && is.numeric(thr) && length(thr) == 1 && !is.na(thr) && thr > 0 && thr < 1) {
         fig$x$layout$shapes <- c(fig$x$layout$shapes, lapply(c(-1, 1) * -log10(thr), function(y) list(
             type = "line", xref = "x domain", x0 = 0, x1 = 1, yref = "y", y0 = y, y1 = y,

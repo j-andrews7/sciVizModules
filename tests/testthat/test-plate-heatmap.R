@@ -3,7 +3,7 @@
 test_that("all plateHeatmap functions are exported", {
     for (name in c("plateHeatmap", "plateHeatmapInputsUI", "plateHeatmapOutputUI", "plateHeatmapServer",
         "plateHeatmapApp")) {
-        expect_true(is.function(get0(name, envir = asNamespace("sciVizModules"))), info = name)
+        expect_true(name %in% getNamespaceExports("sciVizModules"), info = name)
     }
 })
 
@@ -156,4 +156,13 @@ test_that("the server hides the gridline inputs along with the caller's", {
         expr = NULL
     )
     expect_true(all(c("ncols", "show.grid.x", "show.grid.y", "grid.color") %in% hidden))
+})
+
+test_that("the reading column is not a plate coordinate or a word that holds its name", {
+    plate <- data.frame(well = c("A1", "A2"), row = 1:2, column = 1:2, period = 3:4, OD600 = c(0.1, 0.2))
+    expect_identical(.plate_columns(plate)$value, "OD600")
+    expect_identical(.plate_columns(data.frame(well = "A1", column = 1, reading = 2))$value, "reading")
+    expect_identical(.plate_columns(data.frame(well = "A1", column = 1, x = 2))$value, "x")
+    expect_identical(.plate_columns(data.frame(well = "A1", od_450 = 1))$value, "od_450")
+    expect_identical(.plate_columns(data.frame(well = "A1", Luminescence = 1))$value, "Luminescence")
 })

@@ -24,7 +24,7 @@ and a table of fusion calls.
 
 | Input | Modules |
 |---|---|
-| MAF file or maftools `MAF` object | `oncoPlot`, `mafSummary`, `mutationLollipop` |
+| MAF file or maftools `MAF` object | `oncoPlot`, `mutationSummary`, `mutationLollipop` |
 | 96-channel substitution counts | `mutationalProfile` |
 | Fusion calls (STAR-Fusion, Arriba, ...) | `fusionView` |
 
@@ -59,10 +59,10 @@ The figures leave out silent variants, as `read.maf()` does. The protein change 
 
 ### The cohort
 
-`mafSummary()` draws six panels. `panels` picks among them:
+`mutationSummary()` draws six panels. `panels` picks among them:
 
 ```{r maf-summary, eval = on_site && has_maftools, fig.height = 6}
-mafSummary(laml, panels = c("classification", "snv", "per.sample", "genes"))
+mutationSummary(laml, panels = c("classification", "snv", "per.sample", "genes"))
 ```
 
 ```{r onco, eval = on_site && has_maftools, fig.height = 6}
@@ -84,7 +84,7 @@ onco_defaults <- list(clinical.tracks = "FAB_classification")
 lollipop_defaults <- list(gene = "DNMT3A", label.top = 4)
 
 if (interactive()) {
-    mafSummaryApp(list(LAML = laml))
+    mutationSummaryApp(list(LAML = laml))
     oncoPlotApp(list(LAML = laml), defaults = onco_defaults)
     mutationLollipopApp(list(LAML = laml), defaults = lollipop_defaults)
 }
@@ -135,7 +135,8 @@ calls <- do.call(rbind, lapply(files, function(file) {
 ```
 
 The gene, breakpoint and read count columns of STAR-Fusion and similar tables are detected by
-name. Drawing the fusion also needs an isoform for each partner. In STAR-Fusion these are
+name. Arriba names the two genes but not the fusion, which is then labelled from them. Drawing
+the fusion also needs an isoform for each partner. In STAR-Fusion these are
 `CDS_LEFT_ID` and `CDS_RIGHT_ID`, which it writes only with `--examine_coding_effect`. The
 Columns tab sets any column that was not detected.
 
@@ -157,7 +158,8 @@ if (interactive()) fusionViewApp(example_fusions, defaults = fusion_defaults)
 ```
 
 ProteinPaint's viewer loads from its public server, and that server receives the fusion's
-genes, isoforms and breakpoints. Set `host` to use an instance of your own. Set `genome` to
+genes, isoforms and breakpoints. Set `host` to use an instance of your own; users of the
+app cannot enter another, since the server's script runs in the page. Set `genome` to
 `"hg19"` for calls on that build.
 
 Both halves can be drawn on their own:
@@ -197,8 +199,8 @@ ui <- fluidPage(
             mutationLollipopOutputUI("gene")
         ),
         module_tab("Summary",
-            mafSummaryInputsUI("summary", laml),
-            mafSummaryOutputUI("summary")
+            mutationSummaryInputsUI("summary", laml),
+            mutationSummaryOutputUI("summary")
         )
     )
 )
@@ -206,7 +208,7 @@ ui <- fluidPage(
 server <- function(input, output, session) {
     oncoPlotServer("onco", reactive(laml), defaults = onco_defaults)
     mutationLollipopServer("gene", reactive(laml), defaults = lollipop_defaults)
-    mafSummaryServer("summary", reactive(laml))
+    mutationSummaryServer("summary", reactive(laml))
 }
 
 if (interactive()) shinyApp(ui, server)

@@ -55,7 +55,8 @@ InteractiveComplexHeatmap and circlize.
 The following parameters can be accessed via UI inputs and/or the \code{defaults} argument:
 \itemize{
 \item \code{amr.value} - \code{"presence"} or \code{"identity"}, the best hit's percent identity
-(UI: "Value", default: \code{"presence"})
+(UI: "Value", default: \code{"presence"}). A gene found without an identity, as
+by AMRFinderPlus's HMMs, takes the NA colour (\code{na_col}, default \code{"#E3B778"})
 \item \code{amr.types} - Element types kept (UI: "Element Types", default: \code{"AMR"};
 AMRFinderPlus run with \code{--plus} also reports \code{"STRESS"} and \code{"VIRULENCE"})
 \item \code{amr.min.identity}, \code{amr.min.coverage} - Lowest percent identity and

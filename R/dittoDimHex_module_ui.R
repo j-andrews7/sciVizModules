@@ -27,6 +27,8 @@
 #'   metadata level) or for continuous data ("median", "mean", etc.)
 #' - `split.by` - Discrete metadata to facet by (default: none)
 #' - `min.color`, `max.color` - Colors for the continuous color scale
+#' - `min.opacity`, `max.opacity` - Opacity of the least and most populated hexes when
+#'   they are colored by `color.var` (default: 0.2 and 1)
 #' - `do.contour` - Overlay kernel-density contour lines (default: FALSE)
 #' - `do.ellipse` - Draw ellipses for a discrete `color.var` (default: FALSE)
 #'

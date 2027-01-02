@@ -25,12 +25,15 @@ the same settings as the module's gallery tab when its example dataset is
 the one chosen.
 
 Only the modules that take a plain data frame can be registered. The
-builder's dataset catalogue holds data frames, so the \code{dittoSeq} modules
-(which take a \code{SingleCellExperiment}, \code{Seurat} or \code{SummarizedExperiment}),
-the bulk expression modules (\code{samplePCA}, \code{sampleDistanceHeatmap},
-\code{deHeatmap}), \code{cnSegmentPlot} (a \code{CNSegment} object) and \code{michaelisMenten}
-(a bundle whose \code{stats} element is a model fit) have no place in it. Run
-their \verb{*App()} functions instead.
+builder's dataset catalogue holds data frames, so the modules that take
+another object have no place in it: the \code{dittoSeq} and other single-cell
+modules, the bulk expression and microbiome modules, the PCAtools modules,
+\code{cnSegmentPlot}, \code{methylationTrack}, \code{michaelisMenten} and
+\code{alphafoldConfidence}, among others. \code{structureViewer} and the heatmaps are not
+plotly figures. Some data-frame modules (the GWAS, CRISPR and MAF modules,
+\code{modelForestPlot}, \code{rocCurve}, \code{pkConcentrationTime}, \code{plateHeatmap} and
+\code{mdTrajectoryMetrics}) are not registered yet. Run their \verb{*App()} functions
+instead.
 
 A module is included only when the packages it needs are installed
 (\code{goFanPlot} needs \code{GOfan} plus an \code{OrgDb}, \code{doseResponse} needs \code{drc}), so

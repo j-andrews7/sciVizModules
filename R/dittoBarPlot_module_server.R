@@ -102,8 +102,8 @@ dittoBarPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, d
             update_viz_select(session, "split.by", selected = get_default(defaults, "split.by", ""))
             updateNumericInput(session, "split.nrow", value = get_default(defaults, "split.nrow", NA))
             updateNumericInput(session, "split.ncol", value = get_default(defaults, "split.ncol", NA))
-            updateMaterialSwitch(session, "x.labels.rotate", value = get_default(defaults, "x.labels.rotate", TRUE))
-            updateMaterialSwitch(session, "retain.factor.levels", value = get_default(defaults, "retain.factor.levels", FALSE))
+            updateMaterialSwitch(session, "retain.factor.levels",
+                value = get_default(defaults, "retain.factor.levels", FALSE))
             reset_group_colors(session, "palette.colours", defaults, palette_groups(), default_palette_values)
             .ditto_reset_uniform(session, defaults, edit_store)
         })
@@ -126,6 +126,7 @@ dittoBarPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, d
 
             split.by <- isolate_fn(input$split.by)
             split.by <- blank_to_null(split.by)
+            obj <- .ditto_factor_groups(obj, list(var, group.by, split.by))
 
             split.nrow <- isolate_fn(input$split.nrow)
             if (is.null(split.nrow) || is.na(split.nrow)) split.nrow <- NULL
@@ -139,7 +140,7 @@ dittoBarPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, d
                     groups, isolate_fn(palette_store()), default_palette_values,
                     default_group_colors(defaults, "palette.colours")
                 )
-                color.panel <- unname(palette_values[groups])
+                color.panel <- palette_values[groups]
             }
 
             # Making theme arguments for uniform aesthetic
@@ -159,7 +160,6 @@ dittoBarPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, d
                 split.by = split.by,
                 split.nrow = split.nrow,
                 split.ncol = split.ncol,
-                x.labels.rotate = isolate_fn(input$x.labels.rotate),
                 retain.factor.levels = isolate_fn(input$retain.factor.levels),
                 color.panel = color.panel,
                 theme = theme_style

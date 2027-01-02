@@ -1,17 +1,31 @@
+# Survival endpoints as column names abbreviate them: overall, progression-free,
+# disease-free, relapse-free, event-free and disease-specific survival, and time
+# to progression.
+.surv_endpoints <- "(os|pfs|dfs|dfi|pfi|rfs|efs|dss|ttp)"
+
 #' Auto-detect a follow-up time column
+#'
+#' A column of 0s and 1s is never taken for one: TCGA names an event column `OS`
+#' and its time `OS.time`.
 #'
 #' @param data A data frame.
 #' @param num.choices Character vector of numeric column names in `data`.
 #' @return The name of the best-guess time column, or `NULL`.
 #'
-#' @author Jacob Martin
+#' @author Jacob Martin, Jared Andrews
 #' @rdname INTERNAL_detect_time_col
 #' @keywords internal
 .detect_time_col <- function(data, num.choices) {
     if (length(num.choices) == 0) {
         return(NULL)
     }
-    patterns <- c("^time$", "^os$", "^os_time$", "^pfs$", "^fu", "time", "surv")
+    flag <- vapply(num.choices, function(nm) all(data[[nm]] %in% c(0, 1, NA)), logical(1))
+    if (!all(flag)) num.choices <- num.choices[!flag]
+    patterns <- c(
+        "^time$", paste0("^", .surv_endpoints, "[._ ]?(time|days|weeks|months|years)$"),
+        paste0("^", .surv_endpoints, "$"), "^fu([._ ]|$)|follow", "time", "surv",
+        "(^|[._ ])(days|weeks|months)([._ ]|$)"
+    )
     for (p in patterns) {
         hit <- grep(p, num.choices, ignore.case = TRUE, value = TRUE)
         if (length(hit) > 0) {
@@ -20,31 +34,44 @@
     }
     num.choices[1]
 }
+
+
 #' Auto-detect an event/status column
+#'
+#' Only a column [.normalize_survival_status()] can read is taken. One named for
+#' censoring is not, since its 1s usually mark the censored subjects.
 #'
 #' @param data A data frame.
 #' @param num.choices Character vector of numeric column names in `data`.
-#' @return The name of the best-guess status column, or `NULL`.
+#' @param time The time column, which cannot be the status as well.
+#' @return The name of the best-guess status column, or `NULL` when none fits.
 #'
-#' @author Jacob Martin
+#' @author Jacob Martin, Jared Andrews
 #' @rdname INTERNAL_detect_status_col
 #' @keywords internal
-.detect_status_col <- function(data, num.choices) {
-    patterns <- c("^status$", "^event$", "^vital", "^dead$", "censor", "status", "event")
+.detect_status_col <- function(data, num.choices, time = NULL) {
+    readable <- function(nm) {
+        tryCatch(any(!is.na(.normalize_survival_status(data[[nm]]))), error = function(e) FALSE)
+    }
+    cols <- setdiff(grep("censor", names(data), ignore.case = TRUE, value = TRUE, invert = TRUE), time)
+    patterns <- c(
+        "^status$", "^event$", "^vital", "^(dead|death|died)$",
+        paste0("^", .surv_endpoints, "([._ ]?(status|event))?$"), "event", "status"
+    )
     for (p in patterns) {
-        hit <- grep(p, names(data), ignore.case = TRUE, value = TRUE)
-        if (length(hit) > 0) {
-            return(hit[1])
+        for (nm in grep(p, cols, ignore.case = TRUE, value = TRUE)) {
+            if (readable(nm)) {
+                return(nm)
+            }
         }
     }
     # Fall back to a numeric column that looks like a 0/1 or 1/2 indicator.
-    for (nm in num.choices) {
-        vals <- unique(stats::na.omit(data[[nm]]))
-        if (length(vals) > 0 && length(vals) <= 2 && all(vals %in% c(0, 1, 2))) {
+    for (nm in intersect(num.choices, cols)) {
+        if (length(unique(stats::na.omit(data[[nm]]))) == 2 && readable(nm)) {
             return(nm)
         }
     }
-    if (length(num.choices) > 1) num.choices[2] else if (length(num.choices)) num.choices[1] else NULL
+    NULL
 }
 
 
@@ -63,9 +90,10 @@
 .surv_defaults <- function(data, defaults = NULL) {
     data <- as.data.frame(data)
     num <- names(data)[vapply(data, is.numeric, logical(1))]
+    time <- .detect_time_col(data, num) %||% ""
     base <- list(
-        time = .detect_time_col(data, num),
-        status = .detect_status_col(data, num),
+        time = time,
+        status = .detect_status_col(data, num, get_default(defaults, "time", time)) %||% "",
         group.by = "",
         conf.int = TRUE,
         conf.int.opacity = 0.25,

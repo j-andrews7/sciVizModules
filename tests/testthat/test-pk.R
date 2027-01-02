@@ -4,7 +4,7 @@
 test_that("all pkConcentrationTime functions are exported", {
     for (name in c("pkConcentrationTime", "pkConcentrationTimeInputsUI", "pkConcentrationTimeOutputUI",
         "pkConcentrationTimeServer", "pkConcentrationTimeApp")) {
-        expect_true(is.function(get0(name, envir = asNamespace("sciVizModules"))), info = name)
+        expect_true(name %in% getNamespaceExports("sciVizModules"), info = name)
     }
 })
 
@@ -45,12 +45,48 @@ test_that("NCA on Theoph matches PKNCA", {
     }
 })
 
-test_that("nominal times align each subject's k-th sample", {
+test_that("samples taken at nearly the same time share a nominal time", {
     time <- c(0, 0.27, 1.02, 0, 0.25, 0.98)
     subject <- rep(c("a", "b"), each = 3)
     expect_equal(.pk_nominal_time(time, subject), rep(c(0, 0.26, 1), 2))
+    # Theoph's subjects all follow one schedule, so it is what ordering each one's samples gives.
+    th <- .pk_example()
+    k <- stats::ave(th$Time, th$Subject, FUN = rank)
+    expect_equal(.pk_nominal_time(th$Time, th$Subject), as.vector(tapply(th$Time, k, stats::median)[k]))
     cols <- .pk_columns(.pk_example())
     expect_identical(c(cols$subject, cols$time, cols$conc, cols$dose), c("Subject", "Time", "conc", "Dose"))
+})
+
+test_that("a missed sample or another schedule does not shift the group means", {
+    # Subject b misses the sample at 1 h.
+    time <- c(0, 1, 2, 4, 0, 2, 4)
+    subject <- c("a", "a", "a", "a", "b", "b", "b")
+    expect_identical(.pk_nominal_time(time, subject), time)
+    late <- time + c(0, 0.02, 0.04, 0, 0.01, 0, 0.05)
+    expect_equal(.pk_nominal_time(late, subject), c(0.005, 1.02, 2.02, 4.025, 0.005, 2.02, 4.025))
+
+    # Two groups on schedules of their own.
+    time <- c(rep(c(0.5, 1, 2), 2), rep(c(0.75, 1.5, 3), 2))
+    expect_identical(.pk_nominal_time(time, rep(c("a", "b", "c", "d"), each = 3)), time)
+
+    df <- data.frame(id = c("a", "a", "a", "b", "b"), time = c(1, 2, 4, 2, 4), conc = c(5.5, 12, 4, 8, 2))
+    fig <- plotly::plotly_build(pkConcentrationTime(df, "time", "conc", "id", mode = "mean"))
+    expect_equal(as.numeric(fig$x$data[[1]]$y), c(5.5, 10, 3))
+})
+
+test_that("concentrations of zero count towards the means on a log axis too", {
+    df <- data.frame(id = rep(c("a", "b", "c"), each = 3), time = rep(c(0, 1, 2), 3),
+        conc = c(0, 3, 9, 0, 3, 9, 0, 0, 9))
+    means <- function(log.y) {
+        fig <- pkConcentrationTime(df, "time", "conc", "id", mode = "mean", log.y = log.y)
+        tr <- plotly::plotly_build(fig)$x$data[[1]]
+        stats::setNames(as.numeric(tr$y), as.numeric(tr$x))
+    }
+    expect_equal(means(FALSE), c("0" = 0, "1" = 2, "2" = 9))
+    # A mean of zero has no place on the axis.
+    expect_equal(means(TRUE), c("1" = 2, "2" = 9))
+    df$conc <- 0
+    expect_error(pkConcentrationTime(df, "time", "conc", "id", log.y = TRUE), "above zero")
 })
 
 test_that("the plot draws subjects or group means, with terminal fits on a log axis", {

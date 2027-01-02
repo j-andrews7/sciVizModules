@@ -38,7 +38,7 @@ deHeatmapServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, defa
 
     frame <- if (!is.null(initial)) {
         r <- .de_resolve(initial)
-        tryCatch(.de_heatmap_data(.se_stage(r$se, d$de.assay, d$de.transform), r$results, d), error = function(e) NULL)
+        tryCatch(.de_inputs_frame(.se_stage(r$se, d$de.assay, d$de.transform), r$results, d), error = function(e) NULL)
     }
     heat_defaults <- if (is.null(frame)) {
         defaults[setdiff(names(defaults), .de_keys)]

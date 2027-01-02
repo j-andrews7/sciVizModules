@@ -120,16 +120,18 @@ enrichmentMap <- function(data, n.terms = 30, similarity = c("jaccard", "overlap
             node_trace(group == g, list(color = colors[[g]]), .wrap_term(g, 32), TRUE)
         })
     } else {
-        value <- if (color.by == "p") -log10(pmax(terms$p, .Machine$double.xmin)) else terms$score
+        value <- if (color.by == "p") .neg_log10_p(terms$p) else terms$score
         ok <- is.finite(value)
         title <- if (color.by == "p") sprintf("-log<sub>10</sub><br>%s", map$p.name) else map$score.name
         nodes <- c(
             if (any(!ok)) list(node_trace(!ok, list(color = "#B0B0B0"))),
-            list(node_trace(ok, c(
-                list(color = as.list(value[ok]), showscale = TRUE, colorbar = .node_colorbar(title),
-                    line = list(color = "#555555", width = 0.75)),
-                .node_scale(value[ok], low.color, mid.color, high.color, color.by == "score")
-            )))
+            if (any(ok)) {
+                list(node_trace(ok, c(
+                    list(color = as.list(value[ok]), showscale = TRUE, colorbar = .node_colorbar(title),
+                        line = list(color = "#555555", width = 0.75)),
+                    .node_scale(value[ok], low.color, mid.color, high.color, color.by == "score")
+                )))
+            }
         )
     }
 

@@ -101,7 +101,8 @@ pValueHistogram <- function(data, p.col = NULL, split.by = NULL, bins = 20, show
         fig <- plot_ly(
             x = mid, y = s$counts, type = "bar", width = 1 / bins, showlegend = FALSE,
             marker = list(color = fill, line = list(color = "#FFFFFF", width = 0.5)),
-            hovertext = sprintf("p %s<br>%s tests", range_text, format(s$counts, big.mark = ",", trim = TRUE)),
+            hovertext = sprintf("p %s<br>%s tests", range_text,
+                format(s$counts, big.mark = ",", scientific = FALSE, trim = TRUE)),
             hoverinfo = "text"
         )
         if (isTRUE(show.null)) {

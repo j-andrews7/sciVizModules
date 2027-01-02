@@ -35,7 +35,7 @@ af_pdb_fixture <- function() {
 test_that("all alphafold functions are exported", {
     for (name in c("read_alphafold", "alphafoldConfidence", "alphafoldConfidenceInputsUI",
         "alphafoldConfidenceOutputUI", "alphafoldConfidenceServer", "alphafoldConfidenceApp")) {
-        expect_true(is.function(get0(name, envir = asNamespace("sciVizModules"))), info = name)
+        expect_true(name %in% getNamespaceExports("sciVizModules"), info = name)
     }
 })
 
@@ -142,4 +142,11 @@ test_that("the server builds, finishes and exports the pLDDT table", {
     )
     expect_true(inherits(alphafoldConfidenceInputsUI("af", af), c("shiny.tag", "shiny.tag.list")))
     expect_error(alphafoldConfidenceInputsUI("af", list()), "read_alphafold")
+})
+
+test_that("a cleared residue range shows the whole prediction", {
+    x <- .af_example()
+    all <- attr(alphafoldConfidence(x), "table")
+    expect_equal(attr(alphafoldConfidence(x, residue.start = NA, residue.end = NA), "table"), all)
+    expect_equal(nrow(attr(alphafoldConfidence(x, residue.start = NA, residue.end = 5), "table")), 5)
 })

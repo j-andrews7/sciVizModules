@@ -59,7 +59,7 @@ clusterSilhouetteServer <- function(id, data, hide.inputs = NULL, hide.tabs = NU
                 toggle <- function(ids, show) {
                     if (show) show_input(session, setdiff(ids, hide.inputs)) else hide_input(session, ids)
                 }
-                toggle(c("clusters", "reduction", "n.dims", "method"), !is.data.frame(object()))
+                toggle(c("clusters", "reduction", "n.dims", "method"), !is.data.frame(.sci_soft_errors(object())))
                 toggle("points", identical(input$view, "distribution"))
             })
             list(widths = widths, palette_groups = palette_groups, palette_store = palette_store)

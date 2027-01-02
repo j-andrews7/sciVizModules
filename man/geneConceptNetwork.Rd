@@ -20,7 +20,7 @@ geneConceptNetwork(
   gene.color = "#B0B0B0",
   gene.size = 11,
   label.size = 10,
-  fold.name = "log<sub>2</sub> fold change",
+  fold.name = NULL,
   main = NULL
 )
 }
@@ -59,7 +59,8 @@ the same. \code{NULL} takes the largest, which a single gene can set.}
 
 \item{label.size}{Font size of the gene names; terms are a little larger.}
 
-\item{fold.name}{Title of the fold change colourbar.}
+\item{fold.name}{Title of the fold change colourbar. Default: \code{"log2 fold change"} for \code{fold.changes}, and \code{"Ranking statistic"} for the ranked list of
+a \code{gseaResult}, which can hold any statistic.}
 
 \item{main}{Optional plot title.}
 }

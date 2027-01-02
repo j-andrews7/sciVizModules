@@ -347,7 +347,9 @@ test_that("the ProteinPaint view re-renders only when its text, genome, position
         renders <<- renders + 1
         real(args)
     })
-    shiny::testServer(fusionViewServer, args = list(id = "f", data = shiny::reactive(fusions())), {
+    hosts <- list(host = c("https://proteinpaint.stjude.org", "https://example.org/pp/"))
+    args <- list(id = "f", data = shiny::reactive(fusions()), defaults = hosts)
+    shiny::testServer(fusionViewServer, args = args, {
         suppressWarnings(do.call(session$setInputs, fusion_inputs()))
         output$proteinpaint
         n <- renders
@@ -364,8 +366,7 @@ test_that("the ProteinPaint view re-renders only when its text, genome, position
         output$proteinpaint
         expect_identical(renders, n + 1)
 
-        session$setInputs(host = "https://example.org/pp/")
-        session$elapse(800)
+        session$setInputs(host = "https://example.org/pp")
         expect_match(output$proteinpaint, "https://example.org/pp\"", fixed = TRUE)
         expect_identical(renders, n + 2)
 
@@ -385,4 +386,36 @@ test_that("with Auto Update off, the view and plot wait for Update", {
         expect_identical(session$returned$selected()$fusion, "BCR::ABL1")
         expect_identical(attr(generate_plot(), "table")$fusion[1], "BCR::ABL1")
     })
+})
+
+test_that("only the ProteinPaint servers the app names are used", {
+    public <- "https://proteinpaint.stjude.org"
+    expect_identical(.fusion_hosts(), public)
+    expect_identical(.fusion_hosts(list(host = c("https://a.org/", "nope", "https://a.org"))), "https://a.org")
+    expect_identical(shiny::isolate(.fusion_hosts(list(host = shiny::reactive("https://b.org")))), "https://b.org")
+    # A server's script runs in the page, so one the browser asks for is not loaded.
+    args <- list(id = "f", data = shiny::reactive(fusions()), defaults = list(host = "https://a.org"))
+    shiny::testServer(fusionViewServer, args = args, {
+        suppressWarnings(do.call(session$setInputs, fusion_inputs()))
+        for (asked in c("https://elsewhere.example", public, "")) {
+            session$setInputs(host = asked)
+            expect_match(output$proteinpaint, "\"host\":\"https://a.org\"", fixed = TRUE)
+        }
+    })
+})
+
+test_that("a table that names the genes but not the fusion is labelled from them", {
+    # As read.delim() reads Arriba's fusions.tsv.
+    arriba <- data.frame(
+        X.gene1 = c("TPM3", "TPM3", "BCR"), gene2 = c("NTRK1", ".", "ABL1"),
+        breakpoint1 = c("1:154170400", "1:1", "22:1"), breakpoint2 = c("1:156874571", "1:2", "9:1"),
+        split_reads1 = c(5, 1, 8), discordant_mates = c(2, 0, 4), sample = c("a", "a", "b")
+    )
+    df <- .fusion_table(arriba)
+    expect_identical(df$fusion, c("TPM3::NTRK1", "TPM3::?", "BCR::ABL1"))
+    d <- .fusion_defaults(df)
+    expect_identical(unlist(d[c("fusion.col", "sample.col", "gene5.col", "gene3.col")], use.names = FALSE),
+        c("fusion", "sample", "X.gene1", "gene2"))
+    expect_identical(.fusion_table(fusions()), fusions())
+    expect_match(as.character(fusionViewInputsUI("f", arriba)), "BCR::ABL1", all = FALSE)
 })

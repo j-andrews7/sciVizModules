@@ -15,6 +15,10 @@
 #' - Every other metric (mitochondrial or other percentages, a doublet score) is
 #'   checked for high values, as it is.
 #'
+#' Library sizes and gene numbers have a log axis, so a cell with none is drawn at the
+#' lowest value above zero; its hover text gives the true one. The scatter leaves out
+#' a cut-off that differs between samples, which has no one place there.
+#'
 #' A cell is discarded when any metric marks it. `min.counts`, `min.features` and
 #' `max.percent` replace the MAD-based cut-off of their metrics with a fixed one.
 #'
@@ -220,13 +224,10 @@ scQC <- function(data, metrics = NULL, sample.by = NULL, view = c("violin", "sca
     nmads <- na_to_null(nmads) %||% 3
 
     sample <- if (nz_value(sample.by) && sample.by %in% names(data)) {
-        s <- data[[sample.by]]
-        s <- if (is.factor(s)) droplevels(s) else factor(s)
-        if (anyNA(s)) addNA(s) else s
+        .sample_factor(data[[sample.by]], keep.na = TRUE)
     } else {
         factor(rep("All cells", nrow(data)))
     }
-    levels(sample)[is.na(levels(sample))] <- "NA"
 
     values <- as.matrix(data[metrics])
     kind <- .qc_kind(metrics)
@@ -349,16 +350,14 @@ scQC <- function(data, metrics = NULL, sample.by = NULL, view = c("violin", "sca
     palette <- resolve_palette(
         samples, NULL, default_palettes()[["choices"]][["Defaults"]][["dittoColors"]], colors
     )
-    number <- function(x) format(x, big.mark = ",", trim = TRUE)
+    number <- function(x) format(x, big.mark = ",", scientific = FALSE, trim = TRUE)
     place <- as.integer(qc$sample)
     jitter <- with_stable_seed(stats::runif(length(place), -0.3, 0.3))
     first_flagged <- which(colSums(qc$flags) > 0)[1]
 
     panels <- lapply(seq_along(qc$metrics), function(j) {
         log <- qc$kind[j] %in% c("counts", "features")
-        v <- qc$values[, j]
-        # A log axis has no place for zero, so an empty cell sits at the lowest value there is.
-        if (log && any(v > 0, na.rm = TRUE)) v[v %in% 0] <- min(v[v > 0], na.rm = TRUE)
+        v <- .qc_drawn(qc, j)
         limits <- qc$limits[qc$limits$metric == j, ]
         flagged <- qc$flags[, j]
         fig <- plot_ly()
@@ -369,7 +368,7 @@ scQC <- function(data, metrics = NULL, sample.by = NULL, view = c("violin", "sca
             own <- limits[limits$sample == samples[s], ]
             text <- paste(c(
                 sprintf("<b>%s</b>: %s cells", samples[s], number(length(x))),
-                sprintf("median %s", number(signif(median(x, na.rm = TRUE), 4))),
+                sprintf("median %s", number(signif(median(qc$values[place == s, j], na.rm = TRUE), 4))),
                 sprintf("%s cut-off %s", own$side, number(signif(own$value, 4))),
                 sprintf("%s marked", number(sum(flagged[place == s])))
             ), collapse = "<br>")
@@ -396,7 +395,7 @@ scQC <- function(data, metrics = NULL, sample.by = NULL, view = c("violin", "sca
                 marker = list(color = p$color, size = p$size, opacity = 0.7), name = p$name, legendgroup = p$name,
                 showlegend = j == (if (p$name == "Kept") 1 else first_flagged),
                 hoverinfo = "text", hovertext = sprintf("%s<br>%s: %s", qc$cells$cell[i], qc$metrics[j],
-                    number(signif(v[i], 4))), inherit = FALSE
+                    number(signif(qc$values[i, j], 4))), inherit = FALSE
             )
         }
         if (nrow(limits)) {
@@ -427,14 +426,19 @@ scQC <- function(data, metrics = NULL, sample.by = NULL, view = c("violin", "sca
     if (length(qc$metrics) < 2) stop("The scatter needs two metrics.", call. = FALSE)
     status <- droplevels(qc$status)
     palette <- .qc_status_colors(levels(qc$status), colors)
-    hover <- sprintf("%s<br>%s<br>%s", qc$cells$cell, qc$sample,
-        ifelse(qc$cells$discard, paste("Marked:", qc$cells$reason), "Kept"))
+    shown <- vapply(1:2, function(j) {
+        paste0(qc$metrics[j], ": ", format(signif(qc$values[, j], 4), big.mark = ",", scientific = FALSE, trim = TRUE))
+    }, character(nrow(qc$values)))
+    hover <- sprintf("%s<br>%s<br>%s<br>%s<br>%s", qc$cells$cell, qc$sample, matrix(shown, ncol = 2)[, 1],
+        matrix(shown, ncol = 2)[, 2], ifelse(qc$cells$discard, paste("Marked:", qc$cells$reason), "Kept"))
+    drawn <- cbind(.qc_drawn(qc, 1), .qc_drawn(qc, 2))
     fig <- plot_ly()
     for (s in levels(status)) {
         i <- which(status == s)
         fig <- add_trace(fig,
             type = if (nrow(qc$values) > 5000) "scattergl" else "scatter", mode = "markers",
-            x = qc$values[i, 1], y = qc$values[i, 2], name = sprintf("%s (%s)", s, format(length(i), big.mark = ",")),
+            x = drawn[i, 1], y = drawn[i, 2],
+            name = sprintf("%s (%s)", s, format(length(i), big.mark = ",", scientific = FALSE)),
             marker = list(color = palette[[s]], size = 5, opacity = 0.75), hoverinfo = "text", hovertext = hover[i],
             showlegend = TRUE, inherit = FALSE
         )
@@ -443,9 +447,8 @@ scQC <- function(data, metrics = NULL, sample.by = NULL, view = c("violin", "sca
     lines <- lapply(1:2, function(j) {
         l <- unique(qc$limits[qc$limits$metric == j, c("side", "value")])
         l <- l[!l$side %in% l$side[duplicated(l$side)], ]
+        # plotly places a shape on a log axis by its value, not the value's log.
         lapply(l$value, function(at) {
-            log <- qc$kind[j] %in% c("counts", "features")
-            if (log) at <- log10(at)
             line <- list(type = "line", line = list(color = cutoff.color, width = 1.5, dash = "dash"))
             if (j == 1) {
                 c(line, list(x0 = at, x1 = at, y0 = 0, y1 = 1, xref = "x", yref = "y domain"))
@@ -455,6 +458,25 @@ scQC <- function(data, metrics = NULL, sample.by = NULL, view = c("violin", "sca
         })
     })
     layout(fig, xaxis = .qc_axis(qc, 1), yaxis = .qc_axis(qc, 2), shapes = unlist(lines, recursive = FALSE))
+}
+
+
+#' Where a metric's cells are drawn
+#'
+#' @param qc A [.qc_flag()] result.
+#' @param j Which metric.
+#' @return Its values. A log axis has no place for zero, so there a cell without
+#'   counts goes to the lowest value above it.
+#'
+#' @author Jared Andrews
+#' @rdname INTERNAL_qc_drawn
+#' @keywords internal
+.qc_drawn <- function(qc, j) {
+    v <- qc$values[, j]
+    if (qc$kind[j] %in% c("counts", "features") && any(v > 0, na.rm = TRUE)) {
+        v[v %in% 0] <- min(v[v > 0], na.rm = TRUE)
+    }
+    v
 }
 
 

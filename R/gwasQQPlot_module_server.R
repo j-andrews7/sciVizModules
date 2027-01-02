@@ -31,17 +31,25 @@
 gwasQQPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = c("Trajectory", "Facet", "Marginals"),
                              defaults = NULL) {
     stopifnot(is.reactive(data))
-    d <- .gwas_qq_defaults(tryCatch(isolate(data()), error = function(e) NULL), defaults)
-    scatter_defaults <- d[setdiff(names(d), .gwas_qq_keys)]
 
     res <- moduleServer(id, function(input, output, session) {
-        full <- reactive({
+        table <- reactive({
             df <- data()
             req(df)
+            .sci_soft_errors(.gwas_table(df))
+        })
+
+        columns <- reactive({
             isolate_fn <- setup_auto_update_logic(input)
-            p <- isolate_fn(input$p.col)
-            req(nz_value(p))
-            .sci_soft_errors(.gwas_qq_frame(df, p, blank_to_null(isolate_fn(input$snp.col))))
+            .gwas_chosen_columns(table(), list(
+                p.col = isolate_fn(input$p.col), snp.col = isolate_fn(input$snp.col)
+            ), defaults)
+        })
+
+        full <- reactive({
+            cols <- columns()
+            req(nz_value(cols$p.col))
+            .sci_soft_errors(.gwas_qq_frame(table(), cols$p.col, blank_to_null(cols$snp.col)))
         })
 
         plotted <- reactive({
@@ -50,10 +58,13 @@ gwasQQPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = c("Trajec
             if (!isTRUE(isolate_fn(input$thin))) {
                 return(qq)
             }
-            .gwas_thin(qq, "qq.p", isolate_fn(input$thin.p) %||% 0.01, isolate_fn(input$thin.fraction) %||% 1)
+            d <- .gwas_defaults(NULL, defaults)
+            .gwas_thin(qq, "qq.p", na_to_null(isolate_fn(input$thin.p)) %||% d$thin.p,
+                na_to_null(isolate_fn(input$thin.fraction)) %||% d$thin.fraction)
         })
 
         observeEvent(input$reset, {
+            d <- .sci_soft_errors(.gwas_qq_defaults(table(), defaults))
             .gwas_reset_inputs(session, d)
             updateMaterialSwitch(session, "show.band", value = isTRUE(d$show.band))
             updateNumericInput(session, "ci.level", value = d$ci.level)
@@ -62,15 +73,21 @@ gwasQQPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = c("Trajec
             updateMaterialSwitch(session, "show.lambda", value = isTRUE(d$show.lambda))
         })
 
-        list(data = plotted, full = full)
+        wrapped <- reactive(.gwas_qq_defaults(table(), utils::modifyList(defaults %||% list(), columns())))
+
+        list(data = plotted, full = full, defaults = wrapped)
     })
+
+    scatter_defaults <- .gwas_qq_defaults(NULL, defaults)
+    follow <- c("hover.data", "annotate.by")
+    scatter_defaults[follow] <- .sci_follow_defaults(res$defaults, identity, follow, defaults)
 
     dittoViz_scatterPlotServer(
         id = id,
         data = res$data,
         hide.inputs = hide.inputs,
         hide.tabs = hide.tabs,
-        defaults = scatter_defaults,
+        defaults = scatter_defaults[setdiff(names(scatter_defaults), .gwas_qq_keys)],
         fig.fn = function(fig, input, isolate_fn) {
             full <- res$full()
             .gwas_qq_layers(fig, attr(full, "n"), attr(full, "lambda"), input, isolate_fn)

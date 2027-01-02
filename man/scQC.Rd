@@ -83,6 +83,10 @@ which can be doublets but also large or active cells.
 checked for high values, as it is.
 }
 
+Library sizes and gene numbers have a log axis, so a cell with none is drawn at the
+lowest value above zero; its hover text gives the true one. The scatter leaves out
+a cut-off that differs between samples, which has no one place there.
+
 A cell is discarded when any metric marks it. \code{min.counts}, \code{min.features} and
 \code{max.percent} replace the MAD-based cut-off of their metrics with a fixed one.
 

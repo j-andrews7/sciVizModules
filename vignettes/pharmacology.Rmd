@@ -37,6 +37,7 @@ Plate readers often export a grid with the plate's rows and columns. The module 
 table, one row per well, which a few lines make from a grid:
 
 ```{r grid}
+set.seed(1)
 grid <- matrix(
     round(rnorm(96, 5000, 400)),
     nrow = 8, dimnames = list(LETTERS[1:8], 1:12)

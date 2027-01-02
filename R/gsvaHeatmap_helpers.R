@@ -26,16 +26,7 @@
     }
     se <- SummarizedExperiment::SummarizedExperiment(assays = list(scores = mat))
     if (!is.null(samples)) {
-        samples <- as.data.frame(samples, optional = TRUE)
-        i <- if (all(colnames(mat) %in% rownames(samples))) {
-            match(colnames(mat), rownames(samples))
-        } else if (nrow(samples) == ncol(mat)) {
-            seq_len(ncol(mat))
-        } else {
-            stop("`samples` needs a row for each column of `scores`, named by sample.", call. = FALSE)
-        }
-        samples <- samples[i, , drop = FALSE]
-        rownames(samples) <- colnames(mat)
+        samples <- .match_rows(samples, colnames(mat))
         SummarizedExperiment::colData(se) <- S4Vectors::DataFrame(samples, check.names = FALSE)
     }
     se

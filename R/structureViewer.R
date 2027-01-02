@@ -136,16 +136,17 @@ structureViewer <- function(x, representation = "cartoon", color.by = NULL, high
     if (is.null(res) || nrow(res) == 0) {
         return(NULL)
     }
-    parts <- unlist(lapply(split(res$residue, res$chain), function(r) {
+    by_chain <- split(res$residue, res$chain)
+    parts <- Map(function(r, chain) {
         r <- sort(unique(r))
         breaks <- c(0, which(diff(r) != 1), length(r))
-        vapply(seq_len(length(breaks) - 1), function(i) {
+        runs <- vapply(seq_len(length(breaks) - 1), function(i) {
             run <- r[(breaks[i] + 1):breaks[i + 1]]
             if (length(run) == 1) as.character(run) else paste0(run[1], "-", run[length(run)])
         }, character(1))
-    }), use.names = TRUE)
-    chains <- sub("[.].*$", "", sub("[0-9]+$", "", names(parts)))
-    paste0(parts, ifelse(nzchar(chains), paste0(":", chains), ""), collapse = " or ")
+        paste0(runs, if (nzchar(chain)) paste0(":", chain))
+    }, by_chain, names(by_chain))
+    paste(unlist(parts), collapse = " or ")
 }
 
 

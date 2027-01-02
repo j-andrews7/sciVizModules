@@ -12,9 +12,11 @@
 #' **Network dependency.** The view is drawn by ProteinPaint's own client,
 #' loaded from `host` (`<host>/bin/proteinpaint.js`) the first time a view is
 #' shown on a page, and the gene models and protein domains are fetched from
-#' that server. Nothing is bundled with the package, so the widget needs a
-#' network connection to `host` (or a local ProteinPaint server given as
-#' `host`). If the script cannot be loaded the element shows a short message
+#' that server. It receives the genes, isoforms and breakpoints in `text`; for
+#' data that must stay in house, give a local ProteinPaint server as `host`.
+#' Nothing is bundled with the package, so the widget needs a network connection
+#' to `host`, whose script runs in the page: use only a server you trust. If the
+#' script cannot be loaded the element shows a short message
 #' instead. ProteinPaint attaches its own stylesheets to the page when it loads.
 #'
 #' **Image export.** The view carries its own toolbar: "Toggle chimeric view",

@@ -22,6 +22,7 @@
 #' @keywords internal
 .sp_input <- function(x, arg = "data") {
     .assert_ditto_object(x, arg)
+    if (is.null(colnames(x))) colnames(x) <- paste0("spot", seq_len(ncol(x)))
     metas <- .ditto_metas(x)
     coords <- if (methods::is(x, "SpatialExperiment")) {
         SpatialExperiment::spatialCoords(x)

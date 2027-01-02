@@ -1,9 +1,7 @@
 # Smoke tests for the dittoSeq-based RNA-seq modules.
 #
 # These exercise the public trio (`*InputsUI`, `*OutputUI`, `*Server`) and the
-# `*App()` factory for each module. UI construction is validated against the
-# bundled `example_sce` dataset; anything that needs the dittoSeq engine is
-# skipped when the (Bioconductor) dependency is unavailable.
+# `*App()` factory for each module, against the bundled `example_sce` dataset.
 
 ditto_modules <- c(
     "dittoDimPlot",
@@ -19,8 +17,7 @@ ditto_modules <- c(
 test_that("all ditto module functions are exported", {
     for (m in ditto_modules) {
         for (suffix in c("InputsUI", "OutputUI", "Server", "App")) {
-            fn <- get0(paste0(m, suffix), envir = asNamespace("sciVizModules"))
-            expect_true(is.function(fn), info = paste0(m, suffix))
+            expect_true(paste0(m, suffix) %in% getNamespaceExports("sciVizModules"), info = paste0(m, suffix))
         }
     }
 })
@@ -34,8 +31,6 @@ test_that("OutputUI builds a plotly output container", {
 })
 
 test_that("InputsUI builds UI from example_sce", {
-    skip_if_not_installed("dittoSeq")
-    skip_if_not_installed("SingleCellExperiment")
     data(example_sce, package = "sciVizModules")
     for (m in ditto_modules) {
         in_fn <- get(paste0(m, "InputsUI"))
@@ -45,7 +40,6 @@ test_that("InputsUI builds UI from example_sce", {
 })
 
 test_that("example_sce has the expected structure", {
-    skip_if_not_installed("SingleCellExperiment")
     data(example_sce, package = "sciVizModules")
     expect_s4_class(example_sce, "SingleCellExperiment")
     cd <- SummarizedExperiment::colData(example_sce)
@@ -109,7 +103,6 @@ test_that("a faceted figure styles its panel and axis titles and drops the edita
 })
 
 test_that("the title inputs follow whether split.by facets the plot", {
-    skip_if_not_installed("dittoSeq")
     data(example_sce, package = "sciVizModules")
 
     calls <- list()
@@ -133,7 +126,6 @@ test_that("the title inputs follow whether split.by facets the plot", {
 })
 
 test_that("split.by makes a dittoSeq module figure faceted", {
-    skip_if_not_installed("dittoSeq")
     data(example_sce, package = "sciVizModules")
 
     shiny::testServer(
@@ -159,7 +151,6 @@ test_that("split.by makes a dittoSeq module figure faceted", {
 })
 
 test_that("dittoFreqPlot, which always facets by var level, finishes as a faceted figure", {
-    skip_if_not_installed("dittoSeq")
     data(example_sce, package = "sciVizModules")
 
     shiny::testServer(
@@ -181,7 +172,6 @@ test_that("dittoFreqPlot, which always facets by var level, finishes as a facete
 })
 
 test_that("jittered points keep their positions when the plot rebuilds", {
-    skip_if_not_installed("dittoSeq")
     data(example_sce, package = "sciVizModules")
 
     point_x <- function(fig) {
@@ -289,4 +279,98 @@ test_that("dittoDotPlot draws the dot-size legend as the VizModules DotPlot modu
         texts <- vapply(hidden$x$layout$annotations, function(a) as.character(a$text), character(1))
         expect_length(grep("&#9679;", texts, fixed = TRUE), 0)
     })
+})
+
+# The width of each box and violin of a figure, and where its centre is.
+.layer_spans <- function(fig) {
+    out <- lapply(plotly::plotly_build(fig)$x$data, function(tr) {
+        if (identical(tr$type, "box")) {
+            return(data.frame(layer = "box", at = unique(as.numeric(tr$x)), width = tr$width))
+        }
+        if (!identical(tr$fill, "toself")) {
+            return(NULL)
+        }
+        ends <- vapply(split(tr$x, cumsum(is.na(tr$x))), range, numeric(2), na.rm = TRUE)
+        data.frame(layer = "violin", at = colMeans(ends), width = ends[2, ] - ends[1, ])
+    })
+    do.call(rbind, out)
+}
+
+test_that("Violin Width and Box Width set how wide the boxes and violins are drawn", {
+    data(example_sce, package = "sciVizModules")
+    draw <- function(color.by, violin, box) {
+        gg <- dittoSeq::dittoPlot(
+            example_sce, "nCount", group.by = "celltype", color.by = color.by, plots = c("vlnplot", "boxplot"),
+            vlnplot.width = violin, boxplot.width = box, vlnplot.scaling = "width"
+        )
+        .layer_spans(.ditto_layer_widths(plotly::ggplotly(gg), c("vlnplot", "boxplot"), violin, box))
+    }
+    one <- draw("celltype", 0.6, 0.3)
+    expect_equal(one$width[one$layer == "violin"], rep(0.6, 4), tolerance = 1e-6)
+    expect_equal(one$width[one$layer == "box"], rep(0.3, 4))
+    # The groups within a cell type share its width, and each box is in the middle of its violin.
+    two <- draw("condition", 0.6, 0.3)
+    expect_equal(two$width[two$layer == "violin"], rep(0.3, 8), tolerance = 1e-6)
+    expect_equal(two$width[two$layer == "box"], rep(0.15, 8))
+    expect_equal(sort(two$at[two$layer == "box"]), sort(two$at[two$layer == "violin"]), tolerance = 1e-6)
+
+    ridge <- plotly::ggplotly(dittoSeq::dittoPlot(example_sce, "nCount", "celltype", plots = "ridgeplot"))
+    expect_identical(.ditto_layer_widths(ridge, "ridgeplot", 0.6, 0.3), ridge)
+})
+
+test_that("points over ridges keep their positions when the plot rebuilds", {
+    data(example_sce, package = "sciVizModules")
+    points <- function(fig) lapply(Filter(function(tr) identical(tr$mode, "markers"), fig$x$data), function(tr) tr$y)
+    inputs <- c(list(
+        auto.update = TRUE, var = "nCount", group.by = "celltype", color.by = "", split.by = "",
+        plots = c("ridgeplot", "jitter"), jitter.size = 1, jitter.width = 0.2, jitter.color = "black",
+        ridgeplot.scale = 1.25, ridgeplot.lineweight = 1, ridgeplot.shape = "smooth", ridgeplot.bins = 30,
+        vlnplot.lineweight = 1, vlnplot.scaling = "area", vlnplot.width = 1, boxplot.width = 0.2,
+        boxplot.lineweight = 1, download.format = "png"
+    ), test_axes_inputs(), test_legend_inputs())
+    for (fn in c("dittoPlot", "dittoRidgeJitter")) {
+        shiny::testServer(get(paste0(fn, "Server")), args = list(data = shiny::reactive(example_sce)), {
+            figure <- get(paste0("generate_", fn))
+            do.call(session$setInputs, inputs)
+            first <- points(figure())
+            session$setInputs(jitter.size = 2)
+            expect_gt(length(unlist(first)), 0)
+            expect_identical(points(figure()), first, info = fn)
+        })
+    }
+})
+
+test_that("the metadata of a Seurat object is previewed", {
+    expect_named(.ditto_preview(1), "message")
+    # Seurat is not a dependency, so what dittoSeq reads from its objects stands in for one.
+    local_mocked_bindings(
+        .ditto_metas = function(object) c("cluster", "percent mt"),
+        .ditto_meta_values = function(object, meta) if (meta == "cluster") letters[1:4] else 1:4
+    )
+    expect_identical(.ditto_preview(1), data.frame(cluster = letters[1:4], `percent mt` = 1:4, check.names = FALSE))
+})
+
+test_that("the default reduction is the UMAP, then the t-SNE, then the PCA", {
+    data(example_sce, package = "sciVizModules")
+    pca <- SingleCellExperiment::reducedDim(example_sce, "PCA")
+    with_reductions <- function(...) {
+        SingleCellExperiment::reducedDims(example_sce) <- stats::setNames(rep(list(pca), ...length()), c(...))
+        get_default_reduction(example_sce)
+    }
+    expect_identical(with_reductions("PCA", "X_tsne", "X_umap"), "X_umap")
+    expect_identical(with_reductions("PCA", "t-SNE"), "t-SNE")
+    expect_identical(with_reductions("harmony", "PCA"), "PCA")
+    expect_identical(with_reductions("harmony"), "harmony")
+    SingleCellExperiment::reducedDims(example_sce) <- NULL
+    expect_identical(get_default_reduction(example_sce), "")
+})
+
+test_that("a module opens on the metadata, then the genes, repeating the last when there are too few", {
+    data(example_sce, package = "sciVizModules")
+    expect_identical(.ditto_default_vars(example_sce, 2), c("nCount", "percent.mito"))
+    expect_identical(.ditto_default_vars(example_sce, continuous = FALSE), "clustering")
+    one <- example_sce[1, ]
+    SummarizedExperiment::colData(one) <- SummarizedExperiment::colData(one)["celltype"]
+    expect_identical(.ditto_default_vars(one, 2), rep(rownames(one), 2))
+    expect_identical(.ditto_default_vars(NULL, 2), c("", ""))
 })

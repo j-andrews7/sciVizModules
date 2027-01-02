@@ -53,8 +53,9 @@ The following parameters can be accessed via UI inputs and/or the \code{defaults
 \itemize{
 \item \code{pca.assay} - Assay (UI: "Assay", default: \code{"counts"} when present)
 \item \code{pca.transform} - Transformation (UI: "Transformation", default: \code{"vst"},
-DESeq2's variance-stabilising transformation, when DESeq2 is installed,
-otherwise \code{"log2cpm"}; also \code{"log2"} and \code{"none"})
+DESeq2's variance-stabilising transformation, for whole counts when DESeq2 is
+installed; \code{"log2cpm"} for counts otherwise; \code{"none"} for an assay already on a
+log scale; also \code{"log2"})
 \item \code{pca.ntop} - Most variable genes kept (UI: "Top Variable Genes", default: 500,
 as DESeq2's \code{plotPCA()})
 \item \code{pca.center}, \code{pca.scale} - Centre and scale each gene before the PCA (UI:

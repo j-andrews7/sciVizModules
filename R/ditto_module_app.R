@@ -105,6 +105,10 @@
         as.data.frame(SummarizedExperiment::colData(obj)),
         error = function(e) NULL
     )
+    if (is.null(md) && length(metas <- .ditto_metas(obj))) {
+        # A Seurat object, whose metadata dittoSeq reads.
+        md <- as.data.frame(lapply(stats::setNames(nm = metas), .ditto_meta_values, object = obj), check.names = FALSE)
+    }
     if (is.null(md)) {
         md <- data.frame(message = "Metadata preview unavailable for this object type.")
     }

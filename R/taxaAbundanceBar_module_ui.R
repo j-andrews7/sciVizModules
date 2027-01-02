@@ -7,14 +7,16 @@
 #' @details The module draws the composition of each sample of a microbiome
 #' experiment as a stacked bar, the most common microbiome figure: the feature
 #' table is summed at a taxonomic rank, the most abundant taxa (by mean share)
-#' are kept, and the rest are pooled as "Other". Features without a name at that
-#' rank are "Unclassified". Taxa with the same name are summed together.
+#' are kept, and the rest are pooled as "Other", with any taxon that is itself
+#' called "Other". Features without a name at that rank are "Unclassified". Taxa
+#' with the same name are summed together.
 #'
-#' The result is a long table with columns `sample`, `taxon`, `relative` (the
-#' share of the sample's reads), `count` and the sample metadata, drawn by
+#' The result is a long table with columns `Sample`, `Taxon`, `Relative abundance`
+#' (the share of the sample's reads), `Reads` and the sample metadata, drawn by
 #' [VizModules::plotthis_BarPlotInputsUI()], so every bar-plot control applies;
-#' those inputs are documented there. Switch the Y value between `relative` and
-#' `count`, and facet by a metadata column to separate groups of samples.
+#' those inputs are documented there. Switch the Y value between
+#' `Relative abundance` and `Reads`, and facet by a metadata column to separate
+#' groups of samples.
 #'
 #' @section Plot parameters and defaults:
 #' The following parameters can be accessed via UI inputs and/or the `defaults` argument:
@@ -27,7 +29,7 @@
 #'
 #' The wrapped bar module's defaults set here:
 #'
-#' - `x.data` - `"sample"`; `y.data` - `"relative"`; `fill.by` - `"taxon"`
+#' - `x.data` - `"Sample"`; `y.data` - `"Relative abundance"`; `fill.by` - `"Taxon"`
 #' - `facet.by` - The first metadata column that groups samples, with
 #'   `facet.scale = "free_x"`
 #' - `palette.colours` - Greys for "Other" and "Unclassified"

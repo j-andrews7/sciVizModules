@@ -33,7 +33,7 @@
 #' - `do.ellipse` - Draw grouping ellipses (default: FALSE)
 #' - `do.contour` - Overlay kernel-density contour lines (default: FALSE)
 #' - `min.color`, `max.color` - Colors for continuous color scales
-#' - `palette.selection` - Colors for discrete groups (multiColorPicker)
+#' - `palette.colours` - Colors for discrete groups (multiColorPicker)
 #' - `annotate.by` - Metadata used to identify cells, or `"cell.id"` for their names
 #'   (default: none). Cells picked with the lasso or box tools are labelled with it
 #' - `highlight.points` - Values of `annotate.by` to highlight, one label per cell
@@ -90,10 +90,7 @@ dittoDimPlotInputsUI <- function(id, data, defaults = NULL, title = "DimPlot Set
     ))
     red.choices <- .ditto_reductions(data)
 
-    default.var <- get_default(defaults, "var", {
-        metas <- var.choices$Metadata
-        if (length(metas)) metas[1] else if (length(.ditto_genes(data))) .ditto_genes(data)[1] else ""
-    })
+    default.var <- get_default(defaults, "var", .ditto_default_vars(data, continuous = FALSE))
     default.red <- get_default(defaults, "reduction.use", get_default_reduction(data))
 
     inputs <- list(

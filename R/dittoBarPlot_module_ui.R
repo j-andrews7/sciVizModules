@@ -21,8 +21,10 @@
 #' - `split.by` - Discrete metadata to facet by (default: none)
 #' - `split.nrow`, `split.ncol` - Number of rows/columns for the facet
 #'   layout when `split.by` is set (default: automatic)
-#' - `x.labels.rotate` - Rotate x-axis labels (default: TRUE)
-#' - `palette.selection` - Colors for the `var` levels (multiColorPicker)
+#' - `retain.factor.levels` - Keep the order of a factor's levels, rather than sorting
+#'   them (default: FALSE)
+#' - `x.labels.rotate` - Not exposed; tick angles are on the Axes tab
+#' - `palette.colours` - Colors for the `var` levels (multiColorPicker)
 #'
 #' @param id The ID for the Shiny module.
 #' @param data A `SingleCellExperiment`, `Seurat`, or `SummarizedExperiment` object
@@ -54,7 +56,7 @@ dittoBarPlotInputsUI <- function(id, data, defaults = NULL, title = "BarPlot Set
     selected <- list(
         "var", "group.by", "scale",
         "split.by", c("split.nrow", "split.ncol"),
-        "x.labels.rotate", "retain.factor.levels"
+        "retain.factor.levels"
     )
 
     documentParameters <- get_documentation(
@@ -104,10 +106,6 @@ dittoBarPlotInputsUI <- function(id, data, defaults = NULL, title = "BarPlot Set
         ),
         "Aesthetics" = tagList(
             uiOutput(ns("palette.selection")),
-            tipify(materialSwitch(ns("x.labels.rotate"), "Rotate X Labels",
-                value = get_default(defaults, "x.labels.rotate", TRUE), status = "success"),
-                documentParameters$x.labels.rotate,
-                placement = "top", options = list(container = "body")),
             tipify(materialSwitch(ns("retain.factor.levels"), "Retain Factor Levels",
                 value = get_default(defaults, "retain.factor.levels", FALSE), status = "success"),
                 documentParameters$retain.factor.levels,

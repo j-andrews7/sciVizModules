@@ -31,8 +31,9 @@
 #'
 #' - `sd.assay` - Assay (UI: "Assay", default: `"counts"` when present)
 #' - `sd.transform` - Transformation (UI: "Transformation", default: `"vst"`,
-#'   DESeq2's variance-stabilising transformation, when DESeq2 is installed,
-#'   otherwise `"log2cpm"`; also `"log2"` and `"none"`)
+#'   DESeq2's variance-stabilising transformation, for whole counts when DESeq2 is
+#'   installed; `"log2cpm"` for counts otherwise; `"none"` for an assay already on a
+#'   log scale; also `"log2"`)
 #' - `sd.ntop` - Most variable genes used (UI: "Top Variable Genes", default: 500)
 #' - `sd.method` - `"euclidean"`, `"pearson"` or `"spearman"` (UI: "Measure",
 #'   default: `"euclidean"`)

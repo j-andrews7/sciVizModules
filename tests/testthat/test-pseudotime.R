@@ -124,3 +124,37 @@ test_that("columns named for a pseudotime are found when slingshot's are absent"
     expect_identical(.pt_default_cols(x), "dpt_pseudotime")
     expect_identical(unique(attr(pseudotimeExpression(x, "Early1"), "table")$lineage), "dpt_pseudotime")
 })
+
+test_that("the curves of a tradeSeq model with covariates are those of one cell, as predictSmooth()'s", {
+    skip_if_not_installed("tradeSeq")
+    x <- .trajectory()[c("LineageA1", "Early1"), ]
+    x <- x[, !is.na(x$slingPseudotime_1)]
+    batch <- stats::model.matrix(~ rep(c("a", "b"), length.out = ncol(x)))
+    counts <- SummarizedExperiment::assay(x, "counts")
+    counts[, batch[, 2] == 1] <- counts[, batch[, 2] == 1] * 4
+    fit <- suppressWarnings(suppressMessages(tradeSeq::fitGAM(
+        counts, U = batch, pseudotime = matrix(x$slingPseudotime_1), cellWeights = matrix(1, ncol(x)), nknots = 4,
+        verbose = FALSE
+    )))
+    own <- .pt_data(fit, "LineageA1")$curves
+    ref <- as.data.frame(tradeSeq::predictSmooth(fit, "LineageA1", nPoints = 400, tidy = TRUE))
+    expect_equal(own$fit, log2(stats::approx(ref$time, ref$yhat, own$time, rule = 2)$y + 1), tolerance = 1e-3)
+})
+
+test_that("an unknown smoother is refused", {
+    data(example_trajectory, package = "sciVizModules")
+    expect_error(pseudotimeExpression(example_trajectory, rownames(example_trajectory)[1], smoother = "loess"),
+        "should be one of")
+})
+
+test_that("continuous metadata are not taken for groups, and unnamed cells keep their hover text", {
+    data(example_trajectory, package = "sciVizModules")
+    gene <- rownames(example_trajectory)[1]
+    example_trajectory$continuous <- seq_len(ncol(example_trajectory)) / 7
+    expect_error(pseudotimeExpression(example_trajectory, gene, color.by = "continuous"), "is continuous")
+
+    colnames(example_trajectory) <- NULL
+    fig <- plotly::plotly_build(pseudotimeExpression(example_trajectory, gene))
+    points <- Filter(function(tr) identical(tr$mode, "markers") && length(tr$x) > 1, fig$x$data)
+    expect_match(unlist(lapply(points, function(tr) tr$hovertext)), "^cell [0-9]+<br>")
+})

@@ -7,7 +7,7 @@ structure_example_file <- function() {
 test_that("all structureViewer functions are exported", {
     for (name in c("read_structure", "structureViewer", "structureViewerInputsUI", "structureViewerOutputUI",
         "structureViewerServer", "structureViewerApp")) {
-        expect_true(is.function(get0(name, envir = asNamespace("sciVizModules"))), info = name)
+        expect_true(name %in% getNamespaceExports("sciVizModules"), info = name)
     }
 })
 
@@ -118,4 +118,10 @@ test_that("the module UI builds and the download names the structure file", {
     expect_true(inherits(structureViewerOutputUI("v"), c("shiny.tag", "shiny.tag.list")))
     expect_identical(.structure_defaults(x)$color.by, "plddt")
     expect_identical(.structure_defaults(x, list(color.by = "sstruc"))$color.by, "sstruc")
+})
+
+test_that("chains named by a number are kept in a selection", {
+    res <- data.frame(chain = c("1", "1", "2", "A1", ""), residue = c(1, 2, 5, 9, 3))
+    parts <- strsplit(.structure_sele(res), " or ", fixed = TRUE)[[1]]
+    expect_setequal(parts, c("1-2:1", "5:2", "9:A1", "3"))
 })

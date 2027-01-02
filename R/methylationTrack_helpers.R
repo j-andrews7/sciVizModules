@@ -49,7 +49,7 @@
     if (!length(parts)) {
         stop("Give a region as chr:start-end, such as chr19:10260000-10380000.", call. = FALSE)
     }
-    chr <- if (startsWith(parts[2], "chr")) parts[2] else paste0("chr", parts[2])
+    chr <- .meth_chr_name(parts[2])
     span <- as.numeric(gsub(",", "", parts[3:4], fixed = TRUE))
     if (span[1] >= span[2]) {
         stop("The start of a region must come before its end.", call. = FALSE)

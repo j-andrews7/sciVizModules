@@ -97,6 +97,27 @@
 }
 
 
+#' A column of samples as a factor whose levels can all be drawn
+#'
+#' @param x A vector.
+#' @param keep.na Logical; whether missing values are a level of their own.
+#' @return A factor of the levels present, where an empty name is `"(blank)"` and
+#'   a kept missing value `"NA"`.
+#'
+#' @author Jared Andrews
+#' @rdname INTERNAL_sample_factor
+#' @keywords internal
+.sample_factor <- function(x, keep.na = FALSE) {
+    x <- if (is.factor(x)) droplevels(x) else factor(x)
+    levels(x)[!nzchar(levels(x))] <- "(blank)"
+    if (keep.na && anyNA(x)) {
+        x <- addNA(x)
+        levels(x)[is.na(levels(x))] <- "NA"
+    }
+    x
+}
+
+
 #' Fill inputs that have not reported yet
 #'
 #' A wrapper reads its own inputs before its UI may exist (or an empty
@@ -105,7 +126,7 @@
 #'
 #' @param vals A named list of input values.
 #' @param fallback A named list of defaults covering the same names.
-#' @return `vals`, with `NULL` and `NA` numeric entries replaced from `fallback`.
+#' @return `vals`, with `NULL` and `NA` entries replaced from `fallback`.
 #'
 #' @author Jared Andrews
 #' @rdname INTERNAL_sci_fill_inputs
@@ -113,7 +134,75 @@
 .sci_fill_inputs <- function(vals, fallback) {
     for (k in names(vals)) {
         v <- vals[[k]]
-        if (is.null(v) || (is.numeric(v) && length(v) == 1 && is.na(v))) vals[k] <- list(fallback[[k]])
+        # Shiny reports an emptied numericInput() as a logical NA.
+        if (is.null(v) || (is.atomic(v) && length(v) == 1 && is.na(v))) vals[k] <- list(fallback[[k]])
     }
     vals
+}
+
+
+#' -log10 of p-values, with zeros drawn at the smallest value above zero
+#'
+#' A p-value of 0 is either too small for a double to hold or, from a
+#' permutation test, less than one in the number of permutations. Its -log10 is
+#' infinite, which no axis or colour scale can show.
+#'
+#' @param p Numeric p-values.
+#' @return Their -log10, zeros sharing the largest finite one.
+#'
+#' @author Jared Andrews
+#' @rdname INTERNAL_neg_log10_p
+#' @keywords internal
+.neg_log10_p <- function(p) {
+    above <- p[!is.na(p) & p > 0]
+    -log10(pmax(p, if (length(above)) min(above) else .Machine$double.xmin))
+}
+
+
+#' Put a sample table in the order of the samples it describes
+#'
+#' Matched by row name when the table's row names are the samples' and by
+#' position when it has none of them. A table that names only some of the samples
+#' is an error, since either reading would describe some samples wrongly.
+#'
+#' @param df A data frame with one row per sample (or feature).
+#' @param ids The sample names, in order.
+#' @param what What a row is, for the error messages.
+#' @return `df` with one row per `ids`, in order and named by them.
+#'
+#' @author Jared Andrews
+#' @rdname INTERNAL_match_rows
+#' @keywords internal
+.match_rows <- function(df, ids, what = "sample") {
+    df <- as.data.frame(df, optional = TRUE)
+    found <- ids %in% rownames(df)
+    # Numbered rows are not names, though a sample may be called "1".
+    if (all(found)) {
+        df <- df[match(ids, rownames(df)), , drop = FALSE]
+    } else if (any(found) && .row_names_info(df) > 0) {
+        absent <- ids[!found]
+        stop("The ", what, " table has no row for ", paste(utils::head(absent, 5), collapse = ", "),
+            if (length(absent) > 5) ", ...", ". Name its rows after every ", what,
+            ", or drop its row names to match by position.", call. = FALSE)
+    } else if (nrow(df) != length(ids)) {
+        stop("The ", what, " table has ", nrow(df), " rows for ", length(ids), " ", what, "s.", call. = FALSE)
+    }
+    if (!anyDuplicated(ids)) rownames(df) <- ids
+    df
+}
+
+
+#' Numbers from a column that may hold them as a factor
+#'
+#' `as.numeric()` gives a factor's codes, not the numbers it shows.
+#'
+#' @param x A vector.
+#' @return A numeric vector.
+#'
+#' @author Jared Andrews
+#' @rdname INTERNAL_as_number
+#' @keywords internal
+.as_number <- function(x) {
+    if (is.factor(x)) x <- as.character(x)
+    as.numeric(x)
 }

@@ -113,8 +113,8 @@
     pieces <- split(data, as.character(data[[subject]]), drop = TRUE)
     rows <- lapply(names(pieces), function(s) {
         d <- pieces[[s]]
-        dv <- if (!is.null(dose) && dose %in% names(d)) as.numeric(d[[dose]][1]) else NULL
-        nca <- .pk_nca(as.numeric(d[[time]]), as.numeric(d[[conc]]), dv, auc.method)
+        dv <- if (!is.null(dose) && dose %in% names(d)) .as_number(d[[dose]][1]) else NULL
+        nca <- .pk_nca(.as_number(d[[time]]), .as_number(d[[conc]]), dv, auc.method)
         cbind(data.frame(subject = s, group = if (!is.null(group)) as.character(d[[group]][1]) else "All",
             stringsAsFactors = FALSE), nca)
     })
@@ -127,21 +127,61 @@
 #' Nominal sampling times for averaging across subjects
 #'
 #' Sampling times often differ slightly between subjects (0.25 h nominal taken
-#' at 0.27 h). Each subject's k-th sample is assigned the median time of all
-#' subjects' k-th samples, which recovers the nominal schedule when subjects
-#' share one.
+#' at 0.27 h), and subjects miss samples. Times that are mostly shared between
+#' subjects are a schedule already and are used as they are. Otherwise times are
+#' merged into clusters, closest first, and each sample takes its cluster's
+#' median. Two clusters are merged only when no subject has a sample in both and
+#' they are closer to each other than any of their samples is to the same subject's
+#' nearest other sample.
 #'
 #' @param time Sampling times.
 #' @param subject Subject ids.
+#' @param shared The proportion of samples at a time another subject shares from
+#'   which the times count as a schedule.
 #' @return Nominal times, aligned with `time`.
 #'
 #' @author Jared Andrews
 #' @rdname INTERNAL_pk_nominal_time
 #' @keywords internal
-.pk_nominal_time <- function(time, subject) {
-    idx <- stats::ave(time, subject, FUN = function(v) rank(v, ties.method = "first"))
-    nominal <- tapply(time, idx, stats::median)
-    as.vector(nominal[as.character(idx)])
+.pk_nominal_time <- function(time, subject, shared = 0.8) {
+    at <- sort(unique(time))
+    members <- lapply(split(as.character(subject), factor(time, levels = at)), unique)
+    if (length(members) < 2 || length(unique(subject)) < 2 ||
+        mean(lengths(members)[match(time, at)] > 1) >= shared) {
+        return(time)
+    }
+
+    # Each sample's distance to its subject's nearest other sampling time, and
+    # the smallest of them at each time.
+    spacing <- stats::ave(time, as.character(subject), FUN = function(v) {
+        u <- sort(unique(v))
+        gap <- pmin(c(Inf, diff(u)), c(diff(u), Inf))
+        gap[match(v, u)]
+    })
+    spacing <- as.vector(tapply(spacing, factor(time, levels = at), min))
+    from <- at
+    to <- at
+
+    # Gaps between the neighbouring clusters that may be merged, `Inf` for the rest.
+    between <- function(i) {
+        gap <- from[i + 1] - to[i]
+        ok <- gap < min(spacing[i], spacing[i + 1]) && !any(members[[i]] %in% members[[i + 1]])
+        if (ok) gap else Inf
+    }
+    gaps <- vapply(seq_len(length(at) - 1), between, numeric(1))
+    while (length(gaps) && any(is.finite(gaps))) {
+        i <- which.min(gaps)
+        to[i] <- to[i + 1]
+        spacing[i] <- min(spacing[i], spacing[i + 1])
+        members[[i]] <- c(members[[i]], members[[i + 1]])
+        from <- from[-(i + 1)]
+        to <- to[-(i + 1)]
+        spacing <- spacing[-(i + 1)]
+        members <- members[-(i + 1)]
+        gaps <- gaps[-i]
+        for (j in intersect(c(i - 1, i), seq_along(gaps))) gaps[j] <- between(j)
+    }
+    stats::ave(time, findInterval(time, from), FUN = stats::median)
 }
 
 
@@ -163,9 +203,11 @@
 #' The frame [pkConcentrationTime()]'s mean mode hands [VizModules::linePlot()]:
 #' each group's mean concentration at each nominal time, with the interval
 #' [VizModules::error_bar_halfwidth()] gives around it as bound columns. A time
-#' with one sample has no interval. On a log axis, a lower bound at or below zero
-#' is raised to the smallest concentration plotted, so the bar runs to the foot
-#' of the axis instead of stretching it towards zero.
+#' with one sample has no interval. Concentrations of zero (below the limit of
+#' quantification, usually) count towards the means on either axis. On a log axis
+#' a mean of zero is left out, and a lower bound at or below zero is raised to the
+#' smallest concentration above it, so the bar runs to the foot of the axis
+#' instead of stretching it towards zero.
 #'
 #' @param plotted The concentrations being plotted, with `.group`, `.nominal` and
 #'   `.conc` columns.
@@ -190,6 +232,7 @@
     summ$lower <- summ$mean - summ$halfwidth
     summ$upper <- summ$mean + summ$halfwidth
     if (isTRUE(log.y)) {
+        summ <- summ[summ$mean > 0, , drop = FALSE]
         positive <- plotted$.conc[plotted$.conc > 0]
         clip <- !is.na(summ$lower) & summ$lower <= 0
         if (length(positive)) summ$lower[clip] <- min(positive)

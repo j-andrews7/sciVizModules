@@ -8,11 +8,8 @@ fusionViewInputsUI(
   id,
   data,
   defaults = NULL,
-  hide.inputs = NULL,
-  hide.tabs = NULL,
   title = "Fusion View Settings",
-  columns = 2,
-  ...
+  columns = 2
 )
 }
 \arguments{
@@ -22,14 +19,9 @@ fusionViewInputsUI(
 
 \item{defaults}{A named list of default values for the inputs.}
 
-\item{hide.inputs, hide.tabs}{Accepted so the module can be built with the
-same arguments as its server; hiding is done by \code{\link[=fusionViewServer]{fusionViewServer()}}.}
-
 \item{title}{An optional title for the UI grid.}
 
 \item{columns}{Number of columns for the UI grid.}
-
-\item{...}{Not used.}
 }
 \value{
 A Shiny tagList containing the UI elements
@@ -88,7 +80,9 @@ the fusion's drawable rows, the one with the largest value of the first count co
 \item \code{genome} - ProteinPaint genome, \code{"hg38"} or \code{"hg19"} (default: \code{"hg38"})
 \item \code{position.type} - What the breakpoints are: \code{"genomic"} (\code{chr:position}, 1-based),
 \code{"codon"} or \code{"rna"} (default: \code{"genomic"})
-\item \code{host} - ProteinPaint server (default: \code{"https://proteinpaint.stjude.org"})
+\item \code{host} - ProteinPaint server (default: \code{"https://proteinpaint.stjude.org"}). Several
+URLs offer a choice, starting with the first. The server's script runs in the app's
+page, so users cannot enter another
 }
 
 Columns tab (each detected from the usual fusion caller column names; see

@@ -75,8 +75,8 @@ module's Clustering and Labels tabs
 
 The following parameters can be accessed via UI inputs and/or the \code{defaults} argument:
 \itemize{
-\item \code{dh.genes} - Genes to show (UI: "Genes", default: the 20 most variable genes;
-dittoSeq \code{genes})
+\item \code{dh.genes} - Genes to show (UI: "Genes", default: the 20 most variable genes, or
+the first 20 when the assay cannot be read; dittoSeq \code{genes})
 \item \code{dh.assay} - Assay (UI: "Assay", default: dittoSeq's default, \code{logcounts}
 when present; dittoSeq \code{assay})
 \item \code{dh.order.by} - Metadata column the cells are ordered by, or \code{""} for the

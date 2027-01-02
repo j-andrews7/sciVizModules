@@ -4,7 +4,7 @@
 test_that("all gseaEnrichmentPlot functions are exported", {
     for (name in c("gseaEnrichmentPlot", "gseaEnrichmentPlotInputsUI", "gseaEnrichmentPlotOutputUI",
         "gseaEnrichmentPlotServer", "gseaEnrichmentPlotApp")) {
-        expect_true(is.function(get0(name, envir = asNamespace("sciVizModules"))), info = name)
+        expect_true(name %in% getNamespaceExports("sciVizModules"), info = name)
     }
 })
 
@@ -65,6 +65,14 @@ test_that("a clusterProfiler gseaResult is read through its slots", {
     x <- .gsea_input(obj)
     expect_identical(x$labels[[res$pathway[1]]], "Set 1")
     expect_equal(x$results$NES, res$NES)
+
+    # `geneSets` also holds the sets that did not reach the p-value cut-off, which have no
+    # row in `result`. They are not offered, and asking for one says so.
+    obj@result <- obj@result[1:2, ]
+    x <- .gsea_input(obj)
+    expect_identical(names(x$pathways), intersect(names(example_gsea$pathways), res$pathway[1:2]))
+    expect_identical(sort(names(x$labels)), sort(res$pathway[1:2]))
+    expect_s3_class(gseaEnrichmentPlot(obj, res$pathway[2]), "plotly")
 })
 
 test_that("the plot has a running score, tick rows and the ranked metric", {
@@ -114,4 +122,13 @@ test_that("the server builds, finishes and exports the gene set summary", {
         }
     )
     expect_true(inherits(gseaEnrichmentPlotInputsUI("g", example_gsea), c("shiny.tag", "shiny.tag.list")))
+})
+
+test_that("the default gene sets have colours to pick while none is chosen", {
+    data(example_gsea, package = "sciVizModules")
+    shiny::testServer(gseaEnrichmentPlotServer, args = list(data = shiny::reactive(example_gsea)), {
+        session$setInputs(auto.update = TRUE)
+        session$flushReact()
+        expect_named(state$palette_store(), .gsea_default_pathways(example_gsea))
+    })
 })

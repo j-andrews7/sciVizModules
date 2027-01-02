@@ -42,8 +42,8 @@
 #' @section Plot parameters and defaults:
 #' The following parameters can be accessed via UI inputs and/or the `defaults` argument:
 #'
-#' - `dh.genes` - Genes to show (UI: "Genes", default: the 20 most variable genes;
-#'   dittoSeq `genes`)
+#' - `dh.genes` - Genes to show (UI: "Genes", default: the 20 most variable genes, or
+#'   the first 20 when the assay cannot be read; dittoSeq `genes`)
 #' - `dh.assay` - Assay (UI: "Assay", default: dittoSeq's default, `logcounts`
 #'   when present; dittoSeq `assay`)
 #' - `dh.order.by` - Metadata column the cells are ordered by, or `""` for the

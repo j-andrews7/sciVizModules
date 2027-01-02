@@ -14,6 +14,7 @@
 #'
 #' @import shiny
 #' @import plotly
+#' @importFrom colourpicker updateColourInput
 #' @importFrom shinyWidgets updateMaterialSwitch
 #' @importFrom dittoSeq dittoFreqPlot
 #'
@@ -109,6 +110,7 @@ dittoFreqPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, 
                 selected = get_default(defaults, "plots", c("boxplot", "jitter")))
             updateMaterialSwitch(session, "max.normalize", value = get_default(defaults, "max.normalize", FALSE))
             updateNumericInput(session, "jitter.size", value = get_default(defaults, "jitter.size", 1))
+            updateColourInput(session, "jitter.color", value = get_default(defaults, "jitter.color", "#000000"))
             updateNumericInput(session, "jitter.width", value = get_default(defaults, "jitter.width", 0.2))
             updateNumericInput(session, "boxplot.width", value = get_default(defaults, "boxplot.width", 0.4))
             updateNumericInput(session, "vlnplot.width", value = get_default(defaults, "vlnplot.width", 1))
@@ -134,6 +136,7 @@ dittoFreqPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, 
             sample.by <- blank_to_null(sample.by)
             color.by <- isolate_fn(input$color.by)
             color.by <- blank_to_null(color.by) %||% group.by
+            obj <- .ditto_factor_groups(obj, list(var, group.by, color.by, sample.by))
 
             groups <- isolate_fn(palette_groups())
             color.panel <- default_palette_values
@@ -142,7 +145,7 @@ dittoFreqPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, 
                     groups, isolate_fn(palette_store()), default_palette_values,
                     default_group_colors(defaults, "palette.colours")
                 )
-                color.panel <- unname(palette_values[groups])
+                color.panel <- palette_values[groups]
             }
 
             # Making theme arguments for uniform aesthetic 
@@ -154,6 +157,8 @@ dittoFreqPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, 
                 strip.background = element_blank()
             )
 
+            vlnplot.width <- na_to_null(isolate_fn(input$vlnplot.width)) %||% 1
+            boxplot.width <- na_to_null(isolate_fn(input$boxplot.width)) %||% 0.4
             # ggplot2 draws a jitter layer's seed when the layer is created, so build under
             # a fixed one or the points jump to new positions on every rebuild.
             gg <- with_stable_seed(dittoSeq::dittoFreqPlot(
@@ -165,16 +170,17 @@ dittoFreqPlotServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL, 
                 scale = isolate_fn(input$scale),
                 plots = plots,
                 max.normalize = isolate_fn(input$max.normalize),
-                jitter.size = isolate_fn(input$jitter.size),
-                jitter.width = isolate_fn(input$jitter.width),
+                jitter.size = na_to_null(isolate_fn(input$jitter.size)) %||% 1,
+                jitter.width = na_to_null(isolate_fn(input$jitter.width)) %||% 0.2,
                 jitter.color = isolate_fn(input$jitter.color),
-                boxplot.width = isolate_fn(input$boxplot.width),
-                vlnplot.width = isolate_fn(input$vlnplot.width),
+                boxplot.width = boxplot.width,
+                vlnplot.width = vlnplot.width,
                 color.panel = color.panel, 
                 theme = theme_style
             ))
 
-            list(fig = plotly::ggplotly(gg), faceted = TRUE)
+            fig <- .ditto_layer_widths(plotly::ggplotly(gg), plots, vlnplot.width, boxplot.width)
+            list(fig = fig, faceted = TRUE)
         }
         base_dittoFreqPlot <- cached_structure(draw_dittoFreqPlot, input, session, data_reactive,
             params = params, extra = function() list(palette_groups(), palette_store())

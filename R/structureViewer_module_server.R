@@ -98,14 +98,15 @@ structureViewerServer <- function(id, data, hide.inputs = NULL, hide.tabs = NULL
         output$download.structure <- downloadHandler(
             filename = function() {
                 x <- structure()
-                stem <- sub("[.](pdb|ent|cif|mmcif)([.]gz)?$", "", basename(x$file %||% "structure"), ignore.case = TRUE)
+                stem <- sub("[.](pdb|ent|cif|mmcif)([.]gz)?$", "", basename(x$file %||% "structure"),
+                    ignore.case = TRUE)
                 paste0(stem, ".", x$format)
             },
             content = function(file) writeLines(structure()$text, file)
         )
 
         observeEvent(input$reset, {
-            d <- .structure_defaults(structure(), defaults)
+            d <- .sci_soft_errors(.structure_defaults(structure(), defaults))
             for (k in c("representation", "color.by", "quality", "highlight.representation")) {
                 update_viz_select(session, k, selected = d[[k]])
             }
